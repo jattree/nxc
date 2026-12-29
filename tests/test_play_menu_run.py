@@ -25,12 +25,22 @@ class PlayMachine(N.NexMachine):
     KEYS = {**N.NexMachine.KEYS, "g": (0xFD, 4), "h": (0xBF, 4), "break": (0xFE, 0)}
 
     def __init__(self, nex, iff, keys):
+        self.l2, self.picture = 0, []
         super().__init__(nex, REGS, keys, iff)
         self.nextregs = dict(START)
         self.selected, self.l2, self.ay_reg, self.ay = 0x4B, 0x03, 7, {8: 15, 9: 3, 10: 0x10}
         self.clip, self.clip_at = [3, 250, 5, 180], 2
         self.pal = {(p, i): (i * 7 + p * 41) & 511 for p in range(8) for i in range(256)}; self.second = False
         self.opening, self.polls, self.up, self.roms = bool(keys), 0, [], []
+
+    def alias(self):
+        super().alias(); self.m.mark_addrs(0, 0x4000, self.m.WRITE_MARK)      # every write there comes to on_write
+
+    def on_write(self, addr, value):
+        """With Layer 2 mapped for writing (port 0x123B, bit 0), as a colour engine has it while it draws, a write below
+        0x4000 goes to the picture and never to the bank that is there."""
+        if addr < 0x4000 and self.l2 & 1: self.picture.append(addr)
+        else: super().on_write(addr, value)
 
     def nextreg(self, reg, value):
         if reg == 0x1A: self.clip[self.clip_at] = value; self.clip_at = (self.clip_at + 1) & 3
@@ -105,7 +115,7 @@ class PlayMachine(N.NexMachine):
     def all(self):
         got = self.state(range(8)); got.pop("speed")
         return {**got, "nextregs": dict(self.nextregs), "selected": self.selected, "l2": self.l2, "ay": dict(self.ay),
-                "clip": (list(self.clip), self.clip_at), "palettes": dict(self.pal)}
+                "clip": (list(self.clip), self.clip_at), "palettes": dict(self.pal), "picture": list(self.picture)}
 
 
 @unittest.skipUnless(N.z80 is not None and T.nxc is not None and T.ZX0.exists(), "the z80 package, tools/nxc.py or the zx0 compressor is missing")
@@ -135,6 +145,7 @@ class PlayMenuRun(unittest.TestCase):
                     want = {**REGS, "hl": 0x5C00, "sp": 0xBEFC, "pc": T.HOOK + len(T.WAS), "iff1": int(iff), "iff2": int(iff)}
                     self.assertEqual({k: int(v) for k, v in got["regs"].items()}, want)
                     self.assertEqual(bytes(m.m.memory[0xBEFC:0xBF00]), b"\xf0\xde\x45\x12")
+                    self.assertEqual(got["picture"], [])           # nothing written where Layer 2 may be mapped
                     self.assertEqual((got["mmu"], got["nextregs"], got["selected"], got["l2"]), ({0: 255, 1: 255, 2: 10, 3: 11, 4: 4, 5: 5, 6: got["mmu"][6], 7: got["mmu"][7]}, START, 0x4B, 3))
 
     def test_opened_everything_is_as_it_was_but_the_cheats(self):
@@ -152,7 +163,7 @@ class PlayMenuRun(unittest.TestCase):
                         x, y = bytearray(got["banks"][b]), want[b]
                         if b == 2: x[under - 64:under - 4] = y[under - 64:under - 4] = bytes(60)
                         self.assertEqual(x, y, "bank %d" % b)
-                    for k in ("regs", "mmu", "nextregs", "selected", "l2", "ay", "clip", "palettes"): self.assertEqual(got[k], plain[k], k)
+                    for k in ("regs", "mmu", "nextregs", "selected", "l2", "ay", "clip", "palettes", "picture"): self.assertEqual(got[k], plain[k], k)
                     self.assertEqual(set(m.up), {(0, 0xE3, 0, 0, (0, 0, 0))})
                     self.assertEqual(m.roms, [0x30, 0x80] if kind == "no ROM copy" else [0x80])       # the 48K ROM for its font
                     shown = m.screens[-1]
@@ -175,7 +186,7 @@ class PlayMenuRun(unittest.TestCase):
                 for keys in ((), ("1", "enter")):
                     with self.subTest(name, keys=keys):
                         got = self.run_one(name, keys, False).all()
-                        for k in ("regs", "mmu", "nextregs", "selected", "l2", "ay", "clip", "palettes"): self.assertEqual(got[k], plain[k], k)
+                        for k in ("regs", "mmu", "nextregs", "selected", "l2", "ay", "clip", "palettes", "picture"): self.assertEqual(got[k], plain[k], k)
                         self.assertEqual(got["banks"][2][cheat[1]], cheat[2] if keys else plain["banks"][2][cheat[1]])
 
     def test_a_hook_put_in_once_the_game_has_unpacked_itself(self):

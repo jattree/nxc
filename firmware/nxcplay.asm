@@ -82,8 +82,8 @@ play_x: push    af                      ; as far as the NEXTREG these bytes are 
 .on:    di
         db      $ed,$91,$50             ; NEXTREG $50,page: the next byte is this bank's
 play_page: db   0
-play_x_end:
-        push    af
+play_x_end:                             ; nothing is written to this bank until play_open: a game's colour engine may have
+        push    af                      ; Layer 2 mapped for writing, and a write below 0x4000 is then lost to the picture
         ld      a,$bf                   ; H
         in      a,($fe)
         and     $10
@@ -139,6 +139,10 @@ play_late:
         push    bc
         push    de
         push    hl
+        ld      bc,$123b                ; Layer 2's memory mapping off before the first write, as in play_open
+        in      a,(c)
+        db      $ed,$71                 ; OUT (C),0
+        ld      (.l2),a
         ld      bc,$243b
         in      a,(c)
         ld      (.sel),a
@@ -181,6 +185,9 @@ play_late:
         ld      bc,$243b
         ld      a,(.sel)
         out     (c),a
+        ld      bc,$123b
+        ld      a,(.l2)
+        out     (c),a
         pop     hl
         pop     de
         pop     bc
@@ -197,6 +204,7 @@ play_late:
         db      0,0
         jp      PLAY_BACK - 4
 .sel:   db      0
+.l2:    db      0
 .first: push    af                ; what is at play_x_end
         ld      a,$bf
 
