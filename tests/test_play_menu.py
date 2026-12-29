@@ -76,6 +76,8 @@ class PlayMenu(unittest.TestCase):
         end = dict(built); end[2] = built[2][:0x1004] + b"\x5d" + built[2][0x1005:]
         (tmp / "end.nex").write_bytes(nex(end))
         cls.last = make("out.nex", {"Enhanced": str(tmp / "end.nex")})
+        cls.under = make("out.nex", {"Enhanced": str(tmp / "enh.nex")}, cheats=[("Under it", [(2, 4, 0x5D)])])
+        cls.roomy = make("out.nex")
         norom = dict(built); norom[12] = noise(256).ljust(16384, b"\0")
         (tmp / "norom.nex").write_bytes(nex(norom))
         cls.norom = make("norom.nex")
@@ -184,13 +186,27 @@ class PlayMenu(unittest.TestCase):
                           ("a cheat over the hook", lambda: self.menu(self.poking)), ("a cheat that changes nothing", lambda: self.menu(self.idle)), ("a set over the hook", lambda: self.menu(self.over)),
                           ("no ROM copy", lambda: self.menu(self.norom)), ("a bank in use", lambda: self.menu(bank=12)),
                           ("a cheat over the hook's last byte", lambda: self.menu(self.tail)), ("a set over it", lambda: self.menu(self.last)),
-                          ("a hook in the ROM's second 8K", lambda: self.menu(hook=0x2100))):
+                          ("a hook in the ROM's second 8K", lambda: self.menu(hook=0x2100)), ("a hook over two banks", lambda: self.menu(hook=0xBFFE)),
+                          ("a hook past the ROM's first 8K", lambda: self.menu(hook=0x1FFE)), ("a hook past the end", lambda: self.menu(hook=0xFFFE)),
+                          ("no such address", lambda: self.menu(hook=-1)), ("nowhere to go on", lambda: self.menu(go=0x10000)),
+                          ("a bank of the 128K's", lambda: self.menu(bank=7)), ("a bank a 1MB Next has not", lambda: self.menu(bank=48)),
+                          ("a set over a cheat", lambda: self.menu(self.under))):
             with self.subTest(why), self.assertRaises(nxc.Wrong): call()
 
+    def test_memory_the_build_uses_and_does_not_list(self) -> None:
+        """OPT1 may say more than the .nex lists: the menu's bank is then none of those between."""
+        st, bl = nxc.blocks(self.roomy)
+        for top, bank in ((12, 47), (20, 47), (46, 47), (47, 11)):
+            out = [[t, d[:2] + bytes((top,)) + d[3:] if t == b"OPT1" else d] for t, d in bl if t not in (nxc.PAK_TAG, nxc.PKS_TAG)]
+            f = nxc.seal(self.roomy[:nxc.CHECK_AT], out, nxc.check_key(self.roomy, self.game)[0])
+            plan = lambda **more: P.plan(f, self.built, HOOK, WAS, **more)[0]
+            self.assertEqual(plan(), bank)
+            if top > 12: self.assertRaises(nxc.Wrong, plan, bank=top)
+
     def test_what_can_be_moved(self) -> None:
-        for good in ("f5e52a785c", "eda0eda0", "ed78e61f", "dd7e18", "dd360102", "fdcb0146", "e32259fa", "ed7b56ff", "010000", "cb211f", "3ef7dbfe", "ed8a1234", "19eb09"):
+        for good in ("f5e52a785c", "eda0eda0", "ed78e61f", "dd7e18", "dd360102", "fdcb0146", "e32259fa", "ed7b56ff", "010000", "cb211f", "3ef7dbfe", "ed8a1234", "19eb09", "ed915720"):
             P.movable(bytes.fromhex(good))
-        for bad in ("cd0085", "18fe00", "c30080", "fb7e23", "f37e23", "76003c", "ed5700", "ed4d00", "2a7800", "3afe3f", "ed4b0010", "dde900", "2100", "3e01dd7e", "3e01dd", "c9c9c9", "ff0000", "10fe00", "dd2a0030"):
+        for bad in ("cd0085", "18fe00", "c30080", "fb7e23", "f37e23", "76003c", "ed5700", "ed4d00", "2a7800", "3afe3f", "ed4b0010", "dde900", "2100", "3e01dd7e", "3e01dd", "c9c9c9", "ff0000", "10fe00", "dd2a0030", "ed9150ff", "ed9250"):
             with self.subTest(bad), self.assertRaises(nxc.Wrong): P.movable(bytes.fromhex(bad))
 
     def test_the_bank_is_the_source_assembled(self) -> None:

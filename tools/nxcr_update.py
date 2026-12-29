@@ -75,6 +75,42 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def beyond_menu(was, nex):
+    """What of a build changed that is not the menu in play's (tools/play_menu.py): "Bank 5", "The header" or "The loading
+    screen"; None if nothing is."""
+    old, new = play_menu.places(was), play_menu.places(nex)
+    own = {bank for bank, offset in old | new if offset is None}
+    a, b = nxc.nex_banks(was), nxc.nex_banks(nex)
+    for bank in sorted(set(a) | set(b)):
+        x, y = a.get(bank, b""), b.get(bank, b"")
+        if x == y or (bank, None) in new and (not x or (bank, None) in old):
+            continue
+        if len(x) != len(y) or any(x[i] != y[i] and (bank, i) not in old | new for i in range(len(x))):
+            return f"Bank {bank}"
+    heads = [bytearray(n[:512]) for n in (was, nex)]
+    for head in heads:                                  # (how many banks there are, and which: the menu's is one more)
+        head[9] = 0
+        for bank in own:
+            head[18 + bank] = 0
+    if heads[0] != heads[1]:
+        return "The header"
+    return "The loading screen" if nxc.nex_screen(was) != nxc.nex_screen(nex) else None
+
+
+def patch_as_it_was(path, patches, was):
+    """The patch at path as it was: the file --was names, or the one at its place in the folder, or the only one of its
+    name there; None without one."""
+    if was is None or was.is_file():
+        return was
+    beside = was / (path.relative_to(patches) if patches.is_dir() else path.name)
+    if beside.is_file():
+        return beside
+    found = [p for p in was.rglob("*.nxc") if p.name == path.name]
+    if len(found) > 1:
+        raise ValueError(f"{len(found)} patches of this name are in {was}.")
+    return found[0] if found else None
+
+
 class Update:
     def __init__(self, patch, recipe, index):
         self.patch, self.index = patch, index
@@ -97,42 +133,51 @@ class Update:
         are the menu's (tools/play_menu.py). ValueError if the recipe is not the old patch's, or if anything else changed."""
         old = Update(was, json.dumps(self.doc).encode(), self.index)
         old.same_options()
-        if [t["files"] for t in old.targets] != [t["files"] for t in self.targets]:
+        if [(t["files"], md5s(t)) for t in old.targets] != [(t["files"], md5s(t)) for t in self.targets]:
             raise ValueError("The patch's files changed with its cheats: do one at a time.")
-        cheats = [{"number": i, "name": t[1]} for i, t in enumerate(nxc.trainers(self.patch), 1)]
-        done, menu = set(), False
-        for target in self.targets:
-            files = self.files(target)
-            if not files:
+        enhanced = {vid: view for vid, view in self.doc["views"].items() if view["base"] != "plain"}
+        for vid, view in enhanced.items():
+            if self.unknown(view):
+                raise ValueError(f"View {vid} requires more than this tool has: the recipe needs its author.")
+        cheats, kept = nxc.trainers(self.patch), nxc.trainers(was)
+        same = cheats[:len(kept)] == kept
+        if not same and any(v["coverage"].get("trainers") in ("partial", "complete") for v in self.doc["views"].values()):
+            raise ValueError("A cheat the recipe describes is changed or gone: the recipe needs its author.")
+        opened = [self.files(t) for t in self.targets]
+        ids, done, menu = old.listed(opened), set(), set()
+        for i, files in enumerate(opened):
+            if not files or i not in ids:
                 continue
-            (_, _, before), (_, nex, after) = old.rebuilder(files), self.rebuilder(files)
-            for vid, view in self.doc["views"].items():
-                if vid in done or view["base"] == "plain" or not old.fits(view, before):
+            (_, old_nex, before), (_, nex, after) = old.rebuilder(files), self.rebuilder(files)
+            for vid, view in enhanced.items():
+                if ids[i] not in view["targets"]:
                     continue
-                a, b = before(view), after(view)
-                allowed = play_menu.places(nex(view))
-                menu = menu or bool(allowed)
-                for bank in set(a) | set(b):
-                    x, y = a.get(bank, b""), b.get(bank, b"")
-                    if x != y and not (not x and (bank, None) in allowed) and (len(x) != len(y) or any(
-                            x[i] != y[i] and (bank, i) not in allowed for i in range(len(x)))):
-                        raise ValueError(f"Bank {bank} of view {vid} changed beyond the menu in play: the recipe needs its author.")
+                if not old.fits(old.doc["views"][vid], before):
+                    raise ValueError(f"The patch as it was does not rebuild view {vid} from the originals given.")
+                beyond = beyond_menu(old_nex(view), nex(view))
+                if beyond:
+                    raise ValueError(f"{beyond} of view {vid} changed beyond the menu in play: the recipe needs its author.")
                 done.add(vid)
-                view["banks_sha256"] = layout_hash(b, view["mask"])
-        left = [v for v, view in self.doc["views"].items() if view["base"] != "plain" and not self.unknown(view) and v not in done]
+                menu |= {vid} if play_menu.places(nex(view)) else set()
+                view["banks_sha256"] = layout_hash(after(view), view["mask"])
+        left = [vid for vid in enhanced if vid not in done]
         if left:
-            raise ValueError(f"The patch as it was does not rebuild view {left[0]} from the originals given.")
-        self.doc["catalogue"]["trainers"] = cheats
+            raise ValueError(f"None of the originals of view {left[0]} is given.")
+        self.doc["catalogue"]["trainers"] = [{"number": i, "name": t[1]} for i, t in enumerate(cheats, 1)]
         for view in self.doc["views"].values():
-            if cheats and view["coverage"].get("trainers") == "not-applicable":
+            known = view["coverage"].get("trainers")
+            if known == "not-applicable" and cheats:
                 view["coverage"]["trainers"] = "unmapped"
+            elif known == "unmapped" and not cheats:
+                view["coverage"]["trainers"] = "not-applicable"
+            elif known == "complete" and len(cheats) > len(kept):
+                view["coverage"]["trainers"] = "partial"
         if menu:
-            self.doc.setdefault("features", {})["menu-in-play"] = {
+            self.doc.setdefault("features", {}).setdefault("menu-in-play", {
                 "label": "Cheat menu in play (G+H)", "binding": "base", "effect": "other", "categories": ["menus"],
                 "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; "
                                "ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
-                "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
-                "views": sorted(done)}
+                "verification": "tools/play_menu.py rebuilds the patch from the one without the menu."})["views"] = sorted(menu)
 
     def files(self, target):
         """[(name, kind, bytes)] of a target, or None if one is not among the originals."""
@@ -410,13 +455,17 @@ def main():
     paths = [p for p in paths if p.with_suffix(".nxcr").is_file()]
     if not paths:
         parser.error("No patch with a recipe beside it")
+    if args.was and not args.was.exists():
+        parser.error(f"There is no {args.was}")
+    if args.was and args.was.is_file() and len(paths) > 1:
+        parser.error("--was names one patch, and there are several: name a folder")
     errors = 0
-    was = {p.name: p for p in ([args.was] if args.was.is_file() else args.was.rglob("*.nxc"))} if args.was else {}
     index = index_originals(args.originals, {s for p in paths for t in nxc.targets(p.read_bytes()) for _, _, s in t["files"]})
     for path in paths:
         recipe = path.with_suffix(".nxcr")
         try:
-            data, added, left_out, unchecked = update(path, index, was[path.name].read_bytes() if path.name in was else None)
+            was = patch_as_it_was(path, args.patches, args.was)
+            data, added, left_out, unchecked = update(path, index, was.read_bytes() if was else None)
         except (OSError, ValueError, KeyError) as exc:
             print(f"{path.name}: {exc}", file=sys.stderr, flush=True)
             errors += 1

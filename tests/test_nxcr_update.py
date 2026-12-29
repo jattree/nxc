@@ -356,6 +356,90 @@ class UpdateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not rebuild view"):
             update.update(path, self.index(path), path.read_bytes())
 
+    def test_what_else_a_build_with_the_menu_must_not_change(self):
+        path = self.pair()
+        was = path.read_bytes()
+        for at, what in ((12, "The header"), (0x0E, "The header"), (512 + 100, "The loading screen")):
+            nex = bytearray(self.nex)
+            nex[at] ^= 1
+            path.write_bytes(self.make(bytes(nex)))
+            with self.assertRaisesRegex(ValueError, what + " of view base changed"):
+                update.update(path, self.index(path), was)
+        self.assertIsNone(update.beyond_menu(self.nex, self.nex))
+
+    def test_every_original_is_checked_with_the_patch_as_it_was(self):
+        """The second file of a view gets a byte of its own, in a bank the view does not mask."""
+        path = self.pair()
+        self.accept(path, "packed.z80", self.packed)
+        path.with_suffix(".nxcr").write_bytes(update.update(path, self.index(path))[0])
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        self.assertEqual(recipe["views"]["base"]["targets"], ["target-0", "target-1"])
+        was, seen, beyond = path.read_bytes(), [], update.beyond_menu
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), "NInfinite lives\r\nZ 8 33000 201 0\r\nY\r\n"))
+        self.addCleanup(setattr, update, "beyond_menu", beyond)
+        update.beyond_menu = lambda a, b: seen.append(1) or beyond(a, b)
+        update.update(path, self.index(path), was)
+        views = [v for v in recipe["views"].values() if v["base"] != "plain"]
+        self.assertGreater(len(views), 0)
+        self.assertEqual(len(seen), sum(len(v["targets"]) for v in views))
+        # The last one of them is another build.
+        last = len(seen)
+        seen.clear()
+        update.beyond_menu = lambda a, b: seen.append(1) or ("Bank 5" if len(seen) == last else None)
+        with self.assertRaisesRegex(ValueError, "Bank 5 of view"):
+            update.update(path, self.index(path), was)
+
+    def test_a_view_the_tool_cannot_rebuild_is_not_carried_over(self):
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        recipe["views"]["other"] = {**recipe["views"]["base"], "requires": ["something-new"]}
+        with self.assertRaisesRegex(ValueError, "View other requires more"):
+            update.Update(path.read_bytes(), json.dumps(recipe).encode(), self.index(path)).carry_over(path.read_bytes())
+
+    def test_a_file_replaced_with_the_cheats(self):
+        path = self.pair()
+        was = path.read_bytes()
+        other = self.sna[:-1] + bytes((self.sna[-1] ^ 1,))
+        (self.games / "game.sna").write_bytes(other)
+        path.write_bytes(self.make(self.nex))
+        with self.assertRaisesRegex(ValueError, "files changed with its cheats"):
+            update.update(path, self.index(path), was)
+
+    def test_the_coverage_of_the_cheats(self):
+        path = self.pair()
+        lives, more = "NInfinite lives\r\nZ 8 33000 201 0\r\n", "NInfinite time\r\nZ 8 33010 201 0\r\n"
+        none, game = path.read_bytes(), str(self.games / "game.sna")
+        one, two, other = (nxc.import_pok(none, game, text + "Y\r\n") for text in (lives, lives + more, more))
+        for was, now, before, after in ((none, one, "not-applicable", "unmapped"), (one, none, "unmapped", "not-applicable"),
+                                        (one, two, "complete", "partial"), (one, two, "unmapped", "unmapped"),
+                                        (one, one, "complete", "complete"), (one, other, "unmapped", "unmapped"),
+                                        (one, other, "complete", None), (two, one, "partial", None)):
+            recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+            recipe["catalogue"]["trainers"] = [{"number": i, "name": t[1]} for i, t in enumerate(nxc.trainers(was), 1)]
+            recipe["views"]["base"]["coverage"]["trainers"] = before
+            job = update.Update(now, json.dumps(recipe).encode(), self.index(path))
+            with self.subTest(before=before, after=after):
+                if after is None:
+                    with self.assertRaisesRegex(ValueError, "describes is changed or gone"):
+                        job.carry_over(was)
+                else:
+                    job.carry_over(was)
+                    self.assertEqual(job.doc["views"]["base"]["coverage"]["trainers"], after)
+
+    def test_which_patch_was_it(self):
+        old, new = self.dir / "old", self.dir / "new"
+        for name in ("a/Game [a].nxc", "b/Game [a].nxc", "c/One.nxc"):
+            (old / name).parent.mkdir(parents=True)
+            (old / name).write_bytes(b"")
+        (new / "a").mkdir(parents=True)
+        self.assertEqual(update.patch_as_it_was(new / "a/Game [a].nxc", new, old), old / "a/Game [a].nxc")
+        self.assertEqual(update.patch_as_it_was(new / "One.nxc", new, old), old / "c/One.nxc")
+        self.assertIsNone(update.patch_as_it_was(new / "Two.nxc", new, old))
+        self.assertIsNone(update.patch_as_it_was(new / "One.nxc", new, None))
+        self.assertEqual(update.patch_as_it_was(new / "One.nxc", new, old / "b/Game [a].nxc"), old / "b/Game [a].nxc")
+        with self.assertRaisesRegex(ValueError, "2 patches of this name"):
+            update.patch_as_it_was(new / "Game [a].nxc", new, old)
+
     def test_the_command_writes_the_recipe(self):
         path = self.pair()
         self.accept(path, "packed.z80", self.packed)
