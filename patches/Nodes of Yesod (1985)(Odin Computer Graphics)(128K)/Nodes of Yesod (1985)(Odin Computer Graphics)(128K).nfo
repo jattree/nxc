@@ -22,9 +22,11 @@
   File        Nodes of Yesod (1985)(Odin Computer Graphics Ltd)(128K).tap
   MD5         34e1fb666d18d8825f73b41d636205f2
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Nodes of Yesod (1985)(Odin
   Computer Graphics)(128K).nxb, the patch's picture pack, in the same folder.
