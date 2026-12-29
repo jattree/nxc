@@ -362,6 +362,20 @@ class Rebuild(unittest.TestCase):
         self.assertLessEqual(dict(nxc.blocks(beside)[1])[b"OPT1"][0], nxc.DOT_LEVEL)
         for f in (alone, beside):
             self.assertEqual(nxc.apply(f, game=snap), nex)
+        with tempfile.TemporaryDirectory(dir=TMP) as d:                                     # make looks once every file is in
+            files = {n: Path(d) / n for n in ("game.tap", "start.z80", "o.nex", "game.sna")}
+            for path, data in zip(files.values(), (tap, z80, nex, snap)):
+                path.write_bytes(data)
+            sna_, z80_ = ((str(files[n]), dict(file=n)) for n in ("game.sna", "start.z80"))
+
+            def make(*more):
+                return nxc.make(str(files["game.tap"]), str(files["o.nex"]), dict(file="game.tap"), dict(build="t", publisher="T, 2026"),
+                                start=str(files["start.z80"]), more_dumps=more)[0]
+            with self.assertRaises(nxc.Wrong) as e:
+                make(sna_)
+            self.assertIn("--pc-only", str(e.exception))
+            for more in ((sna_, z80_), (z80_, sna_)):
+                self.assertLessEqual(dict(nxc.blocks(make(*more))[1])[b"OPT1"][0], nxc.DOT_LEVEL)
 
     def test_a_release_laid_out_differently_gets_its_own_table(self) -> None:
         blocks = G.data_blocks()

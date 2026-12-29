@@ -34,6 +34,7 @@ KIND_NAMES = {KIND_Z80: 'z80', KIND_SNA: 'sna', KIND_TAP: 'tap', KIND_TZX: 'tzx'
 SNAPSHOT_KINDS = (KIND_Z80, KIND_SNA); TAPE_KINDS = (KIND_TAP, KIND_TZX)
 LOADER_LEVEL = 3                                   # this tool does all there is; the Z80 loader is level 2
 DOT_LEVEL = 2                                      # the level of that loader, firmware/nexclash.asm
+SNA_ALONE = 'with a .sna as its only snapshot, the loader on the Next would refuse this patch, its tapes too: add a .z80 before it, or add it with add-dump --pc-only'
 OPT_TAPE = 1; OPT_TAPE_SET = 2; OPT_RULES = 4; OPT_TAPE_MAPS = 8   # OPT1 byte 1: what a patch needs besides its level
 LOADER_FLAGS = OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS   # this tool reads tapes and sets of them, keeps to OPR1, and reads byte maps
 MAP_XOR = 1; MAP_ADD = 2; MAP_ROTATE = 3; MAP_STEPS_MAX = 8      # a byte map's steps: XOR, ADD, rotate left; at most 8 of them
@@ -1276,8 +1277,9 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
             raise Wrong('the patch does not rebuild the build with %s' % name)
     for path, fields in more_dumps:
         fields = dict(fields); maps = fields.pop('tape_maps', None)
-        if isinstance(path, (list, tuple)): f = add_target(f, game, FileSet([read_file(x) for x in path], [kind_of_name(x) for x in path]), kind_of_name(path[0]), fields, tape_maps=maps)
-        else: f = add_target(f, game, read_file(path), kind_of_name(path), fields, tape_maps=maps)
+        if isinstance(path, (list, tuple)): f = add_target(f, game, FileSet([read_file(x) for x in path], [kind_of_name(x) for x in path]), kind_of_name(path[0]), fields, tape_maps=maps, pc_only=True)
+        else: f = add_target(f, game, read_file(path), kind_of_name(path), fields, tape_maps=maps, pc_only=True)
+    if dict(blocks(f)[1])[b'OPT1'][0] > DOT_LEVEL >= wanted: raise Wrong(SNA_ALONE)      # once all are in: a .z80 may follow the .sna
     if rules is not None: f = set_rules(f, game, rules)
     if rejects: f = set_rejects(f, game, [(read_file(p_) if isinstance(p_, str) else p_, k_, t_) for p_, k_, t_ in rejects])
     return f, dict(sites=count, site_bytes=len(sites), whole=[b for b, _ in whole], whole_bytes=sum(len(d) for _, d in whole), sets=sizes)
@@ -1350,7 +1352,7 @@ def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_ma
         if e[0] == b'OPT1':
             level, flags = options_for(kinds, any(t == b'SCR1' for t, _ in bl))
             if level > DOT_LEVEL >= e[1][0] and not pc_only:
-                raise Wrong('with a .sna as its only snapshot, the loader on the Next would refuse this patch, its tapes too: add a .z80 first, or pass --pc-only')
+                raise Wrong(SNA_ALONE)
             # the targets decide the tape flags; the byte-map and rules flags are the tables' and OPR1's, and stay
             e[1] = bytes((level, flags | (e[1][1] & (OPT_TAPE_MAPS | OPT_RULES)) | (OPT_TAPE_MAPS if mapped else 0))) + e[1][2:3]
     made = seal(f[:CHECK_AT], out, st)
