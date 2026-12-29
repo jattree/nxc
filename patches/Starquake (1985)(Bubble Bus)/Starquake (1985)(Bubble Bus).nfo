@@ -15,9 +15,11 @@
   File        Starquake (1985)(Bubble Bus).z80
   MD5         b94691b08d31386d3e5661d04e6c164f
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours

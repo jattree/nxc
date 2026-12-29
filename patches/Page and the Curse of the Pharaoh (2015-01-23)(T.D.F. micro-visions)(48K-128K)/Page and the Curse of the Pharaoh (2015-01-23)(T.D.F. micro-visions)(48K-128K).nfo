@@ -16,9 +16,11 @@
               visions)(48K-128K).tap
   MD5         5237d25deb5ff67f461c7de61e5d2df3
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.

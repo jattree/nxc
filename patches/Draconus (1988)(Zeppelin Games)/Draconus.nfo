@@ -1,0 +1,91 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Draconus
+  Publisher   Zeppelin Games, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        draconus.z80
+  MD5         c74d0d965e71a90153bec32509d4da6c
+
+  File        Draconus (1988)(Zeppelin Games).tap
+  MD5         b626bf52612ec2f367680b6d65ebf21e
+
+  File        Draconus (1988)(Zeppelin Games).tzx
+  MD5         4b22077d936ac792985264989cadd18d
+
+  File        Draconus (1988)(Zeppelin Games Ltd)(cz).tap
+  MD5         c2233ffb4af38b253855df50edb82a03
+
+  File        Draconus (1988)(Zeppelin Games Ltd)(128).tap
+  MD5         624cbcdf016ad005cd6e194eb00ea35c
+
+  File        Draconus (1988)(Zeppelin Games)[a].tzx
+  MD5         a58589161d0c44a46c2b52582922e761
+
+  File        Draconus (1988)(Zeppelin Games)[a2].tzx
+  MD5         1987b7a030e7285455f51462e4a2c0be
+
+  File        Draconus (1988)(Zeppelin Games)[a3].tzx
+  MD5         f701f4c885bdf30be67ffd91e2befa6c
+
+  File        Draconus (1988)(Zeppelin Games)[a4].tzx
+  MD5         622e8c661670f775367032d789192a0c
+
+  File        Draconus (1988)(Zeppelin Games Ltd)[a].tap
+  MD5         5503878a76fb326bc69b54c0022f0e0a
+
+  File        Draconus (1988)(Zeppelin Games)[Master Tape].tzx
+  MD5         8c10d4d51fa2f8dceed712c7edbec0c7
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+2.49% measured)
+
+  Note        New features: Solid figures in one colour each; Thin figure
+              outlines (option: No figure outlines). Pictures: made from your
+              own copy of the game when it starts. Options on the menu, all
+              off by default: No figure outlines: The figures without the thin
+              line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Zeppelin Games, 1988, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record draconus)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

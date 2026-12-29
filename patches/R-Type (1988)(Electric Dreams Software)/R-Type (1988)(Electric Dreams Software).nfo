@@ -54,9 +54,11 @@
   MD5         1305a5d39dd487dd1c1c685644882dc4
   Source      TOSEC ([a].tzx also ZXDB)
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   These dumps are known not to work. The loader refuses them and says why:
 

@@ -1,0 +1,78 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Who Dares Wins II
+  Publisher   Alligata Software, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        who_dares_wins_ii.z80
+  MD5         267d194b9d36f01b1e19ce05da21e4fe
+
+  File        Who Dares Wins II (1986)(Alligata).tap
+  MD5         9cb8831cb9ffcd46df2d1da848300696
+
+  File        Who Dares Wins II (1986)(Alligata).tzx
+  MD5         8bc0269c252313fc5ae8b77bcbd7797d
+
+  File        Who Dares Wins II (1987)(Z Cobra)(ES)(en).tzx
+  MD5         fc1403c14537a2f0709df47153f35a75
+
+  File        Who Dares Wins II (1986)(Alligata Software Ltd).tap
+  MD5         48ea58b76e7c446efa896731012225e7
+
+  File        Who Dares Wins II (1986)(Alligata)[a].tzx
+  MD5         b9cf00e10fca4557da6163aa2e121aec
+
+  File        Who Dares Wins II (1986)(Alligata)[a2].tzx
+  MD5         aab4a09b92466a8743694074d85c8ff9
+
+  File        Who Dares Wins II (1986)(Alternative)[re-release].tzx
+  MD5         7467caf632282a035626d58fab0c23ad
+
+  File        Who Dares Wins II (1986)(Software Center)(ES)(en)[re-
+              release].tzx
+  MD5         6f7097d8211721dde2cf9b7c4498b7bb
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite grenades
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Alligata Software, 1986, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record who_dares_wins_ii)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
