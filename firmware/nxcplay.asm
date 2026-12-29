@@ -66,6 +66,9 @@ P_SITE: db      $ff                     ; where the build has the JP: its bank (
 P_LATE: dw      late_data               ; for a game that unpacks itself: below
         dw      play_late
 P_OFF:  dw      0, 0                    ; the short way in and out, if that is what the build has
+P_PUT:  db      0                       ; what the game's own start code puts the JP in from: the bank,
+        dw      0                       ; the offset in it
+        db      0                       ; and how many bytes, 0 for none
 
         include "menu.asm"
 

@@ -2,7 +2,7 @@
 """A published .nxc -> the same patch with the G+H menu in play: its cheats, switched on and off without leaving the game.
 
     python tools/play_menu.py PATCH GAME [--also TAPE ...] --hook ADDR --expect HEX [--go ADDR] [--way ADDR [--off ADDR]] [--low PAGE] [--bank N] [--moved BANK:OFFSET:LENGTH:ADDR ...] [--late BANK:OFFSET:HEX:GO] [--live N:BANK:OFFSET:WAS:NOW ...]
-        [--leave N ...] -o OUT
+        [--put BANK:OFFSET:WAS:NOW] [--leave N ...] -o OUT
 
 The menu is firmware/nxcplay.bin, the same code in every patch, in one 16K bank the build does not use. It is the patch's
 own start menu (firmware/menu.asm) again, with the cheats alone. The hook is the only thing in the game it needs: three
@@ -21,7 +21,8 @@ it there: the hook is then put in the build's bytes, and the cheats there are sw
 
 A game that is packed or scrambled in the build has neither the hook's bytes nor the cheats' where they are in play. --late
 then names an instruction of the build that runs once that is undone, by its place, its bytes and where the game goes on
-after it: the first time the hook's bytes are found it puts the hook in, and takes itself out. --live gives a cheat's bytes
+after it: the first time the hook's bytes are found it puts the hook in, and takes itself out. --put is for a patch whose own
+start code changes the unpacked game from a list of its own: the bytes of the build that make it put the hook in too. --live gives a cheat's bytes
 as they are in play, without and with it.
 
 The menu writes a cheat only where each byte is the game's own or the cheat's already. A cheat whose place holds something
@@ -91,7 +92,7 @@ def movable(code):
 
 def layout(binary):
     """Where the tool's bytes go in the assembled bank, found by the code round them: {name: offset}."""
-    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'hook': 9, 'free': 11, 'site': 14, 'late': 17, 'off': 21, 'desc': len(binary)}
+    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'hook': 9, 'free': 11, 'site': 14, 'late': 17, 'off': 21, 'put': 25, 'desc': len(binary)}
     way = bytes.fromhex('f5ed57eab40eed57f3ed9150')
     back = b'\xed\x91\x50\xff'
     if binary[:len(MARK)] != MARK or binary[PLAY_AT:PLAY_AT + len(way)] != way or binary[PLAY_BACK - 4:PLAY_BACK] != back or binary[PLAY_RET - 4:PLAY_RET] != back:
@@ -191,7 +192,7 @@ def option_banks(st, bl):
     return {b for t, d in bl if t in (nxc.SET_TAG, nxc.BIG_TAG) for b, _ in nxc.read_set(st, nxc.parse_set(d, big=(t == nxc.BIG_TAG)))[1]}
 
 
-def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), used=(), off=None):
+def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), used=(), off=None, put=None):
     """(the menu's bank, its 16K, {(bank, offset): bytes} for the rest of the build, which are the hook and the way in,
     {(bank, offset): bytes} that no option or cheat may change: all the hook takes the place of). base: the default build
     without the menu. used: banks its options write. free: (address, bytes there, bytes to put there)."""
@@ -260,6 +261,7 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
         changes[(b, half + PLAY_RET)] = b'\xc9'
     if set(q[0] for q in live) - {i for i, _, _ in shown(f, leave)}: raise nxc.Wrong('there is no such cheat in the menu to give bytes in play for')
     jump = b'\xc3' + struct.pack('<H', PLAY_AT if way_at is None else way_at)
+    if late and put: raise nxc.Wrong('--late and --put are two ways to do one thing')
     if late:
         b, o, first, to = late; movable(first); hb, ho = in_memory(hook) if hook >= 0x4000 else (None, 0); at_, code = struct.unpack_from('<HH', M, at['late'])
         if hb is None or not 3 <= len(first) <= 8 or not 0 <= to < 0x10000 or not 0 <= o <= nxc.BANK - len(first): raise nxc.Wrong('the first hook takes 3 to 8 bytes in one bank, and the real one is in memory')
@@ -268,6 +270,12 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
         for d in struct.unpack_from('<HH', M, at_ + 9): M[d:d + len(first)] = first; M[d + 10:d + 12] = struct.pack('>H', to)
         M[PLAY_AT + 13:PLAY_AT + 16] = b'\xc3' + struct.pack('<H', code); struct.pack_into('<BH', M, at['site'], b, o)
         places = [(b, o)] if b in offs and base[offs[b] + o:][:len(first)] == first else []; expect = first
+    elif put:
+        b, o, was, now = put
+        if hook < 0x4000 or not 0 <= o <= nxc.BANK - len(was) or not 3 <= len(was) == len(now) <= 255 or was == now or jump not in now or expect not in now: raise nxc.Wrong('what puts the hook in has the bytes it takes the place of and the JP to 0x%04X in it' % struct.unpack('<H', jump[1:])[0])
+        if b not in offs or base[offs[b] + o:][:len(was)] != was: raise nxc.Wrong('the build does not have those bytes at bank %d offset 0x%04X' % (b, o))
+        places = [(b, o)]; expect, jump = was, now
+        struct.pack_into('<BH', M, at['site'], b, o + now.index(b'\xc3' + struct.pack('<H', PLAY_AT if way_at is None else way_at))); struct.pack_into('<BHB', M, at['put'], b, o, len(now))
     elif hook < 0x2000:
         places = [(b, half + hook) for b, half in roms if base[offs[b] + half + hook:][:len(expect)] == expect]
     elif hook < 0x4000: raise nxc.Wrong('a hook in the ROM must be in its first 8K')
@@ -311,6 +319,7 @@ def places(nex):
     site = struct.unpack_from('<BH', code, 14)
     for b, o in [(b, half + hook) for b, half in low] if site[0] == 0xFF else [site]:
         if nex[offs[b] + o:][:3] == b'\xc3' + struct.pack('<H', to): out |= {(b, o + i) for i in range(3)}
+    b, o, n = struct.unpack_from('<BHB', code, 25); out |= {(b, o + i) for i in range(n)}
     at, n = struct.unpack_from('<HB', code, 11)
     return out | {(b, o + i) for b, o in ([in_memory(at)] if n else []) for i in range(n)}
 
@@ -353,13 +362,13 @@ def sites(table, changes, nex, whole):
     return struct.pack('<H', count) + bytes(out)
 
 
-def add(f, game, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), off=None):
+def add(f, game, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), off=None, put=None):
     """The patch f (bytes) for game with the menu in play. -> (new patch, report)."""
     opened = nxc.check_key(f, game); st, bl, crc, size = opened[:4]
     old = nxc.apply(f, game=game)
     if zlib.crc32(old) != crc or len(old) != size: raise nxc.Wrong('the patch does not rebuild its own OUT1')
     if any(old[a:a + len(MARK)] == MARK for a in offsets(old).values()): raise nxc.Wrong('the patch has the menu in play already: start from the one without it')
-    bank, page, changes, kept = plan(f, old, hook, expect, go, bank, way_at, free, leave, moved, low, late, live, option_banks(st, bl), off)
+    bank, page, changes, kept = plan(f, old, hook, expect, go, bank, way_at, free, leave, moved, low, late, live, option_banks(st, bl), off, put)
     offs = offsets(old); before = {(b, o): old[offs[b] + o:offs[b] + o + max(len(v), len(kept.get((b, o), b'')))] for (b, o), v in changes.items()}
     for b, o, _ in nxc.chosen_pokes(f, list(range(1, len(nxc.trainers(f)) + 1))):
         if any(b == cb and co <= o < co + len(v) for (cb, co), v in before.items()): raise nxc.Wrong('a cheat POKEs into the bytes the menu needs')
@@ -434,11 +443,12 @@ def main(argv=None):
     ap.add_argument('--moved', action='append', default=[], metavar='BANK:OFFSET:LENGTH:ADDR', type=lambda s: (int(s.split(':')[0]), *(int(x, 16) for x in s.split(':')[1:])))
     ap.add_argument('--low', type=number, default=0xFF, metavar='PAGE')
     ap.add_argument('--late', metavar='BANK:OFFSET:HEX:GO', type=lambda s: (lambda b, o, h, g: (int(b), int(o, 16), bytes.fromhex(h), int(g, 16)))(*s.split(':')))
+    ap.add_argument('--put', metavar='BANK:OFFSET:WAS:NOW', type=lambda s: (lambda b, o, w, v: (int(b), int(o, 16), bytes.fromhex(w), bytes.fromhex(v)))(*s.split(':')))
     ap.add_argument('--live', action='append', default=[], metavar='N:BANK:OFFSET:WAS:NOW', type=lambda s: (lambda n, b, o, w, v: (int(n), int(b), int(o, 16), bytes.fromhex(w), bytes.fromhex(v)))(*s.split(':')))
     ap.add_argument('-o', '--output', required=True)
     a = ap.parse_args(argv)
     with open(a.patch, 'rb') as g: f = g.read()
-    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way, a.free, a.leave, a.moved, a.low, a.late, a.live, a.off)
+    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way, a.free, a.leave, a.moved, a.low, a.late, a.live, a.off, a.put)
     except nxc.Wrong as e: sys.exit('Refused: %s' % e)
     with open(a.output, 'wb') as h: h.write(g)
     print(report)

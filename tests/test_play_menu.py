@@ -181,6 +181,16 @@ class PlayMenu(unittest.TestCase):
         for more in (dict(low=0x1A), dict(low=25), dict(low=0xE0, way_at=0x5B80), dict(low=-1, way_at=0x5B80)):
             with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
 
+    def test_the_hook_put_in_by_the_game(self) -> None:
+        hook, expect = 0xC100, bytes.fromhex("3a0060"); jump = bytes.fromhex("c3ac0e"); entry = bytes((3, 0, 0, 0xC1)) + expect + jump
+        put = (2, 0x2200, bytes(10), entry); old = nxc.apply(self.patch, game=self.game); new = nxc.apply(P.add(self.patch, self.game, hook, expect, put=put)[0], game=self.game); a, b = offsets(old), offsets(new)
+        self.assertEqual(new[b[2] + 0x2200:][:10], entry)
+        changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[b[k] + i]}
+        self.assertTrue(changed <= P.places(new) and {(2, 0x2200 + i) for i in range(10)} <= P.places(new))
+        for bad in ((2, 0x2200, bytes(9), entry), (2, 0x2200, bytes(10), bytes(7) + jump), (2, 0x2200, bytes(10), entry[:7] + bytes(3)), (2, 0x1000, bytes(10), entry), (60, 0, bytes(10), entry), (2, 0x3FFA, bytes(10), entry)):
+            with self.subTest(bad), self.assertRaises(nxc.Wrong): P.add(self.patch, self.game, hook, expect, put=bad)
+        with self.assertRaises(nxc.Wrong): P.add(self.patch, self.game, hook, expect, put=put, late=(2, 0x1000, WAS, HOOK + len(WAS)))
+
     def test_a_short_way_in(self) -> None:
         for patch in (self.patch, self.norom):
             old = nxc.apply(patch, game=self.game); new = nxc.apply(self.menu(patch, way_at=0x5B80, off=0xA100), game=self.game); a, b = offsets(old), offsets(new)
