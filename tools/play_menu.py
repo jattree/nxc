@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""A published .nxc -> the same patch with the G+H menu in play: its cheats, switched on and off without leaving the game.
+
+    python tools/play_menu.py PATCH GAME [--also TAPE ...] --hook ADDR --expect HEX [--go ADDR] [--way ADDR] [--bank N] -o OUT
+
+The menu is firmware/nxcplay.bin, the same code in every patch, in one 16K bank the build does not use. It is the patch's
+own start menu (firmware/menu.asm) again, with the cheats alone. The hook is the only thing in the game it needs: three
+bytes, JP 0x0EAC, at an instruction that runs every frame of play with the ROM and bank mapping of play. --expect is the
+instructions it takes the place of, 3 to 8 bytes that can run at any address (no relative jump, no call or read of the
+ROM), and --go where the game goes on, by default just after them. 0x0EAC is in the patch's own ROM copy, over the ZX
+Printer's COPY routine. A build without a ROM copy, or one whose ROM copy is not what is mapped at the hook, needs --way:
+27 bytes of memory, all zero in the build, that the game never uses, for the way in and out.
+
+Everything else is kept as it is, under the patch's own key: the header, the banks changed and every CRC are written
+again, each old CRC checked first, for each set as for the default build. A build that has the menu gets it afresh, so
+that the tool can be run again after a cheat, a name or a help line changes."""
+import argparse
+import os
+import re
+import struct
+import sys
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import nxc  # noqa: E402
+from automap_fix import offsets, with_chunks  # noqa: E402
+
+BINARY = os.path.join(HERE, '..', 'firmware', 'nxcplay.bin')
+PLAY_AT, PLAY_BACK, PLAY_RET = 0x0EAC, 0x0EF0, 0x0F01     # nxcplay.asm's
+WAY_SIZE = 27
+COPY_END = 0x0F0A                                         # what is compared of the ROM's COPY routine
+COPY_CRC = 0x7404F647                                     # the CRC-32 of 0x0EAC to 0x0F0A in the 48K ROM
+FONT, FONT_CRC = 0x3B00, 0xA71A1CF0                      # where the bank has the font; the 48K ROM's
+DESC_MAX = 0x2000
+MARK = b'NXPM\x01'
+SLOT_BANK = {1: 5, 2: 2, 3: 0}
+
+
+def layout(binary):
+    """Where the tool's bytes go in the assembled bank, found by the code round them: {name: offset}."""
+    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'desc': len(binary)}
+    way = bytes.fromhex('f5ed57eab40eed57f3ed9150')
+    if binary[PLAY_AT:PLAY_AT + len(way)] != way: raise nxc.Wrong('firmware/nxcplay.bin is not the one this tool knows')
+    at['play_page'] = PLAY_AT + len(way)
+    at['x_len'] = len(way)
+    second = binary.find(b'\xed\x91\x51', PLAY_RET)
+    at['play_page1'] = second + 3
+    out = binary.index(b'\xf1\xea', at['play_page'])          # POP AF, JP PE
+    at['d1'] = out + 5; at['c1'] = at['d1'] + 10
+    at['d2'] = at['c1'] + 2 + 3 + 1; at['c2'] = at['d2'] + 10
+    for k in ('c1', 'c2'):
+        if binary[at[k] - 2:at[k]] != b'\xed\x8a': raise nxc.Wrong('firmware/nxcplay.bin is not the one this tool knows')
+    return at
+
+
+def rom_copies(nex):
+    """[(bank, offset in it)] of each 8K page of the build that is the 48K ROM's first, by its COPY routine: as the ROM
+    has it, or with this menu's way in over it."""
+    out = []
+    for b, at in offsets(nex).items():
+        for half in (0, 0x2000):
+            page = nex[at + half:at + half + 0x2000]
+            if zlib.crc32(page[PLAY_AT:COPY_END]) == COPY_CRC or page[PLAY_AT:PLAY_AT + 12] == bytes.fromhex('f5ed57eab40eed57f3ed9150'):
+                out.append((b, half))
+    return out
+
+
+def way(at, page):
+    """The way in and out as WAY_SIZE bytes at the address at, in the game's own memory."""
+    code = b'\xf5\xed\x57\xea' + struct.pack('<H', at + 8) + b'\xed\x57\xf3\xed\x91\x50' + bytes((page,)) + b'\xc3' + struct.pack('<H', PLAY_AT + 13)
+    return code + b'\xed\x91\x50\xff\xfb\xc9' + b'\xed\x91\x50\xff\xc9'
+
+
+def description(f, base, screen_name=None):
+    """The menu's description with the cheats' lines alone, their data after it, and how many lines. The data: for each
+    POKE its 8K page, the offset in it, its value and the build's own byte."""
+    got = nxc.trainers(f)[:nxc.TRAINERS_SHOWN]
+    if not got: raise nxc.Wrong('the patch has no cheats for a menu in play')
+    helps = nxc.help_texts(f)
+    title = next((t['title'] for t in nxc.targets(f) if t.get('title')), b'') or b''
+    ver = nxc.inf1_value(f, 'version') or b''
+    d = bytearray((nxc.DESC_FIXED | (nxc.DESC_VERSION if ver else 0), nxc.MENU_HOLD, len(got)))
+    for v, n in ((title.upper(), nxc.MENU_TITLE), (nxc.inf1_value(f, 'publisher') or b'', nxc.MENU_ROW), (b'', 0),
+                 (nxc.inf1_value(f, 'patch_by') or b'', nxc.CREDIT_NAME)):
+        d += nxc.menu_text(v, n) + b'\0'
+    if ver: d += nxc.menu_text(ver, nxc.VERSION_MAX) + b'\0'
+    offs = offsets(base); data = bytearray(); where = []
+    for i, (_, name, pokes) in enumerate(got, 1):
+        d += bytes(3) + nxc.menu_text(name.encode(), 25) + b'\0' + nxc.menu_text(helps.get('trainer_%d' % i, '').encode(), nxc.HELP_MAX) + b'\0'
+        where.append(len(data)); data += bytes((len(pokes),))
+        for b, o, v in pokes:
+            data += struct.pack('<BHBB', 2 * b + (o >> 13), o & 0x1FFF, v, base[offs[b] + o])
+    return d, data, where
+
+
+def plan(f, base, hook, expect, go=None, bank=None, way_at=None):
+    """(the menu's bank, its 16K, {(bank, offset): bytes} for the rest of the build, which are the hook and the ROM copy's
+    way in). base: the default build without the menu."""
+    if not 3 <= len(expect) <= 8: raise nxc.Wrong('the hook takes the place of 3 to 8 bytes of whole instructions')
+    go = hook + len(expect) if go is None else go
+    offs = offsets(base); roms = rom_copies(base); header = base[:512]
+    if not roms and way_at is None: raise nxc.Wrong('the build carries no copy of the ROM for the way in: it needs --way')
+    big = [e for e in nxc.sets(f) if e.get('big')]
+    taken = {b for b in range(112) if header[18 + b]} | {b for e in big for b in e['added']}
+    if bank is None:
+        spare = [b for b in range(47, 7, -1) if b not in taken]
+        if not spare: raise nxc.Wrong('no spare bank below 48')
+        bank = spare[0]
+    elif bank in taken: raise nxc.Wrong('bank %d is in use' % bank)
+    with open(BINARY, 'rb') as g: binary = g.read()
+    at = layout(binary); M = bytearray(binary.ljust(nxc.BANK, b'\0'))
+    pages = {2 * b + h: at_ + 0x2000 * h for b, at_ in offs.items() for h in (0, 1)}      # the font: after the ROM copy, or anywhere
+    fonts = [base[pages[p] + 0x1D00:pages[p] + 0x2000] for p in [2 * b + (half >> 13) + 1 for b, half in roms] + sorted(pages) if p in pages]
+    font = next((x for x in fonts if zlib.crc32(x) == FONT_CRC), None)
+    if font is None and roms: raise nxc.Wrong('the build carries no copy of the ROM\'s font')
+    if font is None: M[at['font']] = 1
+    else: M[FONT:FONT + 768] = font
+    desc, data, where = description(f, base)
+    start = at['desc'] + len(desc) + 3 * len(where)
+    for w in where: desc += struct.pack('<HB', start + w, 0)
+    if start + len(data) > DESC_MAX: raise nxc.Wrong('the menu\'s lines are too long for its page')
+    M[at['desc']:at['desc'] + len(desc) + len(data)] = desc + data
+    M[at['page']] = 2 * bank
+    struct.pack_into('<H', M, at['desc_ptr'], at['desc'])
+    M[at['play_page']] = 2 * bank; M[at['play_page1']] = 2 * bank + 1
+    for k in ('d1', 'd2'): M[at[k]:at[k] + len(expect)] = expect
+    for k in ('c1', 'c2'): M[at[k]:at[k] + 2] = struct.pack('>H', go)
+    changes = {}
+    if way_at is not None:
+        if not 0x4000 <= way_at <= 0x10000 - WAY_SIZE or (way_at >> 14) != (way_at + WAY_SIZE - 1) >> 14: raise nxc.Wrong('the way in must be in one 16K of memory from 0x4000')
+        where_ = (SLOT_BANK[way_at >> 14], way_at & 0x3FFF)
+        if where_[0] not in offs or any(base[offs[where_[0]] + where_[1]:][:WAY_SIZE]): raise nxc.Wrong('the build does not have %d zeros at 0x%04X' % (WAY_SIZE, way_at))
+        changes[where_] = way(way_at, 2 * bank)
+        M[PLAY_BACK - 4:PLAY_BACK] = b'\xc3' + struct.pack('<H', way_at + 16) + b'\0'
+        M[PLAY_RET - 4:PLAY_RET] = b'\xc3' + struct.pack('<H', way_at + 22) + b'\0'
+    for b, half in roms if way_at is None else []:
+        changes[(b, half + PLAY_AT)] = bytes(M[PLAY_AT:at['play_page'] + 1])
+        changes[(b, half + PLAY_BACK)] = b'\xfb\xc9'
+        changes[(b, half + PLAY_RET)] = b'\xc9'
+    jump = b'\xc3' + struct.pack('<H', PLAY_AT if way_at is None else way_at)
+    if hook < 0x2000:
+        places = [(b, half + hook) for b, half in roms if base[offs[b] + half + hook:][:len(expect)] == expect]
+    elif hook < 0x4000: raise nxc.Wrong('a hook in the ROM must be in its first 8K')
+    else:
+        b = SLOT_BANK[hook >> 14]; places = [(b, hook & 0x3FFF)]
+        if b not in offs or base[offs[b] + (hook & 0x3FFF):][:len(expect)] != expect: places = []
+    if not places: raise nxc.Wrong('the build does not have those bytes at 0x%04X' % hook)
+    for p in places:
+        if any(p[0] == b and p[1] < o + len(v) and o < p[1] + 3 for (b, o), v in changes.items()): raise nxc.Wrong('the hook is in the way in')
+        changes[p] = jump
+    return bank, bytes(M), changes
+
+
+def bake(nex, bank, page, changes, before=None):
+    """nex with the menu's bank and the changes in it. before: {place: the bytes there in the default build}, checked."""
+    header = bytearray(nex[:512]); offs = offsets(nex)
+    if bank not in offs: header[18 + bank] = 1; header[9] += 1
+    out = bytearray(header) + nex[512:512 + nxc.screen_size(nex[10])]
+    for b in nxc.ORDER:
+        if not header[18 + b]: continue
+        if b == bank: out += page; continue
+        part = bytearray(nex[offs[b]:offs[b] + nxc.BANK])
+        for (cb, o), v in changes.items():
+            if cb == b:
+                if before is not None and part[o:o + len(v)] != before[(cb, o)]: raise nxc.Wrong('a set changes the bytes the menu needs, at bank %d offset 0x%04X' % (b, o))
+                part[o:o + len(v)] = v
+        out += part
+    return bytes(out)
+
+
+def sites(have, nex, whole):
+    """SIT1's table for nex over the game's own banks, as nxc.make works it out."""
+    offs = offsets(nex); table = bytearray(); count = 0
+    for b, at in offs.items():
+        if b in whole: continue
+        old, new, i = have[b], nex[at:at + nxc.BANK], 0
+        while i < nxc.BANK:
+            if old[i] == new[i]: i += 1; continue
+            j = i
+            while j < nxc.BANK and old[j] != new[j]: j += 1
+            table += struct.pack('<BHH', b, i, j - i) + new[i:j]; count += 1; i = j
+    return count, struct.pack('<H', count) + bytes(table)
+
+
+def add(f, game, hook, expect, go=None, bank=None, way_at=None):
+    """The patch f (bytes) for game with the menu in play. -> (new patch, report)."""
+    opened = nxc.check_key(f, game); st, bl, crc, size = opened[:4]
+    old = nxc.apply(f, game=game)
+    if zlib.crc32(old) != crc or len(old) != size: raise nxc.Wrong('the patch does not rebuild its own OUT1')
+    if any(old[a:a + len(MARK)] == MARK for a in offsets(old).values()): raise nxc.Wrong('the patch has the menu in play already: start from the one without it')
+    bank, page, changes = plan(f, old, hook, expect, go, bank, way_at)
+    offs = offsets(old); before = {(b, o): old[offs[b] + o:offs[b] + o + len(v)] for (b, o), v in changes.items()}
+    for b, o, _ in nxc.chosen_pokes(f, list(range(1, len(nxc.trainers(f)) + 1))):
+        if any(b == cb and co <= o < co + len(v) for (cb, co), v in changes.items()): raise nxc.Wrong('a cheat POKEs into the bytes the menu needs')
+    done = lambda nex: bake(nex, bank, page, changes, before)
+    new = done(old); whole = {d[0] for t, d in bl if t == b'BNK1'}
+    snap = nxc.game_snapshot(opened, game)
+    count, table = sites({b: bytes(v) for b, v in snap.banks.items()}, new, whole | {bank})
+    if len(table) > nxc.SITE_TABLE_MAX: raise nxc.Wrong('the patch site table would be too big for a loader')
+    held = {}
+    for t, d in bl:
+        if t in (nxc.SET_TAG, nxc.BIG_TAG):
+            e = nxc.parse_set(d, big=(t == nxc.BIG_TAG)); held[e['stream']] = (e, nxc.read_set(st, e))
+    out = []; report = []; noff = offsets(new); touched = {b for b, _ in changes}
+    def bank_block(b):
+        data = new[noff[b]:noff[b] + nxc.BANK].rstrip(b'\0')
+        return struct.pack('<BH', b, len(data)) + (st.block(b'BNK1', b)(nxc.zx0(data)) if data else b'')
+    for t, d in bl:
+        if t in (nxc.PAK_TAG, nxc.PKS_TAG): continue
+        if t == b'NEX1': d = st.block(b'NEX1')(nxc.zx0(new[:512]))
+        elif t == b'OUT1': d = st.block(b'OUT1')(struct.pack('<II', zlib.crc32(new), len(new)))
+        elif t == b'SIT1' and count: d = st.block(b'SIT1')(nxc.zx0(table))
+        elif t == b'OPT1': d = d[:2] + bytes((max(d[2], bank),)) + d[3:]
+        elif t == b'BNK1' and d[0] in touched: d = bank_block(d[0])
+        elif t == nxc.SET_TAG:
+            e = nxc.parse_set(d); set_crc, chunks = held[e['stream']][1]; painted = with_chunks(old, chunks)
+            if zlib.crc32(painted) != set_crc: raise nxc.Wrong('set %s does not rebuild its own CRC' % e['name'].decode('ascii', 'replace'))
+            head = len(d) - len(e['data'])
+            d = d[:head] + nxc.set_use(st, e['stream'], nxc.SET_CRC_INDEX)(struct.pack('<I', zlib.crc32(done(painted)))) + d[head + nxc.SET_CRC:]
+            report.append(e['name'].decode('ascii', 'replace'))
+        elif t == nxc.BIG_TAG:
+            e = held[nxc.parse_set(d, big=True)['stream']][0]; set_crc, chunks = held[e['stream']][1]
+            header = nxc.extended_header(old[:512], e); painted = with_chunks(old, chunks, header)
+            carrier = with_chunks(old, [(b, c) for b, c in chunks if b in e['added']], header); crcs = []
+            for other in e['table']:
+                both = with_chunks(painted, [(b, c) for b, c in held[other][1][1] if old[18 + b]])
+                if zlib.crc32(both) != e['crcs'][other]: raise nxc.Wrong('option %s with set %d does not rebuild its CRC' % (e['name'].decode('ascii', 'replace'), other))
+                crcs.append(zlib.crc32(done(both)))
+            if zlib.crc32(painted) != set_crc or zlib.crc32(carrier) != e['carrier']: raise nxc.Wrong('option %s does not rebuild its own CRCs' % e['name'].decode('ascii', 'replace'))
+            m = len(e['table']); head = len(d) - len(e['data']); use = lambda i, e=e: nxc.set_use(st, e['stream'], i)
+            d = (d[:head] + use(nxc.SET_CRC_INDEX)(struct.pack('<I', zlib.crc32(done(painted)))) + use(nxc.BIG_CARRIER_INDEX)(struct.pack('<I', zlib.crc32(done(carrier))))
+                 + use(nxc.BIG_TABLE_INDEX)(struct.pack('<%dI' % m, *crcs)) + d[head + nxc.SET_CRC * (2 + m):])
+            report.append(e['name'].decode('ascii', 'replace'))
+        out.append([t, d])
+    out.append([b'BNK1', bank_block(bank)])
+    g = nxc.seal(f[:nxc.CHECK_AT], out, st)
+    if any(t == nxc.PAK_TAG for t, _ in bl): g = nxc.with_pak(g, game)
+    if nxc.apply(g, game=game) != new: raise nxc.Wrong('the patch with the menu does not rebuild its build')
+    return g, 'bank %d, hook 0x%04X, %d cheats%s' % (bank, hook, len(nxc.trainers(f)), ''.join(', set ' + r for r in report))
+
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('patch'); ap.add_argument('game'); ap.add_argument('--also', action='append', default=[], metavar='TAPE')
+    number = lambda s: int(s, 0)
+    ap.add_argument('--hook', type=number, required=True); ap.add_argument('--expect', type=bytes.fromhex, required=True)
+    ap.add_argument('--go', type=number); ap.add_argument('--way', type=number); ap.add_argument('--bank', type=number); ap.add_argument('-o', '--output', required=True)
+    a = ap.parse_args(argv)
+    with open(a.patch, 'rb') as g: f = g.read()
+    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way)
+    except nxc.Wrong as e: sys.exit('Refused: %s' % e)
+    with open(a.output, 'wb') as h: h.write(g)
+    print(report)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
