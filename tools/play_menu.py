@@ -67,7 +67,7 @@ def movable(code):
 
 def layout(binary):
     """Where the tool's bytes go in the assembled bank, found by the code round them: {name: offset}."""
-    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'hook': 9, 'desc': len(binary)}
+    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'hook': 9, 'free': 11, 'desc': len(binary)}
     way = bytes.fromhex('f5ed57eab40eed57f3ed9150')
     if binary[PLAY_AT:PLAY_AT + len(way)] != way: raise nxc.Wrong('firmware/nxcplay.bin is not the one this tool knows')
     at['play_page'] = PLAY_AT + len(way)
@@ -123,10 +123,10 @@ def description(f, base, screen_name=None):
     return d, data, where
 
 
-def plan(f, base, hook, expect, go=None, bank=None, way_at=None):
+def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None):
     """(the menu's bank, its 16K, {(bank, offset): bytes} for the rest of the build, which are the hook and the way in,
     {(bank, offset): bytes} that no option or cheat may change: all the hook takes the place of). base: the default build
-    without the menu."""
+    without the menu. free: (address, bytes there, bytes to put there)."""
     if not 3 <= len(expect) <= 8: raise nxc.Wrong('the hook takes the place of 3 to 8 bytes of whole instructions')
     movable(expect); go = hook + len(expect) if go is None else go
     offs = offsets(base); roms = rom_copies(base); header = base[:512]
@@ -179,6 +179,13 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None):
     for p in places:
         if any(p[0] == b and p[1] < o + len(v) and o < p[1] + 3 for (b, o), v in changes.items()): raise nxc.Wrong('the hook is in the way in')
         changes[p] = jump
+    if free:
+        at_, was, now = free; p = (SLOT_BANK[at_ >> 14], at_ & 0x3FFF) if 0x4000 <= at_ < 0x10000 else (None, 0)
+        if not 1 <= len(was) == len(now) <= 8 or was == now: raise nxc.Wrong('the freed key takes 1 to 8 bytes and as many in their place')
+        if p[0] not in offs or p[1] + len(was) > nxc.BANK or base[offs[p[0]] + p[1]:][:len(was)] != was: raise nxc.Wrong('the build does not have those bytes at 0x%04X' % at_)
+        held = {q: max(len(v), len(expect) if q in places else 0) for q, v in changes.items()}
+        if any(b == p[0] and p[1] < o + n and o < p[1] + len(was) for (b, o), n in held.items()): raise nxc.Wrong('the freed key is in the hook or the way in')
+        changes[p] = now; struct.pack_into('<HB', M, at['free'], at_, len(now))
     return bank, bytes(M), changes, {p: expect for p in places}
 
 
@@ -199,7 +206,8 @@ def places(nex):
         out |= {(b, half + PLAY_AT + i) for b, half in low for i in range(PLAY_RET + 1 - PLAY_AT)}
     for b, o in [(b, half + hook) for b, half in low] if hook < 0x2000 else [(SLOT_BANK[hook >> 14], hook & 0x3FFF)]:
         if nex[offs[b] + o:][:3] == b'\xc3' + struct.pack('<H', to): out |= {(b, o + i) for i in range(3)}
-    return out
+    at, n = struct.unpack_from('<HB', code, 11)
+    return out | {(SLOT_BANK[at >> 14], (at & 0x3FFF) + i) for i in range(n)}
 
 
 def bake(nex, bank, page, changes, before=None):
@@ -219,34 +227,35 @@ def bake(nex, bank, page, changes, before=None):
     return bytes(out)
 
 
-def sites(have, nex, whole):
-    """SIT1's table for nex over the game's own banks, as nxc.make works it out."""
-    offs = offsets(nex); table = bytearray(); count = 0
-    for b, at in offs.items():
-        if b in whole: continue
-        old, new, i = have[b], nex[at:at + nxc.BANK], 0
-        while i < nxc.BANK:
-            if old[i] == new[i]: i += 1; continue
-            j = i
-            while j < nxc.BANK and old[j] != new[j]: j += 1
-            table += struct.pack('<BHH', b, i, j - i) + new[i:j]; count += 1; i = j
-    return count, struct.pack('<H', count) + bytes(table)
+def sites(table, changes, nex, whole):
+    """SIT1's table for nex: the places the old table (unpacked) has and those of changes, with nex's bytes. Every game file
+    that made the old build then makes this one."""
+    offs = offsets(nex); cover = {}; i = 2
+    for _ in range(struct.unpack_from('<H', table)[0] if table else 0):
+        b, o, n = struct.unpack_from('<BHH', table, i); i += 5 + n; cover.setdefault(b, set()).update(range(o, o + n))
+    for (b, o), v in changes.items():
+        if b not in whole: cover.setdefault(b, set()).update(range(o, o + len(v)))
+    out = bytearray(); count = 0
+    for b in [b for b in nxc.ORDER if b in cover]:
+        at = sorted(cover[b]); ends = [k for k in range(1, len(at)) if at[k] != at[k - 1] + 1] + [len(at)]; k = 0
+        for e in ends: out += struct.pack('<BHH', b, at[k], e - k) + nex[offs[b] + at[k]:offs[b] + at[k] + e - k]; count += 1; k = e
+    return struct.pack('<H', count) + bytes(out)
 
 
-def add(f, game, hook, expect, go=None, bank=None, way_at=None):
+def add(f, game, hook, expect, go=None, bank=None, way_at=None, free=None):
     """The patch f (bytes) for game with the menu in play. -> (new patch, report)."""
     opened = nxc.check_key(f, game); st, bl, crc, size = opened[:4]
     old = nxc.apply(f, game=game)
     if zlib.crc32(old) != crc or len(old) != size: raise nxc.Wrong('the patch does not rebuild its own OUT1')
     if any(old[a:a + len(MARK)] == MARK for a in offsets(old).values()): raise nxc.Wrong('the patch has the menu in play already: start from the one without it')
-    bank, page, changes, kept = plan(f, old, hook, expect, go, bank, way_at)
+    bank, page, changes, kept = plan(f, old, hook, expect, go, bank, way_at, free)
     offs = offsets(old); before = {(b, o): old[offs[b] + o:offs[b] + o + max(len(v), len(kept.get((b, o), b'')))] for (b, o), v in changes.items()}
     for b, o, _ in nxc.chosen_pokes(f, list(range(1, len(nxc.trainers(f)) + 1))):
         if any(b == cb and co <= o < co + len(v) for (cb, co), v in before.items()): raise nxc.Wrong('a cheat POKEs into the bytes the menu needs')
     done = lambda nex: bake(nex, bank, page, changes, before)
     new = done(old); whole = {d[0] for t, d in bl if t == b'BNK1'}
-    snap = nxc.game_snapshot(opened, game)
-    count, table = sites({b: bytes(v) for b, v in snap.banks.items()}, new, whole | {bank})
+    table = dict(bl)[b'SIT1']
+    table = sites(nxc.unzx0(st.block(b'SIT1')(table), nxc.SITE_TABLE_MAX) if table else b'', changes, new, whole)
     if len(table) > nxc.SITE_TABLE_MAX: raise nxc.Wrong('the patch site table would be too big for a loader')
     held = {}
     for t, d in bl:
@@ -260,7 +269,7 @@ def add(f, game, hook, expect, go=None, bank=None, way_at=None):
         if t in (nxc.PAK_TAG, nxc.PKS_TAG): continue
         if t == b'NEX1': d = st.block(b'NEX1')(nxc.zx0(new[:512]))
         elif t == b'OUT1': d = st.block(b'OUT1')(struct.pack('<II', zlib.crc32(new), len(new)))
-        elif t == b'SIT1' and count: d = st.block(b'SIT1')(nxc.zx0(table))
+        elif t == b'SIT1' and len(table) > 2: d = st.block(b'SIT1')(nxc.zx0(table))
         elif t == b'INF1': d = b'\n'.join(b'nex_md5=' + hashlib.md5(new).hexdigest().encode() if line.startswith(b'nex_md5=') else line for line in d.split(b'\n'))
         elif t == b'OPT1': d = d[:2] + bytes((max(d[2], bank),)) + d[3:]
         elif t == b'BNK1' and d[0] in touched: d = bank_block(d[0])
@@ -297,10 +306,12 @@ def main(argv=None):
     ap.add_argument('patch'); ap.add_argument('game'); ap.add_argument('--also', action='append', default=[], metavar='TAPE')
     number = lambda s: int(s, 0)
     ap.add_argument('--hook', type=number, required=True); ap.add_argument('--expect', type=bytes.fromhex, required=True)
-    ap.add_argument('--go', type=number); ap.add_argument('--way', type=number); ap.add_argument('--bank', type=number); ap.add_argument('-o', '--output', required=True)
+    ap.add_argument('--go', type=number); ap.add_argument('--way', type=number); ap.add_argument('--bank', type=number)
+    free = lambda s: (int(s.split(':')[0], 16), *map(bytes.fromhex, s.split(':')[1:]))
+    ap.add_argument('--free', type=free, metavar='ADDR:WAS:NOW'); ap.add_argument('-o', '--output', required=True)
     a = ap.parse_args(argv)
     with open(a.patch, 'rb') as g: f = g.read()
-    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way)
+    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way, a.free)
     except nxc.Wrong as e: sys.exit('Refused: %s' % e)
     with open(a.output, 'wb') as h: h.write(g)
     print(report)

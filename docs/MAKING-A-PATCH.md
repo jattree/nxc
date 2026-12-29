@@ -160,6 +160,8 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   changes those bytes.
 - **`--way ADDR`** is for a build with no ROM copy of its own, or with another ROM mapped in play: 27 bytes of zeros that
   the game never uses, for the way in and out.
+- **`--free ADDR:WAS:NOW`** is for a game that uses G or H for something else in play, such as a pause on any key from A to
+  G: a change of up to 8 of its own bytes so that it no longer does. Say so in the patch's notes.
 - **Choose the hook from real play,** not the title, a demo or a pause, in more than one place in the game, and not in an
   interrupt routine that can come while the build has another page at 0, nor in memory the build switches.
 - **Then try it in play:** it opens, every cheat goes on and off, the picture and sound come back, and the game goes on. A

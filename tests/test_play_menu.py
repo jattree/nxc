@@ -45,6 +45,7 @@ class PlayMenu(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR"))
         tmp = Path(cls.tmp.name)
         cls.banks = {b: noise(256).ljust(16384, b"\0") for b in range(8)}
+        cls.banks[2] = cls.banks[2][:0x1000] + b"\xc3" + cls.banks[2][0x1001:]        # where the hook goes, the game has a JP's own byte
         cls.game = z80_128(cls.banks, 0x10)
         (tmp / "game.z80").write_bytes(cls.game)
         rom = noise(0x3D00) + bytes(nex_harness.ROM[0x3D00:])                     # with the font the harness reads
@@ -70,6 +71,7 @@ class PlayMenu(unittest.TestCase):
         cls.none = make("out.nex", cheats=[])
         cls.poking = make("out.nex", cheats=[("Bad", [(2, 0x1001, 0)])])
         cls.idle = make("out.nex", cheats=[("Nothing", [(2, 0x20, built[2][0x20])])])
+        cls.key = (0x8040, cls.banks[2][0x40:0x42], bytes(x ^ 1 for x in cls.banks[2][0x40:0x42]))
         cls.tail = make("out.nex", cheats=[("Tail", [(2, 0x1004, 0x5D)])])
         end = dict(built); end[2] = built[2][:0x1004] + b"\x5d" + built[2][0x1005:]
         (tmp / "end.nex").write_bytes(nex(end))
@@ -119,6 +121,25 @@ class PlayMenu(unittest.TestCase):
         for at in (0x4000, 0x3000, 0x7FF0, HOOK - 8):
             with self.assertRaises(nxc.Wrong): self.menu(way_at=at)
 
+    def test_a_key_freed(self) -> None:
+        for extra in ({}, dict(colours="Enhanced")):
+            new = nxc.apply(self.menu(free=self.key), game=self.game, **extra)
+            self.assertEqual(new[offsets(new)[2] + 0x40:][:2], self.key[2])
+        at, was, now = self.key
+        for free in ((at, now, was), (at, was, was), (at, was, now[:1]), (HOOK + 4, WAS[4:], b"\1"), (0x3000, was, now), (0x8020, self.banks[2][0x20:0x21], b"\1"),
+                     (0x8007, self.banks[2][7:8], bytes((self.banks[2][7] ^ 1,)))):
+            with self.subTest(free), self.assertRaises(nxc.Wrong): self.menu(free=free)
+
+    def test_every_accepted_file_makes_it(self) -> None:
+        built = nxc.apply(self.patch, game=self.game); part = built[offsets(built)[2]:][:nxc.BANK]
+        differ = [i for i in range(nxc.BANK) if part[i] != self.banks[2][i]]
+        other = bytearray(self.banks[2])
+        for i in differ: other[i] ^= 0x55
+        game = z80_128({**self.banks, 2: bytes(other)}, 0x10)
+        both = nxc.add_target(self.patch, self.game, game, nxc.KIND_Z80, dict(file="other.z80"))
+        got = P.add(both, self.game, HOOK, WAS)[0]
+        self.assertEqual(nxc.apply(got, game=game), nxc.apply(got, game=self.game))
+
     @staticmethod
     def can(code) -> bool:
         try: P.movable(code)
@@ -128,7 +149,7 @@ class PlayMenu(unittest.TestCase):
     def test_places(self) -> None:
         rom = self.built[offsets(self.built)[12]:][:0x100]
         at = next(a for a in range(0x20, 0xF0) if self.can(rom[a:a + 3]))
-        for patch, more in ((self.patch, {}), (self.patch, dict(way_at=0x5B80)), (self.norom, dict(way_at=0x5B80)), (self.patch, dict(go=0x9020)),
+        for patch, more in ((self.patch, {}), (self.patch, dict(way_at=0x5B80)), (self.norom, dict(way_at=0x5B80)), (self.patch, dict(go=0x9020)), (self.patch, dict(free=self.key)),
                             (self.patch, dict(hook=at, was=rom[at:at + 3])), (self.patch, dict(hook=at, was=rom[at:at + 3], way_at=0x5B80))):
             old, new = nxc.apply(patch, game=self.game), nxc.apply(self.menu(patch, **more), game=self.game); a, b = offsets(old), offsets(new)
             changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[b[k] + i]}

@@ -57,6 +57,8 @@ P_PAGE: db      0                       ; the bank's first 8K page
 P_DESC: dw      desc
 P_FONT: db      0                       ; 0: the font is in this bank; 1: it is read from the ROM in place
 P_HOOK: dw      0                       ; where the JP is, for the tools
+P_FREE: dw      0                       ; and what of the game's was changed so that G or H does nothing else
+        db      0                       ; how many bytes
 
         include "menu.asm"
 
