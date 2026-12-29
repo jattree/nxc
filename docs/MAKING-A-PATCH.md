@@ -176,10 +176,16 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   interrupt routine that can come while the build has another page at 0, nor in memory the build switches.
   A place that never runs before play is best: a routine that also runs at the title or while a level is unpacked can stop
   the game there. Some games unpack with the R register as the key, and one more instruction in their interrupt breaks it.
+- **Look at what is at 0 there, many times:** a patch's colour engine may map its own pages at 0 while it draws, and an
+  interrupt can come just then. It happens in a few passes of a hundred, and the game crashes with the menu never opened.
+  Stop at the hook some hundreds of times in real play and read NextREG `$50`: it has to be the same page every time. If
+  it is not, the hook goes in the main loop, for example where the game reads its keys.
 - **Look at it with every cheat on:** a cheat such as "no enemies" skips the routine it is for, and a hook in that routine
   opens the menu once and never again.
-- **Then try it in play:** from the patch's own start, and with H pressed a moment before G and G before H: it opens, every cheat goes on and off, the picture and sound come back, and the game goes on. A
-  cheat chosen before the start shows as on, unless the game has since written over it; leave out a cheat like that.
+- **Then try it in play:** from the patch's own start, and with H pressed a moment before G and G before H: it
+  opens, every cheat goes on and off, the picture and sound come back, and the game goes on. Either key alone must do nothing
+  that ends or stops the game. A cheat chosen before the start shows as on, unless the game has since written over it; leave
+  out a cheat like that.
 - **Add it last** but for the recipe: after cheats, colours, languages and help. It works out `PAK1` and `PKS1` again. A new
   cheat later means adding the menu again, to the patch as it was without it.
 - **`nxcr_update.py --was`** brings the recipe along when a patch gains cheats and this menu and nothing else: it checks
