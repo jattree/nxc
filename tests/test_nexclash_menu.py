@@ -1,12 +1,11 @@
 """The loader's new menu (firmware/menu.asm, read into a page of its own) and its default output, the .nex that carries
 its menu: byte for byte what tools/nxc.py apply_menu writes for the same patch, game and choices, for a snapshot, a
 tape, a set of tapes and a toggle; SPACE still writes the bare .nex; and the loader's menu looks exactly as the one in
-the .nex does, text and colours. Real patches too where NXC_MENU_GAMES names a JSON file of {patch: [[game files]]}.
+the .nex does, text and colours. The published patches, with
+their games: test_nexclash_published.py.
 """
 from __future__ import annotations
 
-import json
-import os
 import sys
 import unittest
 from pathlib import Path
@@ -118,35 +117,6 @@ class LoaderMenuNex(T.Base):
         self.assertTrue(failed)
         self.assertEqual(message, "Needs NEXT/enNextZX.rom: no font")
         self.assertEqual(m.clean(), [])
-
-
-@T.needs_tools
-@unittest.skipUnless(os.environ.get("NXC_MENU_GAMES"), "no real games listed: set NXC_MENU_GAMES")
-class RealLoaderMenuNex(T.Base):
-    def test_each(self):
-        listed = json.loads(Path(os.environ["NXC_MENU_GAMES"]).read_text())
-        for pf, targets in listed.items():
-            files = targets[0]
-            if not all(files) or not Path(pf).exists() or "." in Path(pf).stem.replace("new_zealand_story", ""):
-                continue
-            game = Path(files[0]).read_bytes() if len(files) == 1 else nxc.FileSet([Path(x).read_bytes() for x in files], [nxc.kind_of_name(x) for x in files])
-            f = Path(pf).read_bytes()
-            names = [t for t in nxc.targets(f) if len(t["files"]) == len(files)][0]["files"]
-            names = [n for n, _, _ in names]
-            lines = nxc.menu_lines(f)
-            keys, kw = ["1"], dict(chosen=["1"]) if lines[0][0] == 0 else ({},)
-            if lines[0][0] != 0:
-                keys, kw = [], {}
-            for i, (kind, name, _, payload) in enumerate(lines):
-                if kind == 3:
-                    keys.append(str((i + 1) % 10)); kw.setdefault("toggles", []).append(name)
-                    break
-            with self.subTest(patch=Path(pf).name):
-                m = self.machine({"patch.nxc": f, **files_of(game, names)}, keys=tuple(keys) + ("space",), free_pages=200)
-                failed, message = m.run('"patch.nxc"', limit_seconds=600)
-                self.assertFalse(failed, message)
-                self.assertEqual(bytes(m.written[NEX]), nxc.apply_menu(f, game, **kw))
-                print("loader menu .nex = nxc.py:", Path(pf).name, keys, flush=True)
 
 
 if __name__ == "__main__":

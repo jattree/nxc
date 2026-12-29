@@ -8,9 +8,10 @@ a line. None is in this repository. For every patch with a game to hand:
   - each release it accepts makes the .nex tools/nxc.py makes; one with a byte changed is refused, or, where that is a part
     of a tape the patch does not use, makes the same .nex;
   - so do each option and each cheat alone, each toggle with each set, and everything at once;
-  - SPACE saves the .nex with its menu that nxc.py makes; and that file, each line chosen in turn, starts the game in the
-    state the .nex with that choice fixed starts it in.
-About half an hour of one processor: tests/run.py -j 12 does it in under three minutes.
+  - SPACE saves the .nex with its menu that nxc.py makes, with nothing chosen and with as much on as the menu allows; and
+    that file, each line chosen in turn and then as much as it allows, starts the game in the state the .nex with those
+    choices fixed starts it in.
+About half an hour of one processor: tests/run.py -j 12 does it in about four minutes.
 """
 from __future__ import annotations
 
@@ -101,6 +102,15 @@ def allowed(f: bytes, kw) -> bool:
     return True
 
 
+def most_on(f: bytes, lines) -> dict[int, int]:
+    """As much on at once as the menu takes, from the top."""
+    on = {}
+    for i, line in enumerate(lines):
+        if line[0] != 1 and allowed(f, choice(lines, {**on, i: 1})[1]):
+            on[i] = 1
+    return on
+
+
 @T.needs_tools
 class Case(T.Base):
     def loader(self, f: bytes, files: dict[str, bytes], keys, pack: bytes | None = None):
@@ -177,14 +187,18 @@ class WithGames(Case):
         files, game = have[0]
         if nxc.big_offered(f) or nxc.stock_graphics(f):         # no menu saved; one line fewer (screen_lines)
             return
-        try:
-            want = nxc.apply_menu(f, game, ram_top=nxc.NEXT_2MB, **path)
-        except nxc.Wrong:
-            self.assertIn("No menu .nex", self.loader(f, files, ("space",), pack)[1])
-            return
-        failed, message, nex = self.loader(f, files, ("space",), pack)
-        self.assertFalse(failed, message)
-        self.assertTrue(nex == want)
+        lines = screen_lines(f)
+        for on in ({}, most_on(f, lines)):
+            keys, kw = choice(lines, on)
+            failed, message, nex = self.loader(f, files, keys + ["space"], pack)
+            try:
+                want = nxc.apply_menu(f, game, ram_top=nxc.NEXT_2MB, **kw, **path)
+            except nxc.Wrong:
+                self.assertIn("No menu .nex", message)
+                self.assertEqual(nex, b"")
+                continue
+            self.assertFalse(failed, (keys, message))
+            self.assertTrue(nex == want, keys)
 
     def the_saved_menu_starts_the_same_game(self, f, pack, path, have) -> None:
         files, game = have[0]
@@ -196,7 +210,7 @@ class WithGames(Case):
             menus.append((self.loader(f, files, ("space",))[2], screen_lines(f)))
         for menu, lines in menus:
             for on in [{}] + [{i: s} for i, (k, _, _, p) in enumerate(lines) if k != 1
-                              for s in range(1, (len(p) if k == 2 else 1) + 1)]:
+                              for s in range(1, (len(p) if k == 2 else 1) + 1)] + [most_on(f, lines)]:
                 keys, kw = choice(lines, on)
                 if not allowed(f, kw):
                     continue

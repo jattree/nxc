@@ -50,7 +50,7 @@ Next or a Tang.**
   2026-11-04: the owner saw menu, title, menu, title, game); SPACE writes the menu `.nex`, starting as the menu was left;
   fix off, the game as before. The menu `.nex` writer is a part read over the game's part after the bare banks.
 - **Byte-exact with `nxc.py`** on the harness: the vector with no choices, a trainer, both sets, a trainer and a set; the tape,
-  tape-set, toggle and label vectors; and the published patches and NZS's in `NXC_MENU_GAMES`. **In JNext through the
+  tape-set, toggle and label vectors; and the published patches (now `tests/test_nexclash_published.py`). **In JNext through the
   Browser, real NextZXOS and `.nexload`:** NZS's two-file patch with trainer 1 and Smooth scrolling gave `b297e48f…`, the
   same as `nxc.py`; `.nexload` started it, its menu came up set, and ENTER reached the title screen.
 - **The same screen:** the loader's menu and the `.nex`'s, both on line 6 with 1 and 6 on, are pixel for pixel the same over
