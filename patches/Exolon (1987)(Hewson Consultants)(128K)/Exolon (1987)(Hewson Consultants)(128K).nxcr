@@ -439,13 +439,13 @@
         "record": "exolon",
         "output": "loading",
         "engine": "exolon",
-        "nex_sha256": "d17258a2048b644263c6647cf97ad2304f05377fe836116f821e59c30c84950e"
+        "nex_sha256": "c96651348465bc081048d9ba6fa8bd3466494c7724963f85f6240dda8e407c3e"
       },
       "set-0": {
         "record": "exolon",
         "output": "enhanced_loading",
         "engine": "exolon",
-        "nex_sha256": "c2ea838cf46520744cf693eff148c833da986644515bee5e6caf78d9a40eb13a"
+        "nex_sha256": "917c1fb4f59f04a2e183fed16393f9a75fdedd168b28c2307e5eaf6b6ef6ccdb"
       }
     },
     "authoring_references": {
