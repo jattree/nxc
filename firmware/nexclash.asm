@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.16"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.29"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -6130,7 +6130,7 @@ parse_game:
         ld      a,c
         jr      nz,.v3
         ld      hl,table_128k_v2
-        ld      b,2
+        ld      b,6
         jr      .is128
 .v3:    ld      hl,table_128k_v3
         ld      b,7
@@ -6240,7 +6240,7 @@ parse_game:
         ld      (hl),b                      ; (a length of 0 reads as no bank:
         ret                                 ;  it can never make one)
 table_128k_v2:
-        db      3, 4
+        db      3, 4, 7, 9, 12, 13
 table_128k_v3:
         db      4, 5, 6, 7, 9, 12, 13
 
