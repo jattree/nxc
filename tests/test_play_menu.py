@@ -23,6 +23,7 @@ os.environ.setdefault("NXC_ZX0_DIR", str(EVIDENCE / "format-study" / "zx0bin"))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
 try:
+    import nex_harness
     import nxc
     import play_menu as P
     from automap_fix import offsets
@@ -46,7 +47,7 @@ class PlayMenu(unittest.TestCase):
         cls.banks = {b: noise(256).ljust(16384, b"\0") for b in range(8)}
         cls.game = z80_128(cls.banks, 0x10)
         (tmp / "game.z80").write_bytes(cls.game)
-        rom = noise(0x4000)
+        rom = noise(0x3D00) + bytes(nex_harness.ROM[0x3D00:])                     # with the font the harness reads
         for m in (mock.patch.object(P, "COPY_CRC", zlib.crc32(rom[P.PLAY_AT:P.COPY_END])),
                   mock.patch.object(P, "FONT_CRC", zlib.crc32(rom[0x3D00:0x4000]))):
             m.start(); cls.addClassCleanup(m.stop)
@@ -61,7 +62,7 @@ class PlayMenu(unittest.TestCase):
         (tmp / "over.nex").write_bytes(nex(over))
         target = dict(title="Synthetic", file="game.z80", length=len(cls.game))
         info = dict(build="test", nex_md5=hashlib.md5(cls.built).hexdigest(), publisher="Tester, 2026", version="1.1")
-        cls.cheats = [("Infinite lives", [(2, 0x20, 0xC9)]), ("Harder", [(0, 0x2003, 1), (5, 0x3000, 2)])]
+        cls.cheats = [("Infinite lives", [(2, 0x20, 0xC9)]), ("Harder", [(0, 0x2003, 1), (5, 0x3000, 2)]), ("In the screen", [(5, 0x0812, 0x5A), (5, 0x1801, 7)])]
         make = lambda out, colours=None, cheats=cls.cheats: nxc.make(str(tmp / "game.z80"), str(tmp / out), target, info,
                                                                      trainer_blocks=[nxc.trn1(n, p) for n, p in cheats], **({"colours": colours} if colours else {}))[0]
         cls.patch = make("out.nex", {"Enhanced": str(tmp / "enh.nex")})
@@ -69,6 +70,10 @@ class PlayMenu(unittest.TestCase):
         cls.none = make("out.nex", cheats=[])
         cls.poking = make("out.nex", cheats=[("Bad", [(2, 0x1001, 0)])])
         cls.idle = make("out.nex", cheats=[("Nothing", [(2, 0x20, built[2][0x20])])])
+        cls.tail = make("out.nex", cheats=[("Tail", [(2, 0x1004, 0x5D)])])
+        end = dict(built); end[2] = built[2][:0x1004] + b"\x5d" + built[2][0x1005:]
+        (tmp / "end.nex").write_bytes(nex(end))
+        cls.last = make("out.nex", {"Enhanced": str(tmp / "end.nex")})
         norom = dict(built); norom[12] = noise(256).ljust(16384, b"\0")
         (tmp / "norom.nex").write_bytes(nex(norom))
         cls.norom = make("norom.nex")
@@ -114,14 +119,25 @@ class PlayMenu(unittest.TestCase):
         for at in (0x4000, 0x3000, 0x7FF0, HOOK - 8):
             with self.assertRaises(nxc.Wrong): self.menu(way_at=at)
 
-    def test_places_and_the_recipe(self) -> None:
-        for patch, more in ((self.patch, {}), (self.patch, dict(way_at=0x5B80)), (self.norom, dict(way_at=0x5B80))):
+    @staticmethod
+    def can(code) -> bool:
+        try: P.movable(code)
+        except nxc.Wrong: return False
+        return True
+
+    def test_places(self) -> None:
+        rom = self.built[offsets(self.built)[12]:][:0x100]
+        at = next(a for a in range(0x20, 0xF0) if self.can(rom[a:a + 3]))
+        for patch, more in ((self.patch, {}), (self.patch, dict(way_at=0x5B80)), (self.norom, dict(way_at=0x5B80)), (self.patch, dict(go=0x9020)),
+                            (self.patch, dict(hook=at, was=rom[at:at + 3])), (self.patch, dict(hook=at, was=rom[at:at + 3], way_at=0x5B80))):
             old, new = nxc.apply(patch, game=self.game), nxc.apply(self.menu(patch, **more), game=self.game); a, b = offsets(old), offsets(new)
             changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[b[k] + i]}
             got = P.places(new)
             self.assertIn((47, None), got)
             self.assertTrue(changed <= got and len(got) < 200, sorted(changed - got)[:3])
             self.assertEqual(P.places(old), set())
+
+    def test_the_recipe_follows(self) -> None:
         try:
             import nxcr_catalogue as catalogue
             import nxcr_check_release
@@ -146,8 +162,15 @@ class PlayMenu(unittest.TestCase):
                           ("already there", lambda: self.menu(got, was=b"\xc3\xac\x0e")), ("no cheats", lambda: self.menu(self.none)),
                           ("a cheat over the hook", lambda: self.menu(self.poking)), ("a cheat that changes nothing", lambda: self.menu(self.idle)), ("a set over the hook", lambda: self.menu(self.over)),
                           ("no ROM copy", lambda: self.menu(self.norom)), ("a bank in use", lambda: self.menu(bank=12)),
+                          ("a cheat over the hook's last byte", lambda: self.menu(self.tail)), ("a set over it", lambda: self.menu(self.last)),
                           ("a hook in the ROM's second 8K", lambda: self.menu(hook=0x2100))):
             with self.subTest(why), self.assertRaises(nxc.Wrong): call()
+
+    def test_what_can_be_moved(self) -> None:
+        for good in ("f5e52a785c", "eda0eda0", "ed78e61f", "dd7e18", "dd360102", "fdcb0146", "e32259fa", "ed7b56ff", "010000", "cb211f", "3ef7dbfe", "ed8a1234", "19eb09"):
+            P.movable(bytes.fromhex(good))
+        for bad in ("cd0085", "18fe00", "c30080", "fb7e23", "f37e23", "76003c", "ed5700", "ed4d00", "2a7800", "3afe3f", "ed4b0010", "dde900", "2100", "3e01dd7e", "3e01dd", "c9c9c9", "ff0000", "10fe00", "dd2a0030"):
+            with self.subTest(bad), self.assertRaises(nxc.Wrong): P.movable(bytes.fromhex(bad))
 
     def test_the_bank_is_the_source_assembled(self) -> None:
         tool = shutil.which("sjasmplus")

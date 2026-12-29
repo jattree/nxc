@@ -56,6 +56,7 @@ G_PAL           equ VARS + $50          ; 64
 P_PAGE: db      0                       ; the bank's first 8K page
 P_DESC: dw      desc
 P_FONT: db      0                       ; 0: the font is in this bank; 1: it is read from the ROM in place
+P_HOOK: dw      0                       ; where the JP is, for the tools
 
         include "menu.asm"
 
@@ -102,8 +103,12 @@ play_c2: db     0,0
 
 ; ---------------------------------------------------------------- the menu, up
 play_open:
-        push    bc                      ; the NextREG the game had selected, and what it has at 0x2000
-        ld      bc,$243b
+        push    bc                      ; Layer 2's memory mapping off first: it would take every write below 0x4000
+        ld      bc,$123b
+        in      a,(c)
+        db      $ed,$71                 ; OUT (C),0
+        ld      (play_l2),a
+        ld      bc,$243b                ; the NextREG the game had selected (NEXTREG leaves it), and what is at 0x2000
         in      a,(c)
         ld      (play_sel),a
         ld      a,$51
@@ -138,6 +143,12 @@ play_page1: db  1
         inc     hl
         inc     de
         djnz    .s
+        ld      a,$06                   ; no NMI button: its memory would cover this bank's stack
+        call    nr_get
+        and     $e7
+        ld      e,a
+        ld      a,$06
+        call    nr_put
         ld      a,$07                   ; 28 MHz while the menu is up
         ld      e,3
         call    nr_put
@@ -198,8 +209,6 @@ play_page1: db  1
         ld      a,$68
         ld      e,$80
         call    nr_put
-        pop     af
-        call    nc,lines_write
         ld      a,10
         ld      e,$52
         call    nr_page
@@ -207,6 +216,8 @@ play_page1: db  1
         ld      de,$4000
         ld      bc,6912
         ldir
+        pop     af
+        call    nc,lines_write          ; after the screen, as a POKE may be in it
         call    pal_shut
         call    clip_shut
         ld      hl,G_AY
@@ -236,6 +247,9 @@ play_page1: db  1
         ld      bc,$243b
         ld      a,(play_sel)
         out     (c),a
+        ld      bc,$123b
+        ld      a,(play_l2)
+        out     (c),a
         ex      af,af'
         pop     af
         ex      af,af'
@@ -254,6 +268,7 @@ play_page1: db  1
 play_slot1: db  $ff
         jp      play_out
 play_sel: db    0
+play_l2: db     0
 
 ; The menu, the ULA on again only when it is drawn: menu_run draws and then waits.
 menu_run_shown:
@@ -293,10 +308,10 @@ nr_page:
         ret
 
 ; Kept and put back. $07 reads back the speed asked for in its low bits; $68 is last, the ULA as it was.
-g_regs: db      $62,$15,$6b,$69,$43,$40,$26,$27,$52,$53,$54,$55,$56,$57,$07,$68
+g_regs: db      $06,$14,$62,$15,$6b,$69,$43,$40,$26,$27,$52,$53,$54,$55,$56,$57,$07,$68
 g_count equ     $ - g_regs
         assert  G_REGS + g_count <= G_WAS
-g_off:  db      $68,$80, $62,0, $15,0, $6b,0, $69,0, $26,0, $27,0, 0
+g_off:  db      $68,$80, $14,$e3, $62,0, $15,0, $6b,0, $69,0, $26,0, $27,0, 0
 
 clip_open:
         ld      a,$1c
