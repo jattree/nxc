@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.super-tank-simulator",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "super-tank-simulator",
     "title": "Super Tank Simulator"
@@ -3280,7 +3280,7 @@
     "trainers": [],
     "option_rules": [],
     "patch_version": "1.4",
-    "patch_sha256": "d2ed872825edb025254a4100c8976d5d65a9b5af54fab79dafba2da5c8924134",
+    "patch_sha256": "c021dd9847ce6ff886d8c003f7f103413f528d6a9616a6c06fe4ad0207de1fac",
     "unassessed_categories": [
       "masks",
       "animations",

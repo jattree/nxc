@@ -189,7 +189,7 @@ NXC Games looks for a new release once a day, over the Next's Wi-Fi. When there 
 what it brings: press U, and it fetches the files that changed, checks them and installs them. Releases are signed,
 and the Next installs only a genuine one. `.nxc update`, typed in NextBASIC, does the same.
 
-Without Wi-Fi, or if your card was set up from a release before v2026.12.03, which brought updates over Wi-Fi,
+Without Wi-Fi, or if your card was set up from a release before v2026.12.29, whose NXC Games cannot replace itself,
 download the new `nxc-install.zip`, copy its `nxc-install` folder to the card, open its `INSTALL.NEX` and choose
 **2 UPDATE**.
 
@@ -209,7 +209,7 @@ The loader stops with a message.
 | `Wrong game file for this patch` | Your file is a different dump. Check its MD5 against the `.nfo`. If a file has the name the `.nfo` gives but is another dump, remove it: the loader tries that name first. NXC Card Builder shows such a game as `A wrong file is there`. |
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
-| `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
+| `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. In Winter Sports, or with `Start in Egypt` in Renegade III, it can also mean a cheat chosen with `Colour clash fix` off: those cheats need it on. |
 | `Patch needs a newer .NEXCLASH`, from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30`, or from 2026-12-03 on `Needs a .nxcload after 26.12.03` (the date of the one on the card) | Update nxc: U in NXC Games, or the latest `nxc-install.zip` and UPDATE in its `INSTALL.NEX`. The date at the end of the patch menu's blue bar is the loader's. |
 | `.nxcload cut or mixed: recopy it` (before 2026-12-03, `NEXCLASH cut or mixed: recopy it`) | Open `INSTALL.NEX` again and choose UPDATE. |
 | `Needs NEXT/enNextZX.rom: no font` | The card is missing `machines/next/enNextZX.rom`. Use a standard NextZXOS card. |

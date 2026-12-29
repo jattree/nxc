@@ -40,6 +40,7 @@ LOADER_FLAGS = OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS   # this tool
 MAP_XOR = 1; MAP_ADD = 2; MAP_ROTATE = 3; MAP_STEPS_MAX = 8      # a byte map's steps: XOR, ADD, rotate left; at most 8 of them
 MAP_NAMES = {MAP_XOR: 'xor', MAP_ADD: 'add', MAP_ROTATE: 'rol'}
 KIND_SET = 0x80; SET_FILES_MAX = 8; FILE_SHIFT = 12; BLOCK_MASK = 0x03FF   # a target of several tape files; a copy's file index, above its block
+FIX_ONLY = 'that cheat needs the colour clash fix: it POKEs a bank the game itself does not have'
 TAPE_TAG = b'TAP1'; TAPE_TABLE_MAX = 24576; RESIDUAL_MAX = 8192; TAPE_BLOCKS_MAX = 1024   # a tape table, and the data blocks it may name
 START_SIZE = 55; COPY_SIZE = 10; TAPE_FIXED = 2; MIN_RUN = 16        # a .z80 v2 header; one copy; a TAP1's clear head
 SCREEN_SIZES = ((1, 49152), (2, 6912), (4, 12288), (8, 12288), (16, 12288)); SCREEN_MAX = 92928; SCREEN_CHUNK = BANK
@@ -364,7 +365,7 @@ def start_snapshot(header, banks, pokes=()):
     whole pages, with the POKEs in place."""
     is128 = header[34] == 3; out = bytearray(header)
     for b, o, v in pokes:
-        if b not in machine_banks(is128): raise Wrong('a trainer POKE is in a bank the game does not have')
+        if b not in machine_banks(is128): raise Wrong(FIX_ONLY)
     pages = ((3 + b, b) for b in range(8)) if is128 else ((8, 5), (4, 2), (5, 0))
     for page, b in pages:
         data = bytearray(banks[b])
@@ -416,7 +417,7 @@ def plain_nex(header, banks, pokes=(), top=NEXT_2MB):
     bank from 8 that banks does not use if that one is taken. top: the highest bank it may list, OPT1 byte 2. Wrong if
     the tail has no place, or the stub no bank up to top."""
     for b, o, v in pokes:
-        if b not in banks: raise Wrong('a trainer POKE is in a bank the game does not have')
+        if b not in banks: raise Wrong(FIX_ONLY)
     if max(banks) > top: raise Wrong('the options block says less memory than the tape table makes')
     out = {b: bytearray(banks[b]) for b in banks}
     for b, o, v in pokes: out[b][o] = v
@@ -905,7 +906,7 @@ def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None,
     banks = {k: bytearray(v) for k, v in snap.banks.items()}
     pokes = chosen_pokes(f, chosen)
     for b, o, v in pokes:
-        if b not in banks: raise Wrong('a trainer POKE is in a bank the game does not have')
+        if b not in banks: raise Wrong(FIX_ONLY)
         banks[b][o] = v
     if kind == KIND_SNA: return sna_with(game, snap, pokes)
     if snap.version == 1:

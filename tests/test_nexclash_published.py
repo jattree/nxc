@@ -8,6 +8,8 @@ a line. None is in this repository. For every patch with a game to hand:
   - each release it accepts makes the .nex tools/nxc.py makes; one with a byte changed is refused, or, where that is a part
     of a tape the patch does not use, makes the same .nex;
   - so do each option and each cheat alone, each toggle with each set, and everything at once;
+  - with the clash fix off, each release alone and one with every trainer gives the file nxc.py --original gives, and a
+    tape whose start needs banks beyond the machine's keeps them;
   - SPACE saves the .nex with its menu that nxc.py makes, with nothing chosen and with as much on as the menu allows; and
     that file, each line chosen in turn and then as much as it allows, starts the game in the state the .nex with those
     choices fixed starts it in.
@@ -31,6 +33,9 @@ from test_menu_nex import REGS
 nxc, NEX = T.nxc, T.NEX
 PATCHES = sorted((T.ROOT / "patches").glob("*/*.nxc"))
 PACK_PATH = "C:/patch.nxb"                      # the harness's folder is the top of the card
+# Tapes with banks beyond the machine's whose start holds the whole first part, so that with the clash fix off they are a
+# .z80 without those banks (spec/NXC-FORMAT.md, "A bank above 7"). Another one here must be seen to play like that first.
+START_IS_ENOUGH = (b"Inferno", b"The New Zealand Story", b"Rick Dangerous 2")
 
 
 @functools.cache
@@ -183,6 +188,30 @@ class WithGames(Case):
                 self.assertFalse(failed, (keys, message))
                 self.assertTrue(nex == nxc.apply_enter(f, game, **kw, **path), (keys, kw))
 
+    def the_clash_fix_off(self, f, pack, path, have) -> None:
+        lines = screen_lines(f)
+        off = [str((i + 1) % 10) for i, line in enumerate(lines) if line[0] == 1]
+        if not off:                                             # a language patch without the line
+            return
+        trainers = {i: 1 for i, line in enumerate(lines) if line[0] == 0}
+        keys, kw = choice(lines, trainers)
+        for files, game, more, chosen in [(*h, [], []) for h in have] + ([(*have[0], keys, kw["chosen"])] if trainers else []):
+            m = self.machine({"patch.nxc": f, **files, **({"patch.nxb": pack} if pack else {})},
+                             keys=(*off, *more, "enter"), free_pages=200)
+            failed, message = m.run('"patch.nxc"', limit_seconds=300)
+            try:
+                want = nxc.original_with_pokes(f, game, chosen)
+            except nxc.Wrong as why:                            # a cheat in a bank only the clash fix has
+                self.assertEqual((chosen != [], str(why)), (True, nxc.FIX_ONLY))
+                self.assertEqual((failed, message, m.written), (True, "Patch damaged: get it again", {}))
+                continue
+            self.assertFalse(failed, (list(files), message))
+            self.assertEqual([bytes(v) == want for v in m.written.values()], [True], (list(files), sorted(m.written)))
+            opened = nxc.check_key(f, game)
+            if nxc.is_tape(opened.target) and max(nxc.game_snapshot(opened, game).banks) > 7:
+                enough = nxc.targets(f)[0]["title"] in START_IS_ENOUGH
+                self.assertEqual(sorted(m.written), [T.Z80 if enough else NEX], list(files))
+
     def the_menu_it_saves(self, f, pack, path, have) -> None:
         files, game = have[0]
         if nxc.big_offered(f) or nxc.stock_graphics(f):         # no menu saved; one line fewer (screen_lines)
@@ -225,7 +254,8 @@ class WithGames(Case):
                 self.assertTrue(a == b, (keys, kw))
 
 
-for _check in (WithGames.each_release, WithGames.each_line, WithGames.the_menu_it_saves, WithGames.the_saved_menu_starts_the_same_game):
+for _check in (WithGames.each_release, WithGames.each_line, WithGames.the_clash_fix_off, WithGames.the_menu_it_saves,
+               WithGames.the_saved_menu_starts_the_same_game):
     for _part in range(WithGames.PARTS):
         setattr(WithGames, f"test_{_check.__name__}_{_part + 1}_of_{WithGames.PARTS}",
                 unittest.skipUnless(os.environ.get("NXC_GAMES"), "no games to hand: set NXC_GAMES")(

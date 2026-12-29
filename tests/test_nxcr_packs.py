@@ -72,7 +72,8 @@ def edited_png(data):
     text = dict(getattr(im, "text", {}))
     if im.mode == "P":
         im = im.copy()
-        im.putpixel((100, 100), 1 if im.getpixel((100, 100)) != 1 else 2)
+        at = min(100, im.width - 1), min(100, im.height - 1)
+        im.putpixel(at, 1 if im.getpixel(at) != 1 else 2)
     else:
         im = im.convert("RGB")
         first = im.getpixel((0, 0))
