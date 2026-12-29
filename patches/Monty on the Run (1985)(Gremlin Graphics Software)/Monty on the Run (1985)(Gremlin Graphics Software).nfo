@@ -6,7 +6,7 @@
 
 -- GAME ----------------------------------------------------------------------
   Title       Monty on the Run
-  Version     1.3
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -23,6 +23,27 @@
 
   File        Monty On The Run (1985)(Gremlin Graphics)[a].tzx
   MD5         dfea7d624477168a53e2c07b6521cadb
+
+  File        Monty on the Run (1985)(Gremlin Graphics Software Ltd).tap
+  MD5         5adc369a198ecadc8a0cb9bca3ed7cb3
+
+  File        Monty on the Run (1985)(Gremlin Graphics)[a].tap
+  MD5         6b08962f8cb3ef30fd219d542860bef8
+
+  File        Monty on the Run (1985)(Gremlin Graphics)[a3].tzx
+  MD5         f464df953a250dea1971c75465411fd4
+
+  File        Monty on the Run (1985)(Gremlin Graphics)[a3].z80
+  MD5         dd8b019ed6bcee0067ac3c853a165bf7
+
+  File        Monty on the Run (1985)(Gremlin Graphics)[a2].z80
+  MD5         4261a8868b349e374bcf0a8e3c5250e9
+
+  File        Monty on the Run (1985)(Gremlin Graphics Software)(2).z80
+  MD5         0d94007e0af4c87075b3a13f0c7f88a8
+
+  File        Monty on the Run (1985)(Gremlin Graphics Software).sna
+  MD5         f3cdbeaa4f05b4992beab3b895f93e3e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

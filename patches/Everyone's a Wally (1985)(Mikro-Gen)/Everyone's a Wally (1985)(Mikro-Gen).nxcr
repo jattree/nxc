@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.everyone-s-a-wally-1985-mikro-gen",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "everyone-s-a-wally",
     "title": "Everyone's a Wally"
@@ -37,6 +37,78 @@
           "sha256": "2bb229aad8adde63d8abb70f288bf26e2baf9a8a23fafc964bd49f0ccbdacb1b"
         }
       ]
+    },
+    "target-2": {
+      "release": "Ciberne, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Everyone's a Wally (1985)(Ciberne)(BR)(es)[re-release].tzx",
+          "kind": "tzx",
+          "size": 64066,
+          "sha256": "782b6096cd9734ffa3b51d2fe3a5f3015039f3080129d99582f1c7c40a55c275"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Everyone's A Wally (1985)(Mikro-Gen)[a].z80",
+          "kind": "z80",
+          "size": 35160,
+          "sha256": "b81527a0b17ffc15cbb71a545546b73d6f1523e14adf6feeaa0e99f374504e52"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gruppo Editoriale Jackson, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wally Family (1985)(Gruppo Editoriale Jackson)[re-release][aka Everyone's a Wally].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "ca75e8258c37c09eab756a25bb132d62597ddf60a4b81f1b1f6fa98bb8b2502d"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Gruppo Editoriale Jackson, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wally Family (1985)(Gruppo Editoriale Jackson)[re-release][aka Everyone's a Wally].z80",
+          "kind": "z80",
+          "size": 35217,
+          "sha256": "c901e6bfc1cf12941e87cd556cc6b6567214bb1c5cbe5431845fb5d12e1da359"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Everyone's a Wally (1985)(Mikro-Gen).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "95196912091299178ab7d0691246cdb9d8ccdddef3089f740d7f80375423be26"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Stars, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Banda, La (1985)(Stars)(es).z80",
+          "kind": "z80",
+          "size": 34702,
+          "sha256": "33311d75cbd2013a10f46858621ece65ce10513eb9c64309d315c03dbd5dacd7"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +117,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "841eca42b28c5bc9e0c3b4b3eaf53596442766cfe9404c550a6bbff88d95883d",
@@ -59,7 +132,13 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "0f85e723247ba72065782eb50a1855f3f5eaf65367f24229bea969b8c980b5ab",
@@ -80,10 +159,81 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "4ac60ccbd6bd5a1bda013b2cc31fa81a2fa6f2c20eec148ae5f5aadec8cb56fd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "812129bb1bcf6f6f81a824127c38f877f0a63a23223e81431a95b75167eea900",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "00754be0e7c4043d0c98785505e0b6f24d13d80a2aefc3bae345ea3a8a86769c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "4751106a8363148f476f3d0674e1ad74ac770f7032658794c12ff79578dcf89c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6c57e2a791d6573f2a45019c39afa5bf2539b3e5daca14306e409089c5c0a0b9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "a0556516958ab009a516669372880071ba1390a319e6af440e5ab9f3ae2d0055",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -102,7 +252,13 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
-          "target-1": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
+          "target-1": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-2": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-3": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-4": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-5": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-6": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-7": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
         }
       },
       "spans": []
@@ -143,8 +299,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ed48c8d2db7dd5de3b16a42116e040b95e118bdff51273f964992dcbb13222b5",
-    "patch_version": "1.5",
+    "patch_sha256": "addfa7f0b480914623370eb1218d998a39d10d044f9c4e9745784ddde436f825",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -190,7 +346,7 @@
       "publisher": "Mikro-Gen, 1985",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.7",
       "build": "everyones_a_wally_updated_sprites (pace limiter on the pixel copy, nexclash branch nexttang/everyones_a_wally-pace; alt ROM rom3 fill with the v2.10 fix-ups; loading screen; Enhanced patterns carried over from 1.0)",
       "nex_md5": "204962cf04c38e7597a0d747eb0e0618",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the EmuZWin games package), painter not established",
@@ -198,7 +354,7 @@
       "tested": "1.4: Tang FPGA board: loads and plays; Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "enhanced_1": "Characters painted as people: Wally in a light-blue jacket and blue trousers with a grey cap and pink face, others with their own hair, skin and clothes colours.",
       "notes": "Known issues: pace against the original in JNext, 2026-11-08, 8 runs with the same input and game state equal at every update, default and Enhanced: overall -0.20 to -0.10%, quiet scenes -0.22 to -0.11%, busy scenes -0.15 to -0.05%, stretches of 20 updates -0.6 to +0.2% (1.1: overall +0.3 to +2.2%, quiet up to +3.9%, slowest stretch +5.5%). A yellow figure stays on the TOUGH LUCK game over screen and the control menu after it (not in the plain build). The game's random numbers come from R and differ from the original's with the same keys, as in 1.0 and 1.1. Missing: the Enhanced set was carried over from Dean's build and not replayed on its own (its bytes are 1.0's, on the new hooks); puzzles not reached in testing (few rooms walked).",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game now holds the original's pace; 1.1 ran up to 4% slow in quiet rooms. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.4: the loading picture shows while the patch applies | 1.5: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game now holds the original's pace; 1.1 ran up to 4% slow in quiet rooms. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.4: the loading picture shows while the patch applies | 1.5: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.7: accepts 5 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter on the pixel copy): 2 bot recordings from the start state, 16002 frames, 12770 plots converted, 4800 commits, IDENTICAL; Dean's recording from its own snapshot, 15225 frames, 8360 plots converted, 3938 commits, IDENTICAL; unit tests pass; 4 of 4 limiter negatives detected; R not compared (the hooks replace whole plotters; the game's R reads are random numbers). 1.1 (NexClash main 102091f): selftest --game everyones_a_wally_updated --verify: 1 recording IDENTICAL (15,225 frames), unit PASS, negative control 3/3; from this release's start state: 2 bot recordings IDENTICAL (16,002 frames, 4,800 commits, 2,885,156 Layer 2 pixels), negative control 3/3; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes. The Enhanced set is 1.0's bytes on the rebuilt build: no byte it changes is one the rebuild changed. 2 bot recordings, 16000 frames: IDENTICAL, 12770 plots, 2885156 Layer 2 pixels. Dean's recording from its own snapshot: IDENTICAL. Negative controls 3/3 detected",

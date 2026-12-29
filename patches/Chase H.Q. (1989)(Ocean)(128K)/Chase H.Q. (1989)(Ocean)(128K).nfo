@@ -7,54 +7,94 @@
 -- GAME ----------------------------------------------------------------------
   Title       Chase H.Q.
   Publisher   Ocean, 1989
-  Version     1.6
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Chase H.Q. (1989)(Ocean)(128K).z80
   MD5         cedb31d5860815ef7e871ee249744de5
 
+  Set 2
   File        Toda Maquina II, A - Chase H.Q.
               (1990)(Erbe)(48K-128K)(ES)(en)(Side A).tzx
   MD5         debcf59dc08303a79f0f5a26e292dddb
 
+  Set 3
   File        Arcadia - Chase H.Q. (1989)(Ocean)(48K-128K).tzx
   MD5         65c248b698adf8c16325633c1d0b9e88
 
+  Set 4
   File        ARCADE COLLECTION 35 - Chase H.Q. (1991)(Hit Squad,
               The)(48K-128K)(Side A).tzx
   MD5         a68677a80f2f9cd06f316a5d350aaf17
 
+  Set 5
   File        Chase H.Q. (1989)(Ocean)(48K-128K).tzx
   MD5         9863f899fbad5b047e0964ebe047e141
 
+  Set 6
   File        Chase H.Q. (1989)(Ocean)(48K-128K)[t][a].tzx
   MD5         8f49dfa034f75a9f1ef03185d08f632c
 
+  Set 7
   File        Chase H.Q. (1989)(Ocean)(48K-128K)[a].tzx
   MD5         5fb4205026b99216960238ba02242a29
 
+  Set 8
   File        Chase H.Q. (1989)(Ocean)(48K-128K)[t].tzx
   MD5         c926f5ec69ae326225b3141ee498d2fe
 
+  Set 9
   File        Chase H.Q. (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
               release].tzx
   MD5         abe4be6d2e91fd71c6eb148985ece9a5
 
+  Set 10
   File        Chase H.Q. (1989)(IBSA)(48K-128K)(ES)(en)(Side A)[re-
               release].tzx
   MD5         15f45f3998f2b7f813fbf3d4920e8ad1
 
+  Set 11
   File        Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A).tzx
   MD5         51200f4d142a0d482a2fbe89dd82468d
 
+  Set 12
   File        Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A)[a].tzx
   MD5         f6a11fdfd862fab0483ffe5e2bd433aa
 
+  Set 13
   File        Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[a].tzx
   MD5         29f9dc0ca786a13d8cde957ad3255adc
+
+  Set 14
+  File        Chase H.Q. (1989)(Ocean)(48K-128K).tap
+  MD5         051b42a39931984cb1592615c89f5fe0
+
+  Set 15
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)(Side A).tzx
+  MD5         e8b2474e7a90f7a57c7eaa68da2b6fd5
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)(Side B)[a].tzx
+  MD5         454ce73a6ee934fb60825e35daf77477
+
+  Set 16
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)[m].tap
+  MD5         2d2dd233fe503896da1a230e232f32ee
+
+  Set 17
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[Paul Owens Protection
+              System].tzx
+  MD5         2bfca22594217e032d1a59d56f57179d
+
+  Set 18
+  File        Chase H.Q. (1989)(Ocean)(128K)[a2].z80
+  MD5         37e44358efe627bebb65b42595b930a0
+
+  Set 19
+  File        chasehqnew.z80
+  MD5         f5e98b09d700b2b438bb318df4d5e6e6
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

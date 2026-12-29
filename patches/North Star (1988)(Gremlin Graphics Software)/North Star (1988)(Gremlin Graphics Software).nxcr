@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.north-star-1988-gremlin-graphics-software",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "north-star",
     "title": "North Star"
@@ -32,6 +32,126 @@
           "sha256": "f519f8234f57b476da88de4e05b37261caa550d9ce19c4b16c6ef10a58337b03"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics).tap",
+          "kind": "tap",
+          "size": 49369,
+          "sha256": "635f68fe29687e6846e0174202646b4a7c8f8d21d649790fe8437ba17e6595de"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics).tzx",
+          "kind": "tzx",
+          "size": 49698,
+          "sha256": "6b46236aac9372ab772dd4adf3b20f00760b4a526546c735292bf87ba2116b0b"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics)[a].tap",
+          "kind": "tap",
+          "size": 49231,
+          "sha256": "2ecb3a663d9f5cab9630ea62140fe5492acca83b86bcbc9772a2f7b9550be3fd"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gremlin Graphics, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics)[a].tzx",
+          "kind": "tzx",
+          "size": 49265,
+          "sha256": "006fcdaa78ebebeee33cdcb1fc3b1346f07dbfd2cb57c200c59b6409668e8964"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Byte Back, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Byte Back)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49424,
+          "sha256": "3252fc3fd849bfecc08f7ff677d99a1b1ce69940524e24f7095d145a30f3bcc3"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49478,
+          "sha256": "0fb37866b72fb61f23993b2b9012931b43db488e3562f6be402833f693fa02f5"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Gremlin Graphics, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics)[h Raf].tap",
+          "kind": "tap",
+          "size": 50812,
+          "sha256": "c8ea1f861566bac5cfbf2c0257b2f735c2de9d182fe598188e90486e751cc7ae"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Gremlin Graphics Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics Software)(2).z80",
+          "kind": "z80",
+          "size": 37889,
+          "sha256": "efd114e23557cbe3027f7b0ba353b49756435caddbfb1a2f461d8ff40ff32b1e"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Gremlin Graphics, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics)[a].z80",
+          "kind": "z80",
+          "size": 37885,
+          "sha256": "be686809dc4752de7b751b6124bf37b52ad13b1f10911678571eeca4744c1451"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Gremlin Graphics Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "North Star (1988)(Gremlin Graphics Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "f71fd3dd54e01f1c4497d3addd292ce05807d5fab0b786f85388e1f2cfbcd6df"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +159,14 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "9b9f6a6d387507148e674a8eef7a78fb7ce1a08d252c1fcebd2921b909ab918f",
@@ -52,7 +179,17 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "496715ae803a2b53c73b810478d2c9bfe4c6768b7d57260ffa9674cebdc1fea5",
@@ -60,6 +197,45 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "f4b0de1276909b5ffb03f9d5c450654fcae0abf611468d682cc62b9d5e989dd2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "a8afd250915694d7857f9a195a70f26cc38129ff604aed58cf9cecccd92a8152",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "c1327815f54fc344be3408b5840d6ecc1140a2beea65cb6fd1ecba21096cbcae",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -74,7 +250,17 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695"
+          "target-0": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-1": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-2": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-3": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-4": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-5": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-6": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-7": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-8": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-9": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695",
+          "target-10": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695"
         }
       },
       "spans": []
@@ -100,8 +286,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b0518fa7b70e5663e0dca3a66b9dc59bb5018dcb37f6f42fb89eb16c12310158",
-    "patch_version": "1.0",
+    "patch_sha256": "e0327b5807a2f72fac0731a4600913f15ef3aec316f7535b7cbfa1aa6b96ed07",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -140,14 +326,14 @@
     "patch_info": {
       "publisher": "Gremlin Graphics Software, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "North Star (1988)(Gremlin Graphics Software)_sprites_loading",
       "nex_md5": "650eddff57431785a87e4d6bfb04eb2d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives is the archive POKE for this release. Unlimited oxygen and Safe enemy contact were found in the game's code and checked in play. The archive's Infinite Ammo (it froze the lance, so you could not strike again) and No Enemies (it removed the pickups too) were left out. All three off by default.",
-      "changes": "1.0: the player, the enemies and the lance are Next hardware sprites in the game's bright white with their black detail and holes, so they no longer take on the machinery's colours. The scenery, panel and timing are the original's."
+      "changes": "1.0: the player, the enemies and the lance are Next hardware sprites in the game's bright white with their black detail and holes, so they no longer take on the machinery's colours. The scenery, panel and timing are the original's. | 1.1: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "OverSpec, 10,817 archive copies, 10,816 matching update intervals; 418,152 beeper gaps within three 28 MHz ticks (NexClash record north_star, verified 2026-11-28; this build is byte-identical to it)",

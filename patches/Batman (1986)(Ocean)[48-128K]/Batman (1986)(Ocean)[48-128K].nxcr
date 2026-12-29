@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.batman-1986-ocean-48-128k",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "batman",
     "title": "Batman"
@@ -140,6 +140,90 @@
           "sha256": "ebec5f69779e7ceab80c655187583e951d630706f467f40870eb03c46a741328"
         }
       ]
+    },
+    "target-10": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K)[SpeedLock 4].tzx",
+          "kind": "tzx",
+          "size": 52943,
+          "sha256": "58665aa7da42a8a057a41bdd3f6c59369a9c9798aee04da726f68595ac66b2c2"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K).tap",
+          "kind": "tap",
+          "size": 49531,
+          "sha256": "66f60a07f6f7a901a4b974c9efc401dffef0573f15e84fb1263b9e018e01b84a"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Ocean Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Batman (1986)(Ocean Software Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "afcd4d47f0ef07f80e6057a79ef6ef3d0726401e5870439771177d1a8de31592"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K)[a3].z80",
+          "kind": "z80",
+          "size": 42683,
+          "sha256": "0e26d4bfc5bc99d063384f7fe66ac6cc51f98707e9872ab13475eee028b43695"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K).z80",
+          "kind": "z80",
+          "size": 42683,
+          "sha256": "7719998d52a8a27de17636d8c048674a1d4f36635cb725b4d68a369367062f96"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K)[a].z80",
+          "kind": "z80",
+          "size": 42880,
+          "sha256": "8efd4e32d92cef1645e4cb8a141c47e6bd147376ee483d65bfa78f30bbe96710"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Ocean Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Batman (1986)(Ocean Software Ltd)(48K-128K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "d459bde2050774a70629e944d19bac57b68b17b1629604998f7f8ce845a1b1f9"
+        }
+      ]
     }
   },
   "views": {
@@ -156,7 +240,9 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "b95da53611e89b4a53bacc999dcbfa899245629aa177e73ea94f2580acf401df",
@@ -178,7 +264,14 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
@@ -207,7 +300,14 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "5a41bdd3f623d8f142976955ca9db779b515460c9d8d2c8d3f1598da6806f2bd",
@@ -314,6 +414,85 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-5-target-7-target-8-target-11": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "7ff1e3f1fe71d9fad3ffef6bce8a2f6bc5ddcd730ca3da97be4aaaa0d82a93a7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "bd294bad728c5aba822ec07bc8390ed0693db291841c106428b0ababd1d671ba",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "89a4b63310a9a7c01dc3d1df5a719764131cb66577715226f0394484cca4f2fa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "ada68551b2943564cccb70dca6d963c7794fdc351716febf81ce797bdd15ee19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "33430a11e50b56adeb1cbe58bab246ce3ac40d2c52aa87aa90292b93ce47b8cd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -442,6 +621,22 @@
         "offset": 914
       },
       "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-5-target-7-target-8-target-11": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-5-target-7-target-8-target-11",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-11": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 1866
+      },
+      "spans": []
     }
   },
   "features": {
@@ -468,8 +663,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8afbfd19a7ec425c38a38c4454c5e215c48a95aa82e9fef9839a6e2eec281ad8",
-    "patch_version": "1.4",
+    "patch_sha256": "bb05c201d5a361869b42e7184326bf580f799489dae6be365774af36e26b0df0",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -512,11 +707,11 @@
       "patch_by": "Jon Attree",
       "fix_label": "Next compatibility",
       "build_screen": "111",
-      "version": "1.4",
+      "version": "1.6",
       "build": "Batman original display",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone. | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone. | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 5 more snapshots that differ in a few bytes of the start (python tool only)",
       "notes": "Batman draws each room in a single ink, so the original display has no colour clash and the default keeps it. Enhanced draws the whole picture in full colour on the Next's Layer 2.",
       "cheats_source": "Infinite lives and Immunity are archive POKEs for this release: the Ocean POK has 34 entries, each was run, and these two had their effect confirmed in play. Both off by default.",
       "nex_md5": "b09d9c7fa45c4a25df8102c73dbbc780"

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Winter Sports
   Publisher   Electric Dreams Software, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,9 @@
 
   File        Winter Sports (1985)(Electric Dreams)[h].tzx
   MD5         e03cbff29d0954ce0e9ee95f033cdb09
+
+  File        Winter Sports (1985)(Electric Dreams)(Side A).tzx
+  MD5         b67040bbd994f68742fd79da0a140f66
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -41,6 +44,8 @@
   Changes     1.0: first NXC patch, from nexclash winter_sports with no
               loading-screen hold
               1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 1 more known dump (same game memory, tested with
               the python tool only)
 
   Note        Six events in one game: the patch rebuilds all of them.

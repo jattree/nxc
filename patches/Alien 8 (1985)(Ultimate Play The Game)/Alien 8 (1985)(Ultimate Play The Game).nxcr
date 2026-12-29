@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.alien-8-1985-ultimate-play-the-game",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "alien-8",
     "title": "Alien 8"
@@ -44,6 +44,54 @@
           "sha256": "fe0e673f963d3a3016e764861d612efb921488230292750af1dcb081c35170e1"
         }
       ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien 8 (1985)(Ultimate Play The Game).tap",
+          "kind": "tap",
+          "size": 35675,
+          "sha256": "8be5e4c706a086546d8c761cac5f8cb414c36c578786336471898e27cec7e146"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ricochet, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien 8 (1985)(Ricochet)[re-release].tzx",
+          "kind": "tzx",
+          "size": 35690,
+          "sha256": "c5724c5414df957e165c1d01f2d36a002ff05da1198930c6643cb9c717560bc3"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien 8 (1985)(Ultimate Play The Game)[a2].tap",
+          "kind": "tap",
+          "size": 47468,
+          "sha256": "94c40a136f74ba7578f6ec16060ec0615ffe0ba8d3724a670ea0527e36c91394"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien 8 (1985)(Ultimate Play The Game)[a2].z80",
+          "kind": "z80",
+          "size": 34839,
+          "sha256": "4b352b924b3a86bb4559b831698c5870190e67d368c9e6f0a5b7ab7c67186770"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +100,10 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "c270deba21d245606570dd24b44d70d81c2d76ec5f5fd72634a3368a3c486b5e",
@@ -66,7 +117,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "5bafd270ab8dc9811a0567c60f28a64390534cc048a3c4031531a5725fe08ad7",
@@ -87,10 +142,27 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "7b330b2ad63121e41dc002c3c810736b2d9d423e72c89c04cbd3f8700ed4f89c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "d1a257a711289f1fc45b0397eb42bab79397591b56fe0959bda394918bf0f6ea",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -109,7 +181,11 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc",
-          "target-1": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc"
+          "target-1": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc",
+          "target-2": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc",
+          "target-3": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc",
+          "target-4": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc",
+          "target-5": "423ac03dc2b35a0116ddaf364336b3120417f52b1f58e2c5b128f5c8147208bc"
         }
       },
       "spans": []
@@ -154,8 +230,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cf45e6e4d56f5a71d575aa4f4743a0e09fe1d894ab6f88c8d818b3237de91510",
-    "patch_version": "1.7",
+    "patch_sha256": "4b631d5a88b7c051f64edd647207f72700c6180220117c05bf87e7965ad81c9a",
+    "patch_version": "1.9",
     "sets": [
       {
         "stream": 0,
@@ -223,7 +299,7 @@
       "colours_by": "Jon Attree",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.9",
       "title": "Alien 8",
       "build": "alien_8 (NexClash knight-lore-clip 84039830 + the 1.6 Enhanced room change, uncommitted)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree, painted over the original game's own figures",

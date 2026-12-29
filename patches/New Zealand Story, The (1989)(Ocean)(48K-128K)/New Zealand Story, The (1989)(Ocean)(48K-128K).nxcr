@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-new-zealand-story",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-new-zealand-story",
     "title": "The New Zealand Story"
@@ -49,6 +49,42 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arcadia - The New Zealand Story (1989)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 342842,
+          "sha256": "096ed6593bfc31cff65d0c9ffa67bf4da9beee8f7e82f92fe0916a8fa4d00f29"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "New Zealand Story, The (1989)(Ocean)(48K-128K)(Side A)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 200590,
+          "sha256": "cee66ddddd4409f67a0dbf126407218693d6c1265d8695b41d1365d4146c8299"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 32 - The New Zealand Story (1991)(Hit Squad, The)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 200855,
+          "sha256": "dc4ff22c9aa46689a6d487111bda94ce7843c5e0256cbe2932b80defb4f3c34f"
+        }
+      ]
     }
   },
   "views": {
@@ -57,7 +93,10 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -347,7 +386,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -637,7 +679,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -933,7 +978,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -1895,7 +1943,10 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
-          "target-1": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea"
+          "target-1": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
+          "target-2": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
+          "target-3": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
+          "target-4": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea"
         }
       },
       "spans": [],
@@ -1946,8 +1997,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "c6ffd4066580556dea02e4738df3e9c1d52ff4ad0169252b9f64784540240204",
+    "patch_version": "1.8",
+    "patch_sha256": "b00ec66a29ef5889350b50bc2ade117ff9408824b5e27e07015b749582014ad3",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1965,8 +2016,8 @@
     "patch_info": {
       "publisher": "Ocean, 1989",
       "patch_by": "Jon Attree",
-      "version": "1.7",
       "build_screen": "nex",
+      "version": "1.8",
       "nxb": "the-new-zealand-story-1989 new-zealand-story.backdrops.1 2 40:1024",
       "build": "new_zealand_story_v1_7_nxb",
       "nex_md5": "d22d900b9d98b51053b8043482168c6d",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dynamite-dan-1985-mirrorsoft",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "dynamite-dan",
     "title": "Dynamite Dan"
@@ -25,6 +25,150 @@
           "sha256": "b2227cec83b05da2a4305f561f48875f7d713b26d19b53203f60ccddd1c9443b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft).tap",
+          "kind": "tap",
+          "size": 43699,
+          "sha256": "63784b32c086e994c3063335a1cb4f0043d6008a65bdb1a7d72d13cee267ce86"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "MCM, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1988)(MCM)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 44900,
+          "sha256": "3d68f78dd0be7486fd79bc7b0dbafa58a8b42ee45b23ab37ff87f777f8aef42a"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mirrorsoft Ltd, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft Ltd).tap",
+          "kind": "tap",
+          "size": 48272,
+          "sha256": "c6d6e79f2d373d23ba6e4e4af591344fcc864cff45c69dafba5561879ac98c9f"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft)[a3].tzx",
+          "kind": "tzx",
+          "size": 43494,
+          "sha256": "865bf081a83ed1b2c8501c95758a5638fdd0e9ca4ad3c0ce900924cb12aa2bb5"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Silverbird, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Silverbird)[re-release].tzx",
+          "kind": "tzx",
+          "size": 44721,
+          "sha256": "569b27f6ad385c8064b1cda315e74608cce524ad744ce01b5ada176ff06ad407"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft)[t +4].tap",
+          "kind": "tap",
+          "size": 51559,
+          "sha256": "73df87362cc06255e47a8daa01d741d89f818f6ef1b26be888e26ea4fde8d2d2"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft)[t +4].tzx",
+          "kind": "tzx",
+          "size": 51587,
+          "sha256": "2e16e382118a09bf722ccb69d3f9486dc95b3afe407f8ad47d0737d0bf6c2d47"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft)[a].z80",
+          "kind": "z80",
+          "size": 42832,
+          "sha256": "0731c19e246384236666567dfff92d477669a8de0cc2c04b8e46556e3c80e66f"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft)[a2].z80",
+          "kind": "z80",
+          "size": 44091,
+          "sha256": "772da31bbc64f874581e6d2d61ac24f8a03be4c7bc623c7216333bdfdbe649ed"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft) [2].z80",
+          "kind": "z80",
+          "size": 44116,
+          "sha256": "4539917124a6659d2a5543e26c347a752d6c64c2b550f33e2c5b7b0fe106df5c"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "aa31562cef7f3d197dc1776f0f69df8c122a8654c102cce85df134e0830c4336"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan_unaided.z80",
+          "kind": "z80",
+          "size": 44113,
+          "sha256": "fada4d2254800ffd21657f0ca6827cbc5e5e99c3fac7b34fda4f94146bb3a192"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +176,14 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "f52d887d2dac7431a9587e46d42e6fb84a5cd602683ff4e3bf3d517af9d3c39d",
@@ -45,7 +196,19 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "35df5156b28eeaa123e56bef4e9f0286ca6c417c5fbefa357ca11434de9061d7",
@@ -66,7 +229,19 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "fb3d4b630cac2ed520c24b0281bb61f37b9307458c156bcc9d0d81bd465ec921",
@@ -86,7 +261,19 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "41a49b00d2b093e8ee45828d753dee6a6682fafe4e5af4d6584c42c71609ef05",
@@ -111,7 +298,19 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "f7e182b81e295d3f0c20193f02b5b46738b8bc31fc56e4e807ca8a9221054a20",
@@ -119,6 +318,71 @@
         "options": "unmapped",
         "trainers": "unmapped",
         "sprites": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "7280fc8b559abc949b040dfc1f66e49ee94128bbd7d0aaca0bd172af9242fbf6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "8a62728ee9d21b821b2df65f49854a52c19876dbbf9b7af31508422223e22fe7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "aeead0a1096659e2f72f22ebfe94feaee5913bee5e714e65b033b60d22aea397",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "04dbe0cd81950b3b0e22541fb23787e15c0f0ca6c204db4690de482475eccc45",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "c416ad049e421f8e6a9a9036350e3054307ca2bc5450f95f575d687b50cd6937",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -133,7 +397,19 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7"
+          "target-0": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-1": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-2": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-3": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-4": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-5": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-6": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-7": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-8": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-9": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-10": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-11": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7",
+          "target-12": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7"
         }
       },
       "spans": []
@@ -374,8 +650,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5b100e8eb5340556b848cbd6718daf89d0eead1d17aa0fc96705b4ecc836e8e3",
-    "patch_version": "1.4",
+    "patch_sha256": "9ddd225b80e8a82c1cfcd3d9975615ed620289a2e3e131f0773106bf823ac669",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 1,
@@ -428,14 +704,14 @@
     "patch_info": {
       "publisher": "Mirrorsoft, 1985",
       "patch_by": "Jon Attree",
-      "version": "1.4",
       "build_screen": "nex",
+      "version": "1.6",
       "title": "Dynamite Dan",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "dynamite_dan_sprites (NexClash refactor-final f6b8ac0 + dynamite_dan e5f00b4) + the v1.1 define-keys code (pilot runs/dynamite_dan/work3/dd_keys.asm)",
       "nex_md5": "44489103ae5f31f5b2f69fdb489163d8",
       "notes": "Keys: a key on the loading screen, then ENTER on the menu. In play A left, S right, SPACE jump, P pause, Q quit. On by default, all five can be set on the game's own define-keys page (D on its menu), which now also asks for QUIT and PAUSE; the menu line \"Original keys (Q,P fixed)\" gives 1.0's game exactly. The \"Disable Q quit key\" cheat disables whichever key is set for QUIT. Dan is a bright cyan Next sprite over his own pixels, and in the airship room the hull and cables are drawn in front of him; rooms, enemies and panel keep the original's colours. It starts from the tape's own BASIC. Known issues: about 0.1 to 0.2 percent slower than the original (the game has no padding to repay the hook from); once in a few hundred frames Dan's sprite is a frame ahead of his own pixels. Missing: no Enhanced colour set; five archive cheats (never shown to work, or ask for a value); the ending not reached in testing.",
-      "changes": "1.0: Dan as Next sprites, the airship's hull and cables in front of him; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; R kept as the original's | 1.1: QUIT and PAUSE can be redefined (option, on by default) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced colours (a menu choice, off by default): Dan and the enemies painted as sprites | 1.4: the loading picture shows while the patch applies",
+      "changes": "1.0: Dan as Next sprites, the airship's hull and cables in front of him; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; R kept as the original's | 1.1: QUIT and PAUSE can be redefined (option, on by default) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced colours (a menu choice, off by default): Dan and the enemies painted as sprites | 1.4: the loading picture shows while the patch applies | 1.5: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 5 more snapshots that differ in a few bytes of the start (python tool only)",
       "tested": "Played by the owner in JNext 2026-11-05, with QUIT and PAUSE redefined: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.4 (Enhanced: Dan and the enemies painted, the owner's own painting) played by the owner in OverSpec, 2026-11-27: good.",
       "enhanced_1": "Dan and the four kinds of enemy painted as sprites: Dan in a red jacket, blue trousers, an ochre cap and boots, with a skin-toned face and hands; the enemies in their own colours. The lifts and the rest of the scenery stay the game's own. Off by default."
     },

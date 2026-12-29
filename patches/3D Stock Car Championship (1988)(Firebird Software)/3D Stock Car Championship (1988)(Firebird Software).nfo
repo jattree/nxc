@@ -7,13 +7,44 @@
 -- GAME ----------------------------------------------------------------------
   Title       3D Stock Car Championship
   Publisher   Ace Software, 1988
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        3D Stock Car Championship (1988)(Firebird Software).z80
   MD5         56f151581bbcada775bb9e180bf4df9d
+
+  File        3D Stock Car Championship (1988)(Firebird).tap
+  MD5         66e8b34c0ff51b9efab8f0fa4a200524
+
+  File        3D Stock Car Championship (1988)(Firebird Software)(2).z80
+  MD5         58a42bcd63fdce15f29e75c826e88db3
+
+  File        3D Stock Car Championship (1988)(Firebird Software).sna
+  MD5         40293dc4e79957a7eba815ada8f98082
+
+  File        3D Stock Car Championship (1988)(Firebird)[a].z80
+  MD5         b6c4f1105f10d8231b1d43ba59feece9
+
+  File        3D Stock Car Championship (1988)(Firebird)[a2].z80
+  MD5         113a485649cff7879495c95db71da356
+
+  File        3D Stock Car Championship (1988)(Firebird)[a3].z80
+  MD5         465071ab196b9ac815e7e727a1ad81c0
+
+  File        Hot Speed Championship (1989)(Special Playgames)(it).z80
+  MD5         6b66fb1a34092d0d93ab2523b4e50ab9
+
+  File        Hot Speed Championship (1989)(Special Playgames)(it)[a].z80
+  MD5         3de67b1df977f36dac457322be8bba9a
+
+  File        3D Stock Car Championship (1988)(Firebird Software Ltd).sna
+  MD5         5797cdf4ccba08ef7000703dd60dc72d
+
+  File        3D Stock Car Championship (1988)(Firebird Software Ltd).z80
+  MD5         127d9751a7f66cce66b2d0843b5331a7
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -36,6 +67,10 @@
               Enhanced colours, and every option fits a 1MB Next
               1.2: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              1.3: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.4: accepts 9 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        The four cars are Next sprites over the game's own cars, which
               still decide every collision. Game logic is unchanged. The base

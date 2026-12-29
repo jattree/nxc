@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robin-of-the-wood-1985-odin-computer-graphics-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "robin-of-the-wood",
     "title": "Robin of the Wood"
@@ -73,6 +73,18 @@
           "sha256": "a6150fe0e8acf86ff716f2398320941da45300a63e9c7da2a8788ef5fa44eef4"
         }
       ]
+    },
+    "target-5": {
+      "release": "Odin Computer Graphics, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Robin of the Wood (1985)(Odin Computer Graphics)(128K)[a].z80",
+          "kind": "z80",
+          "size": 62816,
+          "sha256": "ee88d951ccab2a100804752df6c988ff2b170e69814f58248cbda073b9080f38"
+        }
+      ]
     }
   },
   "views": {
@@ -101,7 +113,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "84d8efc445101b758fdc8e676c70a007089026a4262ab2fea1f56d1c0366b570",
@@ -109,6 +122,19 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "1ef6d5f7fe29b70b77f295acf73312bf420273a028a2621fbcb667e55ad20c57",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -127,7 +153,8 @@
           "target-1": "e34480660ce38d689261c74445483e684f5ea7615538c76ecdfa0ec47307c6eb",
           "target-2": "e34480660ce38d689261c74445483e684f5ea7615538c76ecdfa0ec47307c6eb",
           "target-3": "e34480660ce38d689261c74445483e684f5ea7615538c76ecdfa0ec47307c6eb",
-          "target-4": "e34480660ce38d689261c74445483e684f5ea7615538c76ecdfa0ec47307c6eb"
+          "target-4": "e34480660ce38d689261c74445483e684f5ea7615538c76ecdfa0ec47307c6eb",
+          "target-5": "e34480660ce38d689261c74445483e684f5ea7615538c76ecdfa0ec47307c6eb"
         }
       },
       "spans": []
@@ -153,8 +180,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "35d841312f041e2919b62c327a0a023b251a74dff4b21b2530d1b3a7b7c81d6c",
-    "patch_version": "1.2",
+    "patch_sha256": "bfa7725590a7ec8f8f614771bee8e689c71bbd02e3f9984b46e914d63d74c1f0",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -186,14 +213,14 @@
       "publisher": "Odin, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "robin_of_the_wood (NexClash main + #289)",
       "nex_md5": "7deabdc3e181151c9738a1f501146842",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Robin, the outlaws, the guards and the creatures are hardware sprites, so they no longer take the colours of the forest they walk through; the scenery and the panel stay as the game draws them. The 128K release, with its music. Proven on three recorded journeys; an Enhanced colour set comes later. About 2% slower than the original in busy scenes.",
       "tested": "NexClash differential verification against three recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "Infinite energy from the archive .pok's 128K line, its second POKE moved to bank 0 where the game reads it; proved in replay: energy stayed at 15 through a 6,188-frame life cycle (13 decrements without it). The archive's flowers and money cheat writes one address twice and is left out.",
-      "changes": "1.1: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

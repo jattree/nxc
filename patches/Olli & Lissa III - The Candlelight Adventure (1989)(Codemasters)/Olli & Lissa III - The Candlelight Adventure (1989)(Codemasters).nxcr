@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-iii-the-candlelight-adventure-1989-codemasters",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "olli-lissa-iii-the-candlelight-adventure",
     "title": "Olli & Lissa III: The Candlelight Adventure"
@@ -73,6 +73,30 @@
           "sha256": "062c2bfc44027cbc07749d7afbb72a888335eb09a1335b09324171437182f934"
         }
       ]
+    },
+    "target-5": {
+      "release": "Cartoon Time, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa 3 (1989)(Cartoon Time)(48K-128K)[a].z80",
+          "kind": "z80",
+          "size": 41875,
+          "sha256": "17016314dd529672d6cd3f1ac1a9260ad5db20bf014de0ec9a6bb861a55d65d0"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Cartoon Time, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Cartoon Time).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b982fdf030e8cad1594d0a7969e5cbebf4cef298cbda48a60743d5a728c46ed2"
+        }
+      ]
     }
   },
   "views": {
@@ -101,7 +125,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "0ea8a99354342def4227058335564a76bb56af61504a3a4a7a298c588f54e2de",
@@ -125,10 +151,38 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "e61dcd0026a88bfdde9e117bcabb72a57615c3a36e56365087eedffeadc83409",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "fd0b48d43cb8d91496b1779a15b11096989fadf49ca587b8961b4c24d8f81e11",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "76e7e7abb0cc8128d969b89eea5ae8993c7b3e2f592698e44abce6884239cea8",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -150,7 +204,9 @@
           "target-1": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
           "target-2": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
           "target-3": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
-          "target-4": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a"
+          "target-4": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
+          "target-5": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
+          "target-6": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a"
         }
       },
       "spans": []
@@ -195,8 +251,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cfef9914f3af60639b80c69a653ddf1cf29f5858ea7ca2b49f4c52250c75ffa9",
-    "patch_version": "1.3",
+    "patch_sha256": "e7c577bbc13d04c38df38c1c4f7427f2408377a4633e3c2e76c645b38e7ec646",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -243,7 +299,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "olli_and_lissa_3_sprites",
       "nex_md5": "4eeda9b6d9f83ca885b2df78e86bbf74",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -251,7 +307,7 @@
       "enhanced_1": "All 66 figures of the first rooms painted: Olli green, the creatures in their own colours. A first pass. Off by default.",
       "tested": "NexClash differential verification against two whole machine-played recordings, both builds; simulated boot; boots to the title in OverSpec. Not on real hardware.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes: the life meter's step becomes 0, the fall check always passes, the candle's count is not taken down. Not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "IDENTICAL on two whole machine-played recordings (7 rooms), both builds: 40,378 frames, 81,604 adds, 27,012 plays, 56,199 figures; 9 of 9 broken builds detected",

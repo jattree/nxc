@@ -7,16 +7,39 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gauntlet
   Publisher   U.S. Gold, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (all of these files together):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Gauntlet (1986)(US Gold)(Side A).tzx
   MD5         51cc150a2cf4db091f61764d1156110e
   File        Gauntlet (1986)(US Gold)(Side B).tzx
   MD5         2c64dd178f2dab735f002f066cdba2ca
+
+  Set 2
+  File        Gauntlet (1987)(Kixx)(48K-128K).tzx
+  MD5         fa91b8315e91866e3129f888fbdd5ce5
+
+  Set 3
+  File        Gauntlet (1986)(U.S. Gold)(48K-128K)[a].tap
+  MD5         05b3c5541668f5baf66716f3bc7a2551
+
+  Set 4
+  File        Gauntlet (1986)(U.S. Gold)(48K-128K)(Side A)[a4].tzx
+  MD5         81e2946c7f397db54abe2a1abc733d3b
+
+  Set 5
+  File        Gauntlet (1986)(U.S. Gold)(48K-128K)(Side A)[a5].tzx
+  MD5         a603ceba8961744d5659c8440fc16ab1
+
+  Set 6
+  File        Gauntlet (1986)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx
+  MD5         afb0523520872e16d3346ae25eeaabc2
+  File        Gauntlet (1986)(Erbe)(48K-128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         9a7a7c4fc71c3f566e51193f97f0d94d
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

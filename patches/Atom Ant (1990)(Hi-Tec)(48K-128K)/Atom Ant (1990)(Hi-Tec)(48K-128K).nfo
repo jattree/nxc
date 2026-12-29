@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Atom Ant
   Publisher   Hi-Tec, 1990
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,9 @@
 
   File        Atom Ant (1990)(Hi-Tec)(48K-128K).tzx
   MD5         5508bf4b524c8a0ad82b63391776333b
+
+  File        Atom Ant (1990)(Hi-Tec Software).sna
+  MD5         8761ef2c5c939d53ddb64f1d0ae5dff2
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -52,6 +55,8 @@
               game or spoil its drawing
               1.2: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Keys: on the game's menu 1 keyboard (Q up, A down, O left, P
               right, SPACE fire), 2 Kempston, 3 Interface 2. In play F pauses,

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.green-beret",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "green-beret",
     "title": "Green Beret"
@@ -37,6 +37,126 @@
           "sha256": "1f6b0513fce59110ce2e7e0df813156b5c37cce88a5878496ecdffddd414a0f4"
         }
       ]
+    },
+    "target-2": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine).tap",
+          "kind": "tap",
+          "size": 49640,
+          "sha256": "424e96f1507064323bfd0101bed0eb0a56e9f10af2d804e462dd98860e41a117"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 53521,
+          "sha256": "0de91d1393cdd9ca7f419043992879628e5fc7bf3ac373e6a4e53a80b32a747c"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)[SpeedLock 2].tzx",
+          "kind": "tzx",
+          "size": 50824,
+          "sha256": "16f15ce6e71bb536dabe981d71747ce9f96856c4594a514a82c641034f014abb"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 02 - Green Beret (1989)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 52620,
+          "sha256": "bcb2e358e704072bf8ec7dd522265423746968f7c1e7b9736a70fbb42d6fee04"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Grandes Exitos de Konami, Los - Green Beret (1987)(Erbe)(ES)(en)[small case].tzx",
+          "kind": "tzx",
+          "size": 56528,
+          "sha256": "9d65068464d2188a6f8451c4222a55c4647956c58542f57365444300eb3b2b93"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 56335,
+          "sha256": "346cdedc25bf304a228fef8dabcbef091f0d3d3bdd39855e84b0cf63424d9647"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)[a2].z80",
+          "kind": "z80",
+          "size": 40750,
+          "sha256": "0be690fcf3283e6b8f150afcb52ed783fdf8c499030df97277faf761465676ed"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine Software).z80",
+          "kind": "z80",
+          "size": 44753,
+          "sha256": "a89d69694ac8ae7374c48c33246201375bec5c48bc159dec5aef8f1b8109f17e"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "60eee27d8a3f72e59699f109feb60c875bf11d6ff0f23284b0cc670debd35f72"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)(128K).z80",
+          "kind": "z80",
+          "size": 46515,
+          "sha256": "17aa4b900fac0b3e75cc09f36d221c7ae1db2ae9da2d1574a2080c2ab817a071"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +165,13 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "7dd3ee8ea091dfc786e11e7a242a08a1ce4c433474419e7cb47dc45309784af9",
@@ -58,7 +184,17 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -122,7 +258,17 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -188,7 +334,17 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -373,7 +529,17 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -541,6 +707,54 @@
         "sprites": "complete",
         "loading-screens": "complete",
         "options": "complete"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "07e137552fd195d494a94a77d17279545d836bb121de1a687e79b597a8ac10f6",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "10e9ae320eb6a272661e9cf2e7a4010d050a6e0049d080a0c8565d214f05e881",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "4d5a138ff58ee2f6a57144eda7a6aa07ebea874870abb6ef22358dd8c947d757",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "892ed97f30a844703303931b870b32db49b3199f0749b1922dc77a6f2213fad8",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -750,7 +964,17 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
-          "target-1": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599"
+          "target-1": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-2": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-3": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-4": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-5": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-6": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-7": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-8": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-9": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-10": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-11": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599"
         }
       },
       "view": "base",
@@ -833,8 +1057,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.6",
-    "patch_sha256": "d3e3e6a2c8252f946c4bfa361fdc767967376643a11d9a4e38199c9ccfd4047c",
+    "patch_version": "1.8",
+    "patch_sha256": "d93912bdd4d094ec2447255f3432a452e2f6d937c9689d181205b82b6cdcb233",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -855,7 +1079,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.8",
       "nxb": "green-beret-1986 green-beret.stages.1 1 20:1024",
       "build": "green_beret_sprites_loading + toggle green_beret_painted (NexClash nxb-green-beret 2bfbf57e)",
       "nex_md5": "3bc3373216912fff9f31b76aaf187167",

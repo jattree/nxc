@@ -7,13 +7,31 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx
   MD5         fa0fc0af32703563f3038e9698d89bae
+
+  Set 2
+  File        Turrican II (1991)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         199fa5181c1ef9d1c0d6ff2908a0439a
+  File        Turrican II (1991)(Erbe)(48K-128K)(ES)(en)(Side B)[re-
+              release].tzx
+  MD5         ee342aa87563e64767db8d30920ccdcb
+
+  Set 3
+  File        Turrican II - The Final Fight (1991)(Rainbow
+              Arts)(48K-128K)(Side A).tzx
+  MD5         cca63a37424e0dd964ddda6dd9d2345a
+  File        Turrican II - The Final Fight (1991)(Rainbow
+              Arts)(48K-128K)(Side B).tzx
+  MD5         10f7d111e2297209b714c1a11dff74cb
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cobra",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "cobra",
     "title": "Cobra"
@@ -37,6 +37,138 @@
           "sha256": "58db56cee4c4aaef73a98d7d9246531bd08f2295e3568e09483ff98a4cf88630"
         }
       ]
+    },
+    "target-2": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 02 - Cobra (1989)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 49514,
+          "sha256": "9fd6c4bb171f08ec328858eb0913953e9be654bc297d95206a061ee9864619ce"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[a2].tzx",
+          "kind": "tzx",
+          "size": 50300,
+          "sha256": "24a2dc8bcae431ca14d5a393a9adc615e5ef8f8b21ce6b7f9a7894404d90b430"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[a3].tzx",
+          "kind": "tzx",
+          "size": 51156,
+          "sha256": "54dc8c13b18d8f5d986d9637ac4975d200e336c3f48123bd8c4b33399ef7139e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51262,
+          "sha256": "68ee899cdae4d5974474cdf455f3a9509cee77d2c71012e7d459bea600a56614"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "IBSA, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(IBSA)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51412,
+          "sha256": "e4dd78e94f0c50c6ac85d5a943be941653d1b3e1281b6da967e74e0546cab65d"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Erbe)(ES)(en)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 51186,
+          "sha256": "62d8c9012a8f8748862dcd3fb0dc873cd95cb5da7cd5daa0da1821ce897b3d16"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean).tap",
+          "kind": "tap",
+          "size": 45920,
+          "sha256": "690b6746dbb542b39aedbd94f33f6c6ab7d74b92c7d38ff6816dd0d3c37cb61f"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[a].tap",
+          "kind": "tap",
+          "size": 45920,
+          "sha256": "3d83ff381b63e133b34bf3601ca008e3f0a04f1ec35c8291e110a4263f17ca82"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean Software).z80",
+          "kind": "z80",
+          "size": 40552,
+          "sha256": "b8ecb61674daf4b8d0aa629744cb52fce0b1894fc8dbb208b401ffb60a0c08e4"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "02238eb7ff8b138973bfe7a2518fe3963a59ef706993e2d0357855c473ad2f7f"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "The Hit Squad, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(The Hit Squad)[re-release].z80",
+          "kind": "z80",
+          "size": 40410,
+          "sha256": "557ac955f1509be3037b689a775834a61151226a08fdac3d1d0f2fcf6b06ea07"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +177,15 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "4aacd2d6b5b77fe9cba132212fd74d9639eb6e4ce7339b673fd80f23c2e098b5",
@@ -58,7 +198,18 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "f53d8eb481167320adf59dbe8bafeb7e77b490913382dd6d9df50dd9fea3c818",
@@ -79,7 +230,18 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [
         {
@@ -114,7 +276,18 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "15d8f5f66b661783c6297d93c6f3ab9b1ac2a51b505de86c9aae8ed476e5fb7c",
@@ -141,7 +314,18 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [
         {
@@ -164,6 +348,42 @@
         "loading-screens": "complete",
         "options": "complete",
         "playfields": "complete"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "6b0eab2b5b640253aa97dfd44e27692b0f2b02ef32a404f7143af5a942abdc48",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "500614b2b40dba5b8b47c14ee6587e0b4d6df10af7fd7d9bb92b081bac196b44",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "21c1bf6d3257b2d429362250748968e08d5bd97a50d5898b1604c1096550c4f2",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -382,7 +602,18 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
-          "target-1": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
+          "target-1": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-2": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-3": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-4": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-5": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-6": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-7": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-8": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-9": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-10": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-11": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-12": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
         }
       },
       "spans": [],
@@ -4108,8 +4339,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.6",
-    "patch_sha256": "35f2a169b9815ae03ec7ae0c5add4021a0633f01d015fa23a9754b577218ca7f",
+    "patch_version": "1.8",
+    "patch_sha256": "2e8c0fd4ca0f8e655dabde41ddd4b0348182e70f9912fbdd3d290b7907653f46",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -4129,7 +4360,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.8",
       "nxb": "cobra-1986 cobra.stages.1 2 22:1024",
       "build": "Cobra 1.5 sprite build with optional painted figures and panel, and painted scenery from a picture pack",
       "nex_md5": "abe84fc1e44ae86673030f5f31533912",

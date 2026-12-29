@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Commando
   Publisher   Elite Systems
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,6 +25,27 @@
 
   File        Commando (1985)(Elite Systems Ltd).tap
   MD5         3ef6756af19e78d01c7e4dec2f49882b
+
+  File        Commando (1985)(Elite Systems)[aka Space Invasion](2).z80
+  MD5         ec6bcacb0318c0b3d92529fe19eafe2d
+
+  File        Commando (1985)(Encore)[re-release].z80
+  MD5         c2efd9bfcdeae783101c7f4e81d3951e
+
+  File        Commando (1985)(Elite Systems).z80
+  MD5         7d939a8941d4a6c9ef4bac33fd8f942d
+
+  File        Commando (1985)(Elite Systems).sna
+  MD5         5d7b904df81a9bc62a28d5a2e0655215
+
+  File        Commando (1985)(Elite Systems)[a3][aka Space Invasion].z80
+  MD5         7df6583d8857eb51bfe44f84005bea6c
+
+  File        Commando (1985)(Elite Systems)[a4][aka Space Invasion].z80
+  MD5         a2d5e9e6611c6c4d4e01870d4c582604
+
+  File        Commando (1985)(Elite Systems)[a][aka Space Invasion].z80
+  MD5         6c653ba9a984a1b2704e213fe942c5b6
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -57,6 +78,8 @@
               Fire 2 throws grenades.
               1.6: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.7: accepts 7 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Enhanced colours requires a 2 MB Next. For two-button play, use
               a Mega Drive compatible pad in Mega Drive mode. At the title

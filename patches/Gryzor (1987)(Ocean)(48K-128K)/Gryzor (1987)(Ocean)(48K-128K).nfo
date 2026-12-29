@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gryzor
   Publisher   Ocean, 1987
-  Version     1.5
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,16 @@
 
   File        Gryzor (1987)(Erbe)(ES)(en)[re-release].tzx
   MD5         738480f4a3b038c866f0b705669cb281
+
+  File        ARCADE COLLECTION 24 - Gryzor (1991)(Hit Squad, The)[SpeedLock
+              7].tzx
+  MD5         a9610c7828a4eb07385e68fa71dc1990
+
+  File        Gryzor (1987)(Ocean)(48K-128K)[a].tzx
+  MD5         e781a02069b202fcf17f55570f776804
+
+  File        Gryzor (1987)(Ocean)(48K-128K)[a].z80
+  MD5         fde9d5029573d4eef50fafc8784e94b7
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -65,6 +75,8 @@
               land where you see them
               1.4: the loading screen shows while the Next patches
               1.5: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.6: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
 
   Note        Keys: hold 0 on the menu to start (the menu checks the keyboard

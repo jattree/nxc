@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Flying Shark
   Publisher   Firebird, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Flying Shark (1987)(Firebird).z80
   MD5         c545645a8688f24428492937125fbfcd
+
+  File        Flying Shark (1987)(Firebird Software Ltd).tap
+  MD5         978dc713cfd39c99ce02e3473e3be0fb
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -35,6 +39,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Keys: any key on the loading screen, then on the title 1 or 2
               players, fire to start. Keyboard P fire, L up, Symbol Shift

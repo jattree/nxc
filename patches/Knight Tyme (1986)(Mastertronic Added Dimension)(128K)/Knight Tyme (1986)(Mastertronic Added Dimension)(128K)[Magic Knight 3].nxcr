@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.knight-tyme-1986-mastertronic-added-dimension-128k-magic-knight-3",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "knight-tyme",
     "title": "Knight Tyme"
@@ -61,6 +61,30 @@
           "sha256": "ad23aeb7084d36b4e09e953ad2c8f58255e59ca6539e6a6f01562b7c2b11883e"
         }
       ]
+    },
+    "target-4": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic Knight 3](2).z80",
+          "kind": "z80",
+          "size": 103598,
+          "sha256": "8883672f7d4d1550a084368a770728670e2772d14e0f9e1162c9cd9470cf9024"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[a][Magic Knight 3].z80",
+          "kind": "z80",
+          "size": 103619,
+          "sha256": "45c6977609547b158f5a8d24d8c244e05f438e196722e800ced529b76c019390"
+        }
+      ]
     }
   },
   "views": {
@@ -87,7 +111,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "e7cacff323413507fe9778c22818cb819faf6951d87ec8b2c2798e911e74bb38",
@@ -110,10 +136,38 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "d34f4af6ff262acb9c3f8f5bc098d71f89fdc838da35f99c9c3511e0f17f6729",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d436096ab692cdd505e1b15c0c3543fab88420ffcc7c871be6041ca9f837ef13",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "0cb058d3c17b647a02203f807000f9556eb8d8ad8da7365c3a3386519e27aa81",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -134,7 +188,9 @@
           "target-0": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
           "target-1": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
           "target-2": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
-          "target-3": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
+          "target-3": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-4": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-5": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
         }
       },
       "spans": []
@@ -175,8 +231,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2bf4a1375b11272de406e7af9032e848eec5c8f423952f6baf932e0e9e295ac3",
-    "patch_version": "1.7",
+    "patch_sha256": "4c89f9a659c80016478be282b75d04d4d09803dc056d323ef42fb56f1088e590",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -238,7 +294,7 @@
       "publisher": "Mastertronic Added Dimension, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "build": "knight_tyme_sprites_loading",
       "nex_md5": "82d6f850c7f11088cc865c5e839d8f54",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",

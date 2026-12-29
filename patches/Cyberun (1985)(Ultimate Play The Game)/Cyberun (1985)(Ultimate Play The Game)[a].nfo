@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyberun
   Publisher   Ultimate Play The Game, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cyberun (1985)(Ultimate Play The Game)[a].z80
   MD5         7df9852d573a1430b305e52d186af87d
+
+  File        Cyberun (1986)(Ultimate Play The Game)[a3].z80
+  MD5         27c127f24d84811d56e61a3a4e2cb66e
+
+  File        Cyberun (1986)(Ultimate Play The Game)[a2].z80
+  MD5         acc402118bf74af690b7c02e87541b71
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -22,6 +29,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

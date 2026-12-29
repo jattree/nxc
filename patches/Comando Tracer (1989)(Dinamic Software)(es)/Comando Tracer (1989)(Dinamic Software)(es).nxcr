@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-tracer-1989-dinamic-software-es",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "comando-tracer",
     "title": "Comando Tracer"
@@ -80,6 +80,126 @@
           "sha256": "83d9d391a40c8db739fd8fc2a3789a20498b0f51a46d2a8a8a24de6b008f795c"
         }
       ]
+    },
+    "target-5": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a].tap",
+          "kind": "tap",
+          "size": 45714,
+          "sha256": "13a538d4ef84f37938b1f07ec7829de792dcf977d9d9f1997f4d1c7b4e487259"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a2].tap",
+          "kind": "tap",
+          "size": 44544,
+          "sha256": "de03db8341fbae88732ae0244b00ac91d45bd7092b7f49cbe670614deaeebf8f"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a3].tap",
+          "kind": "tap",
+          "size": 45489,
+          "sha256": "2e7be332c714e422068871b24b9d4a246a63a1cc69fb56bffc0bf2aa47764092"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a4].tap",
+          "kind": "tap",
+          "size": 44460,
+          "sha256": "3285a268f257e56ea6557ee72f768e1138c75bb47b48a3f3a6e70590e9f94fa9"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Summit, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Last Commando, The (1992)(Summit)(48K-128K)[aka Comando Tracer].tzx",
+          "kind": "tzx",
+          "size": 46584,
+          "sha256": "9ee014d446e37e117fd8a24562a9301a22a51a52561df7b4e4d9911ff3cda758"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Summit, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Last Commando, The (1992)(Summit)(48K-128K)[a][aka Comando Tracer].tzx",
+          "kind": "tzx",
+          "size": 46658,
+          "sha256": "8b84c257cfb45651c0b0532dab13774ca69125b8933eb4573c624d45fdb723ac"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Summit, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Last Commando, The (1992)(Summit)(48K-128K)[aka Comando Tracer].tap",
+          "kind": "tap",
+          "size": 46855,
+          "sha256": "e02501c39817a3f38237ec475fc69873acdb19274504d70da3e903553fc6a8f5"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Dinamic Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "482558fc00436e587780bce9e17b213d35867a03b01414e75880feb09e23a3a3"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Dinamic Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic Software).z80",
+          "kind": "z80",
+          "size": 37447,
+          "sha256": "534e7138682de389a12f273d6efc5e3a141a1f60a2c476d9d0cef658c34496d0"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a].z80",
+          "kind": "z80",
+          "size": 37930,
+          "sha256": "103f6821db814e8ed5c67a266d98c20eb4e8b9fde72d1c84d7c947f38c0dfce4"
+        }
+      ]
     }
   },
   "views": {
@@ -91,7 +211,14 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "fe0568dd370aa7a0a91e46dc9335224b488f7cc706ced2ea98959cda5ffde678",
@@ -109,7 +236,17 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "a3801cec3c234640d2540d4e12e15ab0762b5ade9935e3bdb79b04c37181fcf4",
@@ -134,10 +271,62 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "b726950e76019e6e2c49bd5d9012da81d68491a751686ce834900da472d4c5b1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "bdb0f8e83ca8e0bc280ded71a641ad3aac01a85ef22b3cd6c74eaed6c6212027",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "e58f6db992327a3151ef62acb36ddbac461bc43fca0944a87308590b34c0512b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "fa138f5f497be8f183573665c9577e7a7a7befee2ad5e0ce8dd755c90ea39b36",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -160,7 +349,17 @@
           "target-1": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
           "target-2": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
           "target-3": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
-          "target-4": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db"
+          "target-4": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-5": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-6": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-7": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-8": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-9": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-10": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-11": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-12": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-13": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-14": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db"
         }
       },
       "spans": []
@@ -208,8 +407,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ed7c5f6a70469aacefe7c5c3de8c47d826683bd50d2196f84858648d9ae1eb13",
-    "patch_version": "1.2",
+    "patch_sha256": "05ff07ac4d25d38b2dd912d1745de9a4f9d07d45fd1ea60f25cb34e421813bd2",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -268,12 +467,12 @@
       "fix_label": "Colour clash fix",
       "game_language_name": "Spanish",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.4",
       "game_language": "es",
       "language_codes": "English=en",
       "text_by": "Summit Software, 1992",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them). | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them). | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)",
       "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 (English text, game-over and end-of-planet screens) played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives, Ignore time limit, Infinite energy, Keep used colours and Use any colour are the TOSEC companion POKEs for this release, each checked in play. Hold to fire was found in the weapon routine: holding Space fires again after the game's own cooldown. All six off by default.",
       "trainers_played": "Five archive trainers and Hold to fire. All six off by default.",

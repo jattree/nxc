@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robocop-1988-ocean-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "robocop",
     "title": "RoboCop"
@@ -61,6 +61,90 @@
           "sha256": "059aa69ee2e4aad33d9fc2906f056ada76e13b8516821a924b5a27de7bfd2e77"
         }
       ]
+    },
+    "target-4": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 108281,
+          "sha256": "4ef810d6e28db29f5a2021923592966ca22be9c18df4bd9a9bec8abc8506fdf9"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Ocean)(48K-128K)(Side A)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 108389,
+          "sha256": "67573c47e00807328be27d33fd382b3f107fda2c3c4fc70a12f94c152a425122"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 22 - RoboCop (1991)(Hit Squad, The)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 166721,
+          "sha256": "0fcd9a080aa8c49b8bbf4767fe771e51a85900fcfd0e65954057a3444cd18941"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 22 - RoboCop (1991)(Hit Squad, The)(48K-128K)(Side A)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 108398,
+          "sha256": "fd5a3e5919952310afb06ce5e18a2c573e18addef09fbe9dd47c0d4f1a986685"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Ocean)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 109004,
+          "sha256": "08a63e10aa9ca19cde09ca355e081da2337e548f2a92da1f1419dacb86040eb1"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Ocean)(48K-128K)[cr Fuxoft].tap",
+          "kind": "tap",
+          "size": 99643,
+          "sha256": "5fbc76c66232cf78960e75a3e698af03c7a6f79f02e15fa61dc9cbbe5f367d1e"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Ocean)(48K-128K)[cr Fuxoft].tzx",
+          "kind": "tzx",
+          "size": 99698,
+          "sha256": "2b831ffdf63f538b7b27de8765660accf480c90cc339bbee2f8e368a8dd49b88"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +155,14 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "1472e87f68927a0ba9dd50421a8560f510a6bb9f3ab60b3bbf7d67a82c1a8a40",
@@ -87,7 +178,14 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "f687e0913c3e43969a04927d1288a4caf8780e08cccf341d3b892ce65fadb68e",
@@ -110,7 +208,14 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "40d3baa67efb75fcecb32c9c5afa32ccdee65b8a18be5f6dfcebe930ec99cbb6",
@@ -134,7 +239,14 @@
           "target-0": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
           "target-1": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
           "target-2": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
-          "target-3": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46"
+          "target-3": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-4": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-5": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-6": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-7": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-8": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-9": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-10": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46"
         }
       },
       "spans": []
@@ -175,8 +287,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5b354966ac4e67cd75996f2f7c867186e852a5ddbc6d7bbb32cfbe05eb108d84",
-    "patch_version": "1.1",
+    "patch_sha256": "522d0db356c3dcd9adc0a23f5d921d9510871e848cb00c1c798abc9da71c04a4",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -242,11 +354,11 @@
       "publisher": "Ocean, 1988",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "robocop_sprites_base",
       "nex_md5": "4ea91d8e93d9b98596a0d314d19ed59b",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 7 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Six come from the archive's POKEs (No Enemies, the first Infinite Time and Number of lives were left out: they do nothing or hang the game; Unlimited bullets carries its real guard byte, which the archive lacks); No damage from shots and Start at level 3 are new, found in the game's code. Each was checked in play with the fix on and off.",
       "tested": "1.0: NexClash differential verification on the archive recording (38,881 frames: all five levels, both hostage scenes, the photofit and the ending text): 0 failures at every hooked site, and every sprite pixel in the painting's colours against the game's own figures; pace in JNext from the title +1.48% and 0.00% to +0.07% at seven scenes. The menu on the Next's own menu program, every combination of its two lines with and without a cheat: the painted build, the game with its hooks left out, or the player's own file, each with only the chosen cheats. OverSpec from this menu. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: good.",
       "notes": "Keys: on the title press 0 for the controls menu: 1 keyboard, 2 Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's approved painting, or the original game, each with any cheats. Enhanced colours starts off on every loader's menu (a colour set always does), so turn it on for the painting; with it off the patch builds the game with its hooks left out. The game's play area has one ink and one paper colour per level, so the original has no clash between figures and scenery. The patch carries colours only: each figure's shape comes from the game itself. A dying enemy partly off the left or right edge shows its own outline with static, where the original draws it from the wrong bytes or not at all.",

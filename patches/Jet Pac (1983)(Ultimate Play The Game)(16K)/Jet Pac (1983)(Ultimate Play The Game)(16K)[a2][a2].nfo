@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jetpac
   Publisher   Ultimate, 1983
-  Version     1.5
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -27,6 +27,18 @@
 
   File        Jetpac (1983)(Ultimate Play The Game).tap
   MD5         d958cb12b2bd47dc43f92a016f3d7c3b
+
+  File        Jet Pac (1983)(Ultimate Play The Game)(16K)[a2].tzx
+  MD5         20079727b2208e3a4d0e15c531a134d4
+
+  File        Jet Pac (1983)(Ultimate Play The Game)(16K)[a3].tzx
+  MD5         c4e1d97bc6f0a57cd91913b8a285af07
+
+  File        Jetpac (1983)(Ultimate Play The Game).sna
+  MD5         1a7d3b396ffc2bba2891391af8e5e995
+
+  File        Jetpac (1983)(Ultimate Play The Game).z80
+  MD5         f661ac25e9fafa88d68fba0637070d7e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -63,6 +75,10 @@
               1.4: the loading picture shows while the patch applies
               1.5: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.7: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Coloured build (not Dean's Jetpac build). Plays at the
               original's pace, measured with the same input and the same enemy

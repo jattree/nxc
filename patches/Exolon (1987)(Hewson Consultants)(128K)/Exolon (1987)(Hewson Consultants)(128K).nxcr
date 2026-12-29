@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.exolon-1987-hewson-consultants-128k",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "exolon",
     "title": "Exolon"
@@ -104,6 +104,30 @@
           "sha256": "8e95e270480a8b35705b38444b3daf3f003e9eda38a6cc89e42aa1ca86fecbce"
         }
       ]
+    },
+    "target-7": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Exolon (1987)(Hewson Consultants)(48K-128K).tap",
+          "kind": "tap",
+          "size": 42957,
+          "sha256": "31537fa52ce1e197c129a80d4e4e1efefceff58726471a0d5a571add45ab5f77"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Exolon (1987)(Hewson Consultants)(128K)[a].z80",
+          "kind": "z80",
+          "size": 53816,
+          "sha256": "39cb528353e54a32765bc038830846432c886a3a9c35be9bf8069dfadfbbf69d"
+        }
+      ]
     }
   },
   "views": {
@@ -117,7 +141,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "50c9019e0469b05f980f7620ff6256edaf6f99b5bdcde0ca022e0f0709c34bdc",
@@ -136,7 +161,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "2cf6e1893334257e7f810a8e9193d10018719e9e19a33222f1e58b8ae091d5db",
@@ -163,7 +190,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "8c8945d49fdfd7125e4d6ad6555c7e717d036691c3daed721a53f03fcb600e77",
@@ -171,6 +200,19 @@
         "options": "unmapped",
         "trainers": "unmapped",
         "sprites": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "7547a82416f00f0f035248250f8c66e3cd047f6fa61bbb8a2478d56b041ead73",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -191,7 +233,9 @@
           "target-3": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654",
           "target-4": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654",
           "target-5": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654",
-          "target-6": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654"
+          "target-6": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654",
+          "target-7": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654",
+          "target-8": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654"
         }
       },
       "spans": []
@@ -298,8 +342,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6ab6a37b3a2e221962e4f26dfdb5aeef0efab897a0f02617fa81adb2814e020e",
-    "patch_version": "1.3",
+    "patch_sha256": "ff22297d147986626ca33cb41bfc0f805ce3a4885b9ed6ce355fe68692b95529",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -354,11 +398,11 @@
       "colours_by": "Jao Paulo",
       "fix_label": "Colour clash",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.5",
       "build": "exolon (display order fix; nexclash branch fix-report-exolon)",
       "nex_md5": "726e58093c33b8c4861420e457a7857b",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
-      "changes": "1.3: accepts 6 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.5: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)",
       "cheats_source": "Five archive options verified independently against this 128K release: lives, ammo, grenades, mines harmless, immunity. All off by default. Unverified conflicting enemy-control options excluded.",
       "enhanced_1": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
       "notes": "Exact 128K release with AY sound. Original figure colours by default; optional approved Enhanced figure colours, off by default. Original loading screen. Fits a 1MB Next. Known issues: individual update and beeper pulse timing vary with video contention; measured pace stays within 2%. Sound deadline uses a working CTC channel 3; missing-clock fallback preserves operation but has no timing acceptance. Missing: natural completion, later-zone exhaustive playthrough, hardware and other-emulator tests.",

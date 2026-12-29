@@ -7,13 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Atic Atac
   Publisher   Ultimate
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Atic Atac (1983)(Ultimate Play The Game)[a8][a8].z80
   MD5         06b11e63d60401666332a61626a5789c
+
+  File        Atic Atac (1983)(Ultimate Play The Game).z80
+  MD5         d82f8a1d4780bae39120a123826b495c
+
+  File        Atic Atac (1983)(Ultimate Play The Game).sna
+  MD5         7381fa270d9abe08dd8f9f10ed893713
+
+  File        Atic Atac (1983)(Ultimate Play The Game)[a2].z80
+  MD5         0c43f35f0cccf3833867b54a45a98f3d
+
+  File        Atic Atac (1983)(Ultimate Play The Game)[a3].z80
+  MD5         79df4a3d849dade9f4114a29059d10a1
+
+  File        Atic Atac (1983)(Ultimate Play The Game)[a8].z80
+  MD5         9e353e751d67708c251f5e556d465e0d
+
+  File        Atic Atac (1983)(Ultimate Play The Game) [2].z80
+  MD5         aa990263a77e243e7005aefb3af2a157
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -52,6 +71,8 @@
               1.8: a carried key keeps its own colour on the scroll in every
               room (it took the scroll's colour, which changes from room to
               room)
+              1.9: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        With QAOP + Space on, Space fires, so only Caps Shift pauses.
               Plays at the original's pace in JNext, 2026-11-08, same input

@@ -156,7 +156,17 @@ class Release(unittest.TestCase):
         self.assertEqual(stock[1:], ["3D Stock Car Championship (1988)(Firebird Software)",
                                      "3D Stock Car Championship (1988)(Firebird Software).nxc", "Ace Software, 1988",
                                      stock[4], "nex", "E", "3",
-                                     "3D Stock Car Championship (1988)(Firebird Software).z80*41412"])
+                                     "3D Stock Car Championship (1988)(Firebird Software).z80*41412|"
+                                     "3D Stock Car Championship (1988)(Firebird).tap*49209|"
+                                     "3D Stock Car Championship (1988)(Firebird Software)(2).z80*41442|"
+                                     "3D Stock Car Championship (1988)(Firebird Software).sna*49179|"
+                                     "3D Stock Car Championship (1988)(Firebird)[a].z80*41470|"
+                                     "3D Stock Car Championship (1988)(Firebird)[a2].z80*41487|"
+                                     "3D Stock Car Championship (1988)(Firebird)[a3].z80*42385|"
+                                     "Hot Speed Championship (1989)(Special Playgames)(it).z80*41179|"
+                                     "Hot Speed Championship (1989)(Special Playgames)(it)[a].z80*41179|"
+                                     "3D Stock Car Championship (1988)(Firebird Software Ltd).sna*49179|"
+                                     "3D Stock Car Championship (1988)(Firebird Software Ltd).z80*41038"])
         self.assertEqual(next(r for r in rows if r[0] == "Commando")[6], "EB")        # an option that needs a 2MB Next
         for r in rows:
             self.assertTrue((release / "nxc" / r[1] / r[2]).is_file(), r[2])

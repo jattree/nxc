@@ -7,13 +7,59 @@
 -- GAME ----------------------------------------------------------------------
   Title       Starquake
   Publisher   Bubble Bus Software, 1985
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Starquake (1985)(Bubble Bus).z80
   MD5         b94691b08d31386d3e5661d04e6c164f
+
+  File        Starquake (1985)(Bubble Bus).tzx
+  MD5         c970954df1278e4d47e8208c90656f73
+
+  File        Starquake (1987)(Z Cobra)(ES)(en).tzx
+  MD5         484ad9cc3b58a1da2618ab60e4bb0520
+
+  File        Starquake (1985)(Bubble Bus)[a].tzx
+  MD5         fc582b599dfa84047b97e84a47920719
+
+  File        Starquake (1985)(Bubble Bus)[a2].tap
+  MD5         db24c2bce49a75d405d2e32366835446
+
+  File        Starquake (1985)(Bubble Bus)[a2].tzx
+  MD5         d6f27c86b4bec21a3ddd8d712bd50ad0
+
+  File        Starquake (1985)(Ricochet)[Re-Release].tzx
+  MD5         fe478310814059156c009772fde8034b
+
+  File        Starquake (1985)(Bubble Bus).tap
+  MD5         e7283bbc517ee749e7acb15fd332015b
+
+  File        Starquake (1985)(Bubble Bus)(Side A).tzx
+  MD5         dc417398b15f03ac49551a56b60ff149
+
+  File        Starquake (1985)(Bubble Bus)(Side B).tzx
+  MD5         9072dfdf5dfae361f109e7df04d07d85
+
+  File        Starquake (1985)(Bubble Bus)[a3].z80
+  MD5         500772924036382b87b8417fe6841165
+
+  File        Starquake (1985)(Bubble Bus)[a].z80
+  MD5         60b22a598c6a22bd952190618cf94208
+
+  File        Starquake (1985)(Bubble Bus)[a2].z80
+  MD5         084b9b29838a5d8bf2dc6f2375cac7d7
+
+  File        Starquake (1985)(Bubblebus Software).z80
+  MD5         ebea248efe97941bdb69eebf5168f6f5
+
+  File        Starquake (1985)(Bubblebus Software).sna
+  MD5         c38e52fb3c4f9df957c7d75e873bbbe7
+
+  File        Halley's Comet (1985)(Special Playgames)(it).z80
+  MD5         53d8905a3622f606ad1b688625d044d2
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -37,6 +83,10 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 9 more known dumps (same game memory, tested with
+              the python tool only)
+              1.4: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        No outline on the figures: the owner chose that for this mostly
               black game. The patch writes the whole alt ROM image, which

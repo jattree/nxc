@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hard-drivin-1989-domark-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "hard-drivin",
     "title": "Hard Drivin'"
@@ -80,6 +80,42 @@
           "sha256": "da6769443c6e016c9076c51a3bc084ce0c275c24f01e895bc2b412e059d5dd35"
         }
       ]
+    },
+    "target-5": {
+      "release": "Domark, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hard Drivin' (1989)(Domark)(128K).z80",
+          "kind": "z80",
+          "size": 44458,
+          "sha256": "46aa1d0f2ea842390dadc885492f6d528d8d5eb0491fc918179462c86cdccd4d"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Domark, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hard Drivin' (1989)(Domark)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 44441,
+          "sha256": "002dbeda195e89e89ca3d727a3adbe4156bb181d086937a4a0b9eacd5ffab7b6"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Domark, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hard Drivin' (1989)(Domark)(128K)[a].z80",
+          "kind": "z80",
+          "size": 45199,
+          "sha256": "5510d75935508af51cd6a009584954c5305c146ed50980f6adba82df23265ceb"
+        }
+      ]
     }
   },
   "views": {
@@ -108,7 +144,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "5ce3a03743f7c19d2dd0f89fac24d92c2dcde1920508ff19b6c79bcccb82791c",
@@ -132,7 +171,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "da13590b93b2e873be8272f47dbe307669ed5297fc306431f4ff3fa1604cb5f1",
@@ -155,10 +197,52 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "0b770cee57291a427752885929fd365212cdd7e23ad6edede72ffab4a2b3c885",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "95bfcb685de2b3120bfb3aaa7911cc30d232a1da5636e938985d5b36639b23e3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "4218b405d155bb3512e8210545fb21e7cb36da5dae74fa6c79b3b7adf1a89674",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "29a1f97a9f4080a34d685efcb9a13055a1c65d377f932705c7907d34f3dd0329",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -180,7 +264,10 @@
           "target-1": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
           "target-2": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
           "target-3": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
-          "target-4": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa"
+          "target-4": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-5": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-6": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-7": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa"
         }
       },
       "spans": []
@@ -235,8 +322,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2a1e05f20e801695f3bd887d780ab9dc27cb985d9884e01ba770bfad1ec2b824",
-    "patch_version": "1.2",
+    "patch_sha256": "0ac265d360304941a1d9415baea0052216d651b55deb70ff3d51a91dea39d717",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -298,14 +385,14 @@
       "patch_by": "Jon Attree",
       "fix_label": "Finer time steps",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "hard_drivin steps route phase 1 + loading screen (nexclash hd-phase1), heading smoothing on",
       "nex_md5": "9d1a130d7e723c9395cca8266181da4b",
       "game_language": "en",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Phase 1 .nex builds (the steps build with and without the loading screen, and without heading smoothing) played by the owner on a Spectrum Next, core 3.03, 2026-11-24: \"work great\". Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "notes": "Keys as the original. Finer time steps: each game update is split into 2 to 4 sub-steps run at 28 MHz and paced to real time (one race-clock second a second), so the car reads the controls and the 3D view is drawn 2 to 4 times as often; a held gear key shifts once an update, as the original. Heading smoothing (default): during a turn the 3D view's objects and road move in smaller steps between the game's heading steps (display only; the mountain backdrop still steps). The picture stays the original's: no sprites, the same colours. The loading screen (the tape has none; supplied by the owner) shows from ENTER while the patch builds and the game loads. Toggles: No heading smoothing draws the view at the game's own heading, as the original; Original time steps plays the original's own update steps at its own pace, with in-between views of the 3D scene drawn at 28 MHz for a smoother picture (it has no heading smoothing, so the two are never on together).",
-      "changes": "1.1: faster (hardware multiply, DMA view copy), manual-gear fix, heading smoothing (menu toggle), core 3.03 | 1.0: first NXC patch, for the tape, from nexclash hard_drivin (steps route + loading screen; toggle: the smooth route) | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.1: faster (hardware multiply, DMA view copy), manual-gear fix, heading smoothing (menu toggle), core 3.03 | 1.0: first NXC patch, for the tape, from nexclash hard_drivin (steps route + loading screen; toggle: the smooth route) | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)",
       "trainers_played": "Each POKE's original bytes checked in the snapshot; the engine's verifiers with all five on, the whole recording (1.0 build): 6,220 steps cases and 3,112 smooth checks, 0 fail; each alone, 6,000 frames, 0 fail. 1.1: each on, both builds boot; no trainer byte on a hook site, step gate or the heading smoothing. Infinite time (the clock holds), Hard pilot and Infinite off-road reached in recorded play; 9 replays and No crashes from synthetic states only. Left out: easy steering (another version of the game: it would write the ROM)",
       "cheats_source": "Cheats are the archive's POKEs (The Tipshop: Gerard Sweeney, Hippy Smith), checked against this release. Each was read in the game's code and run in the NexClash simulator; easy steering left out."
     },

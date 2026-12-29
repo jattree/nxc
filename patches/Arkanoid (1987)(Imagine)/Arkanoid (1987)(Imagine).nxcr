@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.arkanoid-1987-imagine",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "arkanoid",
     "title": "Arkanoid"
@@ -37,6 +37,114 @@
           "sha256": "e29ee3ed263cd0bf6bf778ad5109de3faea8c078e6c05cb4dd885905526e866c"
         }
       ]
+    },
+    "target-2": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 55771,
+          "sha256": "4102e33c168e670ef6ddb8c4e851c82b314b590c2cd47bfeeea7af23ecc6e4b7"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine)[SpeedLock 2].tzx",
+          "kind": "tzx",
+          "size": 47528,
+          "sha256": "fec1875647260ed4b83a4407e39409850871e75e27f63ab506cffef836e4adbb"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 07 - Arkanoid (1990)(Hit Squad, The)[SpeedLock 5].tzx",
+          "kind": "tzx",
+          "size": 55788,
+          "sha256": "647206b1be74b6218d07986bbb1e8e71041250323f9e0f2742dc4766b732e4be"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine)[a].tzx",
+          "kind": "tzx",
+          "size": 47525,
+          "sha256": "f5da5a2cf709ee7500ba4748d0d655d994e8cd8ee83f72c014ec56758015a3cd"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine)[a2].tzx",
+          "kind": "tzx",
+          "size": 55669,
+          "sha256": "019a5af56e253e08219ff66d407271339a388ba6d69a0280547e4e798aaae44c"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine)[a3].tap",
+          "kind": "tap",
+          "size": 45511,
+          "sha256": "0c5681070aff9bbbc892790b0fd9cefe2258ade7f3c18a947a5b15b45905fddb"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Erbe)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 46423,
+          "sha256": "1c7b88401f44a567763edb3bbb1a6acf2f6531ee03b2d7062cfe1fbdc7cb2ab2"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 46635,
+          "sha256": "9ee8dba9d8fce23df0f06c7f63ae47d8ddbbcbb01c8ab22acf4e218a2a748931"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine).tap",
+          "kind": "tap",
+          "size": 47081,
+          "sha256": "bc18fa7c78d3b12e6e5bd687abdf2353faf8e884c2b68149c8a8014636375e64"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +153,16 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "49e007c55820c0b2d7fa9b159046761d9385bf3b21b8ac23c7bdd9b99085fdf7",
@@ -59,7 +176,16 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "7e7b6a5daef5cb753efff3834b1e004426df36e971a2827cbbfa01387535b7a8",
@@ -80,7 +206,16 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "e291f0af497d04a94a6ee685680a83f5e638575cb19fa5df3c156bc8ac353c80",
@@ -102,7 +237,16 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
-          "target-1": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8"
+          "target-1": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-2": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-3": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-4": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-5": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-6": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-7": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-8": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-9": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-10": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8"
         }
       },
       "spans": []
@@ -143,8 +287,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "7120ce3227c77d9902dc87ba4deb62ebd712bebfeaae4be9d3acdb1ba2559da9",
-    "patch_version": "1.2",
+    "patch_sha256": "012eaee4dc40d62137e716f42cd5cf6affcfc2c529cc335681a5d8b30f26a5d6",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -183,7 +327,7 @@
       "patch_by": "Jon Attree",
       "colours_label": "Enhanced colours",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "arkanoid_sprites",
       "nex_md5": "ca96fb3d7e3bd03dd20d394723d07278",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -191,7 +335,7 @@
       "enhanced_1": "Every figure in its own colours: the Vaus with red ends, aqua bands and a silver body; a white ball; each capsule in its own colour with its letter cut out (S orange, L red, E blue, D aqua, B pink, C green, P grey); orange to red cones, red, green and blue molecules, aqua cubes, green pyramids, a fiery explosion and orange and red pieces from Doh.",
       "cheats_source": "Checked against this release's code: 33702 is the DEC A after the life count is loaded; a NOP there keeps the count. Not played.",
       "tested": "NexClash differential verification against six recordings; run from its menu in OverSpec with Enhanced colours and the cheat on; Tang FPGA board: default and Enhanced colours load and play. Colours approved by the owner, 2026-11-21. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 9 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "IDENTICAL on 6 machine-played recordings, 65,443 frames (rounds 1-11 without a cheat; rounds 9, 17 and 25 and Doh's round 33 by the game's own round counter; the attract demo), default and Enhanced colours alike: at every hook original and patched code from the same state (every register but R, all memory), every figure's sprite pixels against the game's own XOR pixels (25.6 million compared), and every pattern row sent against the colour model (4.9 million rows); unit tests on every plot kind, graphics and position pass for both sets; 8 of 8 negative controls detected, and 3 more for the colour route (jump left off, a data page empty, the ball's page empty)",

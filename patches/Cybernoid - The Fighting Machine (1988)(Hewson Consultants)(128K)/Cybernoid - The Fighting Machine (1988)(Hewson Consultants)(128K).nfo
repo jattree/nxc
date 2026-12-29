@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cybernoid - The Fighting Machine
   Publisher   Hewson Consultants, 1988
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -20,6 +20,26 @@
   File        Cybernoid - The Fighting Machine (1988)(Hewson
               Consultants)(48K-128K)[a].tap
   MD5         7840ffb58da802065b2dfed87f9de442
+
+  File        Cybernoid - The Fighting Machine (1988)(Hewson
+              Consultants)(48K-128K).tzx
+  MD5         d4009c6bfbf243f5ba38496c5c151768
+
+  File        Cybernoid - The Fighting Machine (1988)(Hewson
+              Consultants)(48K-128K)[Hewson Slowload].tzx
+  MD5         50921a76ee625feb31c4195aac63d020
+
+  File        Cybernoid (1988)(Erbe)(48K-128K)(ES)(en)[Hewson Slowload][re-
+              release].tzx
+  MD5         c16682763d24361edd8f61f6af924b40
+
+  File        Cybernoid (1988)(IBSA)(48K-128K)(ES)(en)[Hewson Slowload][re-
+              release].tzx
+  MD5         48bcfbc4e0ae4f12677c1de204cccb93
+
+  File        Cybernoid - The Fighting Machine (1988)(Hewson
+              Consultants)(48K-128K)[t].tzx
+  MD5         5d29549bfb760de39f95b07fec7c8e3e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -45,6 +65,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.3: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.4: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
 
   Note        128K release with AY sound. Original colours with clash removed

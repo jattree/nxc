@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-3-fantasy-world-dizzy-1989-code-masters-128k-a2-a2",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "fantasy-world-dizzy",
     "title": "Fantasy World Dizzy"
@@ -61,6 +61,30 @@
           "sha256": "6180674bbf1da726c3ac582dbf7e63e7f7a135bd23d24c93f6b9070ff0fd56cb"
         }
       ]
+    },
+    "target-4": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 62021,
+          "sha256": "8e0a2461b5b3deae74b8453c66423bf01a3d349859568388b2d57eb3e201fbab"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K).z80",
+          "kind": "z80",
+          "size": 61810,
+          "sha256": "430e3d08c0722708fb60956dabb589c87f66ae2232d8909264b878c51ed02ff8"
+        }
+      ]
     }
   },
   "views": {
@@ -87,7 +111,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "6158a44718f680b428e54a2ce886f8d5eb5ca68597362240a6aebed9bdb62b89",
@@ -110,10 +136,38 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "4f23922202fb8078e7de0d662a563274499a9f6070df379c5448e3dd6ffc5400",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "dcd4124b35819daf86a68f426958000195f74d8895b81ee735b547f77a120c3e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "32ee385b4471e6be906468784ce7f6bd05910bdd83da8bfcda71ca723c354745",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -134,7 +188,9 @@
           "target-0": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
           "target-1": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
           "target-2": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
-          "target-3": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b"
+          "target-3": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-4": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-5": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b"
         }
       },
       "spans": []
@@ -179,8 +235,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "bda1c1f463621c4cbf334a6e2253026c8c7be26212f3cfa554d806d7c56e83a8",
-    "patch_version": "1.6",
+    "patch_sha256": "4caf322d9e0187386041d5576d8d832f31be456362ef5e1110c4e00419dc4f9f",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -243,11 +299,11 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "fwd128 rework v15 + v15_enhanced, painted (every picture); nexclash branch fix-report-fantasy_world_dizzy",
       "nex_md5": "afef118b9006aa229cb554c2fdaaff8c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "changes": "1.6: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.6: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.7: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)",
       "enhanced_1": "Every picture painted: Dizzy, the Yolkfolk, the items, creatures and scenery, with their black outlines and holes kept; the lettering in the game's own colours.",
       "nexclash": "bleughb/nexclash fix-report-fantasy_world_dizzy d1e8344d (PR 669)",
       "notes": "The 128K release, so the AY music plays. Dean Woodyatt's Fantasy World Dizzy build: Dizzy is four hardware sprites, so he no longer takes the colours of the scenery he walks through; his plot hook now runs at 28 MHz. Loading screen from the tape. Known issues: when Dizzy stands in the animated fire, his sprite can be a frame out of step with the fire drawn under him (3 frames in 300; he stays whole). five immunity cheats checked only at their code, as their rooms were not reached; only the dungeon and the first rooms checked in testing. Default: Dizzy bright white, as the original draws him. Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a colour layer over the Spectrum screen, with black outlines and holes kept; the lettering in the game's own colours. Known issue: while a room is drawn, its painted pictures can show a moment before the rest.",

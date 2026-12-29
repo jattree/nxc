@@ -7,13 +7,74 @@
 -- GAME ----------------------------------------------------------------------
   Title       Abu Simbel Profanation
   Publisher   Dinamic, 1985
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].z80
   MD5         2909c2f0f18eca08479a74ad6dc8d193
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES).tap
+  MD5         91fadfc7be4bea5737cfe77254955fbd
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES).tzx
+  MD5         616b7909992406dfdab59d712f810ea9
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a].tzx
+  MD5         018c242655a4854464cdffc79814be0e
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a2].tzx
+  MD5         3d248169f5b14af2b1454b8ea5442ecf
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a3].tzx
+  MD5         c52370e90f6ddda40df216cd0cdb8bb3
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a4].tzx
+  MD5         11e479a70dc340c86136208c1545cd6c
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a7].tzx
+  MD5         72da157edf952e6d00a8455d57163bd8
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[a][re-
+              release].tap
+  MD5         fb20986bb7a7beda676ed9a4ddc417de
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[a][re-
+              release].tzx
+  MD5         5be837fd71be3514074c14393dc39076
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[a2][re-
+              release].tap
+  MD5         f400b4cf583905afdc335f342015d50a
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[a3][re-
+              release].tap
+  MD5         58e4ad7055ae6cd4920b58039167c6fe
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a5].tzx
+  MD5         2714a6d1a7f1df52b16f4cc9250fe5a4
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a6].tzx
+  MD5         57ee22e192fe75cc0a79f27d5262efe9
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[t Double
+              Service][re-release].tap
+  MD5         f6a122d73c81da266527e5419bf8e035
+
+  File        Abu Simbel Profanation (1985)(Dinamic Software).sna
+  MD5         c6c56ce37cbfc800d0af0df93ace81fc
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[a][re-
+              release].z80
+  MD5         9eda298af088425b7659f6a1787e73f4
+
+  File        Abu Simbel Profanation (1985)(Gremlin Graphics)[re-release].z80
+  MD5         8ac7fc6f85fca370101cbaad4896a90c
+
+  File        Abu Simbel Profanation (1985)(Dinamic)(ES).z80
+  MD5         68d7e8acbee037f92212dc1ca7f701d3
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -48,6 +109,10 @@
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
               1.2: the English text's credit corrected
+              1.3: accepts 14 more known dumps (same game memory, tested with
+              the python tool only)
+              1.4: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Keys: on the menu hold 3 for the keys or 2 for a Kempston
               joystick (the tune reads its keys between notes; there is no

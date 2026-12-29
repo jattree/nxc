@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Treasure Island Dizzy
   Publisher   Code Masters, 1989
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,6 +29,14 @@
 
   File        Treasure Island Dizzy (1989)(Code Masters)(48K-128K).tzx
   MD5         e8c31db3f76f35c56f3d9039f7801eab
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code
+              Masters)(128K)[a2].z80
+  MD5         be18ee7415e74507bd635fd3884f2fda
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code
+              Masters)(128K)[a].z80
+  MD5         54ded478832d8aa21f967481180835ce
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

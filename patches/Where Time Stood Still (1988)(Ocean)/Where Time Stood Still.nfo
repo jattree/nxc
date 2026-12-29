@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Where Time Stood Still
   Publisher   Ocean, 1988
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,6 +32,36 @@
               Forgot, The][aka Tibet].tzx
   MD5         9ec7db49f79ecaedf5affb9dc18d245b
 
+  File        Where Time Stood Still (1988)(Ocean)(128K)[aka Land That Time
+              Forgot, The][aka Tibet].tzx
+  MD5         cb6364a785fa8aee71c902fb7fcc7ad4
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[SpeedLock 7][aka Land
+              That Time Forgot, The][aka Tibet].tzx
+  MD5         9e30d67c52c3986968de303c3d22f0c4
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[a][aka Land That Time
+              Forgot, The][aka Tibet].z80
+  MD5         41260d6cf7dd0d6d42bb325e1a30053b
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[a2][aka Land That
+              Time Forgot, The][aka Tibet].z80
+  MD5         5f170536530be3bad8f93acfee035a3d
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[aka Land That Time
+              Forgot, The][aka Tibet].z80
+  MD5         7f86f36cf14c391af18f073517723893
+
+  File        Where Time Stood Still (1988)(Ocean Software)(128K).sna
+  MD5         7cce4528ebae251c9d0ac714d83aa80c
+
+  File        WTSS.Z80
+  MD5         3188cdb5c34019e9f874d77e52653248
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[a3][aka Land That
+              Time Forgot, The][aka Tibet].z80
+  MD5         4463442ea5fcf70bdb7f6076c12f0ee7
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -39,6 +69,11 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        In play G and H together open the in-game menu: ENTER resumes, 2
               Options (the three trainers, live). The figures are hardware

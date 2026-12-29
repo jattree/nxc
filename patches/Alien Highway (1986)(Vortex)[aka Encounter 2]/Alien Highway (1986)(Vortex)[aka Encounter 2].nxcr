@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.alien-highway-1986-vortex-aka-encounter-2",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "alien-highway",
     "title": "Alien Highway"
@@ -44,6 +44,54 @@
           "sha256": "be1789e87b82da66b66c1723ba1280791a39e0bf8a5731cb5f88d8e0073ee098"
         }
       ]
+    },
+    "target-2": {
+      "release": "Vortex, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ENCOUNT2.TAP",
+          "kind": "tap",
+          "size": 55533,
+          "sha256": "e79a5964be9eb1d1c54a2e00ac67867ea7dfe2e211a5e33ca4ddc8cda6b170cb"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Americana, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien Highway (1986)(Americana)[SpeedLock 2][re-release].tzx",
+          "kind": "tzx",
+          "size": 48428,
+          "sha256": "4a08452c15482dcfada14adf19b6a5fa918f891e02e556cd7ab02d09820ab96c"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Vortex, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien Highway (1986)(Vortex)[SpeedLock 2][aka Encounter 2].tzx",
+          "kind": "tzx",
+          "size": 48428,
+          "sha256": "5ecd950e3d82fb4a66ffe1e656ba28d7bb88e15d623b8cd2bb67087ada6b9234"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Vortex, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien Highway (1986)(Vortex)[Sinclair User Covertape][aka Encounter 2].tzx",
+          "kind": "tzx",
+          "size": 35003,
+          "sha256": "7dfefeae9d926683b25197c976661f00486f394c5fdb969c6441f1028c74994d"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +100,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "015b243de410280f692e7398d29123412040e676bf88c7ac636e5139fd51ce0c",
@@ -66,7 +118,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
@@ -95,6 +151,20 @@
       "sets": [],
       "targets": [
         "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
@@ -148,14 +218,30 @@
         "offset": 831
       },
       "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "d8f918f81d753b60927af0b057abdfb051d671499aa8df6c2e58e5c62b22b753"
+        },
+        "offset": 200
+      },
+      "spans": []
     }
   },
   "features": {},
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "96509fffbf3276675dd60528bf41410ba9626bd864deee5d78ca18ce736912d0",
-    "patch_version": "1.1",
+    "patch_sha256": "5affc2b7bffdc88b64fcbfce512f097459fe32b843d9203c69ce8a4ec31b25c6",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -191,13 +277,13 @@
       "publisher": "Vortex, 1986",
       "fix_label": "Hardware sprites",
       "build_screen": "1989",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Alien Highway 1.0",
       "trainers_played": "Timer and damage checked in play. Both trainers start off.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "nex_md5": "4169efbd290b4c136b4023d46ffb68b4",
-      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "53,962 frames, 20,092 road copies. Zero wrong pixels in 63,495,697 recorded-boundary and 58,395,736 scanout samples. Elapsed time +0.155%. (NexClash record alien_highway, verified 2026-11-28; this build is byte-identical to it)",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.midnight-resistance-1990-ocean-128k",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "midnight-resistance",
     "title": "Midnight Resistance"
@@ -49,6 +49,54 @@
           "sha256": "8ad317c20b40f77b9be825efa68d084a56e90275ba128dfc6af98fe322a2248f"
         }
       ]
+    },
+    "target-3": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Ocean)(128K).tzx",
+          "kind": "tzx",
+          "size": 132788,
+          "sha256": "44bb9fb7e411ce2a1aaef7a9fa803332ba1213e5042bf036b1fa45ca585eac4b"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dark Force - Midnight Resistance (1990)(Ocean)(128K)(Tape 1 of 2).tzx",
+          "kind": "tzx",
+          "size": 131642,
+          "sha256": "f9778962609712b040f0633b278e693a398cd96b760c0ce3d247014850591dc6"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 42 - Midnight Resistance (1992)(Hit Squad, The)(128K).tzx",
+          "kind": "tzx",
+          "size": 131971,
+          "sha256": "020c5244bda4870f0d849f10668277398d642af630eed403c49852a8d121aeae"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Ocean)(128K)[a].z80",
+          "kind": "z80",
+          "size": 116657,
+          "sha256": "eac175d4ba3181209638536fee1972d72e4f6d94d4d6467e979adc494e6ef8a4"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +106,10 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "137eb72a909226a615cf652e24ab40bb86af8e6187031ef34975f0ea50078f1c",
@@ -73,7 +124,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "e2615e345b7ba4325c0f2a135b5c07bec9653c2bea513ad29aed272543cfaad9",
@@ -81,6 +136,19 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "24074fcdce3c4b0326b6cc4869c663780e28626b0f471618830d860e314dfcb5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -97,7 +165,11 @@
         "sha256": {
           "target-0": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
           "target-1": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
-          "target-2": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
+          "target-2": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-3": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-4": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-5": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-6": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
         }
       },
       "spans": []
@@ -123,8 +195,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f3ae9d1087b1fa38036df9c114d2b4d1396f8b4716f5e47873b830a14ff06d84",
-    "patch_version": "1.4",
+    "patch_sha256": "da04acc7c09c34f73ec17d7d3ad5357b71f28f14e410db83903aa30ed34e0bf9",
+    "patch_version": "1.6",
     "sets": [],
     "trainers": [
       {
@@ -172,7 +244,7 @@
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.6",
       "build": "midnight_resistance_sprites (NexClash main ce4b083)",
       "nex_md5": "bf994ddd780bb2bebb2e756c3398a178",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
@@ -180,7 +252,7 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext, 2026-11-08: approved; through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "notes": "Known issues: pace against the original in JNext, 6 runs of 600 updates with the same input: overall -0.81 to +0.35%, quiet scenes -1.59 to +0.73%, busy scenes -0.70 to +0.95% (1.1: quiet -9.3 to +1.1%, busy -1.1 to +5.8%); the game waits for a whole TV frame each update, so where it is close to a frame boundary one update can take a frame more or less than the original, and a stretch of 20 game frames can read up to 7% slow or 5% fast. Missing: no Enhanced colour set; an earlier build ran on a real Next for Dean (2026-10-14), but this one, with the loading screen, has not.",
-      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter): 2 RZX identical, unit, interrupt, level / shop exit, map and limiter checks pass; game state equal at every update against the plain build in JNext, 6 runs of 600 updates. R is not compared at each hook: the game reads it only for its random seed (interrupts off, no hook in between), its frame sync (sign only) and its sound, and no hook writes it.",

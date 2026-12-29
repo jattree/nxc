@@ -19,10 +19,7 @@ if Draft202012Validator is not None:
     from vectors import make_vectors
 
 # Accepted by the patch, but not in its recipe, as nobody has given their SHA-256 yet.
-NOT_LISTED = {
-    "Renegade III - Re-Imagined (2015)(Rafal Miazga) (Renegade3_mod128).tap",
-    "Renegade III - Re-Imagined (2015)(Rafal Miazga) (Renegade3_mod48).tap",
-}
+NOT_LISTED = set()
 
 
 def sha(data):

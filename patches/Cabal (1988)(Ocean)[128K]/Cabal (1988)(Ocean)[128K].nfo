@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cabal
   Publisher   Ocean Software, 1988
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -39,6 +39,15 @@
 
   File        Cabal (1989)(Ocean)(128K)[a].tzx
   MD5         76ce6dbdead62702a23f9ca8ae9c6542
+
+  File        Cabal (1989)(Ocean)(128K).tap
+  MD5         ee37646065d455a55dc7ed5d2938cf44
+
+  File        Cabal (1989)(Ocean)(128K)[Paul Owens Protection System].tzx
+  MD5         2e73781b61fc2f383cbf62808708a218
+
+  File        Cabal (1989)(Ocean)(128K)[a].z80
+  MD5         fd6833152ccc2f35ffc567e8a60a1f86
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -81,6 +90,8 @@
               painting, the game's black lines and holes kept; the default
               game is unchanged, byte for byte 1.0
               1.2: accepts 8 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
 
 -- MENU ----------------------------------------------------------------------

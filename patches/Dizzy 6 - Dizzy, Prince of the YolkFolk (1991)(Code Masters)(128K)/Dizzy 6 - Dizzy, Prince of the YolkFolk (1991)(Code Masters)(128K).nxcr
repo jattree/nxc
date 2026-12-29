@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-6-dizzy-prince-of-the-yolkfolk-1991-code-masters-128k-a-a-aka-dizzy-vi-prince-of-the-yolkfolk",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "prince-of-the-yolkfolk",
     "title": "Prince of the Yolkfolk"
@@ -49,6 +49,30 @@
           "sha256": "11333f33651f3dfa1abae54a90ba0dd3963e7fba1962edfd3cd03429ac4cf0b9"
         }
       ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K)[a2][aka Dizzy VI - Prince of the Yolkfolk].z80",
+          "kind": "z80",
+          "size": 46685,
+          "sha256": "e5fef83473b6a8708710f548a96fe64ba9fb4514a11697098921c60d9984cb38"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K)[a][aka Dizzy VI - Prince of the Yolkfolk].z80",
+          "kind": "z80",
+          "size": 48518,
+          "sha256": "718f1b64e97080410ed8bac2d2543adcb508118460ba2e8d5aef35d9878cdf04"
+        }
+      ]
     }
   },
   "views": {
@@ -73,7 +97,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "92499b458f7436cb2c18c3384ce4343f58589582d1f49908c830af9af66eb1b7",
@@ -95,10 +121,38 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "819603cd8ab7fae69ce594aa4e939070e21b71f65ce2b4cef4aac8ec50b5ae82",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "d4409d62ec27d5832241b161f8176868eaaa198b35a54984b001e192cae0f228",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "01ef9616f689ef86fcb6de266d747b375df8d48c0bb14bd621961c1ba0873584",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -118,7 +172,9 @@
         "sha256": {
           "target-0": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca",
           "target-1": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca",
-          "target-2": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca"
+          "target-2": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca",
+          "target-3": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca",
+          "target-4": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca"
         }
       },
       "spans": []
@@ -163,8 +219,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "81fafdd0830224a3b578f5e1b24bdadc52dc9de408e0d00f1ebb3b398ef1dc72",
-    "patch_version": "1.5",
+    "patch_sha256": "0fe03655dcc7a9db5a6cc5eee0385c5aa0317daf8e68ec1a06a892c19a1c17d7",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -231,7 +287,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "yolk128 rework v13 + v14_enhanced, painted (every picture)",
       "nex_md5": "53668c9112c662563a441376c033fc70",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",

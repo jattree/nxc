@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-ii-halloween-1987-silverbird-software",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "olli-lissa-ii-halloween",
     "title": "Olli & Lissa II: Halloween"
@@ -73,6 +73,66 @@
           "sha256": "19d7cc95b3be979399c8d925fb60377e506f3f8e6c62d6396c4295706a2a487b"
         }
       ]
+    },
+    "target-5": {
+      "release": "Silverbird, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1990)(Silverbird).z80",
+          "kind": "z80",
+          "size": 42673,
+          "sha256": "60b39bb6741745a1900ecf7fa4edfa6c8e8b074384c845e426ce58abfa552324"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software).z80",
+          "kind": "z80",
+          "size": 40894,
+          "sha256": "3a02f47d4189b5d8c52981d9b8ab705684c83b8838f803753fa66ba1afda7008"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4c5466ab37cdb64634e222be6b7d8f2e6dc5df257ee1256b7badc9714027d5d0"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Silverbird Software Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Halloween (1987)(Silverbird Software Ltd)[aka Olli & Lissa 2 - Halloween].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b475a7c7c8d75d0ebcfbac91253e20bb9392622790451539dc0f4029b6cdfdd0"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Silverbird Software Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Halloween (1987)(Silverbird Software Ltd)[aka Olli & Lissa 2 - Halloween].z80",
+          "kind": "z80",
+          "size": 40661,
+          "sha256": "b70c7595462b5144058f3b96f1603f4aa7a5883b8a34d08210d9027c66af83ac"
+        }
+      ]
     }
   },
   "views": {
@@ -101,7 +161,12 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "f52d9cd273438cecf6fa1b868b4fe35fdfda8e014fc8e4951f1a1dfc1d1a935f",
@@ -125,10 +190,80 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "4c32d604ae125a154b2191fb321ef6ada18d71c51a19b0b4ef97c018a9ecf662",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "efbabd1884ffd63751d78f8c03f3a9e86356f371a487747c9134f21560343404",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "40d12e2987a2cfd0e25c6af6c5b1db26bfdc39e8478747f7582b2b42141243c7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "be03b9470f6642d6535386a423d42d1a6964200b88b411f23e58fed132dd3d21",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "e5cd5b36270727f44fe7f2be5ff97c8146e27f6d0e613ff0a5c6c5b3cc8416bc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "797b64fc4aa6c327e195d0f6ac6c452a84c794e6b26e61f8561290c5db57216e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -150,7 +285,12 @@
           "target-1": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
           "target-2": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
           "target-3": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
-          "target-4": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
+          "target-4": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-5": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-6": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-7": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-8": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-9": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
         }
       },
       "spans": []
@@ -195,8 +335,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3f7c1d6c460c6403c577161fb488f07f2cc7b5b8bdc5fc7b85a9b8d6dedb8d91",
-    "patch_version": "1.3",
+    "patch_sha256": "a28c712b6a87e50a8c5abfb788370d03f18aa1f8a66e90190d9eef17884aa896",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -235,7 +375,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "olli_and_lissa_2_sprites",
       "nex_md5": "dedec792ec315041fde3569de48befbd",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -243,7 +383,7 @@
       "enhanced_1": "All 70 figures painted: Olli green in a blue hat and robe, the creatures in their own colours. A first pass. Off by default.",
       "tested": "NexClash differential verification against a whole 39-minute recording, both builds; simulated boot; run from its menu in OverSpec. Not on real hardware.",
       "cheats_source": "Time stands still: the routine that steps the game's clock (0x95D5, 16 steps to the end of the game) returns at once. Found by tracing a whole played recording: the clock is what ends the game, and its 16 steps are that routine's only calls. Checked by reading the routine; not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 5 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "116586 frames of a played recording, both builds: every register with R and all game memory after each hook, 193737 figures and 44974516 sprite pixels identical, pace within 0.004%",

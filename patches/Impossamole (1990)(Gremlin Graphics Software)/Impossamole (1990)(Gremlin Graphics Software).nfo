@@ -7,23 +7,63 @@
 -- GAME ----------------------------------------------------------------------
   Title       Impossamole
   Publisher   Gremlin Graphics, 1990
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Impossamole (1990)(Gremlin Graphics Software).tzx
   MD5         66208dd233f9b994ef743f50f97428d7
 
+  Set 2
   File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[a2].tzx
   MD5         ad152c47e818bd299afc85f27a616459
 
+  Set 3
   File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[a].tzx
   MD5         7d561a5a6644ca00a94fd24397708917
 
+  Set 4
   File        Chart Attack (1992)(Gremlin Graphics)(Tape 2 of 4 Side B).tzx
   MD5         3bfa3fd4ef7ecae819ebf042e45e5dfa
+
+  Set 5
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[a2].tap
+  MD5         953d37c469c225de12a13dc67871916e
+
+  Set 6
+  File        Impossamole (1990)(GBH)(48K-128K)(Side A)[re-release].tzx
+  MD5         449e3bd747acc911266c1255f3e1425f
+  File        Impossamole (1990)(GBH)(48K-128K)(Side B)[re-release].tzx
+  MD5         ae2873f01a810574dfd907e5e4f6104e
+
+  Set 7
+  File        Impossamole (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tap
+  MD5         05aa75067773bdbe2964bfdadcc5b60f
+  File        Impossamole (1990)(Erbe)(48K-128K)(ES)(en)(Side B)[re-
+              release].tap
+  MD5         767a1ee453ff134c7d7f03dd5d3a9705
+
+  Set 8
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[h].tzx
+  MD5         af403f98d8d5a2615b33091e26bee2cf
+
+  Set 9
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[t +3].tap
+  MD5         d32581f07bf932330a6f55966145f3b7
+
+  Set 10
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K).tap
+  MD5         ee313de58e0ba19b8139bfa50c235b18
+
+  Set 11
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)(Side A).tzx
+  MD5         d4a7bc7a677bbe9e87c344cf696ba3d8
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)(Side B).tzx
+  MD5         c9f4d65ce22587dd1d6fe9b4fbe6ed03
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -45,6 +85,8 @@
               the scenery round them keeps its own colours. Every level comes
               from memory: no START TAPE and no level search.
               1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: accepts 7 more known dumps (same game memory, tested with
               the python tool only)
 
 -- MENU ----------------------------------------------------------------------

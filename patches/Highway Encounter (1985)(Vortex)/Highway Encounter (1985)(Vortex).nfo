@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Highway Encounter
   Publisher   Vortex, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,18 @@
 
   File        Highway Encounter (1985)(Vortex).tap
   MD5         5adc3b5dc3a77d30a2d43b6538780f18
+
+  File        Highway Encounter (1985)(Vortex).tzx
+  MD5         c389432e81ea44bef89ea5933dff5ec6
+
+  File        Highway Encounter (1985)(Vortex)[SpeedLock 1].tzx
+  MD5         b290aa33cdea44944ab42e64d449033c
+
+  File        Highway Encounter (1985)(Vortex)[a].tzx
+  MD5         016ced4d505b8cc72cf95f6df9ab562a
+
+  File        Highway Encounter (1985)(Vortex)[a2].tzx
+  MD5         9ba789eb9bd5438f823a6809f1ef5009
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -52,6 +64,8 @@
               memory the display reads (part of the old banks is on-chip
               memory there, which the display does not show)
               1.4: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.5: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
 
   Note        Original monochrome presentation by default, with original-pace

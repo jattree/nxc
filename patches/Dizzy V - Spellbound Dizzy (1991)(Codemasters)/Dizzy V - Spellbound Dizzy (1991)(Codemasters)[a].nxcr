@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-v-spellbound-dizzy-1991-codemasters-a",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "spellbound-dizzy",
     "title": "Spellbound Dizzy"
@@ -49,6 +49,18 @@
           "sha256": "cb1dd0bf4ab6b7f0e107da54f93c3642467430203bbfdd1b63f254bdbee4868e"
         }
       ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy 5 - Spellbound Dizzy (1991)(Code Masters)(128K).tap",
+          "kind": "tap",
+          "size": 96808,
+          "sha256": "6d1269568fa81337de9ab49b2b17d9ea62074833c2b15136e009d395b202cace"
+        }
+      ]
     }
   },
   "views": {
@@ -57,7 +69,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "4694594063cb9d18e7ae7c777df4e72940e8ad0516fb773f55d53f253a9ae9b1",
@@ -72,7 +85,8 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "0aae5b14df64e7c5ed9bbc491ad0e1741d570e3723f4fcc498892b8d1d91a383",
@@ -95,7 +109,8 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "d92f49925f64e9aea3b7df891bcef455af2b59ef3b75e3792b13ebb49bfddeb2",
@@ -132,7 +147,8 @@
         "sha256": {
           "target-0": "c0656946ffeb1e8b58938ef5cbfd9fcdf08a57d3a234ae03996ed0ebb72a4a0c",
           "target-1": "c0656946ffeb1e8b58938ef5cbfd9fcdf08a57d3a234ae03996ed0ebb72a4a0c",
-          "target-2": "c0656946ffeb1e8b58938ef5cbfd9fcdf08a57d3a234ae03996ed0ebb72a4a0c"
+          "target-2": "c0656946ffeb1e8b58938ef5cbfd9fcdf08a57d3a234ae03996ed0ebb72a4a0c",
+          "target-3": "c0656946ffeb1e8b58938ef5cbfd9fcdf08a57d3a234ae03996ed0ebb72a4a0c"
         }
       },
       "spans": []
@@ -321,8 +337,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "fceccb534971c8902dddf3e1f4ffe77f68e34dfc5bc1ac01052bbfb99b052bcf",
-    "patch_version": "1.2",
+    "patch_sha256": "b41b9e81b146c6d307a0af44825ce34838c8952b043f116fe67d20d4a3300232",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -364,14 +380,14 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jao Paulo",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "dizzy5 rework v11 (Dizzy series colours)",
       "nex_md5": "8d962e0d7ce7ff1d3a450897671494c1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
       "notes": "Dizzy is hardware sprites, so he no longer takes the colours of the scenery he walks through; the rooms, the items and the dialogue boxes stay as the game draws them. The 48K release. Starts from the game itself, past its BASIC loader. Default: Dizzy bright white with black detail, as the original draws him. Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's Spec256 conversion): red and orange with a pink face, yellow gloves and blue boots, the same Dizzy in every Dizzy game; Spellbound's wider black outline stays black, and the 8 poses only Spellbound has (some tumbles, the dazed ones, two big frames) stay white until painted. Proven on recorded play of the first rooms and dialogue, and on deaths and a game over (a walk on a copy where Dizzy dies at once); the inventory is not in the recordings.",
       "tested": "1.0: NexClash differential verification against two recordings, simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Not on an official Next board. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.1 checked by the owner in OverSpec, 2026-11-30: good.",
       "cheats_source": "Infinite lives and Infinite stars from an archive .pok, checked against this release's code (the lives counter's DEC and the star count's SUB). The archive's immunity cheats fit a different release and are left out.",
-      "changes": "1.0: the loading picture shows while the patch applies | 1.1: Dizzy is bright white with black detail, as the original draws him (he was light grey) | 1.1: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours in the poses the two games share; the 8 poses only Spellbound has stay white until painted | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: the loading picture shows while the patch applies | 1.1: Dizzy is bright white with black detail, as the original draws him (he was light grey) | 1.1: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours in the poses the two games share; the 8 poses only Spellbound has stay white until painted | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "enhanced_1": "Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's Spec256 conversion): red and orange with a pink face, yellow gloves and blue boots, the same Dizzy in every Dizzy game; in Spellbound's own 8 poses he stays white until painted. The rooms, items and dialogue boxes as the default."
     },
     "patch_proof": {

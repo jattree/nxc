@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jack-the-nipper-ii-in-coconut-capers-1987-gremlin-graphics-software-a",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "jack-the-nipper-ii-in-coconut-capers",
     "title": "Jack the Nipper II - In Coconut Capers"
@@ -37,6 +37,90 @@
           "sha256": "f8dad6a80fa4389473bf8e0eeb7b6f15da6eff2762a5a9d8a7491c3bbc79511d"
         }
       ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics).tap",
+          "kind": "tap",
+          "size": 48045,
+          "sha256": "9cc1b4822b3f4597d621e0237ff9b6cf6d58fc2b4d2ea14d745142943bb22fe2"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics).tzx",
+          "kind": "tzx",
+          "size": 48073,
+          "sha256": "e1a794453741d916db61c742872af852d2d54f8706d8885385ff91d5568b49cf"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Kixx, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Kixx)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 62163,
+          "sha256": "5278d92583b15c2c8ae61e1fabd45f2e101410b0b3d49e84195d69a94fcec170"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics)[a2].tzx",
+          "kind": "tzx",
+          "size": 48103,
+          "sha256": "76c569f9c2b3580548bc5a3a65597106d1639fd0d6f6a8bdda4d296b6ed865c8"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48009,
+          "sha256": "882776dfdbee350b96900f947ddc09a15d5566fa15428bc2ff9ae0674476661b"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Gremlin Graphics Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 43158,
+          "sha256": "39818a8323fb442afa6fceb8623581a3d8a523efde11990996c2ab4a95cb5096"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Gremlin Graphics Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "92803a0d333efe0ed10226712079e58b5ad0a459dfa384ba201f6f73b9468ef1"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +129,12 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "13c963d0aabdde60c3c032350185d407ae5c194333979502d4ccb08c5a19b842",
@@ -59,7 +148,14 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "cd0bbd82a7b1d1fffdcdaf03edb3b6d470041bb3efbe271e1baa0b08073928ee",
@@ -80,10 +176,43 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "e01f791897aebbc98a079d9f06c48c5e7e7ff2cf131d69f754653d90bfbe4dd5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "f2bafeb9fbb17f6b7cbbdde2cbad3d1c3c7ed8d0406b221b0b9be43ff7ed1b40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "e62c7047a45c90e535ca806af3d2b43b245c66bf2a779103743f006de23b6e7d",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -102,7 +231,14 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
-          "target-1": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee"
+          "target-1": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-2": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-3": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-4": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-5": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-6": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-7": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-8": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee"
         }
       },
       "spans": []
@@ -147,8 +283,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c59fd8f990978127b29e90cf8040c761cce83ce683a88fc66ec2e53182e35fdd",
-    "patch_version": "1.1",
+    "patch_sha256": "ad347ff70f5316b26252babf516d7548a87e558037a14932d2a0c237474f7f3e",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -195,7 +331,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.3",
       "build": "jack_the_nipper_2_sprites",
       "nex_md5": "61ff3f9e322a199dc978e3b3df7eaf85",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -203,7 +339,7 @@
       "notes": "Jack, the natives, the monkeys, the lion, the hippo, scorpions, snakes, birds and the pickups are hardware sprites, so a figure no longer takes the colours of the scenery it crosses; the scenery, the swinging rope, the panel and the text stay as the game draws them. It runs about 4.5% slower than the original.",
       "enhanced_1": "Every figure painted in colours of its own: Jack, the jungle's creatures and people, and the pickups. Only sprite colours change.",
       "cheats_source": "Infinite lives and Infinite ammo are the archive's POKEs; Immunity returns from the death routine after it clears its counters, so a death never starts and a long fall lands. All checked against the code.",
-      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "IDENTICAL on one recording of 158,593 frames: 142,528 figure blits and 55,675 screen copies checked at every hook, every sprite pixel against the original's drawing; 10 deliberately broken builds detected.",

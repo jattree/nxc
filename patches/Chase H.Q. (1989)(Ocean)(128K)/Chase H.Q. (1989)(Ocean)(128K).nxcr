@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "chase-h-q",
     "title": "Chase H.Q."
@@ -176,6 +176,84 @@
           "sha256": "5befa3b1690ade84ee0c4fea9c1a2273db5ee363df8a2db3f113ac15d2c513cd"
         }
       ]
+    },
+    "target-13": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K).tap",
+          "kind": "tap",
+          "size": 116051,
+          "sha256": "ffd8811fbeb579a2bf5c2c5a3ab26e2d50924241a40cb3b14f09be56acf7d6ca"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 88080,
+          "sha256": "951a02bbc334a5476b012d369e7c8df2a9f21864605f26c29ce6b7ce56fd5931"
+        },
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side B)[a].tzx",
+          "kind": "tzx",
+          "size": 74312,
+          "sha256": "bc03913c9c61b674c594626566440e8b173b4b0d44b0437b5cb237d460c76e31"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[m].tap",
+          "kind": "tap",
+          "size": 114544,
+          "sha256": "2e0616a6dc985fc924b676d3c8bcd9a744a0f60b531f3d6682c039f624a9689c"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[Paul Owens Protection System].tzx",
+          "kind": "tzx",
+          "size": 121153,
+          "sha256": "d6a3a94957f031e2ead3b96fc64bf2b468feb8256b91c607ad89a373200259b6"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 114559,
+          "sha256": "f16af1bb41d5c48489a7195bc6be6165b661d2be2f67a1388a520906c4a76176"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "chasehqnew.z80",
+          "kind": "z80",
+          "size": 113374,
+          "sha256": "e483b4fc9c8a45c6398dd0a773e02fec832fecefa31969f6bba1ab7ee6b3b6ce"
+        }
+      ]
     }
   },
   "views": {
@@ -195,7 +273,11 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "19d67fed1c1e70532364546eab5744926f971bf663e2681cd156432cf06d599b",
@@ -220,7 +302,13 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "c5b3f2e864edd3ca8b71d6e901b93a868b7568aa067a0ec70aa2ae5529fe1d17",
@@ -252,7 +340,13 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "97f35e780a772412efcc3ad594debe228e7d745d5c4fbf2e3f4bd3188116ccf3",
@@ -283,10 +377,42 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "9db706d620cf205137b25834b3be1d1543c75d5f020bd28ae277eff027e9319e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-17": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-17"
+      ],
+      "mask": [],
+      "banks_sha256": "1f0c034f357993cd8a7adf4571d156c835eb4621870b7593ca75e333902470ec",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-18": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c2c4b0d03dd75d168e2c454cc68586b1ac764cf59bacf96b508754beb4c4f1ef",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -316,7 +442,13 @@
           "target-9": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
           "target-10": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
           "target-11": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
-          "target-12": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
+          "target-12": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-13": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-14": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-15": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-16": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-17": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-18": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
         }
       },
       "spans": []
@@ -375,8 +507,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d61ebdb766f413cec05ae894db391f2615e714b881a37560d473c03f7e6acf5c",
-    "patch_version": "1.6",
+    "patch_sha256": "3bc5a81b872e8d900751fdeed059496bd15153643fa086b03e180c5ec9403c17",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -433,7 +565,7 @@
       "colours_by": "Jon Attree",
       "fix_label": "Speed",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.8",
       "title": "Chase H.Q.",
       "build": "chase_hq",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",

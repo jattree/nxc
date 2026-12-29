@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Spellbound Dizzy
   Publisher   Code Masters, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,9 @@
 
   File        Dizzy 5 - Spellbound Dizzy (1991)(Code Masters)(128K).tzx
   MD5         60576ec5d0840091a9ba3a5a1e0ec032
+
+  File        Dizzy 5 - Spellbound Dizzy (1991)(Code Masters)(128K).tap
+  MD5         ef1af3f8b5d5a5f5589a1ffe500f463f
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -46,6 +49,8 @@
               Dizzy's Enhanced colours in the poses the two games share; the 8
               poses only Spellbound has stay white until painted
               1.2: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: accepts 1 more known dump (same game memory, tested with
               the python tool only)
 
   Note        Dizzy is hardware sprites, so he no longer takes the colours of

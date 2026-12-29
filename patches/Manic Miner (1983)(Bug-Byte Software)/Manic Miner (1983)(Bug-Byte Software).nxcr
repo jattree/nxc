@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.manic-miner-1983-bug-byte-software",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "manic-miner",
     "title": "Manic Miner"
@@ -128,6 +128,198 @@
           "sha256": "a119556976b3b56030ddb31433b962670cc870667898323488e70bd69ac62c4f"
         }
       ]
+    },
+    "target-9": {
+      "release": "Ventamatic, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1984)(Ventamatic)(ES).tzx",
+          "kind": "tzx",
+          "size": 33998,
+          "sha256": "6c563b97684f466192cf63dbad20c3aade8466181ac5143ca0f4db5ac286cdfd"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Woodmass, Mark, 2002",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner - Fast Version (2002)(Woodmass, Mark).tzx",
+          "kind": "tzx",
+          "size": 34446,
+          "sha256": "669148a473eb68f341888c4c8feb546db5a92edc51a199f194d42135db5c7e8f"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[re-release].tap",
+          "kind": "tap",
+          "size": 33218,
+          "sha256": "6bd1cee52de30682c5d29723573ca26e9fecbd453d30b5a7c0267ce57c953b4c"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[re-release].tzx",
+          "kind": "tzx",
+          "size": 33299,
+          "sha256": "c36e401394dba6d827589badcf94007f44d8a874bd654e5940fc040462e008d8"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[a][re-release].tap",
+          "kind": "tap",
+          "size": 33317,
+          "sha256": "31b6a74344514744c010b378e9c4eec7fe02e0026b1a66aea83ca190890df439"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 33299,
+          "sha256": "87c32d6c1c0472faa0c1ae23de6a88f2e339569bf9e8f98a38fc649635728a3d"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Mastertronic Added Dimension, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Mastertronic Added Dimension)[re-release].tzx",
+          "kind": "tzx",
+          "size": 33276,
+          "sha256": "d5ad8468df6992eb3d8a78adeaeb1fb40ec4918427d45af18275b85ada613a80"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[re-release].z80",
+          "kind": "z80",
+          "size": 24560,
+          "sha256": "edc383904c4087bb1185a03a4b8ebb1a21517c8ae16e3a14eb80133f3b19ec80"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Bug-Byte Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte Software).z80",
+          "kind": "z80",
+          "size": 26694,
+          "sha256": "22de6df1225f69710983effeb27a461ee2ec93b661b04a2a4f7ef770ec212562"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Bug-Byte Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "fa35a62a2bfbd9d00d71aef792c670c4d0ce223257bda41f622e8e822ea5f9a0"
+        }
+      ]
+    },
+    "target-19": {
+      "release": "Bug-Byte, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte).z80",
+          "kind": "z80",
+          "size": 26676,
+          "sha256": "4231bd7632def2953b5050cd9169ef08c567ee28c34d839bcbca70c795c980a2"
+        }
+      ]
+    },
+    "target-20": {
+      "release": "Bug-Byte, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "3731d17e84cc53d6e9677ebce393fc6c50f6c99b3d17a2b035270e3bd9ae82fb"
+        }
+      ]
+    },
+    "target-21": {
+      "release": "Bug-Byte Software Ltd, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte Software Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "034d8bc06dbe388fac4463791a5c4e2042e44fa013251e2e015a1b18630aa5f3"
+        }
+      ]
+    },
+    "target-22": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[a2][re-release].z80",
+          "kind": "z80",
+          "size": 28992,
+          "sha256": "06c4534b8090da724b8e3ab4ba489deb8782fddb6abd61f1fa1d961933cfbb40"
+        }
+      ]
+    },
+    "target-23": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[a3][re-release].z80",
+          "kind": "z80",
+          "size": 29185,
+          "sha256": "7c566cb534c4b4d299d701fca8789f62b8b9a0b70f89e28b0bf07c851d8e6efe"
+        }
+      ]
+    },
+    "target-24": {
+      "release": "Software Projects, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Software Projects)[a][re-release].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "4cbb7216a01ac7beaf92a6e765857ddd5cb62741b3d0ce4bfd0747f75a671541"
+        }
+      ]
     }
   },
   "views": {
@@ -143,7 +335,14 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
       ],
       "mask": [],
       "banks_sha256": "fa12aa9cc7460e143bb626c227b3d5db54b06b062e4fb6a3d73a5647c3d7607f",
@@ -164,7 +363,23 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22",
+        "target-23",
+        "target-24"
       ],
       "mask": [],
       "banks_sha256": "5d248ec1c7d6091baeba7857857190bce6e21190da47396a175d38f4661680ec",
@@ -172,6 +387,123 @@
         "options": "unmapped",
         "trainers": "partial",
         "sprites": "partial"
+      }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "cc96e157b8063aa637746cb443cf9c3de6e1d413dd20f9845712c544535d8e64",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-17": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-17"
+      ],
+      "mask": [],
+      "banks_sha256": "d2e806c15b9d5722c82a83ede4f0edf165dd0c1c0abaa4e2af745fb74d1b8deb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-18": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "68cc27b111545ca6eb911346c8c5baeaebc68768ef74bb0a665dae45e9d87879",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-19": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-19"
+      ],
+      "mask": [],
+      "banks_sha256": "2100f2ecbb6469991b7fe0fb1e22cc591fc9d84f49f35349f096692cbbb7b196",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-20": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-20"
+      ],
+      "mask": [],
+      "banks_sha256": "af0e145f9e8367335e1ddbe0bbbf8546d92010eea4c9b86ac39a1ba17f6dbd33",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-21": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-21"
+      ],
+      "mask": [],
+      "banks_sha256": "7552eadf04f9d236494cf05df20b4a463965a39b999f6ce62774e5ac66740e1b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-22": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-22"
+      ],
+      "mask": [],
+      "banks_sha256": "eacd873b31b9bef9d9feda963c84f1054c160d567c5c2b098e2c096d09c9799b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-23": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-23"
+      ],
+      "mask": [],
+      "banks_sha256": "7599bca913bcb1712e5210265c6f8d15d82c1026f3e9172f965cb5ea88149769",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-24": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-24"
+      ],
+      "mask": [],
+      "banks_sha256": "b0e86492b799b184179301cf04d355c8b85460db549cdb307132f92f4a418864",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -216,8 +548,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "738a03c12ee08188abc0c0a41f4d078c4f58c8ccd457bef59a41072374d0ed62",
-    "patch_version": "1.1",
+    "patch_sha256": "fc536757c4ceaa93c49ab6f9390221a39b4b27d4f3e044419b9e6e3e54e52b9e",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -267,14 +599,14 @@
     "patch_info": {
       "publisher": "Bug-Byte, 1983",
       "patch_by": "Jon Attree",
-      "version": "1.1",
+      "version": "1.3",
       "build": "manic_miner_sprites",
       "nex_md5": "57e9b6df0fc78205566d09648a9553a5",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape.",
       "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the air-out jump, the dying flag's store, the fall counter and the two guardian routines. Its lines for other releases are left out.",
-      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 9 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

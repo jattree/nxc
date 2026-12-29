@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Alien 8
   Publisher   Ultimate, 1985
-  Version     1.7
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,18 @@
 
   File        Alien 8 (1985)(Ultimate Play The Game)[a].tap
   MD5         08d433ea1e431a614a426b31da6a7022
+
+  File        Alien 8 (1985)(Ultimate Play The Game).tap
+  MD5         2cec089897432bd2e0a77551e472500b
+
+  File        Alien 8 (1985)(Ricochet)[re-release].tzx
+  MD5         e99ab698e008c7aac511db666efc5d70
+
+  File        Alien 8 (1985)(Ultimate Play The Game)[a2].tap
+  MD5         308a4a614cc3086ea4e0719d1f5cc5aa
+
+  File        Alien 8 (1985)(Ultimate Play The Game)[a2].z80
+  MD5         2aae69e0ba3666c94431bb82324be190
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

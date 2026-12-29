@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Trantor
   Publisher   Go!, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,10 @@
   File        Trantor - The Last Stormtrooper (1987)(Go!).tap
   MD5         30b91cf0db341b8ae95a00aa0f42df68
 
+  File        Trantor - The Last Stormtrooper (1987)(Go!)[Sinclair User
+              Covertape].tzx
+  MD5         452dfa2a12a7963a926746ab4dc4e2d7
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -42,6 +46,8 @@
               The top panel, scenery and timing are the original's. Needs a
               2MB Next.
               1.1: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 1 more known dump (same game memory, tested with
               the python tool only)
 
 -- MENU ----------------------------------------------------------------------

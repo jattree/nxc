@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bomb-jack-1986-elite-systems",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -49,6 +49,30 @@
           "sha256": "9e59d2f2f00f74d900381c3841d789ce426e8cc3d85da2fbc664ec8b2b7c27a4"
         }
       ]
+    },
+    "target-3": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bomb Jack (1986)(Elite Systems)(128K).z80",
+          "kind": "z80",
+          "size": 41797,
+          "sha256": "553ed6c3d32cb17631b46edf63a49815db518f694287e51ef0e271b2d1e6e015"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bomb Jack (1986)(Elite Systems)[a8].z80",
+          "kind": "z80",
+          "size": 35819,
+          "sha256": "e0cd6a5bdd4b4b5a48b3249655ef9749fd647957c60f500f4622a243a3386dec"
+        }
+      ]
     }
   },
   "views": {
@@ -73,7 +97,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "93ded9b83eb88b75ae68be097e88f9325eb48b9878404e39426c86a5209c1ab8",
@@ -96,7 +122,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "088696cdee068bb0fdf81be20554fb76545ac065f99666ed97c8091e8aaa8149",
@@ -104,6 +132,32 @@
         "options": "unmapped",
         "trainers": "unmapped",
         "sprites": "partial"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "39f5cdd4c8cbc11a97e957521c67772c02cb93ec23bcd4f94e5ea5da9c20af2e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "c2bd388454e84bef73ea8fbaf14a574d50f5c057c13be492099ea89571d0bc50",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -120,7 +174,9 @@
         "sha256": {
           "target-0": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
           "target-1": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
-          "target-2": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
+          "target-2": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
+          "target-3": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
+          "target-4": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
         }
       },
       "spans": []
@@ -331,8 +387,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cafc8b2062bc3c2b4c60da3cd9f14279b8d02c4e673993645655203f6ed873a3",
-    "patch_version": "1.2",
+    "patch_sha256": "c90e676d81251d2a947c8442944532f1483179defc2b6ab0e296eba4a1b9920c",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -377,7 +433,7 @@
       "publisher": "Elite, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "bomb_jack_sprites",
       "nex_md5": "e864baf6a50a1396b19956c04abe45b4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -385,7 +441,7 @@
       "enhanced_1": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
       "tested": "NexClash differential verification against sixteen recordings; simulated boot on Sinclair's ROM and on a foreign ROM; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

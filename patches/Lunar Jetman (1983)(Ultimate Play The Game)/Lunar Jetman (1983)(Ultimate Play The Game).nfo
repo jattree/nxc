@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Lunar Jetman
   Publisher   Ultimate, 1983
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,18 @@
 
   File        Lunar Jetman (1983)(Ultimate Play The Game).tap
   MD5         a77900b358a75bb6222c1db6ce016a21
+
+  File        Lunar Jetman (1983)(Ultimate Play The Game)[a].tap
+  MD5         933e10461699454e2ea78e14dad9a827
+
+  File        Lunar Jetman (1983)(Ultimate Play The Game)[a].tzx
+  MD5         51b851ce4340a11ff6c85dee0d0e0b21
+
+  File        Lunar Jetman (1983)(Ultimate Play The Game)[a2].tap
+  MD5         355b9817dff9e27876e664f585725ffa
+
+  File        Lunar Jetman (1983)(Ultimate Play The Game)[a2].tzx
+  MD5         91f0652241e2599c9a1c76990f90e5cd
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

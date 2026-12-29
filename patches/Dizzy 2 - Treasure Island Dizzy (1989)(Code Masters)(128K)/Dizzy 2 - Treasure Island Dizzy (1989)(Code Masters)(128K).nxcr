@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-2-treasure-island-dizzy-1989-code-masters-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "treasure-island-dizzy",
     "title": "Treasure Island Dizzy"
@@ -73,6 +73,30 @@
           "sha256": "95ca9a8746819c9a88d86576ab436f1b630b86bb55eaffc4094659ca987b2394"
         }
       ]
+    },
+    "target-5": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 55660,
+          "sha256": "1c33bac954c7a344b4414545d51f66b157a0d501a2c9b0cafe79b8f973627fd7"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K)[a].z80",
+          "kind": "z80",
+          "size": 56440,
+          "sha256": "accc07464cd6d65e145dfa9c59f807c1f6d7020cf7a096c01fbbe3f4f2d6f7c4"
+        }
+      ]
     }
   },
   "views": {
@@ -101,7 +125,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "a85d1f220408d32ee428acd5e29b0c218d3639c5dea21fec4fe27f1f5b6dc8c5",
@@ -125,10 +151,38 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "7c2d428647796baaac122246ff7e89a1c3ff48e59e40bd5d064dde943c024090",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "495bf697ba152923501dd59630f6c5b33f46277bf3a369540288546b3b3f39c6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "df2e2c731b1da546d63cc0bd33f69f2ccf01fdddc919b638a595e4d42e11964c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -150,7 +204,9 @@
           "target-1": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
           "target-2": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
           "target-3": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
-          "target-4": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1"
+          "target-4": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-5": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-6": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1"
         }
       },
       "spans": []
@@ -195,8 +251,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a76c1085fe936f327a06e1934c19c2a96670b1fd2e8fa71f1f31b739662f111f",
-    "patch_version": "1.7",
+    "patch_sha256": "45e1835b789e48e2aa035953e7dc3e5eb0ad30162644af8108687b3cddc6b2a9",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -247,7 +303,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "title": "Treasure Island Dizzy",
       "build": "tid128_v11 rework v15_default + v11_enhanced, painted (every picture)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",

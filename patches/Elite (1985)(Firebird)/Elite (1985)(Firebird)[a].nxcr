@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.elite-1985-firebird-a",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "elite",
     "title": "Elite"
@@ -49,6 +49,30 @@
           "sha256": "6288f3ba6d7dbb95bc586862dbd799a9b0f58c2dfe60e02c06e1db411d78be8c"
         }
       ]
+    },
+    "target-3": {
+      "release": "Firebird Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Elite (1985)(Firebird Software)(48K).z80",
+          "kind": "z80",
+          "size": 43763,
+          "sha256": "c9976a8794fd13c22a9c3e6e54d4736abaad444407c052848f2b5ad2a53dcfb9"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Firebird Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Elite (1985)(Firebird Software)(48K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "644dbc897311fc9d0898a3e53c86bfe20ccc9d929375af2f6d9af9d2db166af2"
+        }
+      ]
     }
   },
   "views": {
@@ -73,7 +97,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "4f2208a35ec8dbe19badb7ccda01304fd484a83e982a1513120fc4e8ed733ec2",
@@ -95,7 +121,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "ba4b836697d30cdcb3a1fbca28a409fd52ad8e40c2787cd93f63f21fd622f5ec",
@@ -116,10 +144,38 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "cdd9222f1a81f50a00955660c632c2b67ddb40db133a448508935b0c7d86773f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "dea02363ba28cab3669341090ccca12447776e9a85e97e011f505ca945a384b3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "e74678e6a57710158629ef7252906eb492315d639022ddedc663166b06458c2f",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -139,7 +195,9 @@
         "sha256": {
           "target-0": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7",
           "target-1": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7",
-          "target-2": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7"
+          "target-2": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7",
+          "target-3": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7",
+          "target-4": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7"
         }
       },
       "spans": []
@@ -183,8 +241,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "33cd2de0fe8f077159c216ee8a473563b465d085c57f6df0723360290fbf15f5",
-    "patch_version": "1.1",
+    "patch_sha256": "369f5926ecf722e69e27d80c4a326449a94757a201f76ac44d8c167940087156",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -225,11 +283,11 @@
       "patch_by": "Dean Woodyatt",
       "fix_label": "Next build",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Elite_t1_loading",
       "nex_md5": "3853cf919f95d28660f381e812597086",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)",
       "notes": "The \"[a]\" tape: the Lenslok check is skipped (the build starts at the game's entry after it, at the title with \"Load New Commander (Y/N)?\"). Original look and 3.5 MHz. Changes: the IM 2 interrupt works whatever the Next puts on the bus, and the title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Toggles, off by default, one at a time: \"Bigger pirate packs\" (3-6 a pack, not 3-4) and \"Russian hack gameplay\" (the Russian 128K hack's code and data: its ships, fonts, stars, fills; disk save / load off). Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested; the hack toggle's own logic is not verified.",
       "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next"
     },

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Knight Tyme
   Publisher   Mastertronic Added Dimension, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -27,6 +27,14 @@
 
   File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K).tzx
   MD5         c4a9b9c5526a52553e3937f3629fffa4
+
+  File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic
+              Knight 3](2).z80
+  MD5         e8d2d50632eac83c37aaac2fb0e61318
+
+  File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[a][Magic
+              Knight 3].z80
+  MD5         bd90c5c87be64289e3b159012966ce84
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

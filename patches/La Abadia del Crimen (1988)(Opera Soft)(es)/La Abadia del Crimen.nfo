@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       La Abadia del Crimen
   Publisher   Opera Soft, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,9 @@
 
   File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a2].tzx
   MD5         0e97c3d574a4cecdeed09b895153df91
+
+  File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a2].tap
+  MD5         2fd5f65bc5882e8a74f578643afd52b8
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -57,6 +60,8 @@
               Next's second and third AY, with a Music line on the menu (on at
               first); Russian; at the start the tape's loading picture held,
               the story on a scroll and a title screen
+              1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Start: the tape's loading picture while it builds, held a few
               seconds (any key); the story on a scroll (any key skips it); the

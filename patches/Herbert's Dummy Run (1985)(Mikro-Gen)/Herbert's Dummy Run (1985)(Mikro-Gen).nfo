@@ -7,13 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Herbert's Dummy Run
   Publisher   Mikro-Gen, 1985
-  Version     1.5
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Herbert's Dummy Run (1985)(Mikro-Gen).z80
   MD5         b5570016396fc2ec823da33a2a095ba3
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen)[a].tap
+  MD5         815758056762cf2849fe21c0272a8f7b
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen)[a2].z80
+  MD5         70d3a5a1f86a745352ae45e7c1f4939a
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen) [2].z80
+  MD5         ca61acb84337c0fda1d5fe8559be1c3f
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen).sna
+  MD5         f154d324ad016a65e7451c6f207723eb
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -43,6 +56,10 @@
               the Next's Layer 2 transparent colour (E3), so on a real Next
               those pixels showed the picture underneath; it is now E7, the
               next shade, and nothing else in the build changed
+              1.6: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.7: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Controls: Q and W move, Caps Shift jumps. Herbert's drawing code
               is the same family as Everyone's a Wally and Three Weeks in

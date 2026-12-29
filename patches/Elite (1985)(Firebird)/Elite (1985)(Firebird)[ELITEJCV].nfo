@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Elite
   Publisher   Firebird, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,12 @@
 
   File        Elite - Joystick Club Version (1985)(Firebird)(48K-128K).tzx
   MD5         118578ad8c07917486cf16dafdd497ae
+
+  File        Elite (1985)(Firebird Software)(48K).z80
+  MD5         73768fd8f10c4633b84922f8ddec1fa1
+
+  File        Elite (1985)(Firebird Software)(48K).sna
+  MD5         6048b11200365951fa3d0f2a0afd48ee
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -36,6 +42,8 @@
               ENTER; two gameplay toggles
               1.1: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        The ELITEJCV (Joystick Club) tape: a frozen game with commander
               MILICEVIC; it starts at "Press Space, Commander". Original look

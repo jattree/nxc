@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.atic-atac-1983-ultimate-play-the-game-a8-a8",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "atic-atac",
     "title": "Atic Atac"
@@ -25,6 +25,78 @@
           "sha256": "e24d14036e692aaef04060f53d2f65b8b37f6c94892fc5076bf88a0a24cf9feb"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 35220,
+          "sha256": "e1923b737328a5ff311cea5a6af39cf492a671509857b8efac765c8eb27bc1d0"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "2085a8246491a9f70d777ff8e7b607adffbb6529c56246838aab0ffc1c2c8ab5"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game)[a2].z80",
+          "kind": "z80",
+          "size": 32501,
+          "sha256": "4acda421b33f5d112565d5bf8dd1275bf2001072e8c1d34d17f996ee9e2e7bd7"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game)[a3].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "bfd31883a07d5a966bce28159f65b967ea04a6d505a912bc198b8fd2175230fc"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game)[a8].z80",
+          "kind": "z80",
+          "size": 32487,
+          "sha256": "038c44975169ccae7c02ce2b67df3b0fe9d3cea3e00804c781827941a7ac01a2"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game) [2].z80",
+          "kind": "z80",
+          "size": 32750,
+          "sha256": "d8da7a6ba6ab8918e1c82a530f90fe11a83b876830b030d2235394d7148e264c"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +117,13 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "e14558fcabccabf151feb346ed990b6dbe98cc516f7aea3ab86513b35bedbd53",
@@ -65,7 +143,13 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "bb931aa1daf620a777dca7d0a4f1c84d83eade0214a41e02a543d95cd6e78de9",
@@ -84,7 +168,13 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "d7275d28175e4e47c2d4026e5e2f1781a2240718f9ced8c03bcae33c24e1ab9d",
@@ -108,10 +198,94 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "4713a2fffb3ba47e1fd5ca9408bcc883fd566b41ee0bb0cfaea1265ff17c95f9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "e02de9dc98857858771a49ab35501a26207651d5db1c8ceb4d6c1a525537ed9a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "ef8d4fea89e2f9e459225a9a2acabe6f15ebdc19ad76c6cceec0b1841c658df9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "c55539d29dce79b0fcde6fa7c26b186f49a0604d4a30297a7199f338aed331ad",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "6fc0f6f6b11c4e3822e83553b0d0dcc0ba075051b5aeb8b62e2c4c37c5531161",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "a5211a8afcb8a3c45d742d4804a24b585d38bda3b4ac657dd6c5e499ff17d1c9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "4154057a04a863766ad1be035de35846b63c534a5a18d460d9dce5e6822ed017",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -129,7 +303,13 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129"
+          "target-0": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129",
+          "target-1": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129",
+          "target-2": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129",
+          "target-3": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129",
+          "target-4": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129",
+          "target-5": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129",
+          "target-6": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129"
         }
       },
       "spans": []
@@ -186,8 +366,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3fd4424f3f9126f4e52925140168be8b61dec3d62b03aecfa353ec3f97b79093",
-    "patch_version": "1.8",
+    "patch_sha256": "4d546e2a824fb495ee06ecd6d2f2649b3a3b1d10d869f8eae85e62b514a53fb7",
+    "patch_version": "1.9",
     "sets": [
       {
         "stream": 0,
@@ -233,12 +413,12 @@
     "patch_info": {
       "publisher": "Ultimate",
       "patch_by": "Dean Woodyatt",
-      "version": "1.8",
       "build_screen": "nex",
+      "version": "1.9",
       "build": "atic_atac_v14 sprites (room window, catch-up, faster image build, pocket icon paint hook; nexclash branch fix-report-atic_atac)",
       "nex_md5": "e71035906f44eb1519c7432de46d9da6",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the MVV package), painter not established",
-      "changes": "1.1: faster hooks (an image cache, row lookups), no picture change. 1.2: door and furniture cells no longer flash red next to moving figures; the menu's screen clear no longer leaves the icons on screen. 1.3: option QAOP + Space keys (Q A O P to move, Space to fire, Caps Shift pauses). 1.4: original pace, never faster (limiter). 1.5: works on NextZXOS v2.10 (System/Next 26.11). 1.6: the game now holds the original's pace; 1.5 lost 5 to 10 frames at each room change and when monsters appeared. | 1.7: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.7: the loading picture shows while the patch applies | 1.8: a carried key keeps its own colour on the scroll in every room (it took the scroll's colour, which changes from room to room)",
+      "changes": "1.1: faster hooks (an image cache, row lookups), no picture change. 1.2: door and furniture cells no longer flash red next to moving figures; the menu's screen clear no longer leaves the icons on screen. 1.3: option QAOP + Space keys (Q A O P to move, Space to fire, Caps Shift pauses). 1.4: original pace, never faster (limiter). 1.5: works on NextZXOS v2.10 (System/Next 26.11). 1.6: the game now holds the original's pace; 1.5 lost 5 to 10 frames at each room change and when monsters appeared. | 1.7: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.7: the loading picture shows while the patch applies | 1.8: a carried key keeps its own colour on the scroll in every room (it took the scroll's colour, which changes from room to room) | 1.9: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)",
       "enhanced_1": "The knight, wizard and serf, and most monsters, in fuller colour with more detail; the knight gets a red hat and green tunic. A few monsters turn a duller brown.",
       "notes": "With QAOP + Space on, Space fires, so only Caps Shift pauses. Plays at the original's pace in JNext, 2026-11-08, same input and game state equal at every pass, default and Enhanced, 4 runs: overall -0.2 to +0.5%, quiet -0.2 to +0.5%, busy -0.2 to +0.8% (1.5, same measure: overall +2.0 to +3.8%, busy up to +4.6%). These rest on a test fixture in both games, as they do not stay in step as shipped; the earlier +0.83% and +14.5% were not like for like. Known issues: slowest stretch of 20 passes +1.7% in 600 passes, +4.0% in 1,500 (1.5: +18.6%, +31.2%), +2.6% with QAOP + Space on; fastest -5.8%, around first room entries and first monsters; enemies differ from run to run on the same keys (the game's chance comes from R, which the hooks change); the game reads a few ROM bytes as data and gets the Next ROM's values (effect on play not established). Missing: few rooms walked by script.",
       "tested": "Played by the owner in JNext 2026-11-06: approved; 1.5 approved by the owner in JNext, 2026-11-07; 1.6 through the real loader in JNext, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.8 not yet played on a ZX Spectrum Next.",
@@ -253,6 +433,7 @@
       "display_model": "Replay renders of v1.1 and v1.2 at the same recorded instants (ULA ^ shadow, build attributes, sprite layer, actual Enhanced colours); differing frames checked by script and viewed.",
       "display_samples": "1820",
       "display_when": "2026-11-04",
+      "emulator": "1.8 (2026-12-20): OverSpec headless (desktop build of 2026-12-08, --cold, a data folder of its own for every run), the .nxc beside the game file, its own menu answered by keys: the menu shows v1.8; default, Enhanced and QAOP + Space each reached the game's menu and play 400 frames in, the knight moved (Q left; with QAOP + Space O left and Q up; with it off O does nothing), frames viewed. The reported fault: a green key picked up in the start room and carried down into room 7 keeps its colour on the scroll in both rooms, default and Enhanced, as in the original (attribute 0x44 in the first pocket slot; the published 1.7 shows the scroll's colour, 0x05 then 0x02). Cheats in play: Infinite lives kept 3 lives through repeated forced deaths (without it 3, 2, 1, 0); Infinite chicken held the energy byte at 241 for 1050 frames (without it 231 falling to 42). No person played it; no JNext run, no on-device NXC-loader test. 1.6 (2026-11-08): JNext 1.1.104 headless on a private copy of the NextZXOS 26.11 card, real .NEXCLASH, default and Enhanced: /tmp/NEXCLASH.NEX equal to nxc.py, menu v1.6, game selection and play reached, frames viewed; soak 15 emulated minutes default, 5 Enhanced: no freeze, loop or crash, many rooms, game overs and restarts, sheet viewed; no person played it. 1.5 (2026-11-07): JNext 1.1.104 headless on a copy of the v2.09 card, Browser, the .nxc, the loader's menu with Enhanced on, ENTER: /tmp/NEXCLASH.NEX equal to the bare Enhanced build (ac9a2dc2), the loading screen, game selection and play reached, the knight moving, frames viewed; no person played it. 1.4: JNext 1.2.0 and 1.1.104 headless (v2.09 card, read-only): the four bare builds reach play and the player moves; the menu build reaches play. Flicker, 3 windows of 300 frames against the original: 0 out of step, 0 vanished, one-frame attribute changes 0 / 1 (a room change) / 0 frames (original 77 / 26 / 70). Soak 15 emulated minutes: no freeze, loop or crash; play in many rooms, game overs and restarts. No on-device NXC-loader test.",
       "emulator_when": "2026-12-20",
       "hardware": "1.7 on a ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good. 1.8 not yet played on a Next.",
       "hardware_when": "2026-11-26",

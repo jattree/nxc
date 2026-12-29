@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.wanted-monty-mole-1984-gremlin-graphics-software",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "wanted-monty-mole",
     "title": "Wanted! Monty Mole"
@@ -85,6 +85,78 @@
           "sha256": "4037843172af4f55e46f32e6ff57ef22895957a7677fe7b2a89d0748d7762be0"
         }
       ]
+    },
+    "target-6": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[a4].tap",
+          "kind": "tap",
+          "size": 48640,
+          "sha256": "fcea8ea633a7b4d48ef5bf22d2d3bb0e8244764fd8b67dbe5c46756d66f4703a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[h].tzx",
+          "kind": "tzx",
+          "size": 48308,
+          "sha256": "fc65491c891390739bd1c882bd1aacb95e706fbd01c862af0315e697e64970b4"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics).tzx",
+          "kind": "tzx",
+          "size": 49476,
+          "sha256": "c805f41b7b6b7491277d0aa488ae46584d012d40f801403d137ddfddafeec2be"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Gremlin Graphics Software, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted! Monty Mole (1984)(Gremlin Graphics Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "da5a62018c1233f7b6a074206ada9fd8143f3ee78134df21884d49fad74df1ef"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[a].z80",
+          "kind": "z80",
+          "size": 40056,
+          "sha256": "386b4915ff5dec513164661460db5a33476d432916946c727fce466f11bb84c8"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Gremlin Graphics Software Ltd, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics Software Ltd)(Europe)(Europe).z80",
+          "kind": "z80",
+          "size": 40076,
+          "sha256": "08f1eb380cd62780cee7da145c059530ee27c2f8d9c5f1ab5cb301c8c00154d0"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +169,10 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "b10bb09e17e041b4732461012d7e5e79fe23a61787510e8d1cce9818adaf1d63",
@@ -115,7 +190,13 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
@@ -157,7 +238,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-2"
+        "target-2",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
@@ -193,6 +275,87 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-6": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-6-target-7": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-6-target-7-target-9": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "0b9cc18f2d68afb76552055bdd7fa381c6f3dd613c2d4deb9389d68e4ad6034f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "05831b37fdc141fcc04c362a4ba14f13bca04a9c1bfae01bc0fd7174e0221fa1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "4de546f825a37c1fedc00358fc2f4d25489276c606f6aca692a18e23070ac0c1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -250,7 +413,8 @@
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-2": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+          "target-2": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25",
+          "target-8": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
         },
         "offset": 313
       },
@@ -287,14 +451,62 @@
         "offset": 287
       },
       "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-6": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-6",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-6": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 399
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-6-target-7": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-6-target-7",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-7": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 421
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-6-target-7-target-9": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-6-target-7-target-9",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-9": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 27
+      },
+      "spans": []
     }
   },
   "features": {},
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0d8cfb8ee06e336c27e89289fdec578c84a7646777dbef38756b94d1202a5e21",
-    "patch_version": "1.2",
+    "patch_sha256": "c8954f804f22940071c6b3567fd53167d06d7338e378e69aef34c05249f8e3ed",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -341,7 +553,7 @@
     "patch_info": {
       "publisher": "Gremlin Graphics, 1984",
       "build_screen": "258",
-      "version": "1.2",
+      "version": "1.4",
       "build": "wanted_monty_mole_sprites",
       "nex_md5": "1a6a8825cf7827625656a70cbc68a521",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -349,7 +561,7 @@
       "cheats_source": "Infinite lives, Safe to fall, Stop crushers and Enemy contact immunity are the archive POKEs for this release (duplicates and an alternate immunity encoding left out). Freeze moving floors was found in the game's code. All 32 combinations checked; all five off by default.",
       "trainers_played": "All 32 combinations checked, including all five off. Three duplicate archive entries and an alternate immunity encoding were omitted.",
       "tested": "1.1: outdoor movement and mine entry checked in OverSpec. 1.0: played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Monty and the moving figures are Next hardware sprites; Monty is bright white with his black detail, so he no longer takes on the scenery's colours. Scenery and collision reads are the original's; option 6 shows the original view. | 1.1: the outdoor player uses the original black silhouette. The mine retains the white sprite. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.0: Monty and the moving figures are Next hardware sprites; Monty is bright white with his black detail, so he no longer takes on the scenery's colours. Scenery and collision reads are the original's; option 6 shows the original view. | 1.1: the outdoor player uses the original black silhouette. The mine retains the white sprite. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "Version 1.0: five recordings, 79,244 frames.",

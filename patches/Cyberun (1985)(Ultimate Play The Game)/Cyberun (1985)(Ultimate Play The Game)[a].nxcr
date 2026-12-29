@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cyberun-1985-ultimate-play-the-game-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "cyberun",
     "title": "Cyberun"
@@ -25,6 +25,30 @@
           "sha256": "c84863f1afaa6e0c930b36819bc080493ec3e91451a9be0669c866375c370135"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyberun (1986)(Ultimate Play The Game)[a3].z80",
+          "kind": "z80",
+          "size": 42567,
+          "sha256": "5fbdc3a031b681f6d92311e87930524d51912d231c08c770ec5c27c7bdca2582"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyberun (1986)(Ultimate Play The Game)[a2].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "3f7e7c2ac2c82a045693a28d75879066391b146be3bc64e7fb5bfe3f23de8a6d"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +69,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "9aacea199f74ea691fa0c27f54c9fffdd42fb491e28da3aef9593eec4fe778bb",
@@ -53,6 +79,32 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "115391ffacbabb6959ab3381e032253268ad49f5b5496a217309b97904e7a419",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "533396f9f9d528aa6b02f41303f2346922d7969939013bda82e5eb8fd959ac29",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -67,7 +119,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "01b943d67bd82519a78027e1ca91e0b113ee9dd55d35576be72f721ff3a8a577"
+          "target-0": "01b943d67bd82519a78027e1ca91e0b113ee9dd55d35576be72f721ff3a8a577",
+          "target-1": "01b943d67bd82519a78027e1ca91e0b113ee9dd55d35576be72f721ff3a8a577",
+          "target-2": "01b943d67bd82519a78027e1ca91e0b113ee9dd55d35576be72f721ff3a8a577"
         }
       },
       "spans": []
@@ -88,8 +142,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b093943246d4cd1c7bcec8df18216ea86ce735699e1fd5720e0c2b0ec831d1ba",
-    "patch_version": "1.0",
+    "patch_sha256": "ee7652cef8121fa43faed6cba35ac0d439832c1a8c27d05ed2fd57575211822a",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {
@@ -131,13 +185,14 @@
     "patch_proof_sha256": "6b71582b48406eeb5ae48cee6f525f79bed3cfc7ed5299622bddb73c4ea283db",
     "patch_info": {
       "publisher": "Ultimate Play The Game, 1985",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "screen",
       "nex_md5": "f39d3961b7f0182aca6e6bb046c93614",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "cheats_source": "Infinite lives, Infinite shields and Infinite fuel are the archive POKEs for this release, each checked in play. Fully built ship was written for this patch: every life starts with eight parts fitted (the cargo cage left off, so real cargo can still be collected and delivered). All four off by default."
+      "cheats_source": "Infinite lives, Infinite shields and Infinite fuel are the archive POKEs for this release, each checked in play. Fully built ship was written for this patch: every life starts with eight parts fitted (the cargo cage left off, so real cargo can still be collected and delivered). All four off by default.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

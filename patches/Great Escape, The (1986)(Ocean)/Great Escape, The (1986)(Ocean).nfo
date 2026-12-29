@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Great Escape
   Publisher   Ocean, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,6 +32,22 @@
   File        Great Escape, The (1986)(Erbe)(ES)(en)[SpeedLock 2][re-
               release].tzx
   MD5         214e55b7a0392617bfade74824583ba6
+
+  File        Great Escape, The (1986)(Ocean).tzx
+  MD5         df1edd8bca93209b10f9f43c28a83aa7
+
+  File        Great Escape, The (1986)(Ocean).tap
+  MD5         e8a7daad88f074885b854afdda59e50f
+
+  File        Great Escape, The (1986)(Ocean Software Ltd).tap
+  MD5         872bf32e20500aa15a631233d7f2f6df
+
+  File        Great Escape, The (1986)(Ocean)[SpeedLock 2].tzx
+  MD5         58d273a2c719da21a25b4af3d008c951
+
+  File        MOVIE COLLECTION 06 - The Great Escape (1990)(Hit Squad,
+              The)[SpeedLock 2].tzx
+  MD5         ca0edf0c2b1b02dbbcb4d754d81101c2
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -58,6 +74,8 @@
               wall, throws the ball at it and catches it; the prisoners at the
               mess-hall tables and in bed are painted as people.
               1.2: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
 
   Note        Menu: Enhanced turns the colours on; McQueen player (needs

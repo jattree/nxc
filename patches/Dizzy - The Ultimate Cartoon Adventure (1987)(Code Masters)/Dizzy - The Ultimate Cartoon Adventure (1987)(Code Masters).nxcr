@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-the-ultimate-cartoon-adventure-1987-code-masters",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "dizzy-the-ultimate-cartoon-adventure",
     "title": "Dizzy - The Ultimate Cartoon Adventure"
@@ -61,6 +61,90 @@
           "sha256": "37752e39f97c1388f50613c276fa1a93df1473e0172495c807bdeca6010cfc76"
         }
       ]
+    },
+    "target-4": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters).tap",
+          "kind": "tap",
+          "size": 48901,
+          "sha256": "4995e7d74e1fa2b81b5f7e46bc8c3162f1ac05bd55b81780c83b27eb4bb926ba"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure - Smash Tape 29 (1987)(Code Masters)(Side A)[m tzxtools][Your Sinclair Covertape].tap",
+          "kind": "tap",
+          "size": 49867,
+          "sha256": "2c1e579c2f5698cbc821f4df5f64fd32716b427e7dd8c1933242c54f761b3d34"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a2].z80",
+          "kind": "z80",
+          "size": 45599,
+          "sha256": "bdae8fa4893643f39c7ed5970316e0e503b64a24507776204ceebc9a61e62618"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a3].z80",
+          "kind": "z80",
+          "size": 46569,
+          "sha256": "501621645f042955b52d56d49e5cddd33e84e9bfa54518ebf7260a23628483df"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a].z80",
+          "kind": "z80",
+          "size": 45590,
+          "sha256": "0248dc20644c4bfaf4fd7be094e2f517e96ecc08dd2f5f0b0092b2268b6aa54a"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Code Masters Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy (1987)(Code Masters Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "5e84dc6205d1a09a6d51cd35b4c8f43328d4065483bfa25212766ec7aac5cd88"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)(128K).z80",
+          "kind": "z80",
+          "size": 47149,
+          "sha256": "5b5257f15805d557cbf08269568035f68d8f4a88b4f357c333e0660eca60b68f"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +155,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "a624f51b74ee5a0825eef69ec84415f6ecabccd2626358229aba40f9f38c84c9",
@@ -87,7 +173,14 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "a975d18ec050851f87e56ca6c265be88d577b0cace6944b158acd867b72f1a38",
@@ -110,10 +203,82 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "57628e38c3180b2c113854bb27a7250167077ba6a6a8a5252271ca23a454c3e6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d7ac120088b494be39973bc85cb84302387b50a286e4aaecd950b1f1c6e4bfcb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "fd9cd6c3102a8e5f72a8b49356602b3b26922df4f1f135c8e3f69f5256eee893",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "4587db76c0c8a1000eddfc7fe6887d27cd1bcf3bdb4fccb3a168daef351e6057",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "c56ff901d437b7ec2727b5d8155a9e460db3a822dce3ae16520b7a921700f95d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "b4566b648a5a924437b698db7a2f2f0383c0fd6ebf640cfaff7b6479a467b5d8",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -134,7 +299,14 @@
           "target-0": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
           "target-1": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
           "target-2": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
-          "target-3": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
+          "target-3": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-4": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-5": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-6": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-7": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-8": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-9": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-10": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
         }
       },
       "spans": []
@@ -179,8 +351,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a9cd0ae3fac8c28816c4c619c3184142f868d59d1b349c22aa7dad22debfb658",
-    "patch_version": "1.5",
+    "patch_sha256": "27f2db8f8bef0ff744668dcb7f03f6e5f57b92b4808562de4da761490a86202e",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -231,7 +403,7 @@
       "patch_by": "Dean Woodyatt",
       "colours_by": "Jao Paulo",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.7",
       "title": "Dizzy - The Ultimate Cartoon Adventure",
       "build": "dizzy1 rework series (Dizzy series colours; NexClash main 7940c27a)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",

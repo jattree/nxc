@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.gauntlet",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "gauntlet",
     "title": "Gauntlet"
@@ -31,6 +31,72 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-1": {
+      "release": "Kixx, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Gauntlet (1987)(Kixx)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 150474,
+          "sha256": "4ab87c4da4c3f0fa5888cbaaf16c2a6ae77bfdd635cc438ba3c7a837d0959c44"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "U.S. Gold, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Gauntlet (1986)(U.S. Gold)(48K-128K)[a].tap",
+          "kind": "tap",
+          "size": 150112,
+          "sha256": "cb34de4ad23e28fd9ac42dac2c4248bf7953719c50cc345068a92de7dee23fd5"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "U.S. Gold, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Gauntlet (1986)(U.S. Gold)(48K-128K)(Side A)[a4].tzx",
+          "kind": "tzx",
+          "size": 150481,
+          "sha256": "22739105c7da36f6a55d13735caf0288a325f26b97343425088e25cfdb64af42"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "U.S. Gold, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Gauntlet (1986)(U.S. Gold)(48K-128K)(Side A)[a5].tzx",
+          "kind": "tzx",
+          "size": 150332,
+          "sha256": "2e584e38080fcec0ad864730a689297e56853074aaa1b4c43f37e1664a38917a"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Gauntlet (1986)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 54963,
+          "sha256": "81a60877be1f5151e6f93014fe790405712a12596c398b7c97da11ef4cb3d5a7"
+        },
+        {
+          "name": "Gauntlet (1986)(Erbe)(48K-128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 95461,
+          "sha256": "845c59ce4847ff2a45bae66a975f5d278f92581e7bc255db7eb8610f469b68ea"
+        }
+      ]
     }
   },
   "views": {
@@ -38,7 +104,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [
         {
@@ -74,7 +145,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [
         {
@@ -110,7 +186,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [
         {
@@ -153,7 +234,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [
         {
@@ -396,8 +482,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "c7bb06e9dfb9eb379e4c062b15bdb46e10ab9d3b0438e88b2e2c6fd20cfd8315",
+    "patch_version": "1.8",
+    "patch_sha256": "7e3b30dcd5c064b1374aeaaafd6e0072c7f19c78cf97b928a34b8a2411756bd0",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -416,7 +502,7 @@
     "patch_info": {
       "publisher": "U.S. Gold, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.7",
+      "version": "1.8",
       "nxb": "gauntlet-1986 gauntlet.front.1 2 3:1024",
       "build": "gauntlet v1.7 nxb",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Paintings: Jon Attree",

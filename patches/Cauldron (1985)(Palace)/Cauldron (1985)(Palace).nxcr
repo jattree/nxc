@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cauldron-1985-palace",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "cauldron",
     "title": "Cauldron"
@@ -85,6 +85,54 @@
           "sha256": "934803c238e63505b5bebc8aac7235ff91cba5facf1d202cc5799d59c78cbf97"
         }
       ]
+    },
+    "target-6": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace).tap",
+          "kind": "tap",
+          "size": 48452,
+          "sha256": "a3dc681ece74ab1db190465dbabd092cd2c46417be5c1197a6159ce9562d0df1"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Silverbird Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Silverbird Software)[re-release].z80",
+          "kind": "z80",
+          "size": 39750,
+          "sha256": "9464b0273fe85117ec0be7dc4f42c344203d183e619003f1a052456c41b6880a"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Palace Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace Software).z80",
+          "kind": "z80",
+          "size": 39938,
+          "sha256": "771357cc119d8a40d10a1e0e03183148ee1f07c922e22155c411f7c4093a7cab"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Palace Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "80226e04651910ba9a6889dae7fcaabe4ec89c0522022a67e20dd333c7b3a8e0"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +145,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "06c5ed693e677c4eeee7eb7ef0b2c7deff502c0af3c4397fcf070fcc04f1044c",
@@ -115,7 +164,11 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "d6a1575c245edec2efb1a277a2b94d741dd4f6517f73a39c8614b7771c243edf",
@@ -140,10 +193,53 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "79361f4dc9bc562c7b7b3ff10cae11a36954a67285b38c6b4ec9cbcf417d419c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "79ca6d8f3866e12efb6f9dbf6f0b8b8b7662ab42863ddbd35ea21787dc659824",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "e4dd8fd01403bc1ea868c0e88585d2bf60910b360bb247587903751501e518d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "667be81484aea65e9a7c9b2155c9b8a14ee863d26d01bad32de459a230f1239d",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -166,7 +262,11 @@
           "target-2": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
           "target-3": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
           "target-4": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
-          "target-5": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
+          "target-5": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-6": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-7": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-8": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-9": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
         }
       },
       "spans": []
@@ -207,8 +307,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e7f6e7a7e4e61e6f4f523cd5b524cf2176f73fad84d7e325f05430dff4518116",
-    "patch_version": "1.5",
+    "patch_sha256": "354dba6997e524b4b59aca1258eb55519027132f6a4e626a1c6b2bb744dbba97",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -250,7 +350,7 @@
       "publisher": "Palace Software, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.7",
       "build": "cauldron_v14_sprites_loading",
       "nex_md5": "172aab20acae2ce433a74a4a48ddbde8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",

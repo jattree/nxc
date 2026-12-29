@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.highway-encounter-1985-vortex",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "highway-encounter",
     "title": "Highway Encounter"
@@ -44,6 +44,54 @@
           "sha256": "7f4b8536d62690387837783d85661a0d607d9c2617e625b18eb042cb01e4c358"
         }
       ]
+    },
+    "target-2": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Highway Encounter (1985)(Vortex).tzx",
+          "kind": "tzx",
+          "size": 41678,
+          "sha256": "92a40db58262c6c7e5702e1507ef9b443eb2425619abaaaee604e095e985dd28"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Highway Encounter (1985)(Vortex)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 41062,
+          "sha256": "be2e85767b59699f7120f6cd18668d7f3509fd83f284df26a466b8475d7996fa"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Highway Encounter (1985)(Vortex)[a].tzx",
+          "kind": "tzx",
+          "size": 41576,
+          "sha256": "8f5f54497b5b35b6154865b0793ef542c9ba8444012e5623837ce97826b0975f"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Highway Encounter (1985)(Vortex)[a2].tzx",
+          "kind": "tzx",
+          "size": 41062,
+          "sha256": "19a7cb68926b53228942a497ec581a2039c064bb31c446f6f94df1b5ab35bb9b"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +100,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "d5c5bac32064abc7d22ba4b1a6d78d23fd763a10551a433062990a14bfeed6a4",
@@ -66,7 +118,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "e50e331b84d1bf4ccbfb11c1a7fcea00f57e32c79294d3b56d69518c54983b33",
@@ -87,7 +143,11 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "a32a10d1a141a194459dd9fc13f57074dc6d4da8788cea0e6246594a7c48249d",
@@ -109,7 +169,11 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343",
-          "target-1": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343"
+          "target-1": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343",
+          "target-2": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343",
+          "target-3": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343",
+          "target-4": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343",
+          "target-5": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343"
         }
       },
       "spans": []
@@ -154,8 +218,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "034b7e1d91850838a3778134a92e315116da0ab31831b0dc62bdccc39d91ef5f",
-    "patch_version": "1.4",
+    "patch_sha256": "be3f625a2868b14891f0a48fee31a86b1f31aeb344e287ffed0d66ec13cc9f9e",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -203,14 +267,14 @@
       "colours_by": "MatGubbins",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "highway_encounter (NexClash highway-l2-bank): Enhanced Layer 2 on banks 11-13",
       "nex_md5": "d67f82c483459c4c10b94b4d7730cea0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: MatGubbins (Spec256)",
       "enhanced_1": "Approved figures and scenery colours. Optional, off by default. Native editable figure sheet; no new outline.",
       "cheats_source": "Archive POK checked against this exact 48K release. Infinite time; immunity in both collision directions; objects only destroyed by shots. Conflicting plot-code variants excluded. All off by default.",
       "notes": "Original monochrome presentation by default, with original-pace drawing windows. Optional approved Enhanced colours preserve the original mask/OR depth and clipping. Original loading screen. Fits a 1MB Next. Known issues: individual updates vary slightly with raster phase; measured quiet/busy pace stays within 0.7%. Beeper pulse spacing differs by up to 1.715us in tested scenes. CPU-only fallback on older cores or hardware-IM2 configurations adds up to 46ms at room changes; original-pace acceptance applies to the normal DMA path. Missing: natural completion and comprehensive collision playthrough, other-emulator testing.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced no longer shows a band of noise across the middle of the play area on a real Next: its Layer 2 picture is in memory the display reads (part of the old banks is on-chip memory there, which the display does not show) | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced no longer shows a band of noise across the middle of the play area on a real Next: its Layer 2 picture is in memory the display reads (part of the old banks is on-chip memory there, which the display does not show) | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: accepts 4 more known dumps (same game memory, tested with the python tool only)",
       "tested": "1.2: Enhanced run by the owner in OverSpec, 2026-11-21: approved; Tang FPGA board: loads and plays; Exact archive entry and original/NEXLOAD boot, full hidden ROM; independent source-pixel and hook registers/R/RAM checks, all 57 figures and four shifts, deliberately broken builds and native player-update/sound comparisons. Emulator evidence only. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26 and 2026-11-27: 1.2 plays; Enhanced showed a band of noise across the middle of the play area, the same with its copies done by the CPU (fixed in 1.3). 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-11-28: the band is gone."
     },
     "patch_proof": {

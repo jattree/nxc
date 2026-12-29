@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.abu-simbel-profanation-1985-dinamic-es-a-a",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "abu-simbel-profanation",
     "title": "Abu Simbel Profanation"
@@ -25,6 +25,222 @@
           "sha256": "465a33ca98585691577169c2e85c2aa0b1dc14799999423111632c19ac234c2f"
         }
       ]
+    },
+    "target-1": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES).tap",
+          "kind": "tap",
+          "size": 46362,
+          "sha256": "f289dd093983b1e15f383ce988f322422af391e7b38574a5599254ad2769b0fb"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES).tzx",
+          "kind": "tzx",
+          "size": 46420,
+          "sha256": "34674016c7fadd4d3158dc83bea1ea61588da2c155835c0dda45cf25a09f797c"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 46615,
+          "sha256": "4df44ca4ea83b1f14bc7aade291865c2a475a280687681fc2bef57b74a62f656"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a2].tzx",
+          "kind": "tzx",
+          "size": 47770,
+          "sha256": "e432970008051bfab054996b1dba252baa5e6956300ccd4ee8a55731039f4527"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a3].tzx",
+          "kind": "tzx",
+          "size": 47587,
+          "sha256": "0f791affcd2e66603565db5983461df4dea3da0a1d72cf4850777d153da63988"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a4].tzx",
+          "kind": "tzx",
+          "size": 47650,
+          "sha256": "880c686f0cd96349219c98ac04d651b7e6d4c3b36f569bad92c34a84d34ab2ec"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a7].tzx",
+          "kind": "tzx",
+          "size": 46585,
+          "sha256": "d2d9bdddbf3a31a0d653557e9ddeefa2241fd002a0b62b51a675098c24138d26"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[a][re-release].tap",
+          "kind": "tap",
+          "size": 46860,
+          "sha256": "d608e9b5a5a50eb90e94e9e0ec83e730add1cfcb787aaa3028597cc229e8f250"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 47254,
+          "sha256": "cf06d55c77c52cedcef2a4e2842eb32616616a9b330aa3ae7e353990cfefe284"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[a2][re-release].tap",
+          "kind": "tap",
+          "size": 46167,
+          "sha256": "2f66867b337259873bb815698dc2589ecee376731e88c8ae0c4a78b0a9d0d60d"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[a3][re-release].tap",
+          "kind": "tap",
+          "size": 46504,
+          "sha256": "1327f5ac950c47fa1f0fef9b29c8b1104ee66ffad62c9dd6d710d619608bd22b"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a5].tzx",
+          "kind": "tzx",
+          "size": 46731,
+          "sha256": "3675b7f9613c692d6f6618568f5b396ab518a88e02509bd259a168cd9a3eee15"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a6].tzx",
+          "kind": "tzx",
+          "size": 47559,
+          "sha256": "27a81cfc0ccf3c0167108d1ec918df0eba9246e966a74af0e1ebc14426d8ec72"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[t Double Service][re-release].tap",
+          "kind": "tap",
+          "size": 43188,
+          "sha256": "a133bf7565714b8bfdca3aaed8cfc2c6e78aa0118755b3d3250de98812f6f4f1"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Dinamic Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "12d5d0c238391a4b67e79e386fb30a120d1ded78988640405df430b4a520e572"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[a][re-release].z80",
+          "kind": "z80",
+          "size": 36276,
+          "sha256": "0c7f9cd31d597ab26e2c050fdfc1ae97f82e1a631541b253caab9c55c1c002c8"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[re-release].z80",
+          "kind": "z80",
+          "size": 36564,
+          "sha256": "579b047bb466b8cacf9efc3fd04ca71e603aaf38e6616fbb6b912e3f2ab05238"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES).z80",
+          "kind": "z80",
+          "size": 39102,
+          "sha256": "7aa9191bf3c9b57a35ffdabfecb1e57eb168116c30b60901c216fbf2d9b750d8"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +248,21 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "63222c471870d5f0643f839c8f9eab46250ea1032f90d241dd35e0583f8cf5cf",
@@ -46,7 +276,25 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "b2912edc811e986488aa0bede101338a32b5c8b564c6617ec92cfd593a8deff8",
@@ -67,7 +315,25 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "4f9d6a440242021a10b8b1f214746ed25dbb729fa0f4db2de2b001b55200f04f",
@@ -87,7 +353,25 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "1ef212456620ed350b9bab0c5a82d6cdf28df6203560ec0ff6373391bffa607b",
@@ -112,10 +396,84 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "cbd7cca93ef45a3e4f26bcf046bec9950f206a6b3da317e1285d3043534970cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "43bb11a6fd69ecd174b6f453960e4b7c83f401a3ccd6ded1fc3d526f22257ded",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "c30a08bfcbbc4918cc0370aa129063efd823a6172c2e3b9bfc6f2d28370bda0c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-17": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-17"
+      ],
+      "mask": [],
+      "banks_sha256": "7acee8fca20c961dcf4c9274b583c0b452157707bd27dae9bdbeeef0da89a598",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "plain-target-18": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "fc032360c50c59c58adb155b819853bd98e154a752430f9aa318ef29271bd6e1",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -134,7 +492,25 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04"
+          "target-0": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-1": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-2": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-3": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-4": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-5": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-6": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-7": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-8": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-9": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-10": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-11": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-12": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-13": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-14": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-15": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-16": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-17": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-18": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04"
         }
       },
       "spans": []
@@ -194,8 +570,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "7eb531dd1549b9888ab99714926618ba2357624abeaa52c8dfc8bfa8d006872a",
-    "patch_version": "1.2",
+    "patch_sha256": "09b83a7ca2f1025f313afb5855ffe67b05ca200431ab265e5b4170e53c5e02e0",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -245,13 +621,13 @@
       "publisher": "Dinamic, 1985",
       "patch_by": "Jon Attree",
       "game_language_name": "Spanish",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "abu_simbel v1.0 (NexClash main 102091f + engine abu_simbel, private clone runs/abu_simbel/nexclash fa8016c)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: from Spectrum Magic's older Spec256 conversion, painter not established",
       "nex_md5": "30e0d4d78183881b975ed589e643613d",
       "notes": "Keys: on the menu hold 3 for the keys or 2 for a Kempston joystick (the tune reads its keys between notes; there is no option 1, as in the original). In play O left, P right, Q to T a low jump, A to G a high jump, CAPS SHIFT+SPACE quits. Every figure, Johny Jones and the temple's creatures, is a Next sprite in the game's own colours, so the rooms keep theirs; figures still sink behind water and ice as in the original. Enhanced colours (off by default): the Spec256 conversion's colours on the figures. Language: Spanish, as the game is, or English text. Known issues: in JNext it runs 0.7-1.7% faster than the original by scene; quiet stretches of one room up to 2.1% faster, and one attract-mode stretch 0.2% slower. Missing: hardware testing; the tape's loading screen; a natural playthrough to the ending; the archive's Lives (0-255) cheat (it asks for a number), Invulnerability (hangs in water) and Transform yourself (unclear in testing).",
-      "changes": "1.0: figures as Next sprites; the game's plotter runs whole at 28 MHz with its screen writes kept off the shown screen, and a pace window keeps every plot a little under the original's time, so the game is never slower; Sinclair's 48K ROM as the whole alt ROM (no dependence on NextZXOS's ROM3, 26.11 included); the game's speed restored after every hook; R kept as the original's; the Spec256 Enhanced colours approved on 2026-11-03, unchanged; the English text set; three tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: the English text's credit corrected",
+      "changes": "1.0: figures as Next sprites; the game's plotter runs whole at 28 MHz with its screen writes kept off the shown screen, and a pace window keeps every plot a little under the original's time, so the game is never slower; Sinclair's 48K ROM as the whole alt ROM (no dependence on NextZXOS's ROM3, 26.11 included); the game's speed restored after every hook; R kept as the original's; the Spec256 Enhanced colours approved on 2026-11-03, unchanged; the English text set; three tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: the English text's credit corrected | 1.3: accepts 14 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 4 more snapshots that differ in a few bytes of the start (python tool only)",
       "tested": "The look approved by the owner in JNext 2026-11-03 ('game is good'); v1.0 played by the owner in JNext 2026-11-07: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: fine.",
       "enhanced_1": "The Spec256 conversion's colours on every figure: Johny Jones and the temple's creatures in their own colours over the game's unchanged rooms; the colour table of the build approved on 2026-11-03, byte for byte.",
       "cheats_source": "The archive's POKEs for this release, each tested alone in the simulator, same keys with and without it: Immunity (no deaths), Infinite lives (lives never fall), No enemies (the archive's 'Transform objects': the moving enemies are neither moved nor drawn). Left out: a second infinite lives (the same effect), Lives (0-255) (asks for a number), Invulnerability (hangs in water), Transform yourself (more deaths in one test).",

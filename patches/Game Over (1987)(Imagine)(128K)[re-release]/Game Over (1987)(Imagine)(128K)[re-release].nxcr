@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.game-over",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "game-over",
     "title": "Game Over"
@@ -25,6 +25,30 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-1": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Game Over (1987)(Imagine)(128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 80395,
+          "sha256": "32f7a593a4bc6d6692b3d15a55bd59ad9a2f27426471ce97cf21344f6b3e7904"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Game Over (1987)(Imagine)(128K)[a][re-release].z80",
+          "kind": "z80",
+          "size": 85169,
+          "sha256": "96d94fb9006eb580a1bad2fb6b9d8eb9e836185968bb804a2e2ae3c1072a5b89"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "c2b770c1d469a072900e950ee5b8637bd9bdd4e8a1df8e11e67323ddfe7008b0",
@@ -44,7 +69,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "58137c48f36711634f9d8441f88840055d41ed67cc4114c3b3bb09ddaf0f579d",
@@ -64,7 +91,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1058,7 +1087,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2037,6 +2068,18 @@
         "options": "complete",
         "playfields": "complete"
       }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "cbd6177a589eebe7b00ad9e4d8fd67b43b246ee394782adbc0d8e047de5d89ab",
+      "coverage": {
+        "trainers": "unmapped"
+      }
     }
   },
   "features": {
@@ -2362,7 +2405,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "3ae99d671bb3bbf739d9df023a5af8b0709720b170d36792909f0eaab9ed3950"
+          "target-0": "3ae99d671bb3bbf739d9df023a5af8b0709720b170d36792909f0eaab9ed3950",
+          "target-1": "3ae99d671bb3bbf739d9df023a5af8b0709720b170d36792909f0eaab9ed3950",
+          "target-2": "3ae99d671bb3bbf739d9df023a5af8b0709720b170d36792909f0eaab9ed3950"
         }
       },
       "spans": [],
@@ -10292,8 +10337,8 @@
     "option_rules": [
       "Painted scenery needs Enhanced"
     ],
-    "patch_version": "1.4",
-    "patch_sha256": "114cb81d37b2c100a5b775eba82f7a1c353fca1e03fa3f066822393ef4cc5c74",
+    "patch_version": "1.6",
+    "patch_sha256": "199664125b29f05aadcbbd1ce6e51dc55e4d752b1e9bfeae3a63c58753575668",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -10312,14 +10357,14 @@
       "publisher": "Imagine / Dinamic, 1987",
       "patch_by": "Jon Attree",
       "colours_by": "David Goti",
-      "version": "1.4",
       "build_screen": "nex",
+      "version": "1.6",
       "nxb": "game-over-1987 game-over.backdrops.1 1 38:1024",
       "build": "game_over v1.4 nxb",
       "nex_md5": "8eef81ec5549d5de1733d47e8f352de5",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: David Goti (Spec256)",
       "notes": "Keys: on the game's menu 1 keyboard (it asks for each key), 2 joystick, 3 play, 4 the other world; world 2 asks for the access code the game gives at the end of world 1. The original look: figures keep their own colours and the scenery keeps its own. The 128K release, both worlds, with its AY music. Painted scenery adds the worlds' backdrops behind Enhanced colours (and turns it on), read at the start from the .nxb picture pack of the same name beside this patch; without it Enhanced plays on black. Fits a 1MB Next. Known issues: in JNext whole runs are 0.4 to 1.1 percent faster than the original in the default look and 1.3 to 2.2 percent in Enhanced; the slowest 20-update stretch is +4.9 percent (world 2, default look), +1.9 percent in Enhanced; a scene change takes up to 6 percent longer; an interrupt can be lost while the game's sound code has interrupts off. Missing: the earth-shake moves nothing in Enhanced; cheats for world 2; natural play to the end.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2 over the original picture, in the game's own plot order, both worlds, original pace, the re-release's loading screen | 1.1: Enhanced colours (the Spec256 conversion) as a menu option, with the worlds' backdrops; world 2's pace kept in the default look | 1.2: DivMMC automap switched off at the start: a crash fix for current Next cores | 1.3: cheats: infinite energy and infinite grenades in world 1 | 1.4: the worlds' backdrops move out of Enhanced colours into the .nxb picture pack beside the patch, read once at the start; their line is Painted scenery (was Backdrop off, the sense turned round): off by default, it needs Enhanced colours | 1.4: needs the NXC loader of 26.12.16 or later for Painted scenery",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2 over the original picture, in the game's own plot order, both worlds, original pace, the re-release's loading screen | 1.1: Enhanced colours (the Spec256 conversion) as a menu option, with the worlds' backdrops; world 2's pace kept in the default look | 1.2: DivMMC automap switched off at the start: a crash fix for current Next cores | 1.3: cheats: infinite energy and infinite grenades in world 1 | 1.4: the worlds' backdrops move out of Enhanced colours into the .nxb picture pack beside the patch, read once at the start; their line is Painted scenery (was Backdrop off, the sense turned round): off by default, it needs Enhanced colours | 1.4: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.6: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)",
       "tested": "1.4: NexClash differential verification of the three recordings on the default build, on Enhanced and on Enhanced with Painted scenery's pictures read; the set-up's pack read on a model card through every path (the shared reader's own code); simulated boot of every build. Emulator: OverSpec under NextZXOS 26.11a with a test build that has the pack's path written in: the pack, no pack, a spoilt entry, another game's pack; the release candidate with nxc main's loader. Earlier: Run by script through the real loader on a NextZXOS 26.11 card copy in default, Enhanced and Enhanced with Backdrop off; 1.0 played by the owner in JNext, 2026-11-08: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 (the world 1 cheats) played by the owner on a ZX Spectrum Next (KS3), 2026-11-28: good. 1.4 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "The Spec256 conversion's colours on every figure and all the scenery: the soldier in blue armour, the hover-riders, the iron arches and the jungle cliffs, the grey block frame and the panel's text and icons. Figures keep a black mask edge against the scenery. The worlds' backdrops (world 1's red planet and starfield, world 2's stars) are the Painted scenery line's, read from the .nxb picture pack.",
       "cheats_source": "From the archive .pok for this re-release, its world 1 lines, each checked against the code (the energy counter's ADD at 0x997C, the grenade count's SUB at 0x7E64) and in a replay: the counters stop moving. The archive's world 2 lines land in world 1 code at the start (world 2 is copied in later), so they are left out."

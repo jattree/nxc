@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Booty
   Publisher   Firebird, 1984
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,30 @@
 
   File        Booty (1984)(Firebird).tzx
   MD5         1e8fa45b0b0e1b84cf54af1a5596b51b
+
+  File        Booty (1984)(Firebird).tap
+  MD5         7c241577cedbfabdd4b8462495f8029f
+
+  File        Booty (1984)(Firebird Software Ltd).tap
+  MD5         fd406fd915a305b9fdafc0fe2b691889
+
+  File        Booty - Hidden Game (1984)(Firebird).z80
+  MD5         4843c17cf5d551238c6a80942897cae5
+
+  File        Booty (1984)(Firebird)[a].z80
+  MD5         15bcfe4381c986e8be36c0bc232bc810
+
+  File        Booty (1984)(Firebird Software Ltd).sna
+  MD5         e1f5c179b8cd2fd3228b083f728e2d5a
+
+  File        Booty (1984)(Firebird Software Ltd).z80
+  MD5         2907a6a8624b2b24179ba12962964034
+
+  File        Booty (1984)(Firebird)[a3].z80
+  MD5         89b5a7ff9477f9a90ab712414b0827e5
+
+  File        Booty (1984)(Firebird)[a4].z80
+  MD5         7d3eba51dd6ea0dbd7266fca58fa3f55
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -55,6 +79,10 @@
               game or spoil its drawing
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.4: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Keys: menu 1 keyboard, 2 Interface 2, 3 cursor, 4 Kempston, 5
               define keys, 0 start. Keyboard: 5 left, 8 right, 7 up, 6 down, A

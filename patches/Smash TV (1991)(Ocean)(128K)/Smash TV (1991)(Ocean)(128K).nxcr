@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.smash-tv-1991-ocean-128k",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "smash-tv",
     "title": "Smash TV"
@@ -37,6 +37,66 @@
           "sha256": "c58b2932292aefd3922371c62b02f548e653d0f260c50c88b46488420b88d754"
         }
       ]
+    },
+    "target-2": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Smash TV (1991)(Ocean)(48K-128K)[SpeedLock 4].tzx",
+          "kind": "tzx",
+          "size": 53089,
+          "sha256": "7c6c825115564f956faeb5fa11554ff25c739e47f604260e42c9ce659a531d76"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hit Squad, The, 1993",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 55 - Smash TV (1993)(Hit Squad, The)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 52193,
+          "sha256": "4940bdd71131f466498bf4fa27f1a938dd7ed11ed673c69e25b355c51931bf05"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Smash TV (1991)(Ocean)(48K-128K)[a][SpeedLock 4].tzx",
+          "kind": "tzx",
+          "size": 52979,
+          "sha256": "046c68a95a588aaf9040ffc40c3baf2edbc2915cfa3a5c4e5900297c46e0a446"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean Software, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Smash TV (1991)(Ocean Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "3156f7e879f01f55a5c39788b02615c6aa91a2f3c50ab341a6c31631605adac2"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean Software, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Smash TV (1991)(Ocean Software).z80",
+          "kind": "z80",
+          "size": 43165,
+          "sha256": "74923cf641baecbe47a4b8317e54554b25d5d3ad167260765608329daa4b9ad2"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +105,10 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "7160b370b69755cffd8fc72b31d5ccea45986ebb64ade019d1103af4ac9b17a9",
@@ -59,7 +122,12 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "beafec0a2c53640a0b3eb7e5ea0296cfab074130f571b8b4b84ada49b08d6804",
@@ -67,6 +135,32 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "0ccc901ff23e30126616df95e4913f34ce82cceeb2b653bd622e7ee2d24b11f7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d908a168c2270ad63e700d877a270ddc1738e8b44f3d87934b74e2baba7fc44d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -82,7 +176,12 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b",
-          "target-1": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b"
+          "target-1": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b",
+          "target-2": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b",
+          "target-3": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b",
+          "target-4": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b",
+          "target-5": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b",
+          "target-6": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b"
         }
       },
       "spans": []
@@ -108,8 +207,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e571992a97009840ad0c4b6a82aef1c36510c5ac050ecd47fe630376f32efcde",
-    "patch_version": "1.4",
+    "patch_sha256": "19f7a36375f4ce972d642be22a4caab07ee98f95e5a74ca339d17e879cc2a78a",
+    "patch_version": "1.6",
     "sets": [],
     "trainers": [
       {
@@ -145,14 +244,14 @@
       "publisher": "Ocean, 1991",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.6",
       "build": "smash_tv_sprites",
       "nex_md5": "9d84b0c67626cccee1efd31e1759792f",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy",
       "notes": "Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -0.30 to -0.27%, quiet scenes -0.34 to -0.23%, busy scenes -0.26 to -0.19%, stretches of 20 updates -1.0 to +0.6% (1.1: overall +7.1 to +7.8%, slowest stretch +9.4%). These runs are arena 1 only, by script; later arenas and the bosses are not measured. One recorded play path runs Next ROM routines that differ from the 48K ROM's, and the game reads a few ROM bytes as data (found by replay; JNext reached play; effect on play not established). Missing: no Enhanced colour set; hardware untested.",
-      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the game now holds the original's pace; 1.1 ran about 7% slower everywhere. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the game now holds the original's pace; 1.1 ran about 7% slower everywhere. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter on the blit, nexclash branch nexttang/smash_tv-pace aa54b95): 2 bot recordings from the start state, 18002 frames, IDENTICAL, 12712 plots, unit tests pass, 46 of 46 negatives detected, 3 of 3 limiter negatives detected; Dean's recording from its own snapshot IDENTICAL, 7010 plots; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared: the game has no LD A,R or LD R,A. 1.1 (2026-11-07, nexclash main 102091f with the clean-release start switch of 1.0, kept local): 2 bot recordings from the start state, 18002 frames, IDENTICAL, 12712 plots, unit tests pass, 46 of 46 negatives detected; Dean's recording from its own snapshot IDENTICAL, 7010 plots, 24 of 24 negatives. 1.0: 2 bot recordings from the start state, 18000 frames: IDENTICAL, 12712 plots, 2712078 sprite pixels. Dean's recording from its own snapshot, same game banks: IDENTICAL, 7010 plots. Negative controls 46/46 detected",

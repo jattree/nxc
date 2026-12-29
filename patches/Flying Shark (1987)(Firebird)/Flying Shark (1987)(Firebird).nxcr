@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.flying-shark-1987-firebird",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "flying-shark",
     "title": "Flying Shark"
@@ -25,6 +25,18 @@
           "sha256": "b28e3ca2f4e6139f19b7fa283a959930c1eb2f5b9e87c796b07312cdc56cd9f6"
         }
       ]
+    },
+    "target-1": {
+      "release": "Firebird Software Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Flying Shark (1987)(Firebird Software Ltd).tap",
+          "kind": "tap",
+          "size": 55469,
+          "sha256": "a360020b1d33158096396909cf7c18b79a8d4650e27786b4f94dfbcb988dbe15"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "0822bd61a42ddd17b139aa96baacc596485b846947febe39f880fe988057545e",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "1be96953c3342c7566191ab93fe49ecd28d35634e3b84009630226a23c3ba16e",
@@ -67,7 +81,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "9969f2cf16e197ca198779a214d97494ce1685db59c468fdccd43615c8d98455"
+          "target-0": "9969f2cf16e197ca198779a214d97494ce1685db59c468fdccd43615c8d98455",
+          "target-1": "9969f2cf16e197ca198779a214d97494ce1685db59c468fdccd43615c8d98455"
         }
       },
       "spans": []
@@ -93,8 +108,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "435916d1073532d0de2bc6f1aca2a06cf889187d8f7f04b2318048e49b537205",
-    "patch_version": "1.1",
+    "patch_sha256": "fbb9821faaad7a991249ae9193aa83a544a16c34b0a52302f70cd121a62f0729",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -134,12 +149,12 @@
       "publisher": "Firebird, 1987",
       "patch_by": "Jon Attree",
       "fix_label": "Figure outlines",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "flying_shark v1.0 (NexClash main c086e2b + engine flying_shark, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: any key on the loading screen, then on the title 1 or 2 players, fire to start. Keyboard P fire, L up, Symbol Shift down, A left, S right; Kempston and Sinclair joysticks too. The original look: the play area is monochrome, so there is no colour clash to fix and none is claimed. Planes, tanks and boats get lost against the scenery, so each figure has a white one-pixel outline on Layer 2; bullets do not. The bitmap, colours, sound and game are the original's, and the play area now arrives below the picture in one piece. Fits a 1MB Next. Known issues: pace in JNext -0.09% to -0.02% over whole runs, slowest 20 updates +3.28%. Scenery drawn in the map (ground guns) keeps no outline. Missing: an Enhanced colour set; natural play to the end; 2-player and later levels only partly tested.",
-      "changes": "1.0: a white one-pixel outline on figures on a double-buffered Layer 2, from the game's own plot parameters; the play area's blit at 28 MHz below the picture in its original time; the plot pass, with its beeper, at the original clock | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "changes": "1.0: a white one-pixel outline on figures on a double-buffered Layer 2, from the game's own plot parameters; the play area's blit at 28 MHz below the picture in its original time; the plot pass, with its beeper, at the original clock | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "nex_md5": "15a8342fe59f46c1603dc9f0a9b1623d"
     },

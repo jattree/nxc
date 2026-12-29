@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Yie Ar Kung-Fu (128K)
   Publisher   Imagine, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Yie Ar Kung-Fu (1985)(Imagine Software)[128K].z80
   MD5         954472db58451ab0183075154cd70169
+
+  File        Yie Ar Kung-Fu (1985)(Imagine)(128K)[a].z80
+  MD5         241926b4526de5b6bfdab747a001b71e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -33,6 +37,8 @@
   Changes     1.0: the fighters as Next sprites (the colour clash fix),
               Enhanced colours, two checked cheats and the loading screen
               while patching
+              1.1: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Keys: Space at the title or the scores, then 1 for one player.
               In a fight A and D move, hold S with a direction to attack, and

@@ -7,13 +7,44 @@
 -- GAME ----------------------------------------------------------------------
   Title       North Star
   Publisher   Gremlin Graphics Software, 1988
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        North Star (1988)(Gremlin Graphics Software).z80
   MD5         d3b9ee33a44caecfdbd50334b7d3bfda
+
+  File        North Star (1988)(Gremlin Graphics).tap
+  MD5         bc612e632580f311fd62b73f6d0d8033
+
+  File        North Star (1988)(Gremlin Graphics).tzx
+  MD5         5a7cd83c8ae946a08325e546ce8d284d
+
+  File        North Star (1988)(Gremlin Graphics)[a].tap
+  MD5         6d20142e267e7858acc4fa48f7495806
+
+  File        North Star (1988)(Gremlin Graphics)[a].tzx
+  MD5         b6f8050b5dad763f07fae5497bc6982b
+
+  File        North Star (1988)(Byte Back)[re-release].tzx
+  MD5         9fb9030ef8697bc0711765e6272a99e1
+
+  File        North Star (1988)(Erbe)(ES)(en)[re-release].tzx
+  MD5         72819c4bd89a67fac9715d79f56ea06b
+
+  File        North Star (1988)(Gremlin Graphics)[h Raf].tap
+  MD5         f6dccf944e10cc6a05e23366072de9eb
+
+  File        North Star (1988)(Gremlin Graphics Software)(2).z80
+  MD5         ae260e866e069fd5bef4f55df9090954
+
+  File        North Star (1988)(Gremlin Graphics)[a].z80
+  MD5         1f8f8920e9d67e2d42d35f32fd0780ba
+
+  File        North Star (1988)(Gremlin Graphics Software).sna
+  MD5         691e31e32523eb2f755573d506992298
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -27,6 +58,10 @@
               sprites in the game's bright white with their black detail and
               holes, so they no longer take on the machinery's colours. The
               scenery, panel and timing are the original's.
+              1.1: accepts 7 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

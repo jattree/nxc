@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.herbert-s-dummy-run-1985-mikro-gen",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "herbert-s-dummy-run",
     "title": "Herbert's Dummy Run"
@@ -32,6 +32,54 @@
           "sha256": "24719ccd39a61c3920918d9654691af74537d9bb5bd99e933e9646a4ba80ec00"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Herbert's Dummy Run (1985)(Mikro-Gen)[a].tap",
+          "kind": "tap",
+          "size": 36179,
+          "sha256": "d9afcea4b0e7440228875be26538308680e205b769d19d3475ea93ea0842c176"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Herbert's Dummy Run (1985)(Mikro-Gen)[a2].z80",
+          "kind": "z80",
+          "size": 37963,
+          "sha256": "cb4335d1c8802a5a9fec920f6dd292f85140b9909eef31b7e630c93384bcd4a4"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Herbert's Dummy Run (1985)(Mikro-Gen) [2].z80",
+          "kind": "z80",
+          "size": 37421,
+          "sha256": "795e9f9c1975ad5a1123d311c875096bf7ca63ee455ce9033a0af8e591268ad4"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Herbert's Dummy Run (1985)(Mikro-Gen).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "a660c8eec7ba9a661884507f10db93513f776a0bbbe50fed3dc85d88c20bf9a1"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "7859b9168d721d7cfa1e79df9f1da4a4a4ce4d2d06a1ddb1229d234308dbd925",
@@ -52,7 +101,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "0f3b9187e983931a1184cd3e909fd6d2f224daa2cac0a9bce97ddd60be564116",
@@ -72,10 +125,53 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "45e29cec3c78532b246e3f191c74b54c235ab4c91806f1e4ca1a20224e02ec6c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "ee9d693dbe807892004a46382ba5d76d725c4c97bc5451506f67ea917a0fecba",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "7cf52fee54ff99f9b7bade8cbec90faa4b75b13095dd920775bd858457e881c5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "c9bedd3be1346dc280613f8bbc99b598756539670e4ab576e49c9d17d9bad2a6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +189,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806"
+          "target-0": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806",
+          "target-1": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806",
+          "target-2": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806",
+          "target-3": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806",
+          "target-4": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806"
         }
       },
       "spans": []
@@ -138,8 +238,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "02fdf5809ecefadba09effcc080e61929c968a9320b762ee377a21a1e2bcad09",
-    "patch_version": "1.5",
+    "patch_sha256": "3f17baafe1f8baa5c3c2c6eee348ca1b3f03e26557e65a949b982bc7e5adec65",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -201,8 +301,8 @@
       "publisher": "Mikro-Gen, 1985",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.5",
       "build_screen": "nex",
+      "version": "1.7",
       "title": "Herbert's Dummy Run",
       "build": "herberts_dummy_run",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
@@ -210,7 +310,7 @@
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later): Herbert engine from the Wally family",
       "notes": "Controls: Q and W move, Caps Shift jumps. Herbert's drawing code is the same family as Everyone's a Wally and Three Weeks in Paradise, so this patch builds on theirs. Plays at the original's pace. Known issues: busy rooms measured about 1.2% slower than the original, and the cube room about 1.8% with Enhanced (measured on 1.2; 1.3 changes colours only). Missing: not a complete walkthrough, so later rooms and the ending are not checked.",
       "enhanced_1": "Herbert, the other figures and most of the scenery painted in fuller colour: Herbert in a white nappy with pink skin, the balls in solid yellow, no outlines or shading, mirrored facings to match.",
-      "changes": "1.0: the clash fix, every moving figure a sprite. 1.1-1.2: an optional Enhanced colour set for the figures and scenery. 1.3: hand-painted touches by Jon Attree to Herbert and the balls. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: The default build and Enhanced each had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed",
+      "changes": "1.0: the clash fix, every moving figure a sprite. 1.1-1.2: an optional Enhanced colour set for the figures and scenery. 1.3: hand-painted touches by Jon Attree to Herbert and the balls. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: The default build and Enhanced each had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.6: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.7: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)",
       "tested": "1.5: Tang FPGA board: loads and plays; Played by Jon Attree in JNext through the real loader, 2026-11-05. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good."
     },
     "patch_proof": {

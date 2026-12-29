@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       RoboCop
   Publisher   Ocean, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,6 +25,29 @@
 
   File        RoboCop (1988)(Erbe)(48K-128K)(ES)(en)[re-release].tzx
   MD5         7253fc1516b63a5b84b0cc99e3e60582
+
+  File        RoboCop (1988)(Ocean)(48K-128K).tzx
+  MD5         70638bdef12135982b8e5d3718f36df5
+
+  File        RoboCop (1988)(Ocean)(48K-128K)(Side A)[SpeedLock 7].tzx
+  MD5         38c3618a18423790831c02cce1683bc5
+
+  File        MOVIE COLLECTION 22 - RoboCop (1991)(Hit Squad,
+              The)(48K-128K).tzx
+  MD5         2d4aeb4bc91f183008d885373bbe930a
+
+  File        MOVIE COLLECTION 22 - RoboCop (1991)(Hit Squad,
+              The)(48K-128K)(Side A)[SpeedLock 7].tzx
+  MD5         50b9317d15c1c386f5827b024c9dc5aa
+
+  File        RoboCop (1988)(Ocean)(48K-128K)[a].tzx
+  MD5         7abf185d6cee8a768058dc3a3c1587c2
+
+  File        RoboCop (1988)(Ocean)(48K-128K)[cr Fuxoft].tap
+  MD5         a22ed92dbee509468637b8535debc583
+
+  File        RoboCop (1988)(Ocean)(48K-128K)[cr Fuxoft].tzx
+  MD5         1e8f89bcf3a051b8390ae54502853f41
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -54,6 +77,8 @@
               either line off, the original game. ED-209 and the four pickups
               stay part of the scenery, as the game draws them.
               1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 7 more known dumps (same game memory, tested with
               the python tool only)
 
   Note        Keys: on the title press 0 for the controls menu: 1 keyboard, 2

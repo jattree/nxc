@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hysteria
   Publisher   Software Projects, 1987
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,62 @@
 
   File        Hysteria (1987)(Software Projects).tzx
   MD5         308dfa4c9ab929fec9d105be2ba48765
+
+  File        Hysteria - A Year After Mix (1989)(Alternative).tzx
+  MD5         f80ca6318af362c34fc88a7b2579183f
+
+  File        Hysteria - A Year After Mix (1987)(Software Projects).tap
+  MD5         fbe6ad1824c7874a6725d236871e5efb
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects).tap
+  MD5         aacea735ad1f35df43c6d3d8e808dd0e
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects).tzx
+  MD5         8c026d86b0e7f182742c71a817a5f610
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a].tap
+  MD5         d60cd76ecc3af6765bc8ef6bc8d4377d
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a].tzx
+  MD5         e10dbba27356fbec57fca647b2fa7dc9
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a2].tap
+  MD5         b6da47cc0612a3ae766e13ae93f44791
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a2].tzx
+  MD5         6c55ac442911b1b35281838282a997cb
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Erbe)(ES)(en)[re-
+              release].tzx
+  MD5         db4f906da2ff5214cf86844c1a6179d2
+
+  File        Hysteria - Thalbert Dock Mix (1987)(IBSA)(ES)(en)[re-
+              release].tzx
+  MD5         fd94407a6281ea3045b622cb408c00b6
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Erbe)(ES)(en)[a][re-
+              release].tzx
+  MD5         025cc5e906c4ed06dc68e204f4773873
+
+  File        Hysteria (1987)(Software Projects) [2].z80
+  MD5         7ad650480de3e62cf2c2fede2e2792c7
+
+  File        Hysteria (1987)(Software Projects).sna
+  MD5         60c9ff49551f0f87f5628fa5ea6fdd4b
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects) [2].z80
+  MD5         a491fdde64b06e3c80d199b5314cfdd5
+
+  File        Hysteria - Thalbert Dock Mix (1987)(Software Projects).sna
+  MD5         c7e38f0988027ffce4197c995767ada8
+
+  File        Hysteria - A Year After Mix (1987)(Alternative Software)[re-
+              release].z80
+  MD5         ec04c756f1ce793a964e35f513b3dbf4
+
+  File        Hysteria - A Year After Mix (1987)(Alternative Software)[re-
+              release].sna
+  MD5         f76dee5f50789d3f52540327528bcbbe
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -58,6 +114,8 @@
               edge round each figure see-through. The default game is
               unchanged, byte for byte 1.0.
               1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: accepts 11 more known dumps (same game memory, tested with
               the python tool only)
 
   Note        Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move,

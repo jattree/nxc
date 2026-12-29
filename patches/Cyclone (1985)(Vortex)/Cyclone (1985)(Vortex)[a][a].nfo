@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyclone
   Publisher   Vortex, 1985
-  Version     1.5
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,51 @@
 
   File        Cyclone (1985)(Vortex)[a2].tap
   MD5         0dfd006a7eca510cf7361eafab7c8c45
+
+  File        Cyclone (1985)(Vortex).tap
+  MD5         7535dc5243cad4c8265bc0b5881cc433
+
+  File        Cyclone (1985)(Vortex).tzx
+  MD5         fbe955616626a7842b6b5b27ffae32ac
+
+  File        Cyclone (1985)(Vortex)[a2].tzx
+  MD5         809731b1126efad029eaccd3015389f9
+
+  File        Cyclone (1985)(Vortex)(Side B).tzx
+  MD5         6b11a047db8c05ebc52bdae8268856b4
+
+  File        Cyclone (1985)(Vortex)(Side A)[SpeedLock 1].tzx
+  MD5         d1136e6bb15f53910169af5229beecde
+
+  File        Cyclone (1985)(Vortex)[a4].z80
+  MD5         8131190eba2e5408f3421015208cc76c
+
+  File        Cyclone (1985)(Vortex)[a7].z80
+  MD5         826fbf22a3e3ba96e749fd3f1203d9c4
+
+  File        Cyclone (1985)(Vortex)[a6].z80
+  MD5         af43be96b5c3863c0b2f764320c19b42
+
+  File        Cyclone (1985)(Vortex)[a3].z80
+  MD5         7e4ba76719cb896413a19cf062aa92dd
+
+  File        Cyclone (1985)(Vortex)[a].z80
+  MD5         c69e10137827958f8d39483cdf84f159
+
+  File        Cyclone (1985)(Vortex Software).sna
+  MD5         c37f1f365f8c2617fba05df9fe8cffce
+
+  File        Cyclone (1985)(Vortex Software).z80
+  MD5         a6802abb6c390c6931a9920ef43e6e08
+
+  File        Cyclone (1985)(Vortex)[a5].z80
+  MD5         c8c4b1833f110decce7f7bb3666812ba
+
+  File        Cyclone (1985)(Vortex).z80
+  MD5         de114f8a150d8f60da56b00860f65a72
+
+  File        Cyclone (1985)(Vortex)[a8].z80
+  MD5         21a2b0f922d517c92a3e16ce82b1b981
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -45,6 +90,10 @@
               patch applies
               1.5: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
+              1.7: accepts 10 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the
               original's pace: three measured runs came to +0.2%, +0.1% and

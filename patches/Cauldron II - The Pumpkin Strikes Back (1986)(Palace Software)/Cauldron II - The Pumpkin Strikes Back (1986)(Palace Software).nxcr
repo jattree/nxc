@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cauldron-ii-the-pumpkin-strikes-back-1986-palace-software",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "cauldron-ii-the-pumpkin-strikes-back",
     "title": "Cauldron II: The Pumpkin Strikes Back"
@@ -68,6 +68,114 @@
           "sha256": "376f256696ca82987ac3f70ea90ab5ff0e4f704baa16c418cbd1986196fb8ad2"
         }
       ]
+    },
+    "target-4": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - La Calabaza Contraataca (1986)(Erbe)(ES)[aka Cauldron 2 - The Pumpkin Strikes Back][re-release].tap",
+          "kind": "tap",
+          "size": 51281,
+          "sha256": "25e0641fc3e8a5b70aeb1182d62da53ba98a6870a916115d78837ff340d10df9"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - La Calabaza Contraataca (1986)(Erbe)(ES)[aka Cauldron 2 - The Pumpkin Strikes Back][re-release].tzx",
+          "kind": "tzx",
+          "size": 51406,
+          "sha256": "4af8beed0fe4a9f4575ebcf91dfefa6138dd412ca798dae00b2d45f0951ef671"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - La Calabaza Contraataca (1986)(Erbe)(ES)[a][aka Cauldron 2 - The Pumpkin Strikes Back][re-release].tzx",
+          "kind": "tzx",
+          "size": 51312,
+          "sha256": "89bb0b9d171d564e97292bf80e425202c349c464cf96145111dff70d0828c2b9"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Palace Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0e907065801e26e51c5d029aa5e546a10cf6d089f642a555ce8b26c77362d6b6"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Palace Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software).z80",
+          "kind": "z80",
+          "size": 36192,
+          "sha256": "9a1940c4b014857037e7db0d468131f9dc575f7c57ca4e060d7715f5d21f7514"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Palace, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace)[a].z80",
+          "kind": "z80",
+          "size": 36192,
+          "sha256": "d25bfb794e0cdd3005586e70c056db025ca70e49f960cfd1c972b5c06f7fcf60"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Palace, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace)[a2].z80",
+          "kind": "z80",
+          "size": 36162,
+          "sha256": "253106a94c44f50eb276b882bedb67cfb72af00023393a4eda5be9d4b6d1c96f"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Palace, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace).z80",
+          "kind": "z80",
+          "size": 37705,
+          "sha256": "666bbbd46a1885f53104a46460b88fdcfd4cd728125786ac64fbba810855acb1"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Palace, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace)[a3].z80",
+          "kind": "z80",
+          "size": 37705,
+          "sha256": "bc6858a92560ea980277bd55bc956936dfd8ed56350bfb938768d6673246f8c2"
+        }
+      ]
     }
   },
   "views": {
@@ -78,7 +186,10 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "75440f27ea3f915b0ff74ae863adf4dd5b213e95df36cb568e3e2c59c5ede81e",
@@ -94,7 +205,16 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
@@ -158,6 +278,114 @@
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-5": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-5-target-6": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "7a89ba08a6fac5cd3bd2f76e3931f614cf4ad09bc9c4efea9ec1c4653c869a39",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "34920adffcb3f5cd7068905b48202d4fa6f3f587d653094ebdda43a7079cf4f2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "ad10fd2ec89bfcb9e5a961e7347c23fb1748f250a456457842fdeccd35c3fafd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "2b7e9313012e6088323c4c9beee6ab90a905a2b83ddca61e8fafec026c2f0d59",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11",
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "93c482f6d55354cbf7aaf71b71ebd29305bbc5951b32d3516e7ce0fcc4c3272b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -236,6 +464,54 @@
         "offset": 1204
       },
       "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-4": "51a644ba15e8f947d252209f8b02d7e121d1430dc88fa93b6d0198429be009b6"
+        },
+        "offset": 2665
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-5": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-5",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-5": "51a644ba15e8f947d252209f8b02d7e121d1430dc88fa93b6d0198429be009b6"
+        },
+        "offset": 2790
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-5-target-6": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-5-target-6",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-6": "51a644ba15e8f947d252209f8b02d7e121d1430dc88fa93b6d0198429be009b6"
+        },
+        "offset": 2696
+      },
+      "spans": []
     }
   },
   "features": {},
@@ -247,8 +523,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3e84903cd8c694749100f9b738a46ba0b5dc29f1b6cf70802624c97f549fb926",
-    "patch_version": "1.1",
+    "patch_sha256": "7a9667fac68a73e9bd109bebe08eb0c4a743b09c2a87f334d16f36871790bd3e",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -293,12 +569,12 @@
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
       "build_screen": "1149",
-      "version": "1.1",
+      "version": "1.3",
       "trainers_played": "Each checked against the game code and in play on the recording.",
       "cheats_source": "Infinite lives, Immunity: the archive POKEs (Immunity needs both of its writes). Free spells, No ingredients needed: new.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Every moving figure in the play area is a Next hardware sprite in a colour of its own: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts, the broom, sparkles), and new colours for the rest (approved by the owner) (skeletons white, spiders red). The scenery keeps its colours where figures cross it. The panel (lives, ingredients, the hags) is the game's own drawing. Logic, collisions, speed and sound as the original.",
-      "changes": "1.0: every moving figure in the play area is a Next hardware sprite in a colour of its own, with no outlines: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts in cyan, the broom, the sparkles, a star burst), and new colours for the rest (skeletons white, spiders red, frog heads magenta, ingredients yellow). The scenery keeps its colours where figures cross it. The top panel is drawn by the game as before. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: every moving figure in the play area is a Next hardware sprite in a colour of its own, with no outlines: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts in cyan, the broom, the sparkles, a star burst), and new colours for the rest (skeletons white, spiders red, frog heads magenta, ingredients yellow). The scenery keeps its colours where figures cross it. The top panel is drawn by the game as before. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)",
       "tested": "NexClash differential verification: cauldron2.rzx (65,951 frames, the whole game to WELL DONE) and a machine-played game-over recording (4,811 frames), every plot, attribute read and clear against the original with 0 differences, 3.08 million sprite pixels; 1,085 unit cases and 12 negative controls; pace +0.72% in JNext (the game has no frame wait), flicker clean, a 15-minute soak clean; OverSpec from this menu. Checked by the owner in OverSpec, 2026-11-30: good.",
       "nex_md5": "7a506fdcc4c5de00f6523009fd58f313"
     },
