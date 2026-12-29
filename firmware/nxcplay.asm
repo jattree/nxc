@@ -10,18 +10,13 @@
 ; over the ROM's COPY routine (the ZX Printer's), which no loaded game calls. The
 ; bytes there map this bank at 0x0000, and the next instruction is fetched from it.
 ; With G and H not both down it does the instructions the JP took the place of and
-; goes on in the game. The way out maps the ROM again just before a JP in the ROM copy,
-; which goes back to the game. If interrupts were on, an EI comes before the NEXTREG:
-; none is taken until that has been done.
+; goes on in the game. The way out maps the ROM again just before a RET (or an EI,
+; RET) in the ROM copy, the address to go on at pushed first.
 ;
-; The game's stack is used for one PUSH, two bytes, at the hook and for nothing after it: the
-; rest is on a stack of this bank's own. A game's interrupt can come while its stack, or
-; a patch's, has room for no more than its own routine pushes.
-;
-; A patch without a ROM copy has the way in and out in 24 bytes of memory the game leaves
+; A patch without a ROM copy has the way in and out in 27 bytes of memory the game leaves
 ; alone instead (tools/play_menu.py --way): the same instructions, a JP to the first byte
-; after play_page, and the way out, which this bank's own is then a JP to. That maps what the
-; game had at 0, which is the ROM or, with --low, a page of its own.
+; after play_page, and the two ways out, which this bank's own are then a JP to. Those map what the game had at 0, which
+; is the ROM or, with --low, a page of its own.
 ;
 ; Nothing of the menu is kept in the game's memory. A line reads ON when the game's
 ; memory holds its POKEs, whoever put them there, so that a cheat chosen at the start
@@ -39,9 +34,9 @@
         org     0
 
 PLAY_AT         equ $0eac               ; the ROM's COPY routine
-PLAY_BACK       equ $0ef4               ; JP to the game in the ROM copy
-PLAY_RET        equ $0efc               ; RET there, for --late only
-PLAY_OFF        equ $0f0e               ; the bank's own
+PLAY_BACK       equ $0ef0               ; EI, RET in the ROM copy
+PLAY_RET        equ $0f01               ; and RET
+PLAY_OFF        equ $0f02               ; the bank's own
 DESC_END        equ $2000
 SCRSAVE         equ $2000               ; 6,912
 FONT            equ $3b00               ; 768
@@ -88,8 +83,6 @@ play_x: push    af                      ; as far as the NEXTREG these bytes are 
         db      $ed,$91,$50             ; NEXTREG $50,page: the next byte is this bank's
 play_page: db   0
 play_x_end:
-        ld      (play_sp),sp
-        ld      sp,play_stack
         push    af
         ld      a,$bf                   ; H
         in      a,($fe)
@@ -101,27 +94,27 @@ play_x_end:
         jp      z,play_open
 play_out:
         pop     af
-        ld      sp,(play_sp)
         jp      pe,play_ei
         pop     af
 play_d1: ds     8,0                     ; the instructions the JP took the place of
-        jp      PLAY_BACK - 4
+        db      $ed,$8a                 ; PUSH the address to go on at, high byte first
+play_c1: db     0,0
+        jp      PLAY_RET - 4
 play_ei: pop    af
 play_d2: ds     8,0
-        assert  $ == PLAY_BACK - 5
-        ei                              ; in force after the next instruction
-        db      $ed,$91,$50,$ff         ; the ROM again: JP there
+        db      $ed,$8a
+play_c2: db     0,0
+        assert  $ <= PLAY_BACK - 4
+        ds      PLAY_BACK - 4 - $, 0
+        db      $ed,$91,$50,$ff         ; the ROM again: EI, RET there
         assert  $ == PLAY_BACK
-        ds      PLAY_RET - 5 - $, 0
-        ei
-        db      $ed,$91,$50,$ff         ; and RET, for the first JP of --late
+        ds      PLAY_RET - 4 - $, 0
+        db      $ed,$91,$50,$ff         ; the ROM again: RET there
         assert  $ == PLAY_RET
-play_sp: dw     0
-        ds      16,0
-play_stack:                             ; the deepest is play_late's: 8
+        db      0
 
-; A game without 24 bytes together has a short way in, if its hook never runs with interrupts
-; on: DI, NEXTREG $50,page, JP PLAY_OFF, and the way out elsewhere: NEXTREG $50,page, JP.
+; A game without 27 bytes together has a short way in, if its hook never runs with interrupts
+; on: DI, NEXTREG $50,page, JP PLAY_OFF, and the way out elsewhere.
         assert  $ == PLAY_OFF
         push    af
         xor     a                       ; P/V clear: interrupts off
@@ -142,8 +135,6 @@ late_page1: db  0                       ; and the first JP's page and address
 late_at1: dw    0
         dw      play_late.d1, play_late.d2
 play_late:
-        ld      (play_sp),sp
-        ld      sp,play_stack
         push    af                      ; as at play_x_end: P/V is the interrupts
         push    bc
         push    de
@@ -194,7 +185,6 @@ play_late:
         pop     de
         pop     bc
         pop     af
-        ld      sp,(play_sp)
         jp      pe,.ei
         pop     af
 .d1:    ds      8,0                     ; the instructions the first JP took the place of
@@ -205,9 +195,10 @@ play_late:
 .d2:    ds      8,0
         db      $ed,$8a
         db      0,0
-        jp      PLAY_RET - 5
+        jp      PLAY_BACK - 4
 .sel:   db      0
-.first: db      $ed,$73,low play_sp     ; what is at play_x_end
+.first: push    af                ; what is at play_x_end
+        ld      a,$bf
 
 ; ---------------------------------------------------------------- the menu, up
 play_open:

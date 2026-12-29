@@ -83,7 +83,7 @@ class PlayMachine(N.NexMachine):
         code = bytes(self.page(2 * bank)) + bytes(self.page(2 * bank + 1)) + bytes(2)
         for a in range(0x2000):
             if code[a] == 0xED and code[a + 1] in Z80N: m.set_breakpoint(a)
-        for a in (*range(0x5B80, 0x5B80 + T.P.WAY_LATE), 0xA100): m.set_breakpoint(a)
+        for a in (*range(0x5B80, 0x5B80 + 27), 0xA100): m.set_breakpoint(a)
         m.set_breakpoint(to); m.pc = hook
         for _ in range(4_000_000):
             m.ticks_to_stop = 5_000_000; m.run(); pc = m.pc
@@ -136,19 +136,6 @@ class PlayMenuRun(unittest.TestCase):
                     self.assertEqual({k: int(v) for k, v in got["regs"].items()}, want)
                     self.assertEqual(bytes(m.m.memory[0xBEFC:0xBF00]), b"\xf0\xde\x45\x12")
                     self.assertEqual((got["mmu"], got["nextregs"], got["selected"], got["l2"]), ({0: 255, 1: 255, 2: 10, 3: 11, 4: 4, 5: 5, 6: got["mmu"][6], 7: got["mmu"][7]}, START, 0x4B, 3))
-
-    def test_what_it_takes_of_the_games_stack(self):
-        fix = T.PlayMenu()                                    # an interrupt can come while the stack has room for no more than the game's own routine pushes
-        kinds = {**self.kinds, "short": T.nxc.apply(fix.menu(way_at=0x5B80, off=0xA100), game=fix.game)}
-        for kind, nex in kinds.items():
-            for iff in (False,) if kind == "short" else (False, True):
-                for keys in ((), ("1", "enter")):
-                    rom = bytearray(nex[T.offsets(nex)[12]:][:0x4000] if kind != "no ROM copy" else N.ROM)
-                    with self.subTest(kind, iff=iff, keys=keys), mock.patch.object(N, "ROM", rom):
-                        m = PlayMachine(nex, iff, keys); m.m.sp = 0xBF00
-                        for a in range(0xBE00, 0xBF00): m.m.memory[a] = a * 7 & 255
-                        m.go(47, T.HOOK, T.HOOK + len(T.WAS))
-                        self.assertEqual(bytes(m.m.memory[0xBE00:0xBEFC]), bytes(a * 7 & 255 for a in range(0xBE00, 0xBEFC)))      # WAS pushes four itself
 
     def test_opened_everything_is_as_it_was_but_the_cheats(self):
         cheats = dict(enumerate(T.PlayMenu.cheats, 1))
