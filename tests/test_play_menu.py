@@ -303,6 +303,11 @@ class PlayMenu(unittest.TestCase):
         shutil.copy(Path(self.tmp.name) / "game.z80", folder)
         recipe = catalogue.create(path, catalogue.index_originals([folder], {"game.z80"}))
         path.with_suffix(".nxcr").write_text(json.dumps(recipe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        recipe["catalogue"]["nexclash_builds"] = {v: {"record": "made up"} for v, w in recipe["views"].items() if w["base"] != "plain"}
+        recipe["engine"] = {**recipe.get("engine", {}), "components": {"nexclash-renderer": {"evidence": update.UPSTREAM}, "other": {"evidence": "its own"}}}
+        with_builds = update.Update(self.menu(), json.dumps(recipe).encode(), update.index_originals([folder], {len(self.game)}))
+        with_builds.carry_over(self.patch)
+        self.assertEqual([c["evidence"] for c in with_builds.doc["engine"]["components"].values()], [update.UPSTREAM_BUT_MENU, "its own"])
         path.write_bytes(self.menu()); index = update.index_originals([folder], {len(self.game)})
         with self.assertRaises(ValueError): update.update(path, index)
         data = update.update(path, index, self.patch)[0]; got = json.loads(data)

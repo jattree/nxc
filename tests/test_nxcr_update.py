@@ -29,6 +29,9 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+LIVES = "NInfinite lives\r\nZ 8 33000 201 0\r\nY\r\n"
+
+
 @unittest.skipIf(Draft202012Validator is None, "install jsonschema for the recipe tests")
 class UpdateTest(unittest.TestCase):
     def setUp(self):
@@ -426,6 +429,62 @@ class UpdateTest(unittest.TestCase):
                     job.carry_over(was)
                     self.assertEqual(job.doc["views"]["base"]["coverage"]["trainers"], after)
 
+    def test_the_same_command_again(self):
+        """A folder's second run, after one of its patches was refused: those done are up to date."""
+        path = self.pair()
+        was = path.read_bytes()
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        data = update.update(path, self.index(path), was)[0]
+        path.with_suffix(".nxcr").write_bytes(data)
+        self.assertEqual(update.update(path, self.index(path), was)[0], data)
+
+    def test_the_patch_as_it_was_has_to_be_the_recipes(self):
+        path = self.pair()
+        was, game = path.read_bytes(), str(self.games / "game.sna")
+        one = nxc.import_pok(was, game, LIVES)
+        path.write_bytes(nxc.import_pok(was, game, LIVES[:-3] + "NInfinite time\r\nZ 8 33010 201 0\r\nY\r\n"))
+        with self.assertRaisesRegex(ValueError, "trainers are not the recipe's"):
+            update.update(path, self.index(path), one)
+
+    def test_a_view_none_of_whose_originals_is_given(self):
+        path = self.pair()
+        self.accept(path, "packed.z80", self.packed)
+        recipe = json.loads(update.update(path, self.index(path))[0])
+        recipe["views"]["base"]["targets"] = ["target-0"]
+        recipe["views"]["other"] = {**recipe["views"]["base"], "targets": ["target-1"]}
+        self.write(path, recipe)
+        was = path.read_bytes()
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        with self.assertRaisesRegex(ValueError, "None of the originals of view other is given"):
+            update.update(path, self.index(path, "packed.z80"), was)
+
+    def test_a_recipe_without_a_catalogue(self):
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        del recipe["catalogue"]
+        self.write(path, recipe)
+        was = path.read_bytes()
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        data = json.loads(update.update(path, self.index(path), was)[0])
+        self.assertEqual(data["catalogue"]["trainers"], [{"number": 1, "name": "Infinite lives"}])
+
+    def test_a_line_of_the_proof_that_the_recipe_leaves_out(self):
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        patch = path.read_bytes()
+        for key, value in (("emulator", "a run of its own"), ("coverage", "one level")):
+            patch = nxc.set_field(patch, self.sna, key, value)
+        path.write_bytes(patch)
+        proof = dict(nxc.blocks(patch)[1])[b"PRF1"]
+        every, kept = update.notes(proof), {"coverage": "one level"}
+        self.assertEqual(every, {"emulator": "a run of its own", **kept})
+        recipe["catalogue"].update(patch_proof=kept, patch_proof_sha256=sha(proof))
+        self.write(path, recipe)
+        self.assertEqual(json.loads(update.update(path, self.index(path))[0])["catalogue"]["patch_proof"], kept)
+        recipe["catalogue"]["patch_proof_sha256"] = "0" * 64  # (another proof is taken whole)
+        self.write(path, recipe)
+        self.assertEqual(json.loads(update.update(path, self.index(path))[0])["catalogue"]["patch_proof"], every)
+
     def test_which_patch_was_it(self):
         old, new = self.dir / "old", self.dir / "new"
         for name in ("a/Game [a].nxc", "b/Game [a].nxc", "c/One.nxc"):
@@ -453,6 +512,22 @@ class UpdateTest(unittest.TestCase):
             self.assertIn("up to date, 1 files more", said.getvalue())
             self.assertEqual(path.with_suffix(".nxcr").read_bytes() != before, changed)
         self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["Made up.nxc", "Made up.nxcr", "games"])
+
+    def test_the_command_with_the_patch_as_it_was(self):
+        """--was from the command line; without it the new cheats are refused, the exit code says so and nothing is written."""
+        path = self.pair()
+        was, before = path.read_bytes(), path.with_suffix(".nxcr").read_bytes()
+        old = self.dir / "old"
+        old.mkdir()
+        (old / path.name).write_bytes(was)
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        self.addCleanup(setattr, sys, "argv", sys.argv)
+        for extra, code in (([], 1), (["--was", str(old)], 0)):
+            sys.argv = ["nxcr_update.py", str(path), str(self.games), *extra]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as said:
+                self.assertEqual(update.main(), code)
+            self.assertEqual("needs its author" in said.getvalue(), bool(code))
+            self.assertEqual(path.with_suffix(".nxcr").read_bytes() == before, bool(code))
 
 
 class PublishedRecipes(unittest.TestCase):

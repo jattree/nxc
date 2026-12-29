@@ -151,6 +151,7 @@ switched on or off there and then. It is part of the patch, so it works on any l
 
 ```sh
 python tools/play_menu.py Game.nxc Game.z80 --hook 0x9F1F --expect 237eb7 -o Out.nxc
+cp Game.nxcr Out.nxcr
 python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
 ```
 
@@ -192,8 +193,9 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   out a cheat like that.
 - **Add it last** but for the recipe: after cheats, colours, languages and help. It works out `PAK1` and `PKS1` again. A new
   cheat later means adding the menu again, to the patch as it was without it.
-- **`nxcr_update.py --was`** brings the recipe along when a patch gains cheats and this menu and nothing else: it checks
-  the recipe against the old patch first, and refuses any other change.
+- **`nxcr_update.py --was`** brings the recipe beside the new patch along when the patch's cheats change or it gains this
+  menu: it checks the recipe against the old patch first, and refuses any other change to the build, and a cheat changed or
+  gone if the recipe describes the cheats.
 
 ## Backgrounds
 
