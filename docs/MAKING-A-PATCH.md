@@ -180,6 +180,10 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   interrupt can come just then. It happens in a few passes of a hundred, and the game crashes with the menu never opened.
   Stop at the hook some hundreds of times in real play and read NextREG `$50`: it has to be the same page every time. If
   it is not, the hook goes in the main loop, for example where the game reads its keys.
+- **Play it without opening the menu, begun at several moments:** the hook runs all the time, so a fault in it ends the game
+  with the menu never opened. Whether it does can hang on the frame at which the game was begun: one build ended in seven of
+  ten starts and played well in the other three. Start it five times, some frames apart, play a while, and do the same with
+  the patch as it was before.
 - **Look at it with every cheat on:** a cheat such as "no enemies" skips the routine it is for, and a hook in that routine
   opens the menu once and never again.
 - **Then try it in play:** from the patch's own start, and with H pressed a moment before G and G before H: it
