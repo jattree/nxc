@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Silkworm
   Publisher   Virgin Games, 1989
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -54,6 +54,7 @@
               1.3: Enhanced hides all 128 sprites at the start; sprites
               another program left switched on could show as squares over the
               picture
+              1.4: G and H held together in play open the cheats.
 
   Note        Keys: on the title 1 to 4 pick the helicopter's controls (3
               keyboard, 4 Kempston), 5 to 8 the jeep's (7 keyboard, 8
@@ -67,7 +68,7 @@
               GAME OVER; the title's logo can blink when a control is picked.
               Missing: the archive's Immunity (no effect found) and Bullets
               (ask for a value) cheats; natural play to the end; hardware
-              untested.
+              untested. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

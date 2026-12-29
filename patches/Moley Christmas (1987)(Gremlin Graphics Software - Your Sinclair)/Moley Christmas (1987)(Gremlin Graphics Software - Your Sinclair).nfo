@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Moley Christmas
   Publisher   Gremlin / Your Sinclair, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,6 +38,7 @@
               Infinite lives covers both ways of losing a life
               1.1: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: Z left, X right, O up, K down, Space jump; Sinclair and
               Kempston joysticks work without choosing them. Monty, the
@@ -47,6 +48,7 @@
               checks it for collisions. Known issues: the picture changes more
               often per game update than the original's (2.24 against 1.04),
               so overlapping figures may flicker. Missing: a real Next run.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

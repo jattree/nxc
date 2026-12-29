@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Game Over 2 (aka Phantis), part 2
   Publisher   Dinamic, 1988
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -45,6 +45,7 @@
               game or spoil its drawing
               1.2: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: first type the access code part 1 gives, 18757, then
               ENTER; then K keyboard (it asks for the keys), J Kempston
@@ -57,7 +58,9 @@
               pace in JNext -1.73 to +0.33% against the original over 800
               updates, 5 seeds; quiet thirds -1.29 to +0.06%, busy thirds
               -1.05 to +2.09%; slowest 20 updates +6.08%. Missing: Enhanced
-              (no Spec256 set for part 2); natural play to the end.
+              (no Spec256 set for part 2); natural play to the end. Hold G and
+              H together in play for the cheats. H no longer pauses: this menu
+              does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

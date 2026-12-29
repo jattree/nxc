@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Flying Shark
   Publisher   Firebird, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -37,6 +37,7 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: any key on the loading screen, then on the title 1 or 2
               players, fire to start. Keyboard P fire, L up, Symbol Shift
@@ -50,7 +51,8 @@
               pace in JNext -0.09% to -0.02% over whole runs, slowest 20
               updates +3.28%. Scenery drawn in the map (ground guns) keeps no
               outline. Missing: an Enhanced colour set; natural play to the
-              end; 2-player and later levels only partly tested.
+              end; 2-player and later levels only partly tested. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

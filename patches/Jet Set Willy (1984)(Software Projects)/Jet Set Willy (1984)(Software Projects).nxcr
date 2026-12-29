@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jet-set-willy-1984-software-projects",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "jet-set-willy",
     "title": "Jet Set Willy"
@@ -146,7 +146,7 @@
         "target-7"
       ],
       "mask": [],
-      "banks_sha256": "e8502c0bd2af9dd04d84c07566454b43736d987e34b6a4c99656284e01c3dd97",
+      "banks_sha256": "fffd62c33869d55b1930b507359cac92ed292c00319cc155a5d6aed9691e43a9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -189,7 +189,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -198,8 +212,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6dec884fe5cf74b71d21e3c81b5c9ff3012c6b84215631fa604e97d0466debc3",
-    "patch_version": "1.3",
+    "patch_sha256": "37f1fb874813368174729e091818dc576214e8d7f0ec17da32880d9e1ce4913e",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -243,14 +257,14 @@
       "publisher": "Software Projects, 1984",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "jet_set_willy (NexClash main + #287)",
-      "nex_md5": "b9b14a1e12813855d8e4062dfd687d30",
+      "nex_md5": "8d5c61cde18971a94ea207a2d58640bc",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: Q and W (and the top row) left and right, SPACE jumps, ENTER starts. Starts at the title with no colour code to type. The Attic bug is fixed (the arrow there no longer wrecks other rooms), so the game can be finished. Willy, the guardians and the arrows are hardware sprites, so Willy is no longer the colour of whatever cell he walks through; the rooms, ropes and the panel stay as the game draws them.",
+      "notes": "Keys: Q and W (and the top row) left and right, SPACE jumps, ENTER starts. Starts at the title with no colour code to type. The Attic bug is fixed (the arrow there no longer wrecks other rooms), so the game can be finished. Willy, the guardians and the arrows are hardware sprites, so Willy is no longer the colour of whatever cell he walks through; the rooms, ropes and the panel stay as the game draws them. Hold G and H together in play for the cheats. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do).",
       "tested": "NexClash differential verification against recorded play; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the two collision exits in the figure drawing, the fall flag's store and Maria's test. Not played.",
-      "changes": "1.1: The Attic bug fixed (Software Projects' own POKE 59901,82), so the game can be completed. | 1.2: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: The Attic bug fixed (Software Projects' own POKE 59901,82), so the game can be completed. | 1.2: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Everyone's a Wally
   Publisher   Mikro-Gen, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -57,6 +57,7 @@
               1.4: the loading picture shows while the patch applies
               1.5: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Known issues: pace against the original in JNext, 2026-11-08, 8
               runs with the same input and game state equal at every update,
@@ -70,6 +71,7 @@
               1.1. Missing: the Enhanced set was carried over from Dean's
               build and not replayed on its own (its bytes are 1.0's, on the
               new hooks); puzzles not reached in testing (few rooms walked).
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wizball
   Publisher   Ocean, 1987
-  Version     1.4.2
+  Version     1.4.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -60,6 +60,7 @@
               palettes. 1.1: Optional Atari ST soundtrack, live object masking
               and enhanced HUD. 1.0: Six worlds, laboratory and ending.
               1.4.2: accepts 4 more known dumps
+              1.4.3: G and H held together in play open the cheats.
 
   Note        Remake graphics by Trevor "Smila" Storey, adapted from the
               Retrospec team and Craig Chandler source release. Atari ST music
@@ -69,7 +70,8 @@
               as each original paint award is earned. Slot 9 is reserved for
               Leigh's Gravious Enhanced Edition. The playable menu and
               optional reader show the disabled row. Older readers show the
-              reservation in menu help.
+              reservation in menu help. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

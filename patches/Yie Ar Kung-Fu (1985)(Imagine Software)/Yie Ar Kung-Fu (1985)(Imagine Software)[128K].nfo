@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Yie Ar Kung-Fu (128K)
   Publisher   Imagine, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -35,6 +35,7 @@
   Changes     1.0: the fighters as Next sprites (the colour clash fix),
               Enhanced colours, two checked cheats and the loading screen
               while patching
+              1.1: G and H held together in play open the cheats.
 
   Note        Keys: Space at the title or the scores, then 1 for one player.
               In a fight A and D move, hold S with a direction to attack, and
@@ -46,7 +47,8 @@
               the colours of the cells they cross; the hit spark no longer
               colours its cell. At Feedle the waiting fighters stay hidden in
               the black caves. Known issues: the pace has not been compared
-              with the original on a Next. Missing: a real Next run.
+              with the original on a Next. Missing: a real Next run. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

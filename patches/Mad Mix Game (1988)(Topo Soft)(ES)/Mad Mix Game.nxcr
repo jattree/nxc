@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.mad-mix-game",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "mad-mix-game",
     "title": "Mad Mix Game"
@@ -379,7 +379,7 @@
           "length": 512
         }
       ],
-      "banks_sha256": "6f41041ab1b6b51f14ad23b01265a24e0a1abf6e8d985db67eb58bf539d8caa4",
+      "banks_sha256": "3ba58efc2f44d0ba4e49f97a72a995c2bb7318ab32ef1654a137ffa930063523",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -615,7 +615,7 @@
           "length": 512
         }
       ],
-      "banks_sha256": "3798775618877d286413a29ec99dcaf39a5f24283d75e0dfbc92148061d177cf",
+      "banks_sha256": "17b1ba0feeb7f647a522030b04de5cce30bab82551557623797ae3b73c14c005",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -719,6 +719,20 @@
         "player-61",
         "burst-62",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -3303,8 +3317,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "94240fe5d832cea54276cf37c431e24a5182708968a3231c57223bafd2aee141",
+    "patch_version": "1.1",
+    "patch_sha256": "34ee6cfec9c1ab78421f4361bac1b9a09217996039c8a5ac32474e3d7f043c66",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3324,15 +3338,16 @@
     "patch_info": {
       "publisher": "Topo Soft, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "mad_mix_game_sprites",
-      "nex_md5": "383243b1f20f9d5c69705180c6b83125",
+      "nex_md5": "c678f75b602cdd6f513d5947c387d27c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "1d14abb96da78d83141996e9b719f948af9d9aa8d36cf363ff722e9b9177cd0b",
     "patch_proof": {

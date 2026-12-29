@@ -4,7 +4,8 @@ The glue on a Z80: it never writes 7FFD, maps the sound bank (bank 26) in only a
 own stack, and puts bank 0 back; each tune start gives the player the tune the mod starts at that moment, after doing
 the instruction its CALL took the place of; level 8's boss tune plays once a level load; the pause quietens the AY. The
 mouse's two pagings are MMU writes of the same length. The published patch keeps Music and AY effects, no music apart and
-has Dean's 1.1 recipe. With the player's own files (the plain tape and RTYPE_GT.SCL, found by MD5 under NXC_REFERENCE)
+has Dean's 1.1 recipe; since 1.3 it also has the G+H menu, and with that taken out it is the same build to the byte. With the
+player's own files (the plain tape and RTYPE_GT.SCL, found by MD5 under NXC_REFERENCE)
 the builder makes again the very builds the patch rebuilds. Needs sjasmplus and the z80 package; the files are game and
 mod data, never in this repository, and the tests that need them skip without them."""
 from __future__ import annotations
@@ -22,9 +23,25 @@ import test_nexclash_dot as T
 
 sys.path.insert(0, str(T.ROOT / "tools" / "mods"))
 import rtype_gt as R  # noqa: E402
+import play_menu  # noqa: E402
 
 nxc = T.nxc
 PATCH = T.ROOT / "patches" / "R-Type (1988)(Electric Dreams Software)" / "R-Type (1988)(Electric Dreams Software).nxc"
+MENU_MD5 = "8131fcd8ff6c3a208923569620b9bd6c"        # Dean's build (R.BASE_MD5) with the G+H menu in it
+HOOK = (2, 0x3E31, b"\x21\x60\xBE")                   # what the menu's JP took the place of; its way in is in empty memory
+
+
+def without_menu(nex: bytes) -> bytes:
+    """The build with the G+H menu taken out: its bank, its JP and its way in, and nothing else."""
+    offs, out = play_menu.offsets(nex), bytearray(nex)
+    bank = next(b for b, at in play_menu.places(nex) if at is None)
+    for b, at in play_menu.places(nex) - {(bank, None)}:
+        out[offs[b] + at] = HOOK[2][at - HOOK[1]] if b == HOOK[0] and 0 <= at - HOOK[1] < 3 else 0
+    out[9] -= 1; out[18 + bank] = 0
+    del out[offs[bank]:offs[bank] + nxc.BANK]
+    return bytes(out)
+
+
 try:
     import z80
 except ImportError:
@@ -226,7 +243,7 @@ class Published(unittest.TestCase):
 
     def test_dean_s_recipe_and_the_credits(self) -> None:
         inf, prf = nxc.text_fields(self.f, b"INF1"), nxc.text_fields(self.f, b"PRF1")
-        self.assertEqual((inf["version"], inf["patch_by"], inf["build_screen"], inf["nex_md5"]), ("1.2", "Bleugh", "nex", R.BASE_MD5))
+        self.assertEqual((inf["version"], inf["patch_by"], inf["build_screen"], inf["nex_md5"]), ("1.3", "Bleugh", "nex", MENU_MD5))
         self.assertIn("Goodboy & Tiboh", inf["credit"])
         self.assertIn("Goodboy & Tiboh", inf["notes"])
         for n in (1, 2, 3):                                           # the logic toggles' proof lines, by choice
@@ -271,10 +288,13 @@ class Rebuilt(unittest.TestCase):
             raise unittest.SkipTest("R-Type 1.1 is not in this repository's history")
 
     def test_the_patch_rebuilds_each_build(self) -> None:
-        self.assertEqual(nxc.apply(self.f, game=self.tape), self.made["base.nex"])
+        whole = nxc.apply(self.f, game=self.tape)
+        self.assertEqual(hashlib.md5(whole).hexdigest(), MENU_MD5)
+        self.assertEqual(hashlib.md5(without_menu(whole)).hexdigest(), R.BASE_MD5)
+        self.assertEqual(without_menu(whole), self.made["base.nex"])
         for name, file in ((R.INTRO, "intro.nex"), (R.MUSIC, "music.nex"), (R.EFFECTS, "effects.nex"), (R.MOUSE, "mouse.nex")):
             with self.subTest(name):
-                self.assertEqual(nxc.apply(self.f, game=self.tape, toggles=[name]), self.made[file])
+                self.assertEqual(without_menu(nxc.apply(self.f, game=self.tape, toggles=[name])), self.made[file])
 
     def test_every_allowed_combination_is_the_builds_together(self) -> None:
         base = bytearray(self.made["base.nex"])
@@ -290,7 +310,7 @@ class Rebuilt(unittest.TestCase):
                         for i in range(len(base)):
                             if b[i] != base[i]:
                                 want[i] = b[i]
-                    self.assertEqual(nxc.apply(self.f, game=self.tape, toggles=list(on)), bytes(want))
+                    self.assertEqual(without_menu(nxc.apply(self.f, game=self.tape, toggles=list(on))), bytes(want))
 
     def test_the_music_build_holds_no_7ffd_paging_of_its_own(self) -> None:
         base = self.made["base.nex"]

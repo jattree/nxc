@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.manic-miner-1983-bug-byte-software",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "manic-miner",
     "title": "Manic Miner"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.manic-miner",
         "name": "manic_miner",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -167,7 +167,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "5d248ec1c7d6091baeba7857857190bce6e21190da47396a175d38f4661680ec",
+      "banks_sha256": "d970127a11d24341944733ff1712ad4ffddbd524ee42e116331901b7914262db",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -207,7 +207,21 @@
       ]
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -216,8 +230,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "738a03c12ee08188abc0c0a41f4d078c4f58c8ccd457bef59a41072374d0ed62",
-    "patch_version": "1.1",
+    "patch_sha256": "72f91dcd3fbdd95aeefb046b33f43aa36ac929dfa119e42a9c2970ae8304532c",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -267,14 +281,14 @@
     "patch_info": {
       "publisher": "Bug-Byte, 1983",
       "patch_by": "Jon Attree",
-      "version": "1.1",
+      "version": "1.2",
       "build": "manic_miner_sprites",
-      "nex_md5": "57e9b6df0fc78205566d09648a9553a5",
+      "nex_md5": "f38cb117b728564bbae81456731a664e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape.",
+      "notes": "Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape. Hold G and H together in play for the cheats. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do).",
       "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the air-out jump, the dying flag's store, the fall counter and the two guardian routines. Its lines for other releases are left out.",
-      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

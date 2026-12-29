@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Frank N Stein Re-booted
   Publisher   Colin Stewart, 2011
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,12 +31,18 @@
 
   Pace        original (+0.40% measured)
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original see-through:
               The figures as in the original: the scenery shows through them.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Immune to most dangers
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

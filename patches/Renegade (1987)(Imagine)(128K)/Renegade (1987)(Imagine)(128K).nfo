@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Renegade
   Publisher   Imagine, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -45,9 +45,11 @@
               off in both colour sets, and Black outline stays available with
               the default colours; the loading picture shows while the patch
               applies
+              1.5: G and H held together in play open the cheats.
 
   Note        Figures keep their own lines. Select Black outline for an extra
-              black edge on the default colours.
+              black edge on the default colours. Hold G and H together in play
+              for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

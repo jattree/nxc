@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rick Dangerous
   Publisher   Firebird Software, 1989
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -58,11 +58,12 @@
               trainers
               1.2: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Moving figures as hardware sprites, each figure kind in its own
               colour (the approved colours), black lines kept; Enhanced
               colours paints every figure pixel by pixel. Scenery, HUD and
-              text unchanged.
+              text unchanged. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

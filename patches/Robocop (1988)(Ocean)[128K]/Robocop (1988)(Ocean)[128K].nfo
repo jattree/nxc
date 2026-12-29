@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       RoboCop
   Publisher   Ocean, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -57,6 +57,7 @@
               stay part of the scenery, as the game draws them.
               1.1: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: on the title press 0 for the controls menu: 1 keyboard, 2
               Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's
@@ -69,7 +70,8 @@
               colours only: each figure's shape comes from the game itself. A
               dying enemy partly off the left or right edge shows its own
               outline with static, where the original draws it from the wrong
-              bytes or not at all.
+              bytes or not at all. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

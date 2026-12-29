@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Midnight Resistance
   Publisher   Ocean, 1990
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -44,6 +44,7 @@
               1.3: the loading picture shows while the patch applies
               1.4: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Known issues: pace against the original in JNext, 6 runs of 600
               updates with the same input: overall -0.81 to +0.35%, quiet
@@ -54,7 +55,8 @@
               a stretch of 20 game frames can read up to 7% slow or 5% fast.
               Missing: no Enhanced colour set; an earlier build ran on a real
               Next for Dean (2026-10-14), but this one, with the loading
-              screen, has not.
+              screen, has not. Hold G and H together in play for the cheats. H
+              no longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

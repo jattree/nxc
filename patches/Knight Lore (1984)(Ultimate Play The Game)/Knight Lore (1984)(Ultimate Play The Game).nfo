@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Knight Lore
   Publisher   Ultimate, 1984
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -73,6 +73,7 @@
               parts too, as the original does
               1.3: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4
               Interface II joystick, 5 directional control, then 0 to start.
@@ -89,7 +90,7 @@
               POKEs do in the original. Missing: not reached in testing:
               natural play to the end (recordings and soaks cover menus,
               rooms, the werewolf change, deaths, game over and restart),
-              joysticks.
+              joysticks. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

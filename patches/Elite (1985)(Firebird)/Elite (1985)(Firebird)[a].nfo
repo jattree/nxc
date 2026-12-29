@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Elite
   Publisher   Firebird, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -30,14 +30,16 @@
 
 -- WHAT IT DOES --------------------------------------------------------------
   The game's play area has no colour clash, so none is removed: the default
-  keeps the original look. The patch adds the menu and the Next start-up. Game
-  logic is unchanged (the two toggles change it, off by default).
+  keeps the original look. The patch adds the menu, its cheats and the Next
+  start-up. Game logic is unchanged (the two toggles change it, off by
+  default).
 
   Changes     1.0: the standard release from its tape, original look and pace;
               IM 2 fix; 50 fps title ship; Elite.scr loading screen from
               ENTER; two gameplay toggles
               1.1: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: cheats added; G and H held together in play open them.
 
   Note        The "[a]" tape: the Lenslok check is skipped (the build starts
               at the game's entry after it, at the title with "Load New
@@ -52,10 +54,14 @@
               slower, A laser, T / F target / fire missile, 1-4 views (1
               launches), H hyperspace, I / O charts, K market, L status, P
               data, ENTER inventory. Known issues: hardware untested; the hack
-              toggle's own logic is not verified.
+              toggle's own logic is not verified. Hold G and H together in
+              play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite energy
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Dean Woodyatt

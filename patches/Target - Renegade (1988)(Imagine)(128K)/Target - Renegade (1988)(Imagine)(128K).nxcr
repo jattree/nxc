@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.target-renegade-1988-imagine-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "target-renegade",
     "title": "Target: Renegade"
@@ -104,7 +104,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "10179c1b8bbf5b7b1169e086e417a6c9cb0cfc34c30604bed1324006f917125e",
+      "banks_sha256": "2e9da3be0391db5aaa950a289946dda18692ed2a6eba87f80382ef4edb4a8cde",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -128,7 +128,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "a8ed1379bdb4ce0c464e0ba93ae37c8f8b6d4cca03d3496cd375851c92a4ee75",
+      "banks_sha256": "dd5890632bb1f16338025cc05546e6fbc38589b14821d3409f4afabcea54b230",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -181,6 +181,20 @@
       "effect": "display",
       "description": "Every figure hand-painted by Jon Attree, pixel by pixel: player 1 in a white vest and blue jeans, player 2 in yellow and red; each level's gangs in their own colours (brown leather bikers with bare arms, red helmets, blonde and violet street gangs, green skinheads and pink mohicans, cap and headband gangs, brown dogs, navy-suited bouncers); steel and wooden weapons; black edges, no white outlines; the bar bouncers' see-through gaps at the waist filled in their suit's colour. Scenery unchanged.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -195,8 +209,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8a9a011fd92be2f7b9ddbd34108211a498dbe11d43b295def0d2a08856e24bab",
-    "patch_version": "1.4",
+    "patch_sha256": "0053bc01f3ad5f5c62435cad33ae4b45774ae9450c40b773189f548b3b120f6e",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -243,16 +257,16 @@
       "patch_by": "Dean Woodyatt",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "target_renegade_sprites",
-      "nex_md5": "7583c8643c7ae82737665d4f73980fc8",
+      "nex_md5": "3e41ae573ecc1a4b9bb7aa688913f6db",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Turbo Speed (removes the repeat of a delay loop (F531), but the game ran at the same rate in a 1000-frame free run (delay called 333 v 337 times, clock the same) and the RZX desyncs at once: no effect shown), [P1]Lives (asks for a value), [P2]Lives (asks for a value), Minutes (1-9) (asks for a value), 1Player mode only (turns LD A,(63797) into LD (63797),A at F6B8; purpose unclear, not proven), Time (minutes) (POKE 63936,0 turns CPL into NOP in a key-wait loop at F9BE: not a time cheat), Turbo speed? (POKE 62765,0 removes DEC BC from the delay loop, which then never ends: junk)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-05; 1.2 approved by the owner in JNext, 2026-11-07",
       "enhanced_1": "Every figure hand-painted by Jon Attree, pixel by pixel: player 1 in a white vest and blue jeans, player 2 in yellow and red; each level's gangs in their own colours (brown leather bikers with bare arms, red helmets, blonde and violet street gangs, green skinheads and pink mohicans, cap and headband gangs, brown dogs, navy-suited bouncers); steel and wooden weapons; black edges, no white outlines; the bar bouncers' see-through gaps at the waist filled in their suit's colour. Scenery unchanged.",
-      "changes": "1.1: an optional Enhanced colour set, hand-painted by Jon Attree; the hooks made faster with the same pictures, so the game plays at the original's pace; the bar bouncers' see-through gaps filled in Enhanced. 1.2: works on NextZXOS v2.10 (System/Next 26.11). | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 4 more known dumps (same game memory, tested with the python tool only)",
-      "notes": "Needs a 1MB Next: the faster hooks keep built sprite images in spare RAM. Known issues: Enhanced is a first pass: the level 2 street gangs' sprites still need some clean-up, coming in a later version. Missing: Enhanced on levels 2-5 checked on captured states, not by a replay; player 2's lives cheat not played; hardware untested."
+      "changes": "1.1: an optional Enhanced colour set, hand-painted by Jon Attree; the hooks made faster with the same pictures, so the game plays at the original's pace; the bar bouncers' see-through gaps filled in Enhanced. 1.2: works on NextZXOS v2.10 (System/Next 26.11). | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats.",
+      "notes": "Needs a 1MB Next: the faster hooks keep built sprite images in spare RAM. Known issues: Enhanced is a first pass: the level 2 street gangs' sprites still need some clean-up, coming in a later version. Missing: Enhanced on levels 2-5 checked on captured states, not by a replay; player 2's lives cheat not played; hardware untested. Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-07): the 1.1 builds with only the start-up fix for NextZXOS v2.10 added (game banks byte for byte 1.1's); in NexClash's Next model the game starts in the same state on v2.09 but for R, and on v2.10 alt ROM image 1 differs only at the restored fix-up bytes. 1.1: RZX IDENTICAL (level 1), unit + guard + cache / log full + map + 5 negative controls PASS; recolour round trip; Enhanced (v1.1): RZX IDENTICAL (level 1, 7039 frames, 24670 plots, 2257 commits, 3849290 sprite pixels with their palette offsets), unit 530 cases PASS, the commit on 20 JNext captures of levels 1-5 equal to the model, 8 of 8 Enhanced negative controls detected (colour store left out, palette class ignored, store shifted, level signatures wrong, level tables swapped, one graphic repainted, IY written, a palette byte changed); default rebuilt by the engine = e0b246e3 and its RZX replay IDENTICAL again, 5 of 5 negatives; hook-speed build (2026-11-04, both sets): RZX IDENTICAL, 7039 frames, at incoming clocks 3.5, 7, 14 and 28 MHz (every hook site restores the speed it found; a build with a forced 3.5 MHz exit fails 5266 times in 1500 frames); the picture after each of the 2257 commits (ULA and sprite layer) equal to the v1.1 candidate's in both sets; unit tests PASS (default 5 of 5, Enhanced 8 of 8 negatives) and the speed cases PASS (cache hits from RAM, cache full, generation wrap, directory full, hash collision) with 3 more negatives caught (cache kept over the screen clear, the hash trusted without the key, cache kept over a level change); lying-figure repaint (speed2, 2026-11-04): RZX IDENTICAL again in both sets (7039 frames, 2257 commits, 3849290 sprite pixels), also with every hook entered at 28 MHz; unit PASS, default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS with 3 of 3 negatives, the forced 3.5 MHz exit caught (5266 failures); the look sheet's flags 0 on every frame of every level; speed3 (2026-11-04): RZX IDENTICAL again in both sets (also at 28 MHz in), unit PASS with default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS (3 of 3), forced 3.5 MHz exit caught (5266); look sheet flags 0; speed4 (2026-11-04): RZX IDENTICAL again in both sets (also at 28 MHz in), unit PASS with default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS (3 of 3), forced 3.5 MHz exit caught (5266); every frame's opaque pixels as the default's; look sheet flags 0; speed5 (2026-11-05, Jon's hand-painted sheets): RZX IDENTICAL again in both sets (7039 frames, 2257 commits, 3849290 sprite pixels), also with every hook entered at 28 MHz; unit PASS with default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS (3 of 3); forced 3.5 MHz exit caught (29186 over the whole replay); silhouette unchanged outside the named exception (20 bouncer hole pixels), its negative caught; look sheet flags 0",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.batman-1986-ocean-48-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "batman",
     "title": "Batman"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.batman",
         "name": "batman",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -181,7 +181,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -210,7 +210,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "5a41bdd3f623d8f142976955ca9db779b515460c9d8d2c8d3f1598da6806f2bd",
+      "banks_sha256": "64c4863fee886845a7dbbf5080a7ae14d41256f6062759cfb67492b676126868",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -223,7 +223,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -237,7 +237,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -252,7 +252,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -267,7 +267,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -281,7 +281,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -295,7 +295,7 @@
         "target-7"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -309,7 +309,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "banks_sha256": "068121e805f038fe8dab0ba6116fa79fa5128f1fc8568b4da1068521f82153f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -458,6 +458,27 @@
       "effect": "display",
       "description": "Select Enhanced in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "base-loading-screen-target-1-target-2",
+        "base-loading-screen-target-1-target-2-target-3",
+        "base-loading-screen-target-1-target-2-target-3-target-5",
+        "base-loading-screen-target-1-target-2-target-3-target-5-target-7",
+        "base-loading-screen-target-1-target-2-target-3-target-5-target-7-target-8",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -468,8 +489,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8afbfd19a7ec425c38a38c4454c5e215c48a95aa82e9fef9839a6e2eec281ad8",
-    "patch_version": "1.4",
+    "patch_sha256": "55b04a29481e82647e8e5f2300ef4125e45b2c6f2bf9905a9f690d946b2d9747",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -512,14 +533,14 @@
       "patch_by": "Jon Attree",
       "fix_label": "Next compatibility",
       "build_screen": "111",
-      "version": "1.4",
+      "version": "1.5",
       "build": "Batman original display",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone. | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only)",
-      "notes": "Batman draws each room in a single ink, so the original display has no colour clash and the default keeps it. Enhanced draws the whole picture in full colour on the Next's Layer 2.",
+      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone. | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats.",
+      "notes": "Batman draws each room in a single ink, so the original display has no colour clash and the default keeps it. Enhanced draws the whole picture in full colour on the Next's Layer 2. Hold G and H together in play for the cheats.",
       "cheats_source": "Infinite lives and Immunity are archive POKEs for this release: the Ocean POK has 34 entries, each was run, and these two had their effect confirmed in play. Both off by default.",
-      "nex_md5": "b09d9c7fa45c4a25df8102c73dbbc780"
+      "nex_md5": "ae63d7d1adf687215b9b8d556ebb678e"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

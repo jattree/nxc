@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.martianoids-1987-ultimate-play-the-game",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "martianoids",
     "title": "Martianoids"
@@ -76,7 +76,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "b7d38fd35bd34df2b09c8d4f56380183dba9baeeb65485702fa604d856d9937b",
+      "banks_sha256": "5b35ffe2c35e9243083750bb64dc53401da0fa9516acd91aed5023512090a5db",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -98,7 +98,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "909b91c2fefb6c1ae331e8890f9958e79ea7146a2556b4bad551cbdb68861df2",
+      "banks_sha256": "187279e1873614f4d98ce49b5f54ceb8cb115aa6f4a3891b7a42a31aedf25bf6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -149,6 +149,20 @@
       "effect": "display",
       "description": "Your robot in blue with a white dome, the Martianoids in purple, the pylons cyan-striped on orange bases, items in their own colours and explosions orange, on a dark blue checker floor; the panel, score, battery and map unchanged. No outlines added.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -163,8 +177,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5aa68fa8d6cb809f7ad4a5e3b150631570d9c39dd58a881349662f8e58dc2d36",
-    "patch_version": "1.2",
+    "patch_sha256": "87785d404d2c2042256920db8ee823f2195dc9335b57cbe154e5ab3de2fb6ab8",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -212,17 +226,17 @@
       "colours_by": "Jon Attree",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "title": "Martianoids",
       "build": "martianoids (NexClash main 682f749 + martianoids engine 4181ac1)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start. The default is the original game, picture and all: its play area is drawn in one colour, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the figures in their own colours and lays a coloured checker floor, drawn on the Next's Layer 2 behind the original's own screen, so the game's masks, XOR effects, panel and map stay as they were. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the original's low update rate and its small frame-to-frame timing variation remain; in JNext it runs 1.2 to 1.4 percent faster than the original in every scene measured. Missing: not reached in testing: natural play to the end, joysticks.",
-      "changes": "1.0: Enhanced colours, painted by Jon Attree, drawn in order on a double-buffered Layer 2 view inside the original play area; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; three cheats from the archive, corrected. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start. The default is the original game, picture and all: its play area is drawn in one colour, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the figures in their own colours and lays a coloured checker floor, drawn on the Next's Layer 2 behind the original's own screen, so the game's masks, XOR effects, panel and map stay as they were. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the original's low update rate and its small frame-to-frame timing variation remain; in JNext it runs 1.2 to 1.4 percent faster than the original in every scene measured. Missing: not reached in testing: natural play to the end, joysticks. Hold G and H together in play for the cheats.",
+      "changes": "1.0: Enhanced colours, painted by Jon Attree, drawn in order on a double-buffered Layer 2 view inside the original play area; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; three cheats from the archive, corrected. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKEs checked against this exact release. Infinite lives covers both of the original's loss paths (the archive missed one); Infinite battery covers the meter and both collision drains; Protect sectors takes the original's own protected-sector branch instead of the archive's unsafe RET.",
       "enhanced_1": "Your robot in blue with a white dome, the Martianoids in purple, the pylons cyan-striped on orange bases, items in their own colours and explosions orange, on a dark blue checker floor; the panel, score, battery and map unchanged. No outlines added.",
       "trainers_played": "Each checked on the original game code in the simulator (752 cases); each one alone and all three together through the real loader, the bytes checked in memory; not played by a person.",
-      "nex_md5": "80f9042b7b94e5ddd8d973a4a2e6eab1"
+      "nex_md5": "bde611a36822a83f0b4c9026d0b48ce4"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

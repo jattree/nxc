@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dragon-ninja-1988-imagine-software-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "dragon-ninja",
     "title": "Dragon Ninja"
@@ -103,7 +103,7 @@
       "banks_sha256": "69263f2674f822f746bafdb9481f228bd58dfffdcaec33822ef8a50edc3f2902",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -118,10 +118,10 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "ddd8fa877abaa4e3cfbc7304f2656a13db24dca9742a02eb13ae76611b3bd443",
+      "banks_sha256": "12a5077b29b866d0991874e858172fac56b0846d083527d3756c02c515ef32ba",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "loading-screens": "partial"
       }
     },
@@ -143,10 +143,10 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "559b9016f6ad5adddde0e38c8496d28a4ad6e56720cc88b4cc280abf8d55fbe2",
+      "banks_sha256": "8b4943532dcfef3f9266791b516fce5e4d9a94eea505b1bda91e4c8a3538636f",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial"
       }
     },
@@ -168,10 +168,10 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "2dd60f7c2384103032cbdce761822d9c3b1d328ec930aea7f26ae848c6ee1bd4",
+      "banks_sha256": "93dd7f0f719bc81a288d02e1caa8ba167bd072ca099ff0057ededdbc0ac42601",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "music": "partial"
       }
     },
@@ -198,10 +198,10 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "db74c02c2bb54aacde61860d312685515d3b9393dc01dc09d93a4ced06b020b4",
+      "banks_sha256": "023995e6be41b1e936c4580aec78005fec8dc1deca634a20dc8f60a0fd8112a1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "music": "partial",
         "palettes": "partial"
       }
@@ -363,13 +363,29 @@
       "assets": [
         "st-opening"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a0f748981e591fa78c7748ee8ce4817b766c7ad89e9d21f77f1e27866ed3206c",
-    "patch_version": "1.2",
+    "patch_sha256": "6c8a1f2b77804a2c881ffad1fbe03a793ad702e29f3fc9ca59f72cce15ebf959",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -382,7 +398,20 @@
         "name": "Atari ST music"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite power"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      }
+    ],
     "option_rules": [],
     "unassessed_categories": [
       "sprites",
@@ -405,14 +434,15 @@
       "publisher": "Imagine Software, 1988",
       "fix_label": "Full game",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "title": "Dragon Ninja",
       "description": "All seven stages from the original game menu. Optional enhanced scenery, fighters and Atari ST music.",
       "tested": "Full-game emulator replay and separate stage-transition checks.",
-      "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF.",
+      "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF. Hold G and H together in play for the cheats.",
       "enhanced_1": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
-      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
+      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: cheats added; G and H held together in play open them.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof": {
       "display_model": "Original Spectrum graphics in the default build. Enhanced draws the playfield and actors on Layer 2.",

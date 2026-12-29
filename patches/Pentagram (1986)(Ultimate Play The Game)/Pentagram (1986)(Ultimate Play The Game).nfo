@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pentagram
   Publisher   Ultimate Play The Game, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -53,12 +53,14 @@
               game or spoil its drawing
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Original monochrome picture by default. Enhanced is optional and
               off by default. Both modes fit a 1MB Next. Known issues:
               individual update intervals retain some raster/publication
               jitter; tested scene averages are not slower. A complete natural
               game completion is not verified. Missing: physical Next testing.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

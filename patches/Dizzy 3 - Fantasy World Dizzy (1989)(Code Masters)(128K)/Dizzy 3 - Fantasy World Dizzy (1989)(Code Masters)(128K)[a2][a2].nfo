@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fantasy World Dizzy
   Publisher   Code Masters, 1989
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -57,6 +57,7 @@
 
   Changes     1.6: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.7: G and H held together in play open the cheats.
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's Fantasy
               World Dizzy build: Dizzy is four hardware sprites, so he no
@@ -72,7 +73,8 @@
               colour layer over the Spectrum screen, with black outlines and
               holes kept; the lettering in the game's own colours. Known
               issue: while a room is drawn, its painted pictures can show a
-              moment before the rest.
+              moment before the rest. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

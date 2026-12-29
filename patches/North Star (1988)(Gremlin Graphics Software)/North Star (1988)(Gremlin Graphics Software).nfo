@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       North Star
   Publisher   Gremlin Graphics Software, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -29,6 +29,9 @@
               sprites in the game's bright white with their black detail and
               holes, so they no longer take on the machinery's colours. The
               scenery, panel and timing are the original's.
+              1.1: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cabal-1988-ocean-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "cabal",
     "title": "Cabal"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.cabal",
         "name": "cabal",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -167,7 +167,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "5d9519cf29ffe4309a297790b520c2e93a7c2b596e95f2f74307cd017219429f",
+      "banks_sha256": "00bb8b5a89a5890a66aa82e3cca5a209300fd3e77354b2da5ecfbcf32229105f",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -196,7 +196,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "1f6563421fe82399d7ed76aa6dfd0bde5198505218b2c9d59e681a34d2690a68",
+      "banks_sha256": "1d29d3c5d237684ba270b8bc114113ef71197cd3172a703080baef6ec6ba8c4b",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -424,6 +424,20 @@
       "effect": "display",
       "description": "Every moving figure painted in full colour: your soldier in a blue uniform with bare arms; the enemy soldiers in olive and khaki with dark helmets and rifles; the tank in olive armour with dark treads; the lorry in ochre canvas and grey; the top helicopter in olive and grey, the first boss's helicopter in warm ivory with red and pale blue; the submarine in dark steel with grey gun housings; the missile convoy with a blue cab and steel trailers with red tips; the gun bunkers in pale sage; the last battery in graphite on olive; orange and gold bullets, steel grenades, red, orange and yellow explosions, blue pickups, and a gold and orange aiming cross with blue, which no longer cycles its colour. The black lines and holes are the game's own.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -434,8 +448,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "be2b8a67ab0200839f02e6289fa13089d2f96d70fe5ed6c81b3b4f86c3a94b06",
-    "patch_version": "1.2",
+    "patch_sha256": "46b57c70f767f2ee4666eb9f09fe394b11466fcb632f1ba42447f3e8eafe90cb",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -490,15 +504,16 @@
       "fix_label": "Colour clash fix",
       "colours_label": "Enhanced colours",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "Cabal (1988)(Ocean)[128K]_sprites_loading",
-      "nex_md5": "61d34110ff8426f76c9ba9bf709002ef",
+      "nex_md5": "5b8767df726844e75873eb61b55d2809",
       "nexclash": "bleughb/nexclash branch cabal-renegade3-enhanced from main 91da3d3b: the cabal engine with the Enhanced colour set (asm/cabal_enhanced.asm, nexclash/cabal_paint.py); record cabal, verified 2026-11-30",
       "cheats_source": "Lives, bullet immunity and grenades come from the archive's POKEs, corrected so that they hold on every boss. Hold to throw grenades and Picked-up weapons last were found in the game's code. Each was checked in play.",
-      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind, with the game's black lines kept: the street soldiers bright red, the tank bright green, the truck bright cyan, pickups bright cyan, enemy bullets white, thrown grenades yellow, explosions orange, the helicopters bright magenta, the submarine black with yellow guns, your soldier white with black detail; bosses 3 to 5 as their own silhouettes in the cell's ink, black inside. The aiming cross no longer paints the scenery around it. In the original the figures have no colour of their own: they take each cell's colours. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from the owner's approved painting, the game's black lines and holes kept; the default game is unchanged, byte for byte 1.0 | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind, with the game's black lines kept: the street soldiers bright red, the tank bright green, the truck bright cyan, pickups bright cyan, enemy bullets white, thrown grenades yellow, explosions orange, the helicopters bright magenta, the submarine black with yellow guns, your soldier white with black detail; bosses 3 to 5 as their own silhouettes in the cell's ink, black inside. The aiming cross no longer paints the scenery around it. In the original the figures have no colour of their own: they take each cell's colours. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from the owner's approved painting, the game's black lines and holes kept; the default game is unchanged, byte for byte 1.0 | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "enhanced_1": "Every moving figure painted in full colour: your soldier in a blue uniform with bare arms; the enemy soldiers in olive and khaki with dark helmets and rifles; the tank in olive armour with dark treads; the lorry in ochre canvas and grey; the top helicopter in olive and grey, the first boss's helicopter in warm ivory with red and pale blue; the submarine in dark steel with grey gun housings; the missile convoy with a blue cab and steel trailers with red tips; the gun bunkers in pale sage; the last battery in graphite on olive; orange and gold bullets, steel grenades, red, orange and yellow explosions, blue pickups, and a gold and orange aiming cross with blue, which no longer cycles its colour. The black lines and holes are the game's own.",
       "tested": "1.1, both colour sets: NexClash differential verification on the archive recording (84,718 frames: all five levels, the ending and the high-score entry) and a game-over route (12,480 frames), 0 failures at every hooked site, every sprite slot, the player's poses, the boss tiles and the palettes; with Enhanced on, pace in JNext street -0.03%, boss 1 +1.23%, bosses 2 to 5 within 0.08%; flicker checked in every scene and a 15-minute soak clean; all 64 menu selections rebuild exactly; OverSpec from this menu. 1.0 checked by the owner in OverSpec, 2026-11-30: fine. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Hold G and H together in play for the cheats. H no longer pauses: this menu does."
     },
     "patch_proof": {
       "replay": "1.1: both colour sets on the archive recording (84,718 frames, all five levels, the ending, the high-score entry) and a game-over route: hooked code, game memory, every sprite slot, the player's poses, the boss tiles and the palettes checked against the game's own draws and the painting. (NexClash record cabal, verified 2026-11-30; this build is byte-identical to it)",

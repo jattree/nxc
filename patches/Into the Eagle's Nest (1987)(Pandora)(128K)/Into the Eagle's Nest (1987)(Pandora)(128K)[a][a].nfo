@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Into the Eagle's Nest
   Publisher   Pandora, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -45,9 +45,7 @@
               Spec256 set, off by default: tiles and text on Layer 2, moved by
               its hardware offsets, the panel as sprites; three cheats from
               the archive, tested
-              1.1: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
+              1.1: Starts with the Next's DivMMC automap switched off
               1.2: Enhanced had a colour equal to the Next's Layer 2
               transparent colour (E3), so on a real Next those pixels showed
               the picture underneath; it is now E7, the next shade, and
@@ -59,6 +57,7 @@
               a character at a time along the diagonals, as its loader draws
               it, and the patch took those bytes as a plain screen; it is now
               in screen order, the 48K tape's picture
+              1.5: G and H held together in play open the cheats.
 
   Note        Keys: on the menu 1 to 4 pick controls (2 Kempston is set), 6
               sound, 7 messages, 8 level, any other key plays, then pick a
@@ -72,7 +71,8 @@
               paper and no highlight bar, as the set has it; the WELCOME
               screen's thin box is missing. Missing: the archive's No death by
               TNT (not tested in play) and Infinite lives (no effect, the game
-              has no lives); natural play to the end; hardware untested.
+              has no lives); natural play to the end; hardware untested. Hold
+              G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite ammo

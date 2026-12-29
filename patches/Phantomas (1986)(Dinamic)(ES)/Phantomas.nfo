@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Phantomas
   Publisher   Dinamic, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -52,9 +52,12 @@
 
   Pace        original (+0.36% measured)
 
+  Changes     1.1: G and H held together in play open the cheats.
+
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original see-through:
               The figures as in the original: the scenery shows through them.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

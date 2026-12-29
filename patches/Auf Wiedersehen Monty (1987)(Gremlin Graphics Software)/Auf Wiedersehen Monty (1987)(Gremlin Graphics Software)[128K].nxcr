@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.auf-wiedersehen-monty-1987-gremlin-graphics-software-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "auf-wiedersehen-monty",
     "title": "Auf Wiedersehen Monty"
@@ -48,7 +48,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "63de13f88f8ea62ee1dafe691fad981f41be352283cc0a95d0fb37c06d894bc3",
+      "banks_sha256": "138a8d636656455162913b4e90d75996f96e4150030718dafd06e278445343dc",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -84,7 +84,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -93,8 +107,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f76538aeaec5b492305ae5e68da640bded65a495d76a715a38187b16d220f4eb",
-    "patch_version": "1.3",
+    "patch_sha256": "21ca7e1cfa8a770bb5cf56c21d4a55471649f784bba968062f81d48afbcfe5f1",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -141,15 +155,15 @@
     "patch_info": {
       "publisher": "Gremlin Graphics, 1987",
       "patch_by": "Jon Attree",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "auf_wiedersehen_monty (NexClash add-auf-wiedersehen-monty, main merged)",
-      "nex_md5": "aa49cd308865d3439cd19e497f4ee877",
+      "nex_md5": "f4190ede89eb0ecd33d348787e6febf4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: on the game's menu 1 to 4 choose the controls, 0 starts. Monty and the creatures in each room are hardware sprites over the pixels the game still draws: the creatures in their own colours, Monty in white, so nobody takes on the colour of the scenery they pass and the coloured squares the game painted behind every figure are gone. Known difference: the game kept a figure's pixels off where they touch scenery ink, for legibility; the sprites show each figure whole. The added work runs at 28 MHz; at most about 2% more per update at the original speed.",
+      "notes": "Keys: on the game's menu 1 to 4 choose the controls, 0 starts. Monty and the creatures in each room are hardware sprites over the pixels the game still draws: the creatures in their own colours, Monty in white, so nobody takes on the colour of the scenery they pass and the coloured squares the game painted behind every figure are gone. Known difference: the game kept a figure's pixels off where they touch scenery ink, for legibility; the sprites show each figure whole. The added work runs at 28 MHz; at most about 2% more per update at the original speed. Hold G and H together in play for the cheats.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives store made a NOP, the alien collision test's first byte made RET, the crusher routine's first byte made RET, the water death's LD A,7 made LD A,0, and the ticket test's RET Z made a NOP (the .pok marks that one for the 48K version; the same code sits at the same address in this 128K release).",
       "tested": "NexClash differential verification against a 321,815-frame recording (a whole playthrough); Tang FPGA board: loads with DivMMC automap on and sprites left by another program, and plays from the menu into the first room. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off again: 1.2 was built without it | 1.3: the loading picture shows while the patch applies"
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off again: 1.2 was built without it | 1.3: the loading picture shows while the patch applies | 1.4: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "replay": "IDENTICAL on a 321,815-frame recording through 571 room draws: at every hook original and patched code compared from the same state (every register but R, all RAM), every sprite against its figure record after each of 155,935 figure loops, and every pixel the game's own drawer put into a figure's cells inside that figure's sprite (61.1 million pixels); 63 unit cases; 7 deliberately broken builds rejected",

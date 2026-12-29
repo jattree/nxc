@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "incredible-shrinking-fireman",
     "title": "Incredible Shrinking Fireman"
@@ -118,7 +118,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "556c45ab5882c447f091e03b616c040ae6645ae832d4a93f7d0ed70ea38e410b",
+      "banks_sha256": "111869a3fd0d435e754d0eb3662e03338ac0299fb6bcbb7eb699a1bb1c9e59fa",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -159,7 +159,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Dean Woodyatt",
@@ -168,8 +182,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "541abd7680553291ba6c78507f33604cd10877fa630a39a7d79e021c3bdcd50e",
-    "patch_version": "1.4",
+    "patch_sha256": "90c2d1f8287ec6195e269e37ffd300d8a68546ced07698cce32c44ef0a3727d4",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -209,15 +223,15 @@
       "publisher": "Mastertronic",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "incredible_shrinking_fireman-add-OPUS_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
-      "nex_md5": "5a8e3cf88921b971f4c7301978a84af2",
+      "nex_md5": "cb98471089065908ff965538e2f17a2c",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (asks the player for a value)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only)",
-      "notes": "Works on NextZXOS v2.10 from 1.1. Plays at the original's pace: +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to +1.2%, busy thirds up to +0.2%), in JNext, 2026-11-07. Known issues: none found in testing; over 20-update stretches the build was at most about 6% behind the original. Missing: no Enhanced colour set; the pace runs could not be checked for lockstep (no state addresses); earlier builds ran on a real Next for Dean, and the faults he found were fixed."
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats.",
+      "notes": "Works on NextZXOS v2.10 from 1.1. Plays at the original's pace: +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to +1.2%, busy thirds up to +0.2%), in JNext, 2026-11-07. Known issues: none found in testing; over 20-update stretches the build was at most about 6% behind the original. Missing: no Enhanced colour set; the pace runs could not be checked for lockstep (no state addresses); earlier builds ran on a real Next for Dean, and the faults he found were fixed. Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "1.2 (NexClash main 102091f, selftest --game incredible_shrinking_fireman-add-OPUS --verify): the recording IDENTICAL (32,492 frames, 27,883 plots, 29,891 interrupts), unit PASS; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes. 1.1: NexClash's ROM path check (nextboot.rom_paths) on the v2.10 ROM3, 1 recording, 32492 frames: every ROM byte the game runs is as recorded, as on v2.09 (1.0: BEEPER 0x03C1-0x03C4 differs). 1.0: RZX (32492 frames) IDENTICAL (registers, memory, interrupt safety, 54 interrupts deferred to a plot exit, sprite layer incl. mask vs model, plot screen change = old ^ new, old + new image covered from plot entry to exit: 5.1M pixels, attribute reads vs the removed painter), unit cases + interrupt injection + 9 negative controls PASS; hook cost mean 2.3K T, max 16.6K T per frame",

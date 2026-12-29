@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cookie-1983-ultimate-play-the-game-16k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "cookie",
     "title": "Cookie"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.cookie",
         "name": "cookie",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -125,7 +125,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
+      "banks_sha256": "0dfae37aa07628e371f0d8619d5258dff78bed58fe389b170177da6444bce994",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -150,7 +150,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "2abcc232f6e7a0cec60c009b018ac8c20bb22639523ea297cb348bf949914eeb",
+      "banks_sha256": "62f72ccd5c4013bf479df370f804c1c5b9dc60c7059032a790cf3d6402b7d52c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -166,7 +166,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
+      "banks_sha256": "0dfae37aa07628e371f0d8619d5258dff78bed58fe389b170177da6444bce994",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -180,7 +180,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
+      "banks_sha256": "0dfae37aa07628e371f0d8619d5258dff78bed58fe389b170177da6444bce994",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -250,6 +250,22 @@
       "effect": "display",
       "description": "All 34 pictures painted with 12 fixed colours: Charlie in ivory with peach skin and a coral neckerchief, the ingredients in butter yellow, caramel and cornflower, the nasties in mint and emerald; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-5",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -264,8 +280,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "62e527fd028b0d00fec891a4d3bd3d78a2db25ca94837e39ee27ea8ef8d88ac9",
-    "patch_version": "1.2",
+    "patch_sha256": "227071a37c9dda94975af1e1008843470825c3f3cf9815015f557c45f7f730e8",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -308,15 +324,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "434",
-      "version": "1.2",
+      "version": "1.3",
       "build": "cookie_sprites",
-      "nex_md5": "350767afe81d88de4126c88db1e5d7df",
+      "nex_md5": "03d9967a75db68430a50b1b49397cfe8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Charlie, his flour bombs, the ingredients and the nasties are hardware sprites in their own colours, laid on the pixels the game still draws, so one figure no longer colours another as they cross. Enhanced paints the sprites. Proven on machine-played games and on every graphic through the game's own draw routine; later levels are not proven in play. Pace: kept by design, the same method as Jet Pac 1.3; not measured for this game.",
+      "notes": "Charlie, his flour bombs, the ingredients and the nasties are hardware sprites in their own colours, laid on the pixels the game still draws, so one figure no longer colours another as they cross. Enhanced paints the sprites. Proven on machine-played games and on every graphic through the game's own draw routine; later levels are not proven in play. Pace: kept by design, the same method as Jet Pac 1.3; not measured for this game. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 34 pictures painted with 12 fixed colours: Charlie in ivory with peach skin and a coral neckerchief, the ingredients in butter yellow, caramel and cornflower, the nasties in mint and emerald; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
-      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "replay": "two machine-played recordings (40426 frames, 12 games), both builds: every register with R and all memory at every hook, 106799 figures and 12817707 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 1632 unit cases over all 34 graphics",

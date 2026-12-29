@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Road Runner and Wile E. Coyote
   Publisher   Hi-Tec Software
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -53,6 +53,9 @@
               is unchanged, byte for byte 1.0
               1.2: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  254 starting lives

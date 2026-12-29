@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Double Dragon
   Publisher   Mastertronic Plus
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -42,10 +42,12 @@
               fighters can be switched off for the original look.
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keep the tape beside the patch. Each next mission loads
               automatically when you follow the game's prompt, with Cyan
-              fighters on or off.
+              fighters on or off. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

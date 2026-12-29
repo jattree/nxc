@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Monty is Innocent
   Publisher   Gremlin Graphics, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -39,6 +39,7 @@
               1.3: the loading picture shows while the patch applies
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu 1 to 3 choose the controls. Sam Stoat,
               Monty and the guards are hardware sprites over the pixels the
@@ -47,7 +48,7 @@
               itself are gone and nobody changes colour near a guard. Panel
               icons and the items in the rooms stay as the game draws them.
               The added work runs at 28 MHz; about 3% more per frame at the
-              original speed.
+              original speed. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

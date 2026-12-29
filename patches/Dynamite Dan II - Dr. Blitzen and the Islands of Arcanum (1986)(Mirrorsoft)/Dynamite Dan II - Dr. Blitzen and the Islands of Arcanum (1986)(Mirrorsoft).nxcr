@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dynamite-dan-ii-dr-blitzen-and-the-islands-of-arcanum-1986-mirrorsoft",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "dynamite-dan-ii",
     "title": "Dynamite Dan II"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.dynamite-dan-2",
         "name": "dynamite_dan_2",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -55,7 +55,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "8bfc016d2e14b310af40fee9087ebf28958b7693b7a010c19b09c10090948b88",
+      "banks_sha256": "20cf674c00ed5927ab4b63f01b77cb4bcc8522a117a2f022b29f41f51174ed12",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -75,7 +75,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "797515080dfbe1ac63527761a418d6795596e1e429c6ca9ccf4eb0a9f6d5176b",
+      "banks_sha256": "766194739410ef53ba391318254f1103c0191ec3cb963bc661d203d15b218a6f",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -125,6 +125,20 @@
       "effect": "display",
       "description": "Dan from the owner's approved painting, in the first game's colours for him: yellow hair and boots, warm skin, a red shirt shaded in two reds and blue jeans in two blues, in every pose including the shimmer as he appears. The enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours in this version.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -135,8 +149,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6a1d62d9012b127721519f2dc1e8893ce206b4e5f9b6e8f4ca028d195f3a331e",
-    "patch_version": "1.1",
+    "patch_sha256": "49c251bf919f4dad6ca0cb013ec8d9c3c86369a9fdd9deebc09e8a1dfd6d241c",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -201,13 +215,13 @@
     "patch_info": {
       "publisher": "Mirrorsoft, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "652",
+      "version": "1.2",
       "build": "dynamite_dan_2_sprites",
-      "nex_md5": "970de29cb522cc0f003d2002f24ef766",
+      "nex_md5": "690c89112ef273f65d9ee0b68e16d28b",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: ENTER on the menu (0: Enhanced colours), then any key at the title. In play Sinclair keys 6 left, 7 right, 9 up, 8 down, 0 jump (or Kempston), P pause, Q quit. Dan is a Next sprite, solid over ladders, cables and scenery, in front of enemies, behind the pipes and pillars the original puts in front of him: bright cyan, or painted with Enhanced colours on. Enemies, Blitzen, his ray, bombs, items and the panel keep the original's colours in both. Speed as the original. Changed cheats: Water is harmless and All items immediately use one jump each instead of the archive's RET (it set bombs unasked); Super jump is new. Left out: ray gun immunity and moving while falling (the menu shows 8), No sound (faster game), No items and Bombs turned off (no finish). Missing: Enhanced colours for the enemies, Blitzen, ray, bombs and items (painted, not yet drawn); the end of the game not reached in testing; hardware untested.",
-      "changes": "1.0: Dan is a Next hardware sprite in bright cyan (the owner's colour for him in Dynamite Dan), solid over ladders, cables and scenery; he still goes behind the pipes and pillars the original puts in front of him, cell by cell, and is drawn in front of the enemies. Enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours. The original's pace is kept. 1.1: Enhanced colours, a menu choice that starts off: Dan in every pose painted from the owner's approved painting, in the first game's colours for him; the enemies, Blitzen, the ray, the bombs and the items keep the game's colours; the default game is unchanged, byte for byte 1.0",
+      "notes": "Keys: ENTER on the menu (0: Enhanced colours), then any key at the title. In play Sinclair keys 6 left, 7 right, 9 up, 8 down, 0 jump (or Kempston), P pause, Q quit. Dan is a Next sprite, solid over ladders, cables and scenery, in front of enemies, behind the pipes and pillars the original puts in front of him: bright cyan, or painted with Enhanced colours on. Enemies, Blitzen, his ray, bombs, items and the panel keep the original's colours in both. Speed as the original. Changed cheats: Water is harmless and All items immediately use one jump each instead of the archive's RET (it set bombs unasked); Super jump is new. Left out: ray gun immunity and moving while falling (the menu shows 8), No sound (faster game), No items and Bombs turned off (no finish). Missing: Enhanced colours for the enemies, Blitzen, ray, bombs and items (painted, not yet drawn); the end of the game not reached in testing; hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.0: Dan is a Next hardware sprite in bright cyan (the owner's colour for him in Dynamite Dan), solid over ladders, cables and scenery; he still goes behind the pipes and pillars the original puts in front of him, cell by cell, and is drawn in front of the enemies. Enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours. The original's pace is kept. 1.1: Enhanced colours, a menu choice that starts off: Dan in every pose painted from the owner's approved painting, in the first game's colours for him; the enemies, Blitzen, the ray, the bombs and the items keep the game's colours; the default game is unchanged, byte for byte 1.0 | 1.2: G and H held together in play open the cheats.",
       "tested": "1.1, both colour sets: NexClash differential verification on the whole 90,624-frame recording (islands 0 to 6, 8 airship flights, game over and the title) in lockstep at every hook, Dan's 3,569,751 sprite pixels with 0 wrong, and with Enhanced on each in the painting's colour; every one of Dan's 48 poses in every position; 10 and 15 broken builds caught; pace in JNext +0.35% Enhanced, -0.11% default; no flicker; a 15-minute soak clean; OverSpec from this menu with Enhanced on. Played by the owner in OverSpec: 1.0 on 2026-11-30, 1.1 with Enhanced colours on 2026-12-01: good. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.1 good.",
       "enhanced_1": "Dan from the owner's approved painting, in the first game's colours for him: yellow hair and boots, warm skin, a red shirt shaded in two reds and blue jeans in two blues, in every pose including the shimmer as he appears. The enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours in this version.",
       "trainers_played": "Each checked in the simulator from saved states of the recording, with and without: energy never drops; drowning no longer ends the game; enemy drawing stops; Blitzen's routine and ray never run; an item is taken without touching it; a bomb is set with no dynamite; the airship flies with no fuel; the jump is twice as high",

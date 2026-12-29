@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Olli & Lissa II: Halloween
   Publisher   Silverbird Software, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -56,6 +56,7 @@
               1.2: the loading picture shows while the patch applies
               1.3: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        Olli and the creatures are hardware sprites laid on their own
               pixels, so they no longer take the colours of the room they
@@ -63,6 +64,7 @@
               white, Olli with a black edge. Enhanced paints them. The pick-
               ups and the panel do not move and stay as the game draws them.
               Proven on a whole 39-minute recording of the game being played.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Time stands still

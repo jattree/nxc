@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.match-point",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "match-point",
     "title": "Match Point"
@@ -112,7 +112,7 @@
       "mask": [],
       "banks_sha256": "1473dda3bfa2e0ce3358aea33d6f50d2fdb09c2fead3d70044cfc239b9cc0a21",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -128,9 +128,9 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "9fc5914f84d87f166323831cdc6356d960bcb45a42e840ef0e1ca1e180c2b4d6",
+      "banks_sha256": "06f47eca68104e906afec10e132fb63c1def9ec6700f06e05f231d989d133e43",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-4": {
@@ -142,7 +142,7 @@
       "mask": [],
       "banks_sha256": "f0c459972c937fa4d0b5ca21bcbcb55bd153dbf3fc6c434e6e61238cdea019e4",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-5": {
@@ -154,7 +154,7 @@
       "mask": [],
       "banks_sha256": "762abf5b6f616da92c2e1624a1ec063a75cc06bcad9bc33fa3101838605a309b",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-6": {
@@ -166,18 +166,37 @@
       "mask": [],
       "banks_sha256": "d27397b605bd9dba2f2bf7b5c740b1111ab2dbb7b1b2d02c584f042521e10d44",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Move much faster"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "6440ef91397c09ababe4affcc4100d1e9ea2857a82f7eaa7db182094a0ef930d",
+    "patch_version": "1.2",
+    "patch_sha256": "ad92d1584f96bd8c9cdf8eb3f599d2768a0a0a2236219a1cf732c09de468874f",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -201,12 +220,14 @@
       "publisher": "Sinclair Research, 1984",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "match_point_sprites",
-      "nex_md5": "0c3209d80bf309ff264a535629c4fdc5",
+      "nex_md5": "996799d7c468cc06e58065109dfe5467",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "54a208f496cdeaa4a87e303546685a5cd1df234660f5d6b816860a712732c9a8",
     "patch_proof": {

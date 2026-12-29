@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Uridium
   Publisher   Hewson Consultants, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -43,6 +43,7 @@
               Four cheats, off by default.
               1.1: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Colours: the Manta white, the wave fighters magenta, the X
               fighters red, the small objects orange, the explosions yellow,
@@ -51,7 +52,7 @@
               Prepare screen, the destruct sequence and the scores have no
               figures and are unchanged; the sprites are off there. With
               Colour clash fix off the patch builds the original game, with
-              any cheats.
+              any cheats. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

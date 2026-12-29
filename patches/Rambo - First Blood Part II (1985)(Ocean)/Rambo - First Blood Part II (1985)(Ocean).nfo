@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rambo: First Blood II
   Publisher   Ocean, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,6 +49,7 @@
               new objects enter.
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Known issues: when you board the helicopter, its rotor tips are
               drawn where they belong, where the original wraps them onto the
@@ -61,7 +62,8 @@
               in testing: the prison camp and several enemy types.
               Intermittent scenery flashing was reported during the art
               review. The update aligns newly entering scenery with ground
-              scroll; a longer playtest is pending.
+              scroll; a longer playtest is pending. Hold G and H together in
+              play for the cheats. H no longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bubble-bobble-1987-firebird-software-48-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "bubble-bobble",
     "title": "Bubble Bobble"
@@ -48,7 +48,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "8a56bdca50afd2a8639b2259cbe2244bed61d2ac2be1ecd0bc09716221228e84",
+      "banks_sha256": "62975df814bef610dd88afa5f4f3aec121df85dc9566930689f256414d4da311",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -70,7 +70,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "65dd271b5a174f718b8a3b16b420692d7fedd8bf68c4e3239e112162f232a199",
+      "banks_sha256": "4edc264997715f027af4908869c51b529bcf7e22454085ed87c80fe9a7fdc692",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -239,6 +239,20 @@
       "effect": "display",
       "description": "Each kind of figure in a single colour, its main colour in the owner's painting, with the game's black lines kept. Off by default: the painted look is the default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -249,8 +263,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "93620102496fc009b8049d0f00102a9a84b65cef8b3545a6911575730b3672e1",
-    "patch_version": "1.1",
+    "patch_sha256": "a68b99a1845acf326076d2717972e96581ce09d87fc7c76b2bd238f15a6efc35",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -313,13 +327,13 @@
       "colours_label": "One colour",
       "build_screen": "nex",
       "colours_on": "Enhanced colours",
-      "version": "1.1",
+      "version": "1.2",
       "build": "bubble_bobble_tape_enhanced_loading",
-      "nex_md5": "9da50918ed40ae74f10f0663ebd32834",
+      "nex_md5": "6ca6d05e75efd9f51ec6412eb1615a60",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "nexclash": "bleughb/nexclash main d35f6bdc (#417): the bubble_bobble engine with its tape feeder (nexclash/bubble_bobble.py, bubble_bobble_art.py, bubble_bobble_tape.py); record bubble_bobble, verified 2026-11-30",
-      "notes": "Bub, Bob, the enemies, the bubbles and letters, the fruit and power-ups, the rocks, fireballs and bottles, the giant bonus items and the round 80 boss are Next hardware sprites painted in full colour. One colour gives each kind of figure a single colour instead. The patch starts from the original Firebird tape: its loader is handed each block from memory filled from your tape, with the clash fix on or off.",
-      "changes": "1.0: first release. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Bub, Bob, the enemies, the bubbles and letters, the fruit and power-ups, the rocks, fireballs and bottles, the giant bonus items and the round 80 boss are Next hardware sprites painted in full colour. One colour gives each kind of figure a single colour instead. The patch starts from the original Firebird tape: its loader is handed each block from memory filled from your tape, with the clash fix on or off. Hold G and H together in play for the cheats.",
+      "changes": "1.0: first release. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
       "tested": "NexClash differential verification on three recordings in both looks; every controls path played to round 1 with one and two players, the clash fix on and off, in OverSpec and JNext. Checked by the owner in OverSpec, 2026-11-30: good. Not yet played on a Next.",
       "cheats_source": "the archive .pok (Spectrum Computing); Pause skips the round is its PAUSE for next level made safe (the stack kept); Continue on same round is new",
       "trainers_played": "each played on the original; Pause skips the round three times and Continue on same round over four game overs, the stack and the round checked",

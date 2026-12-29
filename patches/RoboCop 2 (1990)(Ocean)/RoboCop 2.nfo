@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       RoboCop 2
   Publisher   Ocean, 1990
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -59,10 +59,12 @@
               the python tool only)
               1.2: accepts 1 more snapshot that differs in a few bytes of the
               start (python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        New features: figures in fixed colours, solid, with a black
               outline. Options on the menu, all off by default: No figure
-              outlines: The figures without the thin line round them.
+              outlines: The figures without the thin line round them. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity

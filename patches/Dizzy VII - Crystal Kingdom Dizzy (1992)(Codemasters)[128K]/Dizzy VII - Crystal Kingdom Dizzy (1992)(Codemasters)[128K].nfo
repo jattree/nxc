@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Crystal Kingdom Dizzy
   Publisher   Codemasters, 1992
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -72,6 +72,7 @@
               only Crystal Kingdom has stay white until painted
               1.4: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Keys: 1 on the options, 1 to start; Z left, X right, SPACE to
               jump, ENTER for the inventory. Dizzy and everything that moves
@@ -88,6 +89,7 @@
               everything else that moves. Known issue: the sprite updates add
               about 2 ms to each game update, so play is up to about 5% slower
               than the original (estimated from the hook cost, not measured).
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

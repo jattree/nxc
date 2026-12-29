@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.winter-sports-1985-electric-dreams-software",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "winter-sports",
     "title": "Winter Sports"
@@ -76,7 +76,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
+      "banks_sha256": "b8a6e1d46e46a2333ab8528b2e706f1af84fb042e8d67753513911e67d888ee4",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -98,7 +98,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "7f399a310226fa8758b4410255733c9d8f34bad6e251828790ec53a6ceb54e9b",
+      "banks_sha256": "8b9056308b092308c7faa66b0ee2030bbbf0e54ac5280edf8f6d2cc5fdb38077",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -119,7 +119,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "d2d331d9c6e5d7bcb98a45e854dafbab15951b6b96900fbe98c3c2af2834170f",
+      "banks_sha256": "fe8106f9dec4fdee20ed88ff3a8430cae31dfe4ed51e9547d240de728c7c8d31",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -145,7 +145,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "12f68eb1a0536db24e044ab79b2a3da9b077da3a16e710e6c1c18c6650be8981",
+      "banks_sha256": "e17ca73a396d0a153a9e9cb022b9519798534402ac1278005eb1ce7dd5e84266",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -158,7 +158,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
+      "banks_sha256": "b8a6e1d46e46a2333ab8528b2e706f1af84fb042e8d67753513911e67d888ee4",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -172,7 +172,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
+      "banks_sha256": "b8a6e1d46e46a2333ab8528b2e706f1af84fb042e8d67753513911e67d888ee4",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -255,6 +255,24 @@
       "effect": "timing",
       "description": "Select Original pace in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "credits": [
@@ -265,8 +283,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "42283aab0561f98bc643d83d98c3b19793466098fa04d8a4875730fce5fd499b",
-    "patch_version": "1.1",
+    "patch_sha256": "329a327484ca1377997593ebfd695a60e50966afa1234aa3822de323578cf27b",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -317,13 +335,13 @@
       "publisher": "Electric Dreams Software, 1985",
       "patch_by": "Dean Woodyatt",
       "build_screen": "253",
-      "version": "1.1",
+      "version": "1.2",
       "build": "winter_sports_nxc_sprites",
-      "nex_md5": "060c04ce59e44c967442603a730b071a",
+      "nex_md5": "1a801a955550435df13b3f87b9080be0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Six events in one game: the patch rebuilds all of them. Smoother, similar play in the game's own 16 colours: Downhill scrolls on Layer 2 and every event draws at 28 MHz from the frame interrupt (no tearing). Toggle Original pace restores the original timing. Ski Jumping is unchanged. The tape's loading screen shows from ENTER.",
+      "notes": "Six events in one game: the patch rebuilds all of them. Smoother, similar play in the game's own 16 colours: Downhill scrolls on Layer 2 and every event draws at 28 MHz from the frame interrupt (no tearing). Toggle Original pace restores the original timing. Ski Jumping is unchanged. The tape's loading screen shows from ENTER. Hold G and H together in play for the cheats.",
       "enhanced_1": "Downhill: painted extended-colour mountain panorama (the other events keep the original 16 colours).",
-      "changes": "1.0: first NXC patch, from nexclash winter_sports with no loading-screen hold | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: first NXC patch, from nexclash winter_sports with no loading-screen hold | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
       "tested": "Plain build played by the owner on a Spectrum Next, 2026-11-22 (loads, Downhill runs). The other events, Enhanced, Original pace and this patch through the real loader: simulator and JNext checks only, not yet played on hardware. Cheats: each checked in the simulator on the original game, and against every build's bytes.",
       "cheats_source": "No POKEs were published for this game, so these were found by tracing it: Your clock stops (Downhill, Slalom, Giant Slalom and Speed Skating), Missed gates count (the three skiing events), Endless stamina (Biathlon). Each was checked in the simulator; they work with the colour clash fix on."
     },

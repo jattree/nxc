@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bounder",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "bounder",
     "title": "Bounder"
@@ -129,7 +129,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "6c410cf91bbcd2b04b668cbe352945fe42aeab87ca64211683a8e290cb0c8e1f",
+      "banks_sha256": "07bd1e58e98239927aa88e87e1b14da034e507a837a341098b665252559961d4",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -155,7 +155,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "bea7679b240f2c1ece2c680988e132b3a0cac4770ac4b58f11379f582e94ec47",
+      "banks_sha256": "99a8a3855cdae99ce9e844266ea706fe8e81d6b1abf82222ec6fce3ec649a9cd",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -219,6 +219,20 @@
       "assets": [
         "sprite-colours-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {
@@ -261,8 +275,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "283be1fd493582db55b93699b6991c3d2f9d88b2470125acb6f405f7d62c47ce",
+    "patch_version": "1.2",
+    "patch_sha256": "21109aee137368275793ad241fa71678c934f0e6f88b4faa0680a963c14b725d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -284,15 +298,15 @@
       "publisher": "Gremlin Graphics, 1986",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "bounder_sprites",
-      "nex_md5": "f87b664033e63d4ac7b1585c6e9395c0",
+      "nex_md5": "a5c5277fce62f6c469db42e4c597571a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "58f3fd1210d90f225ad0784035bd93095681deadaf8e74e158f844b20bf6d0a0",
     "patch_proof": {

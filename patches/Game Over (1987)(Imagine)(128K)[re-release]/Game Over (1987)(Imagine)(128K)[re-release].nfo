@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Game Over
   Publisher   Imagine / Dinamic, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -60,6 +60,7 @@
               turned round): off by default, it needs Enhanced colours
               1.4: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              1.5: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu 1 keyboard (it asks for each key), 2
               joystick, 3 play, 4 the other world; world 2 asks for the access

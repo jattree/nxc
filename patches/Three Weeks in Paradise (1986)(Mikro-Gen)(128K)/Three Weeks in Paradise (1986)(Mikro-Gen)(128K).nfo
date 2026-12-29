@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Three Weeks in Paradise
   Publisher   Mikro-Gen, 1986
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -64,9 +64,11 @@
               while the patch applies
               1.4: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Figures keep their own lines. Select Black outline for an extra
-              black edge on the default colours.
+              black edge on the default colours. Hold G and H together in play
+              for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

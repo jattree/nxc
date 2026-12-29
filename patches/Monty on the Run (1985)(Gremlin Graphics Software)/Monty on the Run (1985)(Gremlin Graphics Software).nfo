@@ -6,7 +6,7 @@
 
 -- GAME ----------------------------------------------------------------------
   Title       Monty on the Run
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,8 +34,15 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.3: Restores the bit-shifted end of the target snapshot,
+              including the player drawing buffers and room font. Menus read
+              short presses. Monty draws in front of the cyan checkerboard
+              steps.
+              1.4: G and H held together in play open the cheats.
+
   Note        Use joystick down to select Play The Game, then fire. Monty and
-              the four creatures use hardware sprites.
+              the four creatures use hardware sprites. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormlord
   Publisher   Hewson Consultants, 1989
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -48,6 +48,7 @@
               default
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: at the title 1 keyboard (then press the keys you want for
               each move), 2 Interface II, 3 Kempston; fire starts. Everything
@@ -64,7 +65,7 @@
               than the original over a level, 2.4 percent in its busiest
               stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4
               starts on that level (the game's own code; it also gives
-              infinite lives).
+              infinite lives). Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

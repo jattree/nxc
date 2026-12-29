@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bomb-jack-1986-elite-systems",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -76,7 +76,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "93ded9b83eb88b75ae68be097e88f9325eb48b9878404e39426c86a5209c1ab8",
+      "banks_sha256": "6dfeb06bc896500071be53858393ccd068ea0df3e4c2e2fc0f91014422bc1b08",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -99,7 +99,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "088696cdee068bb0fdf81be20554fb76545ac065f99666ed97c8091e8aaa8149",
+      "banks_sha256": "81a42c9f7d447a2cce98a38a9114754c07d543af737e74df591853295729b10e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -321,6 +321,20 @@
       "effect": "display",
       "description": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -331,8 +345,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cafc8b2062bc3c2b4c60da3cd9f14279b8d02c4e673993645655203f6ed873a3",
-    "patch_version": "1.2",
+    "patch_sha256": "b43ccb6deddc1700e7c19dad4ef39b9d2863ed007cad610e99969b879c393247",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -377,15 +391,15 @@
       "publisher": "Elite, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "bomb_jack_sprites",
-      "nex_md5": "e864baf6a50a1396b19956c04abe45b4",
+      "nex_md5": "027b18ea3117519a6c233187bf3535aa",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Jack, the enemies, the balls, coins and stars are hardware sprites, and the bombs and platforms are drawn over their ULA copies, so a figure no longer takes the colours of the background it crosses. The scenery and the scores stay as the game draws them. Sinclair's whole ROM under the game, so it starts from its BASIC line on NextZXOS. Proven on sixteen recordings.",
+      "notes": "Jack, the enemies, the balls, coins and stars are hardware sprites, and the bombs and platforms are drawn over their ULA copies, so a figure no longer takes the colours of the background it crosses. The scenery and the scores stay as the game draws them. Sinclair's whole ROM under the game, so it starts from its BASIC line on NextZXOS. Proven on sixteen recordings. Hold G and H together in play for the cheats.",
       "enhanced_1": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
       "tested": "NexClash differential verification against sixteen recordings; simulated boot on Sinclair's ROM and on a foreign ROM; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

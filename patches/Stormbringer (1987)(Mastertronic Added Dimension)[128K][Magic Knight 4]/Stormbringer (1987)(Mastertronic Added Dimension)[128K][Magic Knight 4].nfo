@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormbringer
   Publisher   Mastertronic Added Dimension, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -59,13 +59,14 @@
               Knight, and is now held at IGNORE
               1.3: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        Keys: Z and SPACE on the menu (PLAY GAME is the last line); N
               left, M right, A up, SPACE opens the command window. The Magic
               Knight, the characters and the objects are hardware sprites, so
               they keep their own colours instead of the scenery's; the rooms,
               the windows and the flying things in the castle stay as the game
-              draws them.
+              draws them. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite strength

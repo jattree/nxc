@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fairlight
   Publisher   The Edge, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,11 +34,16 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        Options on the menu, all off by default: Original colours: The
-              original colours in cells, without the added colour.
+              original colours in cells, without the added colour. Hold G and
+              H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite energy
+
+  new, tested in this build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

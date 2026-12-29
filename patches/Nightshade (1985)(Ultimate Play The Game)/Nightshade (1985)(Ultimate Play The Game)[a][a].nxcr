@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nightshade-1985-ultimate-play-the-game-a-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "nightshade",
     "title": "Nightshade"
@@ -48,7 +48,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "39a2de1daac864c00f15459ec5c0669725efd38d168fb147515767428855c661",
+      "banks_sha256": "064e0b413fe330dd738949b2de250bfcbb9519675d3a03de8e2fab9b98e0f30a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -68,7 +68,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "de152721f153893c8de480072208de5556b86fe9be40e7c90646b35a898f1302",
+      "banks_sha256": "2d5fe2b5cbdc5bb29437faeadc601ab206aebb79e945a6e70bd2fb9a66a8d9ca",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -117,6 +117,20 @@
       "effect": "display",
       "description": "Every figure painted by its parts, following the drawn lines: the hero in a grey mail hood and collar, skin face, arms and legs, a leather belt and boots, and his tunic in his health colour (white, yellow, then green); monsters, bosses and items in their own colours. No white outlines or edges.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -131,8 +145,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8d2226b50a958b8ac207ccd759a15dab46ff648f0392b835cf2aa48951cf4288",
-    "patch_version": "1.2",
+    "patch_sha256": "1a8bc609f42da5be41911474a01c5bd6332b1159c5c9a29191acfc645e01af30",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -170,15 +184,15 @@
       "publisher": "Ultimate Play The Game, 1985",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "nightshade_sprites_loading (catch-up; nexclash branch nexttang/nightshade-pace)",
-      "nex_md5": "ab533f660c73b91dc400e5d9a73bcdde",
+      "nex_md5": "f5ff2ad0b6627909393138603488fe33",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "tested": "Played by the owner in JNext 2026-11-05, default and Enhanced: approved; 1.1 through the real loader in JNext, default and Enhanced; 1.1 not yet played by the owner; published at his request",
-      "notes": "Default and Enhanced colours both play at the original's pace in JNext, 2026-11-08, same input and game state equal at every update, 4 runs each: default overall 0.0 to +0.1%, quiet -0.1 to +0.2%, busy -0.1 to +0.1%; Enhanced overall 0.0 to +0.7%, quiet -0.1 to +0.8%, busy +0.1 to +0.5% (1.0, same measure: overall up to +1.9%, quiet up to +2.5%). The CPU speed in use is kept as the base; the game's own code runs at 7 MHz for short spells to win back time, and sound stays on the base clock. Known issues: slowest stretch of 20 updates +1.4% default, +1.9% Enhanced (1.0: +7.1%, +8.7%). Missing: not reached in testing: building interiors, the four weapons, the bosses and the end (their Enhanced colours seen only on sheets); hardware untested.",
+      "notes": "Default and Enhanced colours both play at the original's pace in JNext, 2026-11-08, same input and game state equal at every update, 4 runs each: default overall 0.0 to +0.1%, quiet -0.1 to +0.2%, busy -0.1 to +0.1%; Enhanced overall 0.0 to +0.7%, quiet -0.1 to +0.8%, busy +0.1 to +0.5% (1.0, same measure: overall up to +1.9%, quiet up to +2.5%). The CPU speed in use is kept as the base; the game's own code runs at 7 MHz for short spells to win back time, and sound stays on the base clock. Known issues: slowest stretch of 20 updates +1.4% default, +1.9% Enhanced (1.0: +7.1%, +8.7%). Missing: not reached in testing: building interiors, the four weapons, the bosses and the end (their Enhanced colours seen only on sheets); hardware untested. Hold G and H together in play for the cheats.",
       "enhanced_1": "Every figure painted by its parts, following the drawn lines: the hero in a grey mail hood and collar, skin face, arms and legs, a leather belt and boots, and his tunic in his health colour (white, yellow, then green); monsters, bosses and items in their own colours. No white outlines or edges.",
-      "changes": "1.1: the game now holds the original's pace; 1.0 ran up to 8.7% slow in short busy stretches. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies"
+      "changes": "1.1: the game now holds the original's pace; 1.0 ran up to 8.7% slow in short busy stretches. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "replay": "1.1 (2026-11-08, catch-up; nexclash branch nexttang/nightshade-pace): IDENTICAL on 4 recordings, a1 9010, a2 9028, rec1 9010, rec2 9028 frames, default and Enhanced, registers incl. R at every hook site and after the blits; 21 of 21 negative controls detected, 3 of them new (the sound routines not swapped, the sound hook keeping the fast clock, R one off after it); a replay with a debt forced at every figure hook runs catch-up, as the model beam never builds one (6000 frames, default and Enhanced). IDENTICAL on 4 recordings (a1 9010 frames, a2 9028 from this file; rec1 9010, rec2 9028 from the earlier derived menu state), default colours and Enhanced; registers including R at every hook site and after the blits, all RAM including the screen but the stub area, the dead stack and the hero's 8 attribute cells, sprite layer against an independent model (the game's own plot loop run in Python into a zeroed buffer for the ink and for each Enhanced colour plane, AND the final buffer, in the figure's colours); every hook ran (figure 4817 + 4709 + 5711 + 5504, blits 1776 + 1765 + 1945 + 1947, hero box the same, screen clear 1 each); clock matrix: a1 with every hook entered at 3.5, 7, 14 and 28 MHz passes in both sets, each exit restoring the incoming speed; 18 of 18 negatives detected, among them a forced 3.5 MHz exit, the Enhanced code image shift ignored, the hero part maps dropped, the switch before the blits and one pattern buffer",

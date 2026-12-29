@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.oddi-the-viking",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "oddi-the-viking",
     "title": "Oddi The Viking"
@@ -88,7 +88,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "c59e3b92d771dc60b3c43bc95223aeeb666df6b58ac2e838c3cfe6478640bba9",
+      "banks_sha256": "8ee4cfc4610de2c22b890986bad6fe6fc1295f315ac01d76545ee5edc933e19b",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -111,7 +111,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "c18d23a8c2c74ebf15ad309608d65f83ef966a9ae74f7973699b4e7c5e3a68b0",
+      "banks_sha256": "114e0b1957c8bdb088ad3942eda7ed2a48bce2bb73632fa933608f027d34d8f6",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -163,6 +163,20 @@
       "assets": [
         "sprite-colours-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {
@@ -201,8 +215,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "43b73f2ebe5bd77ddc3dee4509119f5c9d25e827bd9922b30505fc9174b74d03",
+    "patch_version": "1.2",
+    "patch_sha256": "f8dcff0fba6372dbd63f7a0acdfc0bc386653349440a64eef94b64a9a5e8c82d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -224,15 +238,15 @@
       "publisher": "Digital Brains, 2010",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "oddi_the_viking_sprites",
-      "nex_md5": "8b509c45644c1acfef51c5a267794fbc",
+      "nex_md5": "09e5b2beafb666a70c1787958cb95a07",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "b97cce8e283b0c4a26d34f77602cd1f1caf33fed174695da565bf2e9b3effb09",
     "patch_proof": {

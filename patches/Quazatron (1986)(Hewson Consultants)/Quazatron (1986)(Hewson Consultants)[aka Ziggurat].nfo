@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Quazatron
   Publisher   Hewson, 1986
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -56,6 +56,7 @@
               program left switched on could show as squares over the picture
               1.6: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.7: G and H held together in play open the cheats.
 
   Note        Controls: choose 2 on CONTROL SELECTION for the cursor keys
               (fire 0), or 4 for a Kempston joystick. Space also fires (off by

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-quatro-1989-zigurat-es",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "comando-quatro",
     "title": "Comando Quatro"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.comando-quatro",
         "name": "comando_quatro",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -97,7 +97,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "8ce63283bfcdafdb09aaf02224698d3300a904c90d0e5bb57f0ad607ad0f4947",
+      "banks_sha256": "3172fac2ca5b901ef1382d93a224967eb3a7e4f8a168787d1a0c96af161a2112",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -136,7 +136,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -145,8 +159,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "89e1bff830db902e006a039165ee54d3b7b67464c32d6e17f5ee76ad86c4c9af",
-    "patch_version": "1.2",
+    "patch_sha256": "aebdb005b192326c7eadbbc6a62383672b45abd78b7ccc7b5b4b03611bc24d31",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -182,14 +196,14 @@
       "publisher": "Zigurat / GameSoft, 1989",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "comando_quatro v1.0 (NexClash main c086e2b + engine comando_quatro, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: any key at the picture; menu 1 keyboard, 2 Kempston, 3 define keys. Q up, A down, O left, P right, Space fire, 1 to 4 pick a commando, C the game's colour switch, 0 pause, 8 abort. The original look with the clash gone: each figure's ink is drawn on Layer 2 over the original bitmap, in the game's own order, and scenery keeps its own colours where the original painted cells in the figure's ink. The menu and a few messages are in Spanish; no text matters in play. The 48K game with its beeper sound; fits a 1MB Next. Known issues: with the C switch off, figures the game then leaves unpainted stay in the cell's ink, as in the original; pace in JNext against the original, 6 runs of 800 updates over the four zones, state in lockstep: whole runs -0.47 to -0.27%, quiet thirds -0.41 to -0.11%, busy thirds -0.74 to -0.55%, slowest 20 updates up to +1.09%. Missing: Enhanced (no source: potential rated only); no English set; natural play past the first rooms of each zone.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Keys: any key at the picture; menu 1 keyboard, 2 Kempston, 3 define keys. Q up, A down, O left, P right, Space fire, 1 to 4 pick a commando, C the game's colour switch, 0 pause, 8 abort. The original look with the clash gone: each figure's ink is drawn on Layer 2 over the original bitmap, in the game's own order, and scenery keeps its own colours where the original painted cells in the figure's ink. The menu and a few messages are in Spanish; no text matters in play. The 48K game with its beeper sound; fits a 1MB Next. Known issues: with the C switch off, figures the game then leaves unpainted stay in the cell's ink, as in the original; pace in JNext against the original, 6 runs of 800 updates over the four zones, state in lockstep: whole runs -0.47 to -0.27%, quiet thirds -0.41 to -0.11%, busy thirds -0.74 to -0.55%, slowest 20 updates up to +1.09%. Missing: Enhanced (no source: potential rated only); no English set; natural play past the first rooms of each zone. In play G+H: cheats.",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's POKEs for this release, each tested in the simulator, same keys with and without it, 3 seeds x 12,000 frames: Infinite Energy (no commando loses a life; 8 to 13 lost without) and Infinite Time (the time bar never moves, against all 64 positions without). Both offered.",
-      "nex_md5": "4d5b233a4e42580fd2993ea5089ab1ca"
+      "nex_md5": "e710da196fe4fdfc17f8899c5a160318"
     },
     "patch_proof": {
       "replay": "3 scripted recordings (title, menu, play in all four zones, wipes, deaths, game over, restart), 51078 frames: 82842 hooks run original and build from one state each: every register including R, all 48K RAM but the attribute cells the copy shows (checked against a clean copy, and that copy against the game's own restore, 9638 times) and 32 bytes of dead stack: IDENTICAL; 9688 Layer 2 pictures, 4524667 pixels, against an independent model and the bitmap the copy wrote: IDENTICAL; 12 broken builds caught; 640 ABI cases, each hook entered at all 4 CPU speeds, both IFF values, 8 R phases; the start-up exact with and without NEXLOAD",

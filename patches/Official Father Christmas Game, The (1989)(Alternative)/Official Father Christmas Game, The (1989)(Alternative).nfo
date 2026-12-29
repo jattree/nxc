@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Official Father Christmas Game
   Publisher   Alternative Software, 1989
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -55,6 +55,7 @@
               1.1: the loading picture shows while the patch applies
               1.2: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: on the menu 1 keyboard, 2 Sinclair, 3 Kempston; on the
               name wheel O and P turn it, Space picks, ED. ends it. In play P
@@ -68,7 +69,8 @@
               in JNext -0.15% to -0.09% over whole runs, slowest 20 updates
               +0.67%. Santa's top rows can lag a frame at the table and
               ladders. Missing: an Enhanced colour set; natural play to the
-              end; hardware untested.
+              end; hardware untested. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite time

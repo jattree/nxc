@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.impossamole-1990-gremlin-graphics-software",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "impossamole",
     "title": "Impossamole"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.impossamole",
         "name": "impossamole",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -81,7 +81,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "banks_sha256": "6868c26090c84f95f106afbe5cd2c6ec871d2e758b57b7f48d8ceecb097fbfbd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -95,7 +95,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "banks_sha256": "6868c26090c84f95f106afbe5cd2c6ec871d2e758b57b7f48d8ceecb097fbfbd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -109,7 +109,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "banks_sha256": "6868c26090c84f95f106afbe5cd2c6ec871d2e758b57b7f48d8ceecb097fbfbd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -123,7 +123,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "banks_sha256": "6868c26090c84f95f106afbe5cd2c6ec871d2e758b57b7f48d8ceecb097fbfbd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -137,7 +137,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "banks_sha256": "6868c26090c84f95f106afbe5cd2c6ec871d2e758b57b7f48d8ceecb097fbfbd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -222,7 +222,25 @@
       "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "base-loading-screen-target-1-target-2",
+        "base-loading-screen-target-1-target-2-target-3"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -231,8 +249,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "dcd9b5612fcc62f0441f535491f8f1ab46981a7a0792c8d9d79ed42d74dfa155",
-    "patch_version": "1.2",
+    "patch_sha256": "43c32925ce13695f515c402d2c9470e14c4ebf8446df4a894b5859c3639517e0",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -273,13 +291,14 @@
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
       "build_screen": "461",
-      "version": "1.2",
+      "version": "1.3",
       "trainers_played": "Each kept on its own damage: touches, shots, or the game-over check.",
       "cheats_source": "Infinite energy: the archive POKE. No damage from shots, Infinite lives: new.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small level loader of the patch's own that copies every level from memory filled from your tape, with no START TAPE. The fixed game is byte for byte 1.0's. | 1.0: Monty, the enemies, their shots and every other figure the game draws are Next hardware sprites, each in the game's own colour for it, with no outlines; they still go behind the bushes, trees and posts the original puts in front of them, and the scenery round them keeps its own colours. Every level comes from memory: no START TAPE and no level search. | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small level loader of the patch's own that copies every level from memory filled from your tape, with no START TAPE. The fixed game is byte for byte 1.0's. | 1.0: Monty, the enemies, their shots and every other figure the game draws are Next hardware sprites, each in the game's own colour for it, with no outlines; they still go behind the bushes, trees and posts the original puts in front of them, and the scenery round them keeps its own colours. Every level comes from memory: no START TAPE and no level search. | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "NexClash differential verification: all five levels and a game-over run (54,612 pictures, 44.9 million figure pixels) with 0 errors in sprites, screen or memory; a level end, game over and the title with the last score; pace in JNext +0.51% and -0.87% (two input seeds), no flicker, a 15-minute soak clean; all eight cheat combinations rebuild exactly; OverSpec from this menu. Checked by the owner in OverSpec, 2026-11-30: good. 1.1 not yet on hardware.",
-      "nex_md5": "5f705c8398ed2c168792661d1b4edf21"
+      "nex_md5": "3fca8b37217bb51b4ca6705820536c99",
+      "notes": "Hold G and H together in play for the cheats. H no longer pauses: this menu does."
     },
     "patch_proof": {
       "emulator": "JNext pace, flicker and 15-minute soak; OverSpec from the nxc menu. 1.1 with the fix off (the plain .nex) in JNext, 2026-12-01: plays with no tape, two levels loaded from memory.",

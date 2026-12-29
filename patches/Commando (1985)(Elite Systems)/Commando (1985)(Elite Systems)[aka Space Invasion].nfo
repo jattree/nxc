@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Commando
   Publisher   Elite Systems
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -59,12 +59,13 @@
               Fire 2 throws grenades.
               1.6: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.7: G and H held together in play open the cheats.
 
   Note        Enhanced colours requires a 2 MB Next. For two-button play, use
               a Mega Drive compatible pad in Mega Drive mode. At the title
               press J, then 1 for Kempston, then S to start. B fires the rifle
               and C throws a grenade. Holding the main fire button can still
-              throw a grenade.
+              throw a grenade. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
