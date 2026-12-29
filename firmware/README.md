@@ -730,6 +730,25 @@ cd firmware && sjasmplus --nologo -DMENU_RULES -DMENU_LANG --raw=nxcstub3.bin nx
 then reads `[Spanish]` with no language set chosen and the set's name, such as `[English]`, with one, never `[ ON]` or
 `[OFF]`. Every other patch carries the stub it always did, byte for byte.
 
+## The menu in play
+
+`nxcplay.asm` is the 16K bank `tools/play_menu.py` puts in a build for the G+H menu in play, with `menu.asm` in it once
+more. `nxcplay.bin` is its assembled form, kept in the repository for the same reason; `tests/test_play_menu.py` checks it:
+
+```
+cd firmware && sjasmplus --nologo --raw=nxcplay.bin nxcplay.asm
+```
+
+- **Each time the hook runs,** the bank's first 8K comes in at 0, it looks at G and H, runs the instructions the hook took
+  the place of, and goes back with the ROM at 0. Its registers and interrupts are as they were.
+- **Opened,** it keeps the ULA screen's first 6,912 bytes, its palette and clip window, the NextREGs it changes and the one
+  that was selected, Layer 2's port and the volumes of the sound chip that was selected, and puts them all back. The
+  Copper, Layer 2, the tilemap, the sprites and the NMI buttons are off while it is up.
+- **Known limits:** it needs the ROM at 0 where the hook is. With more than one sound chip in use, the others hold their
+  last note while the menu is up. A sound the Next plays by DMA goes on.
+- `tests/test_play_menu_run.py` runs it on the Z80 emulator and compares the whole machine with a run where it is not
+  opened. Nothing has run on a Next yet.
+
 ## The menu
 
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar

@@ -144,6 +144,31 @@ accepted files it did not find. Then take the assets out with each file, which i
 A `.nex` with a loading screen is packaged too, in `V1.0` to `V1.2` screen types. Such a screen may be art
 the player's file doesn't hold, and the patch then holds it, encrypted.
 
+## Cheats in play: G+H
+
+`tools/play_menu.py` adds a menu that opens in play when G and H are held together: the patch's cheats, up to eight, each
+switched on or off there and then. It is part of the patch, so it works on any loader and needs nothing from one.
+
+```sh
+python tools/play_menu.py Game.nxc Game.z80 --hook 9F1F --expect 237eb7 -o Out.nxc
+python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
+```
+
+- **`--hook`** is where the menu looks at the keys: an instruction that runs about once a frame all through play, with the
+  ROM mapped at 0. **`--expect`** is the whole instructions there, 3 to 8 bytes, which the menu runs itself: no jump, call,
+  `EI`, `DI` or read of the ROM. The tool refuses what cannot be moved, a hook no build has, and a cheat or option that
+  changes those bytes.
+- **`--way ADDR`** is for a build with no ROM copy of its own, or with another ROM mapped in play: 27 bytes of zeros that
+  the game never uses, for the way in and out.
+- **Choose the hook from real play,** not the title, a demo or a pause, in more than one place in the game, and not in an
+  interrupt routine that can come while the build has another page at 0, nor in memory the build switches.
+- **Then try it in play:** it opens, every cheat goes on and off, the picture and sound come back, and the game goes on. A
+  cheat chosen before the start shows as on, unless the game has since written over it; leave out a cheat like that.
+- **Add it last** but for the recipe: after cheats, colours, languages and help. It works out `PAK1` and `PKS1` again. A new
+  cheat later means adding the menu again, to the patch as it was without it.
+- **`nxcr_update.py --was`** brings the recipe along when a patch gains cheats and this menu and nothing else: it checks
+  the recipe against the old patch first, and refuses any other change.
+
 ## Backgrounds
 
 There are two ways, neither run on a real machine:
