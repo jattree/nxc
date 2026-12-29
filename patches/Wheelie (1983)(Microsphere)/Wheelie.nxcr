@@ -1,0 +1,5908 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.wheelie",
+  "revision": 1,
+  "game": {
+    "id": "wheelie",
+    "title": "Wheelie"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1983)(Microsphere).tzx",
+          "kind": "tzx",
+          "size": 46753,
+          "sha256": "72bc6ff31f4fd4e57a5423f0233d7c4dd9d17349e37d7ed57236d48a6b170e3a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Software Magazine issue 17a (1986)(Monser)(ES).tzx",
+          "kind": "tzx",
+          "size": 46248,
+          "sha256": "8272e540d4f46b8bab85540af4d3a465846ab111c511239eb3f5f365e3853644"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1983)(Microsphere)[a].tzx",
+          "kind": "tzx",
+          "size": 46723,
+          "sha256": "39a429d56ed7edf285c382c0a2b5eef91e0006083d561b04b3c3023467140168"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1983)(Microsphere)[a2].tap",
+          "kind": "tap",
+          "size": 46701,
+          "sha256": "0bf3f8c5a002fccb0cbd25704f22ad21f87ad38690548dd1b72243afc600f935"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1983)(Microsphere)[a2].tzx",
+          "kind": "tzx",
+          "size": 46723,
+          "sha256": "9b45f7ca9fb731f3fa69a3bb003210fa7097fd97d206c7c46fe15c7ac5bce747"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1983)(Microsphere)[a3].tzx",
+          "kind": "tzx",
+          "size": 46723,
+          "sha256": "f7c6a52f50b489158adc5423bba4b7e968d1eba2fe18521b66a44f0c56a0ef81"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1988)(Alternative)[re-release].tzx",
+          "kind": "tzx",
+          "size": 46753,
+          "sha256": "8277caa9d0187502713c5420342ce67f6129f790efb72aa44a5d83f6dde45a37"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "Wheelie (1988)(System 4)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 46701,
+          "sha256": "d6c7bf10f00172e994323e4a6c806af6633994c01016853162c206c34084cd78"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Microsphere, 1983",
+      "files": [
+        {
+          "name": "wheelie.z80",
+          "kind": "z80",
+          "size": 36887,
+          "sha256": "6c24b0ed33f32eba58aa323171c19f3559b8bacd7f77faa2d92b61a2562b626c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d3775bf83c310c1f27638b0d271aaaab19ff8d035e493b8a0d1dbaee3d827704",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "feda9455c5db62a8d265f793f3116f1f874918776ffbe511db1192e49b8ec1f1",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eedef3ece6ad60612e9881edd9e5c8366474ceffc78a0a3273277d5da16736de",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "ghost-00",
+        "ghost-01",
+        "flag-40",
+        "flag-41",
+        "hedgehog-97",
+        "hedgehog-98",
+        "hedgehog-99",
+        "hedgehog-9a",
+        "hedgehog-d7",
+        "hedgehog-d8",
+        "hedgehog-d9",
+        "hedgehog-da",
+        "wallaby-8f",
+        "wallaby-90",
+        "wallaby-91",
+        "wallaby-92",
+        "wallaby-cf",
+        "wallaby-d0",
+        "wallaby-d1",
+        "wallaby-d2",
+        "ball-93",
+        "ball-94",
+        "ball-95",
+        "ball-96",
+        "ball-d3",
+        "ball-d4",
+        "ball-d5",
+        "ball-d6",
+        "bee-9b",
+        "bee-9c",
+        "bee-9d",
+        "bee-9e",
+        "bee-db",
+        "bee-dc",
+        "bee-dd",
+        "bee-de",
+        "rider-02",
+        "rider-03",
+        "rider-04",
+        "rider-05",
+        "rider-06",
+        "rider-07",
+        "rider-08",
+        "rider-09",
+        "rider-0a",
+        "rider-0b",
+        "rider-0c",
+        "rider-0d",
+        "rider-0e",
+        "rider-0f",
+        "rider-10",
+        "rider-11",
+        "rider-12",
+        "rider-13",
+        "rider-14",
+        "rider-15",
+        "rider-16",
+        "rider-17",
+        "rider-18",
+        "rider-19",
+        "rider-1a",
+        "rider-1b",
+        "rider-1c",
+        "rider-1d",
+        "rider-1e",
+        "rider-1f",
+        "rider-42",
+        "rider-43",
+        "rider-44",
+        "rider-45",
+        "rider-46",
+        "rider-47",
+        "rider-48",
+        "rider-49",
+        "rider-4a",
+        "rider-4b",
+        "rider-4c",
+        "rider-4d",
+        "rider-4e",
+        "rider-4f",
+        "rider-50",
+        "rider-51",
+        "rider-52",
+        "rider-53",
+        "rider-54",
+        "rider-55",
+        "rider-56",
+        "rider-57",
+        "rider-58",
+        "rider-59",
+        "rider-5a",
+        "rider-5b",
+        "rider-5c",
+        "rider-5d",
+        "rider-5e",
+        "rider-5f",
+        "rider-80",
+        "rider-81",
+        "rider-82",
+        "rider-83",
+        "rider-84",
+        "rider-85",
+        "rider-86",
+        "rider-87",
+        "rider-88",
+        "rider-89",
+        "rider-8a",
+        "rider-8b",
+        "rider-8c",
+        "rider-8d",
+        "rider-8e",
+        "rider-c0",
+        "rider-c1",
+        "rider-c2",
+        "rider-c3",
+        "rider-c4",
+        "rider-c5",
+        "rider-c6",
+        "rider-c7",
+        "rider-c8",
+        "rider-c9",
+        "rider-ca",
+        "rider-cb",
+        "rider-cc",
+        "rider-cd",
+        "rider-ce",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "ghost-00": {
+      "label": "Ghost picture 00",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "file": "ghost-00.png",
+      "view": "base"
+    },
+    "ghost-01": {
+      "label": "Ghost picture 01",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "file": "ghost-01.png",
+      "view": "base"
+    },
+    "flag-40": {
+      "label": "Flag picture 40",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 256
+        }
+      ],
+      "file": "flag-40.png",
+      "view": "base"
+    },
+    "flag-41": {
+      "label": "Flag picture 41",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1280,
+          "length": 256
+        }
+      ],
+      "file": "flag-41.png",
+      "view": "base"
+    },
+    "hedgehog-97": {
+      "label": "Hedgehog picture 97",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-97.png",
+      "view": "base"
+    },
+    "hedgehog-98": {
+      "label": "Hedgehog picture 98",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1792,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-98.png",
+      "view": "base"
+    },
+    "hedgehog-99": {
+      "label": "Hedgehog picture 99",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-99.png",
+      "view": "base"
+    },
+    "hedgehog-9a": {
+      "label": "Hedgehog picture 9A",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2304,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-9a.png",
+      "view": "base"
+    },
+    "hedgehog-d7": {
+      "label": "Hedgehog picture D7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-d7.png",
+      "view": "base"
+    },
+    "hedgehog-d8": {
+      "label": "Hedgehog picture D8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-d8.png",
+      "view": "base"
+    },
+    "hedgehog-d9": {
+      "label": "Hedgehog picture D9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-d9.png",
+      "view": "base"
+    },
+    "hedgehog-da": {
+      "label": "Hedgehog picture DA",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 256
+        }
+      ],
+      "file": "hedgehog-da.png",
+      "view": "base"
+    },
+    "wallaby-8f": {
+      "label": "Wallaby picture 8F",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-8f.png",
+      "view": "base"
+    },
+    "wallaby-90": {
+      "label": "Wallaby picture 90",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-90.png",
+      "view": "base"
+    },
+    "wallaby-91": {
+      "label": "Wallaby picture 91",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-91.png",
+      "view": "base"
+    },
+    "wallaby-92": {
+      "label": "Wallaby picture 92",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3968,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-92.png",
+      "view": "base"
+    },
+    "wallaby-cf": {
+      "label": "Wallaby picture CF",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-cf.png",
+      "view": "base"
+    },
+    "wallaby-d0": {
+      "label": "Wallaby picture D0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4224,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-d0.png",
+      "view": "base"
+    },
+    "wallaby-d1": {
+      "label": "Wallaby picture D1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-d1.png",
+      "view": "base"
+    },
+    "wallaby-d2": {
+      "label": "Wallaby picture D2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4480,
+          "length": 128
+        }
+      ],
+      "file": "wallaby-d2.png",
+      "view": "base"
+    },
+    "ball-93": {
+      "label": "Ball picture 93",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4608,
+          "length": 128
+        }
+      ],
+      "file": "ball-93.png",
+      "view": "base"
+    },
+    "ball-94": {
+      "label": "Ball picture 94",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4736,
+          "length": 128
+        }
+      ],
+      "file": "ball-94.png",
+      "view": "base"
+    },
+    "ball-95": {
+      "label": "Ball picture 95",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4864,
+          "length": 128
+        }
+      ],
+      "file": "ball-95.png",
+      "view": "base"
+    },
+    "ball-96": {
+      "label": "Ball picture 96",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4992,
+          "length": 128
+        }
+      ],
+      "file": "ball-96.png",
+      "view": "base"
+    },
+    "ball-d3": {
+      "label": "Ball picture D3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 128
+        }
+      ],
+      "file": "ball-d3.png",
+      "view": "base"
+    },
+    "ball-d4": {
+      "label": "Ball picture D4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5248,
+          "length": 128
+        }
+      ],
+      "file": "ball-d4.png",
+      "view": "base"
+    },
+    "ball-d5": {
+      "label": "Ball picture D5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5376,
+          "length": 128
+        }
+      ],
+      "file": "ball-d5.png",
+      "view": "base"
+    },
+    "ball-d6": {
+      "label": "Ball picture D6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5504,
+          "length": 128
+        }
+      ],
+      "file": "ball-d6.png",
+      "view": "base"
+    },
+    "bee-9b": {
+      "label": "Bee picture 9B",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 128
+        }
+      ],
+      "file": "bee-9b.png",
+      "view": "base"
+    },
+    "bee-9c": {
+      "label": "Bee picture 9C",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5760,
+          "length": 128
+        }
+      ],
+      "file": "bee-9c.png",
+      "view": "base"
+    },
+    "bee-9d": {
+      "label": "Bee picture 9D",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5888,
+          "length": 128
+        }
+      ],
+      "file": "bee-9d.png",
+      "view": "base"
+    },
+    "bee-9e": {
+      "label": "Bee picture 9E",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6016,
+          "length": 128
+        }
+      ],
+      "file": "bee-9e.png",
+      "view": "base"
+    },
+    "bee-db": {
+      "label": "Bee picture DB",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 128
+        }
+      ],
+      "file": "bee-db.png",
+      "view": "base"
+    },
+    "bee-dc": {
+      "label": "Bee picture DC",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6272,
+          "length": 128
+        }
+      ],
+      "file": "bee-dc.png",
+      "view": "base"
+    },
+    "bee-dd": {
+      "label": "Bee picture DD",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6400,
+          "length": 128
+        }
+      ],
+      "file": "bee-dd.png",
+      "view": "base"
+    },
+    "bee-de": {
+      "label": "Bee picture DE",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6528,
+          "length": 128
+        }
+      ],
+      "file": "bee-de.png",
+      "view": "base"
+    },
+    "rider-02": {
+      "label": "Rider picture 02",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 6912,
+          "length": 128
+        }
+      ],
+      "file": "rider-02.png",
+      "view": "base"
+    },
+    "rider-03": {
+      "label": "Rider picture 03",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7040,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 7296,
+          "length": 128
+        }
+      ],
+      "file": "rider-03.png",
+      "view": "base"
+    },
+    "rider-04": {
+      "label": "Rider picture 04",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7424,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 128
+        }
+      ],
+      "file": "rider-04.png",
+      "view": "base"
+    },
+    "rider-05": {
+      "label": "Rider picture 05",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7808,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "file": "rider-05.png",
+      "view": "base"
+    },
+    "rider-06": {
+      "label": "Rider picture 06",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 8448,
+          "length": 128
+        }
+      ],
+      "file": "rider-06.png",
+      "view": "base"
+    },
+    "rider-07": {
+      "label": "Rider picture 07",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8576,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 8832,
+          "length": 128
+        }
+      ],
+      "file": "rider-07.png",
+      "view": "base"
+    },
+    "rider-08": {
+      "label": "Rider picture 08",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 8960,
+          "length": 384
+        }
+      ],
+      "file": "rider-08.png",
+      "view": "base"
+    },
+    "rider-09": {
+      "label": "Rider picture 09",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9344,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-09.png",
+      "view": "base"
+    },
+    "rider-0a": {
+      "label": "Rider picture 0A",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9728,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-0a.png",
+      "view": "base"
+    },
+    "rider-0b": {
+      "label": "Rider picture 0B",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10112,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-0b.png",
+      "view": "base"
+    },
+    "rider-0c": {
+      "label": "Rider picture 0C",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10496,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-0c.png",
+      "view": "base"
+    },
+    "rider-0d": {
+      "label": "Rider picture 0D",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10880,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-0d.png",
+      "view": "base"
+    },
+    "rider-0e": {
+      "label": "Rider picture 0E",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11264,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-0e.png",
+      "view": "base"
+    },
+    "rider-0f": {
+      "label": "Rider picture 0F",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11648,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-0f.png",
+      "view": "base"
+    },
+    "rider-10": {
+      "label": "Rider picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 12032,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 12160,
+          "length": 256
+        }
+      ],
+      "file": "rider-10.png",
+      "view": "base"
+    },
+    "rider-11": {
+      "label": "Rider picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 12416,
+          "length": 512
+        }
+      ],
+      "file": "rider-11.png",
+      "view": "base"
+    },
+    "rider-12": {
+      "label": "Rider picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 12928,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 13056,
+          "length": 384
+        }
+      ],
+      "file": "rider-12.png",
+      "view": "base"
+    },
+    "rider-13": {
+      "label": "Rider picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 13440,
+          "length": 384
+        }
+      ],
+      "file": "rider-13.png",
+      "view": "base"
+    },
+    "rider-14": {
+      "label": "Rider picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 13824,
+          "length": 384
+        }
+      ],
+      "file": "rider-14.png",
+      "view": "base"
+    },
+    "rider-15": {
+      "label": "Rider picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14208,
+          "length": 384
+        }
+      ],
+      "file": "rider-15.png",
+      "view": "base"
+    },
+    "rider-16": {
+      "label": "Rider picture 16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14592,
+          "length": 512
+        }
+      ],
+      "file": "rider-16.png",
+      "view": "base"
+    },
+    "rider-17": {
+      "label": "Rider picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 15104,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-17.png",
+      "view": "base"
+    },
+    "rider-18": {
+      "label": "Rider picture 18",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 15488,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 15616,
+          "length": 384
+        }
+      ],
+      "file": "rider-18.png",
+      "view": "base"
+    },
+    "rider-19": {
+      "label": "Rider picture 19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 16000,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 16256,
+          "length": 128
+        }
+      ],
+      "file": "rider-19.png",
+      "view": "base"
+    },
+    "rider-1a": {
+      "label": "Rider picture 1A",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 384,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-1a.png",
+      "view": "base"
+    },
+    "rider-1b": {
+      "label": "Rider picture 1B",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 512,
+          "length": 640
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-1b.png",
+      "view": "base"
+    },
+    "rider-1c": {
+      "label": "Rider picture 1C",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 1152,
+          "length": 640
+        }
+      ],
+      "file": "rider-1c.png",
+      "view": "base"
+    },
+    "rider-1d": {
+      "label": "Rider picture 1D",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 1792,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 1920,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "rider-1d.png",
+      "view": "base"
+    },
+    "rider-1e": {
+      "label": "Rider picture 1E",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 2560,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 2944,
+          "length": 128
+        }
+      ],
+      "file": "rider-1e.png",
+      "view": "base"
+    },
+    "rider-1f": {
+      "label": "Rider picture 1F",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 3072,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 3456,
+          "length": 256
+        }
+      ],
+      "file": "rider-1f.png",
+      "view": "base"
+    },
+    "rider-42": {
+      "label": "Rider picture 42",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 3712,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-42.png",
+      "view": "base"
+    },
+    "rider-43": {
+      "label": "Rider picture 43",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4096,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-43.png",
+      "view": "base"
+    },
+    "rider-44": {
+      "label": "Rider picture 44",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4480,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-44.png",
+      "view": "base"
+    },
+    "rider-45": {
+      "label": "Rider picture 45",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4864,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-45.png",
+      "view": "base"
+    },
+    "rider-46": {
+      "label": "Rider picture 46",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 5248,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-46.png",
+      "view": "base"
+    },
+    "rider-47": {
+      "label": "Rider picture 47",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 5632,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-47.png",
+      "view": "base"
+    },
+    "rider-48": {
+      "label": "Rider picture 48",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 6016,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "file": "rider-48.png",
+      "view": "base"
+    },
+    "rider-49": {
+      "label": "Rider picture 49",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 6400,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 6656,
+          "length": 128
+        }
+      ],
+      "file": "rider-49.png",
+      "view": "base"
+    },
+    "rider-4a": {
+      "label": "Rider picture 4A",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 6784,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7040,
+          "length": 128
+        }
+      ],
+      "file": "rider-4a.png",
+      "view": "base"
+    },
+    "rider-4b": {
+      "label": "Rider picture 4B",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7168,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7424,
+          "length": 128
+        }
+      ],
+      "file": "rider-4b.png",
+      "view": "base"
+    },
+    "rider-4c": {
+      "label": "Rider picture 4C",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7552,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7808,
+          "length": 128
+        }
+      ],
+      "file": "rider-4c.png",
+      "view": "base"
+    },
+    "rider-4d": {
+      "label": "Rider picture 4D",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8192,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 8448,
+          "length": 128
+        }
+      ],
+      "file": "rider-4d.png",
+      "view": "base"
+    },
+    "rider-4e": {
+      "label": "Rider picture 4E",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8576,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 8832,
+          "length": 128
+        }
+      ],
+      "file": "rider-4e.png",
+      "view": "base"
+    },
+    "rider-4f": {
+      "label": "Rider picture 4F",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8960,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-4f.png",
+      "view": "base"
+    },
+    "rider-50": {
+      "label": "Rider picture 50",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 9344,
+          "length": 384
+        }
+      ],
+      "file": "rider-50.png",
+      "view": "base"
+    },
+    "rider-51": {
+      "label": "Rider picture 51",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 9728,
+          "length": 512
+        }
+      ],
+      "file": "rider-51.png",
+      "view": "base"
+    },
+    "rider-52": {
+      "label": "Rider picture 52",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 10368,
+          "length": 384
+        }
+      ],
+      "file": "rider-52.png",
+      "view": "base"
+    },
+    "rider-53": {
+      "label": "Rider picture 53",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 10752,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 10880,
+          "length": 256
+        }
+      ],
+      "file": "rider-53.png",
+      "view": "base"
+    },
+    "rider-54": {
+      "label": "Rider picture 54",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 11136,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 11264,
+          "length": 256
+        }
+      ],
+      "file": "rider-54.png",
+      "view": "base"
+    },
+    "rider-55": {
+      "label": "Rider picture 55",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 11520,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 11648,
+          "length": 256
+        }
+      ],
+      "file": "rider-55.png",
+      "view": "base"
+    },
+    "rider-56": {
+      "label": "Rider picture 56",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 11904,
+          "length": 512
+        }
+      ],
+      "file": "rider-56.png",
+      "view": "base"
+    },
+    "rider-57": {
+      "label": "Rider picture 57",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 12416,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 12672,
+          "length": 128
+        }
+      ],
+      "file": "rider-57.png",
+      "view": "base"
+    },
+    "rider-58": {
+      "label": "Rider picture 58",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 12800,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 12928,
+          "length": 384
+        }
+      ],
+      "file": "rider-58.png",
+      "view": "base"
+    },
+    "rider-59": {
+      "label": "Rider picture 59",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13312,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-59.png",
+      "view": "base"
+    },
+    "rider-5a": {
+      "label": "Rider picture 5A",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13696,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-5a.png",
+      "view": "base"
+    },
+    "rider-5b": {
+      "label": "Rider picture 5B",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14208,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 14592,
+          "length": 256
+        }
+      ],
+      "file": "rider-5b.png",
+      "view": "base"
+    },
+    "rider-5c": {
+      "label": "Rider picture 5C",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14848,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15104,
+          "length": 384
+        }
+      ],
+      "file": "rider-5c.png",
+      "view": "base"
+    },
+    "rider-5d": {
+      "label": "Rider picture 5D",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15488,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15616,
+          "length": 640
+        }
+      ],
+      "file": "rider-5d.png",
+      "view": "base"
+    },
+    "rider-5e": {
+      "label": "Rider picture 5E",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 128,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 256,
+          "length": 256
+        }
+      ],
+      "file": "rider-5e.png",
+      "view": "base"
+    },
+    "rider-5f": {
+      "label": "Rider picture 5F",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 512,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 640,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 896,
+          "length": 256
+        }
+      ],
+      "file": "rider-5f.png",
+      "view": "base"
+    },
+    "rider-80": {
+      "label": "Rider picture 80",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1152,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 1408,
+          "length": 256
+        }
+      ],
+      "file": "rider-80.png",
+      "view": "base"
+    },
+    "rider-81": {
+      "label": "Rider picture 81",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1664,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 1920,
+          "length": 128
+        }
+      ],
+      "file": "rider-81.png",
+      "view": "base"
+    },
+    "rider-82": {
+      "label": "Rider picture 82",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "rider-82.png",
+      "view": "base"
+    },
+    "rider-83": {
+      "label": "Rider picture 83",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "file": "rider-83.png",
+      "view": "base"
+    },
+    "rider-84": {
+      "label": "Rider picture 84",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 3072,
+          "length": 640
+        }
+      ],
+      "file": "rider-84.png",
+      "view": "base"
+    },
+    "rider-85": {
+      "label": "Rider picture 85",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 3840,
+          "length": 384
+        }
+      ],
+      "file": "rider-85.png",
+      "view": "base"
+    },
+    "rider-86": {
+      "label": "Rider picture 86",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4224,
+          "length": 512
+        }
+      ],
+      "file": "rider-86.png",
+      "view": "base"
+    },
+    "rider-87": {
+      "label": "Rider picture 87",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4736,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 4864,
+          "length": 256
+        }
+      ],
+      "file": "rider-87.png",
+      "view": "base"
+    },
+    "rider-88": {
+      "label": "Rider picture 88",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5120,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-88.png",
+      "view": "base"
+    },
+    "rider-89": {
+      "label": "Rider picture 89",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5504,
+          "length": 256
+        }
+      ],
+      "file": "rider-89.png",
+      "view": "base"
+    },
+    "rider-8a": {
+      "label": "Rider picture 8A",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5760,
+          "length": 256
+        }
+      ],
+      "file": "rider-8a.png",
+      "view": "base"
+    },
+    "rider-8b": {
+      "label": "Rider picture 8B",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6016,
+          "length": 128
+        }
+      ],
+      "file": "rider-8b.png",
+      "view": "base"
+    },
+    "rider-8c": {
+      "label": "Rider picture 8C",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "file": "rider-8c.png",
+      "view": "base"
+    },
+    "rider-8d": {
+      "label": "Rider picture 8D",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6400,
+          "length": 256
+        }
+      ],
+      "file": "rider-8d.png",
+      "view": "base"
+    },
+    "rider-8e": {
+      "label": "Rider picture 8E",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6656,
+          "length": 256
+        }
+      ],
+      "file": "rider-8e.png",
+      "view": "base"
+    },
+    "rider-c0": {
+      "label": "Rider picture C0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6912,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 7168,
+          "length": 256
+        }
+      ],
+      "file": "rider-c0.png",
+      "view": "base"
+    },
+    "rider-c1": {
+      "label": "Rider picture C1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 7424,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-c1.png",
+      "view": "base"
+    },
+    "rider-c2": {
+      "label": "Rider picture C2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "file": "rider-c2.png",
+      "view": "base"
+    },
+    "rider-c3": {
+      "label": "Rider picture C3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "file": "rider-c3.png",
+      "view": "base"
+    },
+    "rider-c4": {
+      "label": "Rider picture C4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 9216,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 9472,
+          "length": 384
+        }
+      ],
+      "file": "rider-c4.png",
+      "view": "base"
+    },
+    "rider-c5": {
+      "label": "Rider picture C5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 9856,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 9984,
+          "length": 384
+        }
+      ],
+      "file": "rider-c5.png",
+      "view": "base"
+    },
+    "rider-c6": {
+      "label": "Rider picture C6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 10368,
+          "length": 512
+        }
+      ],
+      "file": "rider-c6.png",
+      "view": "base"
+    },
+    "rider-c7": {
+      "label": "Rider picture C7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 10880,
+          "length": 384
+        }
+      ],
+      "file": "rider-c7.png",
+      "view": "base"
+    },
+    "rider-c8": {
+      "label": "Rider picture C8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11264,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "rider-c8.png",
+      "view": "base"
+    },
+    "rider-c9": {
+      "label": "Rider picture C9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11648,
+          "length": 256
+        }
+      ],
+      "file": "rider-c9.png",
+      "view": "base"
+    },
+    "rider-ca": {
+      "label": "Rider picture CA",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11904,
+          "length": 256
+        }
+      ],
+      "file": "rider-ca.png",
+      "view": "base"
+    },
+    "rider-cb": {
+      "label": "Rider picture CB",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12160,
+          "length": 128
+        }
+      ],
+      "file": "rider-cb.png",
+      "view": "base"
+    },
+    "rider-cc": {
+      "label": "Rider picture CC",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12288,
+          "length": 256
+        }
+      ],
+      "file": "rider-cc.png",
+      "view": "base"
+    },
+    "rider-cd": {
+      "label": "Rider picture CD",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12544,
+          "length": 256
+        }
+      ],
+      "file": "rider-cd.png",
+      "view": "base"
+    },
+    "rider-ce": {
+      "label": "Rider picture CE",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12800,
+          "length": 256
+        }
+      ],
+      "file": "rider-ce.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4225,
+          "length": 32
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "a37380c6a4ba79c0ce129f049383fd353eb0e9cba6cc81d6d91fb4bc25c53033",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Microsphere, 1983",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "wheelie_sprites",
+      "nex_md5": "303da78b04cdd74319b1bbf0ceeafe3c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Figures keep their own colours over the scenery; Black outline round each figure, can be switched off. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "2af5968729eb6cee432768f70249f4a04cb2320b6b644a5e7602f7b9ff621bd1",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-30 (NexClash record wheelie)",
+      "replay_when": "2026-12-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.01%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "3764aa61199c10d83df100cf8f4bfc8a9e882636222c1e8dc371348d1e9f622f"
+}

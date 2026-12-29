@@ -1,0 +1,74 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Halls of the Things
+  Publisher   Crystal Computing, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        halls_of_the_things.z80
+  MD5         0fa2eea6e423d5251c36386c9c919eae
+
+  File        Halls of the Things (1986)(Firebird).tzx
+  MD5         79ea3c63b2919e9b54631a1ef0a7a689
+
+  File        Halls of the Things (1983)(Crystal Computing)[a].tzx
+  MD5         25405e090c2c0065fd9cd67299ebf8e1
+
+  File        Halls of the Things (1983)(Crystal Computing)[a2].tzx
+  MD5         f91334ebc05d3fa75529241f116ee895
+
+  File        Halls of the Things (1983)(Crystal Computing)[Sinclair User
+              Covertape].tzx
+  MD5         4ce4c20c562382beedc6caf07e80e6a2
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.31% measured)
+
+  Note        New features: Figures are solid, with an outline, over the
+              walls. Pictures: made from your own copy of the game when it
+              starts. Options on the menu, all off by default: No figure
+              outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite arrows
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Crystal Computing, 1983, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-30 (NexClash record halls_of_the_things)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

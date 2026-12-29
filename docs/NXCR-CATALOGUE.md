@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 246 released patches against 1,933 supported original file sets. It reconstructed 6,949 target and view combinations. The 3,704 asset entries include 2,292 with verified edit footprints. The other 1,412 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 254 released patches against 1,994 supported original file sets. It reconstructed 7,143 target and view combinations. The 4,311 asset entries include 2,292 with verified edit footprints. The other 2,019 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-75 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+83 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -60,11 +60,13 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Bomb Jack (1986)(Elite Systems) | 5 | 5 | 4 | 0 | sprites | Yes | Yes |
 | Booty (1984)(Firebird) | 11 | 9 | 2 | 0 | — | Yes | Yes |
 | Bounder (1986)(Gremlin Graphics) | 7 | 5 | 1 | 0 | palettes | — | — |
+| Bounty Bob Strikes Back (1985)(US Gold) | 6 | 3 | 23 | 0 | sprites | — | — |
 | BraveStarr (1987)(Go!)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Brian Bloodaxe (1985)(Edge, The) | 7 | 12 | 0 | 0 | — | — | — |
 | Bruce Lee (1985)(U.S. Gold) | 8 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Bubble Bobble (1987)(Firebird Software)[48-128K] | 2 | 2 | 4 | 0 | sprites | Yes | Yes |
 | Bubbler (1987)(Ultimate Play The Game) | 6 | 3 | 2 | 0 | — | Yes | Yes |
+| Bugaboo the Flea (1983)(Quicksilva) | 9 | 3 | 14 | 0 | sprites | — | — |
 | Cabal (1988)(Ocean)[128K] | 12 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES) | 8 | 5 | 0 | 0 | — | — | — |
 | Castle Master (1990)(Incentive) | 6 | 9 | 6 | 0 | — | Yes | Yes |
@@ -86,6 +88,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Cyberun (1985)(Ultimate Play The Game) | 3 | 4 | 2 | 0 | — | Yes | Yes |
 | Cyclone (1985)(Vortex) | 18 | 12 | 2 | 0 | — | Yes | Yes |
 | Dan Dare - Pilot of the Future (1986)(Virgin Games) | 8 | 2 | 3 | 0 | sprites | Yes | Yes |
+| Dan Dare II - Mekon's Revenge (1988)(Virgin Games) | 3 | 5 | 62 | 0 | sprites | — | — |
 | Darkman (1991)(Ocean)[128K] | 1 | 1 | 2 | 0 | — | Yes | Yes |
 | Deathchase (1983)(Micromega) | 14 | 5 | 0 | 0 | — | — | — |
 | Denizen (1988)(Players) | 3 | 3 | 34 | 0 | palettes, sprites | — | — |
@@ -135,6 +138,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Gyroscope (1985)(Melbourne House) | 4 | 5 | 2 | 0 | palettes, sprites | — | — |
 | H.A.T.E. (1989)(Gremlin Graphics) | 3 | 5 | 58 | 47 | sprites | — | — |
 | H.E.R.O. (1984)(Activision) | 11 | 8 | 0 | 0 | — | — | — |
+| Halls of the Things (1983)(Crystal Computing) | 5 | 3 | 30 | 0 | sprites | — | — |
 | Hard Drivin' (1989)(Domark)(128K) | 8 | 7 | 2 | 0 | — | Yes | Yes |
 | Harrier Attack! (1983)(Durell) | 7 | 5 | 24 | 0 | sprites | — | — |
 | Head over Heels (1987)(Ocean)(128K) | 10 | 5 | 2 | 0 | — | Yes | Yes |
@@ -146,6 +150,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K) | 5 | 7 | 1 | 0 | sprites | — | — |
 | Hudson Hawk (1991)(Ocean)(128K) | 2 | 5 | 0 | 0 | — | — | — |
 | Hydrofool (1987)(Faster Than Light) | 10 | 5 | 1 | 0 | palettes | — | — |
+| Hyper Sports (1985)(Imagine) | 9 | 3 | 204 | 0 | palettes, sprites | — | — |
 | Hysteria (1987)(Software Projects) | 20 | 9 | 2 | 0 | — | Yes | Yes |
 | Ikari Warriors (1988)(Elite Systems)(48K-128K) | 11 | 6 | 2 | 0 | title | — | Yes |
 | Impossaball (1987)(Hewson Consultants)(48K-128K) | 10 | 5 | 0 | 0 | — | — | — |
@@ -156,6 +161,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Into the Eagle's Nest (1987)(Pandora)(128K) | 1 | 3 | 3 | 0 | sprites | Yes | Yes |
 | Jack the Nipper (1986)(Gremlin Graphics Software) | 9 | 6 | 2 | 0 | — | Yes | Yes |
 | Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software) | 9 | 5 | 2 | 0 | — | Yes | Yes |
+| Jason's Gem (1985)(Mastertronic) | 5 | 4 | 38 | 0 | palettes, sprites | — | — |
 | Jet Pac (1983)(Ultimate Play The Game)(16K) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | Jet Set Willy (1984)(Software Projects) | 16 | 7 | 2 | 0 | — | Yes | Yes |
 | Jet Set Willy II (1985)(Software Projects) | 14 | 6 | 0 | 0 | — | — | — |
@@ -231,6 +237,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Rocky Horror Show, The (1985)(CRL Group) | 4 | 5 | 0 | 0 | — | — | — |
 | Rod-Land (1991)(Storm) | 7 | 6 | 317 | 244 | palettes, sprites | — | — |
 | Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | 6 | 3 | 2 | 0 | — | Yes | Yes |
+| Saboteur! (1985)(Durell) | 15 | 3 | 109 | 0 | palettes, sprites | — | — |
 | Sabre Wulf (1984)(Ultimate Play The Game) | 6 | 7 | 2 | 0 | — | Yes | Yes |
 | Sai Combat (1986)(Mirrorsoft) | 11 | 9 | 57 | 13 | palettes, sprites | — | — |
 | Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 15 | 3 | 2 | 0 | — | Yes | Yes |
@@ -274,6 +281,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Video Pool (1985)(Oxford Computer Publishing) | 8 | 5 | 1 | 0 | sprites | — | — |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 12 | 13 | 9 | 0 | — | Yes | Yes |
 | Way of the Tiger (1986)(Kixx) | 9 | 4 | 0 | 0 | — | — | — |
+| Wheelie (1983)(Microsphere) | 9 | 3 | 127 | 0 | palettes, sprites | — | — |
 | Where Time Stood Still (1988)(Ocean) | 13 | 10 | 107 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
 | Who Dares Wins II (1986)(Alligata Software) | 9 | 2 | 0 | 0 | — | — | — |
 | Winter Sports (1985)(Electric Dreams Software) | 4 | 8 | 4 | 0 | — | Yes | Yes |

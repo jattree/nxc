@@ -1,0 +1,938 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.bugaboo-the-flea",
+  "revision": 1,
+  "game": {
+    "id": "bugaboo-the-flea",
+    "title": "Bugaboo the Flea"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Bugaboo (1984)(Quicksilva Inc.).tzx",
+          "kind": "tzx",
+          "size": 38890,
+          "sha256": "cbe02d14d72e1f6aee806af3c02241b7a56f2fc85c6dca9e34e6354d1a5a2227"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Bugaboo the Flea (1983)(Quicksilva).tzx",
+          "kind": "tzx",
+          "size": 30420,
+          "sha256": "2c0c3c53e635d37016b0eae5d4837cad2b50e86b4c415f46887b1ca2c3a68e4b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Bugaboo the Flea (1983)(Quicksilva Ltd).tap",
+          "kind": "tap",
+          "size": 30368,
+          "sha256": "4dcb279352690554dc3ac703db111535b507daea96d6806e52b690afffb11f9d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Bugaboo the Flea (1983)(Quicksilva)[a2].tzx",
+          "kind": "tzx",
+          "size": 30390,
+          "sha256": "19517461f1ab05c1d0ae92c8f94bd15074e2ffe4c9c376eaa0f8194293c87329"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Bugaboo the Flea (1983)(Quicksilva)[a3].tap",
+          "kind": "tap",
+          "size": 41316,
+          "sha256": "b13f889b8ebad75609174d111e592c07fde8e0571f8635296cc4c008e9010bcb"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Bugaboo the Flea (1983)(Quicksilva Ltd)[a].tzx",
+          "kind": "tzx",
+          "size": 30390,
+          "sha256": "a72b06d429e5053fb22e5ab34f0f00afcb23e71c94874424af1f1d98539744ba"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Pulga, La (1983)(Investronica)(ES)[aka Bugaboo the Flea][re-release].tap",
+          "kind": "tap",
+          "size": 30379,
+          "sha256": "7023891f996fd6ed01e3a6545bfa3b48bfbc50a6d6203254fd6a5a706eaa431f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Pulga, La (1983)(Investronica)(ES)[aka Bugaboo the Flea][re-release].tzx",
+          "kind": "tzx",
+          "size": 30538,
+          "sha256": "aef4a6021586e2ee99d435e818c61f1855aedaefb69ee46d8f75bd5ecce1ec30"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "bugaboo_the_flea.z80",
+          "kind": "z80",
+          "size": 17219,
+          "sha256": "e6e2ca65f51cc3844133e8a8397c46d810aa382a06494d4f217dc7ed8e86ce2e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d6574dfd5f358b7e49225c52387b0d3342a90ac4a8b36b71ccd569f6b3ba8b76",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6f1dccd1d668dcdc3bb378328bfc7a5cb41b916f5e3c914469e9c4adc6dc12ec",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ff71e46217b5c52f60bb2fbccebc152d4983b037dad24e09ef8582ec9ee946fd",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "flea-0",
+        "flea-1",
+        "flea-2",
+        "flea-3",
+        "flea-4",
+        "flea-5",
+        "flea-6",
+        "flea-7",
+        "dragon-0",
+        "dragon-1",
+        "dragon-2",
+        "dragon-3",
+        "dragon-4",
+        "dragon-5"
+      ]
+    }
+  },
+  "assets": {
+    "flea-0": {
+      "label": "Flea picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "flea-0.png",
+      "view": "base"
+    },
+    "flea-1": {
+      "label": "Flea picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 384,
+          "length": 256
+        }
+      ],
+      "file": "flea-1.png",
+      "view": "base"
+    },
+    "flea-2": {
+      "label": "Flea picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 640,
+          "length": 256
+        }
+      ],
+      "file": "flea-2.png",
+      "view": "base"
+    },
+    "flea-3": {
+      "label": "Flea picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 512
+        }
+      ],
+      "file": "flea-3.png",
+      "view": "base"
+    },
+    "flea-4": {
+      "label": "Flea picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 1408,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "flea-4.png",
+      "view": "base"
+    },
+    "flea-5": {
+      "label": "Flea picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 1792,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "flea-5.png",
+      "view": "base"
+    },
+    "flea-6": {
+      "label": "Flea picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 2176,
+          "length": 512
+        }
+      ],
+      "file": "flea-6.png",
+      "view": "base"
+    },
+    "flea-7": {
+      "label": "Flea picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 2688,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "flea-7.png",
+      "view": "base"
+    },
+    "dragon-0": {
+      "label": "Dragon picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 3072,
+          "length": 896
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "dragon-0.png",
+      "view": "base"
+    },
+    "dragon-1": {
+      "label": "Dragon picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 3968,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 4352,
+          "length": 640
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 4992,
+          "length": 256
+        }
+      ],
+      "file": "dragon-1.png",
+      "view": "base"
+    },
+    "dragon-2": {
+      "label": "Dragon picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 5248,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 5504,
+          "length": 640
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "file": "dragon-2.png",
+      "view": "base"
+    },
+    "dragon-3": {
+      "label": "Dragon picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 6400,
+          "length": 1024
+        }
+      ],
+      "file": "dragon-3.png",
+      "view": "base"
+    },
+    "dragon-4": {
+      "label": "Dragon picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7424,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 7808,
+          "length": 896
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "dragon-4.png",
+      "view": "base"
+    },
+    "dragon-5": {
+      "label": "Dragon picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#b6b600",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8704,
+          "length": 896
+        },
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 9600,
+          "length": 512
+        }
+      ],
+      "file": "dragon-5.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "d6c22558440fdb7a58d6062b45cbd1d9720295b5f9e7186be549dd8a3e0b3f82",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Quicksilva, 1983",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "bugaboo_the_flea_sprites",
+      "nex_md5": "18b21f574de9f75f30943e67a9e038ad",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: The cave moves in one step, not top to bottom; The flea and the dragon are solid sprites; The flea and the dragon no longer flicker as they move. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "f2b70be03c0709ca2aaf663188a76c76e52118e21c588ef4bbf57742feb1487e",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-30 (NexClash record bugaboo_the_flea)",
+      "replay_when": "2026-12-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -1.80%",
+      "pace_when": "2026-12-29"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "3dbf70262cef0c713ea7d9495865d95d048087e0aa8ea3b6f00a686075ca5ef6"
+}

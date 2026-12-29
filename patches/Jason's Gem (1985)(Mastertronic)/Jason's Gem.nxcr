@@ -1,0 +1,1743 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.jason-s-gem",
+  "revision": 1,
+  "game": {
+    "id": "jason-s-gem",
+    "title": "Jason's Gem"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Mastertronic, 1985",
+      "files": [
+        {
+          "name": "Jason's Gem (1985)(Mastertronic).tap",
+          "kind": "tap",
+          "size": 38840,
+          "sha256": "4f4cba00bb86f5c1084bf8ae66a5f3c0dcb41abe78ffc643ec3864001c7503b9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Mastertronic, 1985",
+      "files": [
+        {
+          "name": "Jason's Gem (1985)(Mastertronic).tzx",
+          "kind": "tzx",
+          "size": 38930,
+          "sha256": "87b3b9e87ec6e7b0625663692406482d89a81298274469eb1dd512720323ad92"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Mastertronic, 1985",
+      "files": [
+        {
+          "name": "Jason's Gem (1985)(Mastertronic)[a].tap",
+          "kind": "tap",
+          "size": 38750,
+          "sha256": "a9d9f91e0b5804ddc2ee57830d7e56f848a11ffe8abf4d34b37ddd8c13e9c51c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Mastertronic, 1985",
+      "files": [
+        {
+          "name": "Jason's Gem (1985)(Mastertronic)[a].tzx",
+          "kind": "tzx",
+          "size": 38880,
+          "sha256": "f17c1e28dc1b9196d394b83b05349a28be681aff798a67ab73b4e7334667aaf9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Mastertronic, 1985",
+      "files": [
+        {
+          "name": "jasons_gem.z80",
+          "kind": "z80",
+          "size": 26828,
+          "sha256": "98508d039f18f24e49f6bf5c830919c90eae78b7e002b1689ad7e87e5ed45d8c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f1ed615b54f249e011b1c61e7af2dc960af17389b202cad365cc1df2492badd9",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6b6df42581c8a7925991fd7bc1d96491a9a7c9cbf3cd804598c499aa400108c4",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d9188acd484c0e45459e63c8b3f61871e83c27041d741d6fb275e670250b04ca",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "86b922fcef79234967c635463a9f98fa00000e8f4048fe49b2b30b031aa525fb",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "stream-1": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1"
+      ],
+      "assets": [
+        "man-0",
+        "man-1",
+        "man-2",
+        "man-3",
+        "man-4",
+        "man-5",
+        "man-6",
+        "man-7",
+        "lander-0",
+        "lander-1",
+        "lander-2",
+        "lander-3",
+        "craft-0",
+        "creature-0",
+        "creature-1",
+        "creature-2",
+        "creature-3",
+        "creature-4",
+        "creature-5",
+        "creature-6",
+        "creature-7",
+        "creature-8",
+        "creature-9",
+        "creature-10",
+        "creature-11",
+        "creature-12",
+        "creature-13",
+        "creature-14",
+        "creature-15",
+        "creature-16",
+        "creature-17",
+        "creature-18",
+        "creature-19",
+        "creature-20",
+        "creature-21",
+        "creature-22",
+        "creature-23",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "man-0": {
+      "label": "Man picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 128
+        }
+      ],
+      "file": "man-0.png",
+      "view": "base"
+    },
+    "man-1": {
+      "label": "Man picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 128,
+          "length": 128
+        }
+      ],
+      "file": "man-1.png",
+      "view": "base"
+    },
+    "man-2": {
+      "label": "Man picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 256,
+          "length": 128
+        }
+      ],
+      "file": "man-2.png",
+      "view": "base"
+    },
+    "man-3": {
+      "label": "Man picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 384,
+          "length": 128
+        }
+      ],
+      "file": "man-3.png",
+      "view": "base"
+    },
+    "man-4": {
+      "label": "Man picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 512,
+          "length": 128
+        }
+      ],
+      "file": "man-4.png",
+      "view": "base"
+    },
+    "man-5": {
+      "label": "Man picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 640,
+          "length": 128
+        }
+      ],
+      "file": "man-5.png",
+      "view": "base"
+    },
+    "man-6": {
+      "label": "Man picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 768,
+          "length": 128
+        }
+      ],
+      "file": "man-6.png",
+      "view": "base"
+    },
+    "man-7": {
+      "label": "Man picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "man-7.png",
+      "view": "base"
+    },
+    "lander-0": {
+      "label": "Lander picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 1024,
+          "length": 256
+        }
+      ],
+      "file": "lander-0.png",
+      "view": "base"
+    },
+    "lander-1": {
+      "label": "Lander picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 1280,
+          "length": 256
+        }
+      ],
+      "file": "lander-1.png",
+      "view": "base"
+    },
+    "lander-2": {
+      "label": "Lander picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 1536,
+          "length": 256
+        }
+      ],
+      "file": "lander-2.png",
+      "view": "base"
+    },
+    "lander-3": {
+      "label": "Lander picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 1792,
+          "length": 256
+        }
+      ],
+      "file": "lander-3.png",
+      "view": "base"
+    },
+    "craft-0": {
+      "label": "Craft picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 2048,
+          "length": 256
+        }
+      ],
+      "file": "craft-0.png",
+      "view": "base"
+    },
+    "creature-0": {
+      "label": "Creature picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 2304,
+          "length": 256
+        }
+      ],
+      "file": "creature-0.png",
+      "view": "base"
+    },
+    "creature-1": {
+      "label": "Creature picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 2560,
+          "length": 256
+        }
+      ],
+      "file": "creature-1.png",
+      "view": "base"
+    },
+    "creature-2": {
+      "label": "Creature picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 2816,
+          "length": 256
+        }
+      ],
+      "file": "creature-2.png",
+      "view": "base"
+    },
+    "creature-3": {
+      "label": "Creature picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 3072,
+          "length": 256
+        }
+      ],
+      "file": "creature-3.png",
+      "view": "base"
+    },
+    "creature-4": {
+      "label": "Creature picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "file": "creature-4.png",
+      "view": "base"
+    },
+    "creature-5": {
+      "label": "Creature picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 3840,
+          "length": 512
+        }
+      ],
+      "file": "creature-5.png",
+      "view": "base"
+    },
+    "creature-6": {
+      "label": "Creature picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 4352,
+          "length": 512
+        }
+      ],
+      "file": "creature-6.png",
+      "view": "base"
+    },
+    "creature-7": {
+      "label": "Creature picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 4864,
+          "length": 512
+        }
+      ],
+      "file": "creature-7.png",
+      "view": "base"
+    },
+    "creature-8": {
+      "label": "Creature picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 5376,
+          "length": 512
+        }
+      ],
+      "file": "creature-8.png",
+      "view": "base"
+    },
+    "creature-9": {
+      "label": "Creature picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 5888,
+          "length": 256
+        }
+      ],
+      "file": "creature-9.png",
+      "view": "base"
+    },
+    "creature-10": {
+      "label": "Creature picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "file": "creature-10.png",
+      "view": "base"
+    },
+    "creature-11": {
+      "label": "Creature picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 6400,
+          "length": 256
+        }
+      ],
+      "file": "creature-11.png",
+      "view": "base"
+    },
+    "creature-12": {
+      "label": "Creature picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 6656,
+          "length": 512
+        }
+      ],
+      "file": "creature-12.png",
+      "view": "base"
+    },
+    "creature-13": {
+      "label": "Creature picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7168,
+          "length": 256
+        }
+      ],
+      "file": "creature-13.png",
+      "view": "base"
+    },
+    "creature-14": {
+      "label": "Creature picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7424,
+          "length": 256
+        }
+      ],
+      "file": "creature-14.png",
+      "view": "base"
+    },
+    "creature-15": {
+      "label": "Creature picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7680,
+          "length": 128
+        }
+      ],
+      "file": "creature-15.png",
+      "view": "base"
+    },
+    "creature-16": {
+      "label": "Creature picture 16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7808,
+          "length": 128
+        }
+      ],
+      "file": "creature-16.png",
+      "view": "base"
+    },
+    "creature-17": {
+      "label": "Creature picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "creature-17.png",
+      "view": "base"
+    },
+    "creature-18": {
+      "label": "Creature picture 18",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 8064,
+          "length": 256
+        }
+      ],
+      "file": "creature-18.png",
+      "view": "base"
+    },
+    "creature-19": {
+      "label": "Creature picture 19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 8320,
+          "length": 256
+        }
+      ],
+      "file": "creature-19.png",
+      "view": "base"
+    },
+    "creature-20": {
+      "label": "Creature picture 20",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 8576,
+          "length": 256
+        }
+      ],
+      "file": "creature-20.png",
+      "view": "base"
+    },
+    "creature-21": {
+      "label": "Creature picture 21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 8832,
+          "length": 128
+        }
+      ],
+      "file": "creature-21.png",
+      "view": "base"
+    },
+    "creature-22": {
+      "label": "Creature picture 22",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 8960,
+          "length": 512
+        }
+      ],
+      "file": "creature-22.png",
+      "view": "base"
+    },
+    "creature-23": {
+      "label": "Creature picture 23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000b6",
+          "#000000",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff24ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 9472,
+          "length": 512
+        }
+      ],
+      "file": "creature-23.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4177,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [
+      "Original see-through excludes No figure outlines"
+    ],
+    "patch_version": "1.1",
+    "patch_sha256": "c8d8c354701d23144feecc74f6e4326124788aa957d250bb113c09cffeef359a",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Mastertronic, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "jasons_gem_sprites",
+      "nex_md5": "6e6f8447f7f94a2c18cbd5bd65f03bc5",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Creatures no longer invert the scenery behind them; Creatures no longer blink while they move. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: Original see-through: The figures as in the original: the scenery shows through them; No figure outlines: The figures without the thin line round them.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "85eb181f326faf8ffb98a6bed9c64c2d38769dbd18fc1f78e222f8e5744666df",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-29 (NexClash record jasons_gem)",
+      "replay_when": "2026-12-29",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "a2b94643544bc1897edcb5850756378365c00b4345854b216794813c7f60b3fb"
+}

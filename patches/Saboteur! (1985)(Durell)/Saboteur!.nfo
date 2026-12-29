@@ -1,0 +1,107 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Saboteur!
+  Publisher   Durell, 1985
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        saboteur.z80
+  MD5         6008d76f92a0b16d682ad1076fdf8050
+
+  File        Saboteur! (1985)(Durell).tap
+  MD5         399b87e0723b63cdd6c399976acb7423
+
+  File        Saboteur! (1985)(Durell).tzx
+  MD5         8b653595b17f49abfbe5eab39cdee60c
+
+  File        Big 4 - Saboteur (1986)(Durell).tzx
+  MD5         98e3b6de90aacec674e1dd05aa3b2dc3
+
+  File        Thrill Time Gold 2 - Saboteur (1990)(Elite Systems).tzx
+  MD5         f8a4f26e15b53c0b4ae072054d35c298
+
+  File        Saboteur! (1985)(Durell)[a].tzx
+  MD5         715bc9e518dcf2f80e2a51af2bb07c10
+
+  File        Saboteur! (1988)(Encore)[a].tzx
+  MD5         bea04e8e5760b217787c07ba549acd5f
+
+  File        Saboteur! (1985)(Erbe)(ES)(en)(Side B)[re-release].tzx
+  MD5         ef40ff8efd6b2f1664d4a8a0fc2fad22
+
+  File        Saboteur! (1985)(IBSA)(ES)(en)(Side A)[re-release].tzx
+  MD5         0b5154c511963825f456660132a9ceec
+
+  File        Saboteur! (1985)(IBSA)(ES)(en)(Side B)[re-release].tzx
+  MD5         b5eae6202263a811c21befd904795314
+
+  File        Saboteur! (1985)(Erbe)(ES)(en)(Side A)[Small Case][re-
+              release].tzx
+  MD5         c144ea48a16bd5a94c6c08f1562c9b37
+
+  File        Saboteur! (1985)(Erbe)(ES)(en)(Side B)[Small Case][re-
+              release].tzx
+  MD5         84b25bd31ecfeb17fb912ffcd3ff6d34
+
+  File        Saboteur! (1985)(Erbe)(ES)(en)(Side A)[Medium Case][re-
+              release].tzx
+  MD5         f586d092c65a15ced54af6c1c57384cc
+
+  File        Saboteur! (1985)(Erbe)(ES)(en)(Side B)[Medium Case][re-
+              release].tzx
+  MD5         49dfc51a8fc08c5d633f0639444a68c9
+
+  File        Saboteur! (1985)(Erbe)(ES)(en)(Side A)[not proper tzx][re-
+              release].tzx
+  MD5         242bc9b2c02359b670b29600c230ff18
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-1.27% measured)
+
+  Note        New features: Outline round each figure, can be switched off.
+              Pictures: made from your own copy of the game when it starts.
+              Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Durell, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record saboteur)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

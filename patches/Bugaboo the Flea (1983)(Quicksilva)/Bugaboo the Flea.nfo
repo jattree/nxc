@@ -1,0 +1,88 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Bugaboo the Flea
+  Publisher   Quicksilva, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        bugaboo_the_flea.z80
+  MD5         16d5509c51d1a8de0169d51cb56bcacd
+
+  File        Bugaboo (1984)(Quicksilva Inc.).tzx
+  MD5         e9931f09f3ccc37aa4a167714d38ebc1
+
+  File        Bugaboo the Flea (1983)(Quicksilva).tzx
+  MD5         3835fc66cb39fb1a8bc8d9fc1ca88eb9
+
+  File        Bugaboo the Flea (1983)(Quicksilva Ltd).tap
+  MD5         68c9a92c4070529f1c33999168dda787
+
+  File        Bugaboo the Flea (1983)(Quicksilva)[a2].tzx
+  MD5         e24696c856901f02e2cd35a91f1aa21e
+
+  File        Bugaboo the Flea (1983)(Quicksilva)[a3].tap
+  MD5         17d4bcb374c849ff59e1acdb9fd30483
+
+  File        Bugaboo the Flea (1983)(Quicksilva Ltd)[a].tzx
+  MD5         f6016831fe12affba9460cfce96bbc08
+
+  File        Pulga, La (1983)(Investronica)(ES)[aka Bugaboo the Flea][re-
+              release].tap
+  MD5         50e86e61dacba22861fcdafc9469ed09
+
+  File        Pulga, La (1983)(Investronica)(ES)[aka Bugaboo the Flea][re-
+              release].tzx
+  MD5         783c8f2f2f3442478ac14c6536a20b44
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-1.80% measured)
+
+  Note        New features: The cave moves in one step, not top to bottom; The
+              flea and the dragon are solid sprites; The flea and the dragon
+              no longer flicker as they move. Pictures: made from your own
+              copy of the game when it starts. Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Immunity
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Quicksilva, 1983, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-30 (NexClash record bugaboo_the_flea)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

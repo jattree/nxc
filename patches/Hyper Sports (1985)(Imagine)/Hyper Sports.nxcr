@@ -1,0 +1,8569 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.hyper-sports",
+  "revision": 1,
+  "game": {
+    "id": "hyper-sports",
+    "title": "Hyper Sports"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 49548,
+          "sha256": "18eb83237bb29e4f7015fba46f9bf9f25959184dba71488fe011e371470b1dd9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine Software Ltd).tap",
+          "kind": "tap",
+          "size": 49483,
+          "sha256": "5a9144ef6712f760c8eb508105233044e6888d40199b6175690e99e26dff998a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine)[a].tap",
+          "kind": "tap",
+          "size": 49508,
+          "sha256": "26be881323a87a4577cc0cc234d555b3d39f9ca1d622ea221b31b76203663d92"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine)[SpeedLock 3].tzx",
+          "kind": "tzx",
+          "size": 63439,
+          "sha256": "71ac54a010c3ccaf9fd07c628d69813542714d80ab7a7692b0379fc2e9783537"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine Software Ltd)[a2].tap",
+          "kind": "tap",
+          "size": 49676,
+          "sha256": "efa845395b2358558b73d53af4e51a676134bbcd8986702eb09f31f77a0531c4"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine)[a2][SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50281,
+          "sha256": "cf04c4a70dceebd126b6a467158b11aee99cdd0906c5362f3afbb828974d37c6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine)[a3][SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50281,
+          "sha256": "7e6d3fd5cfaa736f2cf2a6150dcbc7a7593986436d9a98754983276d31ad058c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "SPORTS COLLECTION 05 - Hyper Sports (1989)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 55950,
+          "sha256": "e6f1d4da4b33d3276346b865be5e63a37ddd6bb7ca9185b75a1aaffa5046820c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Imagine, 1985",
+      "files": [
+        {
+          "name": "hyper_sports.z80",
+          "kind": "z80",
+          "size": 42967,
+          "sha256": "23ca8e567a13c3487afb4f2b3807ca056d0e6c3bec309eaf4b70c68a6f09b399"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "55f5fa65aaed2738e3e07136173181bcdf6907dff3bd56c06aea7c965f0895ec",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d39c80ed0535c8f4b777631bf622b03efeae68dd100cdd6d1374a2f288a8c741",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cd1a2de38346a7a1b3cfbc869dc89610359f76c3137dc211a7afdab9870f4df5",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "swimmer-0",
+        "swimmer-1",
+        "swimmer-2",
+        "swimmer-3",
+        "swimmer-4",
+        "swimmer-5",
+        "swimmer-6",
+        "swimmer-7",
+        "swimmer-8",
+        "swimmer-9",
+        "swimmer-10",
+        "swimmer-11",
+        "swimmer-12",
+        "swimmer-13",
+        "swimmer-14",
+        "swimmer-15",
+        "swimmer-16",
+        "swimmer-17",
+        "swimmer-18",
+        "swimmer-19",
+        "swimmer-20",
+        "swimmer-21",
+        "swimmer-22",
+        "swimmer-23",
+        "swimmer-24",
+        "swimmer-25",
+        "clay-0",
+        "clay-1",
+        "clay-2",
+        "clay-3",
+        "clay-4",
+        "clay-5",
+        "clay-6",
+        "clay-7",
+        "clay-8",
+        "clay-9",
+        "clay-10",
+        "clay-11",
+        "duck-0",
+        "duck-1",
+        "duck-2",
+        "duck-3",
+        "sight-0",
+        "sight-1",
+        "sight-2",
+        "sight-3",
+        "sight-4",
+        "sight-5",
+        "athlete-0",
+        "athlete-1",
+        "athlete-2",
+        "athlete-3",
+        "athlete-4",
+        "athlete-5",
+        "athlete-6",
+        "athlete-7",
+        "athlete-8",
+        "athlete-9",
+        "athlete-10",
+        "athlete-11",
+        "athlete-12",
+        "athlete-13",
+        "athlete-14",
+        "athlete-15",
+        "athlete-16",
+        "athlete-17",
+        "athlete-18",
+        "athlete-19",
+        "athlete-20",
+        "athlete-21",
+        "athlete-22",
+        "athlete-23",
+        "athlete-24",
+        "athlete-25",
+        "athlete-26",
+        "athlete-27",
+        "athlete-28",
+        "athlete-29",
+        "athlete-30",
+        "athlete-31",
+        "athlete-32",
+        "athlete-33",
+        "athlete-34",
+        "athlete-35",
+        "athlete-36",
+        "athlete-37",
+        "horse-0",
+        "horse-1",
+        "horse-2",
+        "horse-3",
+        "board-0",
+        "board-1",
+        "board-2",
+        "board-3",
+        "judge-0",
+        "judge-1",
+        "judge-2",
+        "judge-3",
+        "measurer-0",
+        "measurer-1",
+        "measurer-2",
+        "measurer-3",
+        "arrow-0",
+        "arrow-1",
+        "jumper-0",
+        "jumper-1",
+        "house-0",
+        "house-1",
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22",
+        "target-23",
+        "target-24",
+        "target-25",
+        "target-26",
+        "target-27",
+        "target-28",
+        "target-29",
+        "target-30",
+        "target-31",
+        "target-32",
+        "target-33",
+        "target-34",
+        "target-35",
+        "target-36",
+        "target-37",
+        "target-38",
+        "target-39",
+        "target-40",
+        "target-41",
+        "target-42",
+        "target-43",
+        "target-44",
+        "target-45",
+        "target-46",
+        "target-47",
+        "target-48",
+        "target-49",
+        "target-50",
+        "target-51",
+        "target-52",
+        "target-53",
+        "target-54",
+        "target-55",
+        "target-56",
+        "target-57",
+        "target-58",
+        "target-59",
+        "target-60",
+        "target-61",
+        "target-62",
+        "target-63",
+        "target-64",
+        "target-65",
+        "target-66",
+        "target-67",
+        "target-68",
+        "target-69",
+        "target-70",
+        "target-71",
+        "target-72",
+        "target-73",
+        "target-74",
+        "target-75",
+        "target-76",
+        "target-77",
+        "lifter-0",
+        "lifter-1",
+        "lifter-2",
+        "lifter-3",
+        "lifter-4",
+        "lifter-5",
+        "lifter-6",
+        "lifter-7",
+        "lifter-8",
+        "lifter-9",
+        "lifter-10",
+        "lifter-11",
+        "lifter-12",
+        "lifter-13",
+        "lifter-14",
+        "lifter-15",
+        "lifter-16",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "swimmer-0": {
+      "label": "Swimmer picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 256
+        }
+      ],
+      "file": "swimmer-0.png",
+      "view": "base"
+    },
+    "swimmer-1": {
+      "label": "Swimmer picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 256,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-1.png",
+      "view": "base"
+    },
+    "swimmer-2": {
+      "label": "Swimmer picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 384,
+          "length": 384
+        }
+      ],
+      "file": "swimmer-2.png",
+      "view": "base"
+    },
+    "swimmer-3": {
+      "label": "Swimmer picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 768,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-3.png",
+      "view": "base"
+    },
+    "swimmer-4": {
+      "label": "Swimmer picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 1280,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-4.png",
+      "view": "base"
+    },
+    "swimmer-5": {
+      "label": "Swimmer picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 1664,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-5.png",
+      "view": "base"
+    },
+    "swimmer-6": {
+      "label": "Swimmer picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 2176,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-6.png",
+      "view": "base"
+    },
+    "swimmer-7": {
+      "label": "Swimmer picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 2688,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-7.png",
+      "view": "base"
+    },
+    "swimmer-8": {
+      "label": "Swimmer picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-8.png",
+      "view": "base"
+    },
+    "swimmer-9": {
+      "label": "Swimmer picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 3584,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-9.png",
+      "view": "base"
+    },
+    "swimmer-10": {
+      "label": "Swimmer picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 3968,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-10.png",
+      "view": "base"
+    },
+    "swimmer-11": {
+      "label": "Swimmer picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 4352,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-11.png",
+      "view": "base"
+    },
+    "swimmer-12": {
+      "label": "Swimmer picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 4736,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-12.png",
+      "view": "base"
+    },
+    "swimmer-13": {
+      "label": "Swimmer picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 5248,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 5504,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-13.png",
+      "view": "base"
+    },
+    "swimmer-14": {
+      "label": "Swimmer picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 5632,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-14.png",
+      "view": "base"
+    },
+    "swimmer-15": {
+      "label": "Swimmer picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 6016,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-15.png",
+      "view": "base"
+    },
+    "swimmer-16": {
+      "label": "Swimmer picture 16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 6528,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 6784,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-16.png",
+      "view": "base"
+    },
+    "swimmer-17": {
+      "label": "Swimmer picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 6912,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-17.png",
+      "view": "base"
+    },
+    "swimmer-18": {
+      "label": "Swimmer picture 18",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 7296,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-18.png",
+      "view": "base"
+    },
+    "swimmer-19": {
+      "label": "Swimmer picture 19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 7808,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-19.png",
+      "view": "base"
+    },
+    "swimmer-20": {
+      "label": "Swimmer picture 20",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-20.png",
+      "view": "base"
+    },
+    "swimmer-21": {
+      "label": "Swimmer picture 21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 8576,
+          "length": 512
+        }
+      ],
+      "file": "swimmer-21.png",
+      "view": "base"
+    },
+    "swimmer-22": {
+      "label": "Swimmer picture 22",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9088,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-22.png",
+      "view": "base"
+    },
+    "swimmer-23": {
+      "label": "Swimmer picture 23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9472,
+          "length": 256
+        }
+      ],
+      "file": "swimmer-23.png",
+      "view": "base"
+    },
+    "swimmer-24": {
+      "label": "Swimmer picture 24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9728,
+          "length": 256
+        }
+      ],
+      "file": "swimmer-24.png",
+      "view": "base"
+    },
+    "swimmer-25": {
+      "label": "Swimmer picture 25",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9984,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "swimmer-25.png",
+      "view": "base"
+    },
+    "clay-0": {
+      "label": "Clay picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10368,
+          "length": 128
+        }
+      ],
+      "file": "clay-0.png",
+      "view": "base"
+    },
+    "clay-1": {
+      "label": "Clay picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10496,
+          "length": 128
+        }
+      ],
+      "file": "clay-1.png",
+      "view": "base"
+    },
+    "clay-2": {
+      "label": "Clay picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10624,
+          "length": 128
+        }
+      ],
+      "file": "clay-2.png",
+      "view": "base"
+    },
+    "clay-3": {
+      "label": "Clay picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10752,
+          "length": 128
+        }
+      ],
+      "file": "clay-3.png",
+      "view": "base"
+    },
+    "clay-4": {
+      "label": "Clay picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10880,
+          "length": 128
+        }
+      ],
+      "file": "clay-4.png",
+      "view": "base"
+    },
+    "clay-5": {
+      "label": "Clay picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11008,
+          "length": 128
+        }
+      ],
+      "file": "clay-5.png",
+      "view": "base"
+    },
+    "clay-6": {
+      "label": "Clay picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11136,
+          "length": 128
+        }
+      ],
+      "file": "clay-6.png",
+      "view": "base"
+    },
+    "clay-7": {
+      "label": "Clay picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11264,
+          "length": 128
+        }
+      ],
+      "file": "clay-7.png",
+      "view": "base"
+    },
+    "clay-8": {
+      "label": "Clay picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11392,
+          "length": 128
+        }
+      ],
+      "file": "clay-8.png",
+      "view": "base"
+    },
+    "clay-9": {
+      "label": "Clay picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11520,
+          "length": 128
+        }
+      ],
+      "file": "clay-9.png",
+      "view": "base"
+    },
+    "clay-10": {
+      "label": "Clay picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11648,
+          "length": 128
+        }
+      ],
+      "file": "clay-10.png",
+      "view": "base"
+    },
+    "clay-11": {
+      "label": "Clay picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11776,
+          "length": 128
+        }
+      ],
+      "file": "clay-11.png",
+      "view": "base"
+    },
+    "duck-0": {
+      "label": "Duck picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11904,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "duck-0.png",
+      "view": "base"
+    },
+    "duck-1": {
+      "label": "Duck picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12288,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "duck-1.png",
+      "view": "base"
+    },
+    "duck-2": {
+      "label": "Duck picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12672,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "duck-2.png",
+      "view": "base"
+    },
+    "duck-3": {
+      "label": "Duck picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 13056,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "duck-3.png",
+      "view": "base"
+    },
+    "sight-0": {
+      "label": "Sight picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 13440,
+          "length": 128
+        }
+      ],
+      "file": "sight-0.png",
+      "view": "base"
+    },
+    "sight-1": {
+      "label": "Sight picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 13568,
+          "length": 128
+        }
+      ],
+      "file": "sight-1.png",
+      "view": "base"
+    },
+    "sight-2": {
+      "label": "Sight picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 13696,
+          "length": 128
+        }
+      ],
+      "file": "sight-2.png",
+      "view": "base"
+    },
+    "sight-3": {
+      "label": "Sight picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 13824,
+          "length": 128
+        }
+      ],
+      "file": "sight-3.png",
+      "view": "base"
+    },
+    "sight-4": {
+      "label": "Sight picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 13952,
+          "length": 128
+        }
+      ],
+      "file": "sight-4.png",
+      "view": "base"
+    },
+    "sight-5": {
+      "label": "Sight picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 14080,
+          "length": 512
+        }
+      ],
+      "file": "sight-5.png",
+      "view": "base"
+    },
+    "athlete-0": {
+      "label": "Athlete picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 14592,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 14848,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 15104,
+          "length": 384
+        }
+      ],
+      "file": "athlete-0.png",
+      "view": "base"
+    },
+    "athlete-1": {
+      "label": "Athlete picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 15488,
+          "length": 768
+        }
+      ],
+      "file": "athlete-1.png",
+      "view": "base"
+    },
+    "athlete-2": {
+      "label": "Athlete picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 768
+        }
+      ],
+      "file": "athlete-2.png",
+      "view": "base"
+    },
+    "athlete-3": {
+      "label": "Athlete picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 768,
+          "length": 768
+        }
+      ],
+      "file": "athlete-3.png",
+      "view": "base"
+    },
+    "athlete-4": {
+      "label": "Athlete picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 1536,
+          "length": 768
+        }
+      ],
+      "file": "athlete-4.png",
+      "view": "base"
+    },
+    "athlete-5": {
+      "label": "Athlete picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 2304,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 22,
+          "offset": 2560,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 22,
+          "offset": 2816,
+          "length": 384
+        }
+      ],
+      "file": "athlete-5.png",
+      "view": "base"
+    },
+    "athlete-6": {
+      "label": "Athlete picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 3200,
+          "length": 768
+        }
+      ],
+      "file": "athlete-6.png",
+      "view": "base"
+    },
+    "athlete-7": {
+      "label": "Athlete picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 3968,
+          "length": 768
+        }
+      ],
+      "file": "athlete-7.png",
+      "view": "base"
+    },
+    "athlete-8": {
+      "label": "Athlete picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 4736,
+          "length": 768
+        }
+      ],
+      "file": "athlete-8.png",
+      "view": "base"
+    },
+    "athlete-9": {
+      "label": "Athlete picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 5504,
+          "length": 768
+        }
+      ],
+      "file": "athlete-9.png",
+      "view": "base"
+    },
+    "athlete-10": {
+      "label": "Athlete picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 6272,
+          "length": 1024
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-10.png",
+      "view": "base"
+    },
+    "athlete-11": {
+      "label": "Athlete picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 1024
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-11.png",
+      "view": "base"
+    },
+    "athlete-12": {
+      "label": "Athlete picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 9216,
+          "length": 1024
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-12.png",
+      "view": "base"
+    },
+    "athlete-13": {
+      "label": "Athlete picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 10240,
+          "length": 1024
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-13.png",
+      "view": "base"
+    },
+    "athlete-14": {
+      "label": "Athlete picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 11264,
+          "length": 640
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-14.png",
+      "view": "base"
+    },
+    "athlete-15": {
+      "label": "Athlete picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 11904,
+          "length": 640
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-15.png",
+      "view": "base"
+    },
+    "athlete-16": {
+      "label": "Athlete picture 16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 12544,
+          "length": 768
+        }
+      ],
+      "file": "athlete-16.png",
+      "view": "base"
+    },
+    "athlete-17": {
+      "label": "Athlete picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 13312,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 22,
+          "offset": 13696,
+          "length": 256
+        }
+      ],
+      "file": "athlete-17.png",
+      "view": "base"
+    },
+    "athlete-18": {
+      "label": "Athlete picture 18",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 22,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 22,
+          "offset": 14208,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-18.png",
+      "view": "base"
+    },
+    "athlete-19": {
+      "label": "Athlete picture 19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 14592,
+          "length": 640
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-19.png",
+      "view": "base"
+    },
+    "athlete-20": {
+      "label": "Athlete picture 20",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 15232,
+          "length": 640
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-20.png",
+      "view": "base"
+    },
+    "athlete-21": {
+      "label": "Athlete picture 21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 0,
+          "length": 768
+        }
+      ],
+      "file": "athlete-21.png",
+      "view": "base"
+    },
+    "athlete-22": {
+      "label": "Athlete picture 22",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 768,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 1152,
+          "length": 256
+        }
+      ],
+      "file": "athlete-22.png",
+      "view": "base"
+    },
+    "athlete-23": {
+      "label": "Athlete picture 23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 1408,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 1536,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 1664,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-23.png",
+      "view": "base"
+    },
+    "athlete-24": {
+      "label": "Athlete picture 24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "athlete-24.png",
+      "view": "base"
+    },
+    "athlete-25": {
+      "label": "Athlete picture 25",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "file": "athlete-25.png",
+      "view": "base"
+    },
+    "athlete-26": {
+      "label": "Athlete picture 26",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "athlete-26.png",
+      "view": "base"
+    },
+    "athlete-27": {
+      "label": "Athlete picture 27",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "file": "athlete-27.png",
+      "view": "base"
+    },
+    "athlete-28": {
+      "label": "Athlete picture 28",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 4096,
+          "length": 512
+        }
+      ],
+      "file": "athlete-28.png",
+      "view": "base"
+    },
+    "athlete-29": {
+      "label": "Athlete picture 29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "file": "athlete-29.png",
+      "view": "base"
+    },
+    "athlete-30": {
+      "label": "Athlete picture 30",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 5120,
+          "length": 512
+        }
+      ],
+      "file": "athlete-30.png",
+      "view": "base"
+    },
+    "athlete-31": {
+      "label": "Athlete picture 31",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 5632,
+          "length": 512
+        }
+      ],
+      "file": "athlete-31.png",
+      "view": "base"
+    },
+    "athlete-32": {
+      "label": "Athlete picture 32",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 6144,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 6400,
+          "length": 256
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 6656,
+          "length": 384
+        }
+      ],
+      "file": "athlete-32.png",
+      "view": "base"
+    },
+    "athlete-33": {
+      "label": "Athlete picture 33",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 7040,
+          "length": 640
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-33.png",
+      "view": "base"
+    },
+    "athlete-34": {
+      "label": "Athlete picture 34",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 8704,
+          "length": 128
+        }
+      ],
+      "file": "athlete-34.png",
+      "view": "base"
+    },
+    "athlete-35": {
+      "label": "Athlete picture 35",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 8832,
+          "length": 768
+        }
+      ],
+      "file": "athlete-35.png",
+      "view": "base"
+    },
+    "athlete-36": {
+      "label": "Athlete picture 36",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 9600,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "athlete-36.png",
+      "view": "base"
+    },
+    "athlete-37": {
+      "label": "Athlete picture 37",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 10112,
+          "length": 768
+        }
+      ],
+      "file": "athlete-37.png",
+      "view": "base"
+    },
+    "horse-0": {
+      "label": "Horse picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 10880,
+          "length": 896
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 11776,
+          "length": 128
+        }
+      ],
+      "file": "horse-0.png",
+      "view": "base"
+    },
+    "horse-1": {
+      "label": "Horse picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 11904,
+          "length": 896
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 12800,
+          "length": 128
+        }
+      ],
+      "file": "horse-1.png",
+      "view": "base"
+    },
+    "horse-2": {
+      "label": "Horse picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 12928,
+          "length": 896
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 13824,
+          "length": 128
+        }
+      ],
+      "file": "horse-2.png",
+      "view": "base"
+    },
+    "horse-3": {
+      "label": "Horse picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 13952,
+          "length": 896
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        },
+        {
+          "bank": 23,
+          "offset": 14848,
+          "length": 128
+        }
+      ],
+      "file": "horse-3.png",
+      "view": "base"
+    },
+    "board-0": {
+      "label": "Board picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 14976,
+          "length": 256
+        }
+      ],
+      "file": "board-0.png",
+      "view": "base"
+    },
+    "board-1": {
+      "label": "Board picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 15232,
+          "length": 256
+        }
+      ],
+      "file": "board-1.png",
+      "view": "base"
+    },
+    "board-2": {
+      "label": "Board picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 15488,
+          "length": 256
+        }
+      ],
+      "file": "board-2.png",
+      "view": "base"
+    },
+    "board-3": {
+      "label": "Board picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 15744,
+          "length": 256
+        }
+      ],
+      "file": "board-3.png",
+      "view": "base"
+    },
+    "judge-0": {
+      "label": "Judge picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 0,
+          "length": 768
+        }
+      ],
+      "file": "judge-0.png",
+      "view": "base"
+    },
+    "judge-1": {
+      "label": "Judge picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 768,
+          "length": 768
+        }
+      ],
+      "file": "judge-1.png",
+      "view": "base"
+    },
+    "judge-2": {
+      "label": "Judge picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 1536,
+          "length": 768
+        }
+      ],
+      "file": "judge-2.png",
+      "view": "base"
+    },
+    "judge-3": {
+      "label": "Judge picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 2304,
+          "length": 768
+        }
+      ],
+      "file": "judge-3.png",
+      "view": "base"
+    },
+    "measurer-0": {
+      "label": "Measurer picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "measurer-0.png",
+      "view": "base"
+    },
+    "measurer-1": {
+      "label": "Measurer picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "file": "measurer-1.png",
+      "view": "base"
+    },
+    "measurer-2": {
+      "label": "Measurer picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 4096,
+          "length": 512
+        }
+      ],
+      "file": "measurer-2.png",
+      "view": "base"
+    },
+    "measurer-3": {
+      "label": "Measurer picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "file": "measurer-3.png",
+      "view": "base"
+    },
+    "arrow-0": {
+      "label": "Arrow picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 5120,
+          "length": 128
+        }
+      ],
+      "file": "arrow-0.png",
+      "view": "base"
+    },
+    "arrow-1": {
+      "label": "Arrow picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 5248,
+          "length": 128
+        }
+      ],
+      "file": "arrow-1.png",
+      "view": "base"
+    },
+    "jumper-0": {
+      "label": "Jumper picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 5376,
+          "length": 768
+        }
+      ],
+      "file": "jumper-0.png",
+      "view": "base"
+    },
+    "jumper-1": {
+      "label": "Jumper picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 6144,
+          "length": 768
+        }
+      ],
+      "file": "jumper-1.png",
+      "view": "base"
+    },
+    "house-0": {
+      "label": "House picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 6912,
+          "length": 512
+        }
+      ],
+      "file": "house-0.png",
+      "view": "base"
+    },
+    "house-1": {
+      "label": "House picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 7424,
+          "length": 512
+        }
+      ],
+      "file": "house-1.png",
+      "view": "base"
+    },
+    "target-0": {
+      "label": "Target picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 8192,
+          "length": 384
+        }
+      ],
+      "file": "target-0.png",
+      "view": "base"
+    },
+    "target-1": {
+      "label": "Target picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 8576,
+          "length": 384
+        }
+      ],
+      "file": "target-1.png",
+      "view": "base"
+    },
+    "target-2": {
+      "label": "Target picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 8960,
+          "length": 384
+        }
+      ],
+      "file": "target-2.png",
+      "view": "base"
+    },
+    "target-3": {
+      "label": "Target picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 9344,
+          "length": 384
+        }
+      ],
+      "file": "target-3.png",
+      "view": "base"
+    },
+    "target-4": {
+      "label": "Target picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 9728,
+          "length": 384
+        }
+      ],
+      "file": "target-4.png",
+      "view": "base"
+    },
+    "target-5": {
+      "label": "Target picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 10112,
+          "length": 384
+        }
+      ],
+      "file": "target-5.png",
+      "view": "base"
+    },
+    "target-6": {
+      "label": "Target picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 10496,
+          "length": 384
+        }
+      ],
+      "file": "target-6.png",
+      "view": "base"
+    },
+    "target-7": {
+      "label": "Target picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 10880,
+          "length": 384
+        }
+      ],
+      "file": "target-7.png",
+      "view": "base"
+    },
+    "target-8": {
+      "label": "Target picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 11264,
+          "length": 384
+        }
+      ],
+      "file": "target-8.png",
+      "view": "base"
+    },
+    "target-9": {
+      "label": "Target picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 11648,
+          "length": 384
+        }
+      ],
+      "file": "target-9.png",
+      "view": "base"
+    },
+    "target-10": {
+      "label": "Target picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 12032,
+          "length": 256
+        }
+      ],
+      "file": "target-10.png",
+      "view": "base"
+    },
+    "target-11": {
+      "label": "Target picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 12288,
+          "length": 256
+        }
+      ],
+      "file": "target-11.png",
+      "view": "base"
+    },
+    "target-12": {
+      "label": "Target picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 12544,
+          "length": 256
+        }
+      ],
+      "file": "target-12.png",
+      "view": "base"
+    },
+    "target-13": {
+      "label": "Target picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 12800,
+          "length": 256
+        }
+      ],
+      "file": "target-13.png",
+      "view": "base"
+    },
+    "target-14": {
+      "label": "Target picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 13056,
+          "length": 256
+        }
+      ],
+      "file": "target-14.png",
+      "view": "base"
+    },
+    "target-15": {
+      "label": "Target picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 13312,
+          "length": 256
+        }
+      ],
+      "file": "target-15.png",
+      "view": "base"
+    },
+    "target-16": {
+      "label": "Target picture 16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 13568,
+          "length": 256
+        }
+      ],
+      "file": "target-16.png",
+      "view": "base"
+    },
+    "target-17": {
+      "label": "Target picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 13824,
+          "length": 256
+        }
+      ],
+      "file": "target-17.png",
+      "view": "base"
+    },
+    "target-18": {
+      "label": "Target picture 18",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 14080,
+          "length": 256
+        }
+      ],
+      "file": "target-18.png",
+      "view": "base"
+    },
+    "target-19": {
+      "label": "Target picture 19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 14336,
+          "length": 256
+        }
+      ],
+      "file": "target-19.png",
+      "view": "base"
+    },
+    "target-20": {
+      "label": "Target picture 20",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 14592,
+          "length": 256
+        }
+      ],
+      "file": "target-20.png",
+      "view": "base"
+    },
+    "target-21": {
+      "label": "Target picture 21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 14848,
+          "length": 256
+        }
+      ],
+      "file": "target-21.png",
+      "view": "base"
+    },
+    "target-22": {
+      "label": "Target picture 22",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 15104,
+          "length": 256
+        }
+      ],
+      "file": "target-22.png",
+      "view": "base"
+    },
+    "target-23": {
+      "label": "Target picture 23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 15360,
+          "length": 256
+        }
+      ],
+      "file": "target-23.png",
+      "view": "base"
+    },
+    "target-24": {
+      "label": "Target picture 24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "target-24.png",
+      "view": "base"
+    },
+    "target-25": {
+      "label": "Target picture 25",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 15872,
+          "length": 256
+        }
+      ],
+      "file": "target-25.png",
+      "view": "base"
+    },
+    "target-26": {
+      "label": "Target picture 26",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 16128,
+          "length": 128
+        }
+      ],
+      "file": "target-26.png",
+      "view": "base"
+    },
+    "target-27": {
+      "label": "Target picture 27",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 16256,
+          "length": 128
+        }
+      ],
+      "file": "target-27.png",
+      "view": "base"
+    },
+    "target-28": {
+      "label": "Target picture 28",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 0,
+          "length": 128
+        }
+      ],
+      "file": "target-28.png",
+      "view": "base"
+    },
+    "target-29": {
+      "label": "Target picture 29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 128,
+          "length": 128
+        }
+      ],
+      "file": "target-29.png",
+      "view": "base"
+    },
+    "target-30": {
+      "label": "Target picture 30",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 256,
+          "length": 128
+        }
+      ],
+      "file": "target-30.png",
+      "view": "base"
+    },
+    "target-31": {
+      "label": "Target picture 31",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 384,
+          "length": 128
+        }
+      ],
+      "file": "target-31.png",
+      "view": "base"
+    },
+    "target-32": {
+      "label": "Target picture 32",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 512,
+          "length": 128
+        }
+      ],
+      "file": "target-32.png",
+      "view": "base"
+    },
+    "target-33": {
+      "label": "Target picture 33",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 640,
+          "length": 128
+        }
+      ],
+      "file": "target-33.png",
+      "view": "base"
+    },
+    "target-34": {
+      "label": "Target picture 34",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 768,
+          "length": 128
+        }
+      ],
+      "file": "target-34.png",
+      "view": "base"
+    },
+    "target-35": {
+      "label": "Target picture 35",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "target-35.png",
+      "view": "base"
+    },
+    "target-36": {
+      "label": "Target picture 36",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 1024,
+          "length": 128
+        }
+      ],
+      "file": "target-36.png",
+      "view": "base"
+    },
+    "target-37": {
+      "label": "Target picture 37",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "target-37.png",
+      "view": "base"
+    },
+    "target-38": {
+      "label": "Target picture 38",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 1280,
+          "length": 128
+        }
+      ],
+      "file": "target-38.png",
+      "view": "base"
+    },
+    "target-39": {
+      "label": "Target picture 39",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 1408,
+          "length": 128
+        }
+      ],
+      "file": "target-39.png",
+      "view": "base"
+    },
+    "target-40": {
+      "label": "Target picture 40",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 1536,
+          "length": 384
+        }
+      ],
+      "file": "target-40.png",
+      "view": "base"
+    },
+    "target-41": {
+      "label": "Target picture 41",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 1920,
+          "length": 384
+        }
+      ],
+      "file": "target-41.png",
+      "view": "base"
+    },
+    "target-42": {
+      "label": "Target picture 42",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 2304,
+          "length": 384
+        }
+      ],
+      "file": "target-42.png",
+      "view": "base"
+    },
+    "target-43": {
+      "label": "Target picture 43",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 2688,
+          "length": 384
+        }
+      ],
+      "file": "target-43.png",
+      "view": "base"
+    },
+    "target-44": {
+      "label": "Target picture 44",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 3072,
+          "length": 384
+        }
+      ],
+      "file": "target-44.png",
+      "view": "base"
+    },
+    "target-45": {
+      "label": "Target picture 45",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 3456,
+          "length": 384
+        }
+      ],
+      "file": "target-45.png",
+      "view": "base"
+    },
+    "target-46": {
+      "label": "Target picture 46",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 3840,
+          "length": 384
+        }
+      ],
+      "file": "target-46.png",
+      "view": "base"
+    },
+    "target-47": {
+      "label": "Target picture 47",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 4224,
+          "length": 384
+        }
+      ],
+      "file": "target-47.png",
+      "view": "base"
+    },
+    "target-48": {
+      "label": "Target picture 48",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 4608,
+          "length": 256
+        }
+      ],
+      "file": "target-48.png",
+      "view": "base"
+    },
+    "target-49": {
+      "label": "Target picture 49",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 4864,
+          "length": 256
+        }
+      ],
+      "file": "target-49.png",
+      "view": "base"
+    },
+    "target-50": {
+      "label": "Target picture 50",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 5120,
+          "length": 256
+        }
+      ],
+      "file": "target-50.png",
+      "view": "base"
+    },
+    "target-51": {
+      "label": "Target picture 51",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 5376,
+          "length": 256
+        }
+      ],
+      "file": "target-51.png",
+      "view": "base"
+    },
+    "target-52": {
+      "label": "Target picture 52",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 5632,
+          "length": 256
+        }
+      ],
+      "file": "target-52.png",
+      "view": "base"
+    },
+    "target-53": {
+      "label": "Target picture 53",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 5888,
+          "length": 256
+        }
+      ],
+      "file": "target-53.png",
+      "view": "base"
+    },
+    "target-54": {
+      "label": "Target picture 54",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "file": "target-54.png",
+      "view": "base"
+    },
+    "target-55": {
+      "label": "Target picture 55",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 6400,
+          "length": 256
+        }
+      ],
+      "file": "target-55.png",
+      "view": "base"
+    },
+    "target-56": {
+      "label": "Target picture 56",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 6656,
+          "length": 256
+        }
+      ],
+      "file": "target-56.png",
+      "view": "base"
+    },
+    "target-57": {
+      "label": "Target picture 57",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 6912,
+          "length": 256
+        }
+      ],
+      "file": "target-57.png",
+      "view": "base"
+    },
+    "target-58": {
+      "label": "Target picture 58",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 7168,
+          "length": 256
+        }
+      ],
+      "file": "target-58.png",
+      "view": "base"
+    },
+    "target-59": {
+      "label": "Target picture 59",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 7424,
+          "length": 256
+        }
+      ],
+      "file": "target-59.png",
+      "view": "base"
+    },
+    "target-60": {
+      "label": "Target picture 60",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 7680,
+          "length": 256
+        }
+      ],
+      "file": "target-60.png",
+      "view": "base"
+    },
+    "target-61": {
+      "label": "Target picture 61",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 7936,
+          "length": 256
+        }
+      ],
+      "file": "target-61.png",
+      "view": "base"
+    },
+    "target-62": {
+      "label": "Target picture 62",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 8192,
+          "length": 256
+        }
+      ],
+      "file": "target-62.png",
+      "view": "base"
+    },
+    "target-63": {
+      "label": "Target picture 63",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 8448,
+          "length": 256
+        }
+      ],
+      "file": "target-63.png",
+      "view": "base"
+    },
+    "target-64": {
+      "label": "Target picture 64",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 8704,
+          "length": 128
+        }
+      ],
+      "file": "target-64.png",
+      "view": "base"
+    },
+    "target-65": {
+      "label": "Target picture 65",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 8832,
+          "length": 128
+        }
+      ],
+      "file": "target-65.png",
+      "view": "base"
+    },
+    "target-66": {
+      "label": "Target picture 66",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 8960,
+          "length": 128
+        }
+      ],
+      "file": "target-66.png",
+      "view": "base"
+    },
+    "target-67": {
+      "label": "Target picture 67",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9088,
+          "length": 128
+        }
+      ],
+      "file": "target-67.png",
+      "view": "base"
+    },
+    "target-68": {
+      "label": "Target picture 68",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9216,
+          "length": 128
+        }
+      ],
+      "file": "target-68.png",
+      "view": "base"
+    },
+    "target-69": {
+      "label": "Target picture 69",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9344,
+          "length": 128
+        }
+      ],
+      "file": "target-69.png",
+      "view": "base"
+    },
+    "target-70": {
+      "label": "Target picture 70",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9472,
+          "length": 128
+        }
+      ],
+      "file": "target-70.png",
+      "view": "base"
+    },
+    "target-71": {
+      "label": "Target picture 71",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9600,
+          "length": 128
+        }
+      ],
+      "file": "target-71.png",
+      "view": "base"
+    },
+    "target-72": {
+      "label": "Target picture 72",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9728,
+          "length": 128
+        }
+      ],
+      "file": "target-72.png",
+      "view": "base"
+    },
+    "target-73": {
+      "label": "Target picture 73",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9856,
+          "length": 128
+        }
+      ],
+      "file": "target-73.png",
+      "view": "base"
+    },
+    "target-74": {
+      "label": "Target picture 74",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "target-74.png",
+      "view": "base"
+    },
+    "target-75": {
+      "label": "Target picture 75",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 10112,
+          "length": 128
+        }
+      ],
+      "file": "target-75.png",
+      "view": "base"
+    },
+    "target-76": {
+      "label": "Target picture 76",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 10240,
+          "length": 128
+        }
+      ],
+      "file": "target-76.png",
+      "view": "base"
+    },
+    "target-77": {
+      "label": "Target picture 77",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 10368,
+          "length": 128
+        }
+      ],
+      "file": "target-77.png",
+      "view": "base"
+    },
+    "lifter-0": {
+      "label": "Lifter picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "file": "lifter-0.png",
+      "view": "base"
+    },
+    "lifter-1": {
+      "label": "Lifter picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "file": "lifter-1.png",
+      "view": "base"
+    },
+    "lifter-2": {
+      "label": "Lifter picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 9216,
+          "length": 256
+        }
+      ],
+      "file": "lifter-2.png",
+      "view": "base"
+    },
+    "lifter-3": {
+      "label": "Lifter picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 9472,
+          "length": 256
+        }
+      ],
+      "file": "lifter-3.png",
+      "view": "base"
+    },
+    "lifter-4": {
+      "label": "Lifter picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 9728,
+          "length": 256
+        }
+      ],
+      "file": "lifter-4.png",
+      "view": "base"
+    },
+    "lifter-5": {
+      "label": "Lifter picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 9984,
+          "length": 128
+        }
+      ],
+      "file": "lifter-5.png",
+      "view": "base"
+    },
+    "lifter-6": {
+      "label": "Lifter picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10112,
+          "length": 128
+        }
+      ],
+      "file": "lifter-6.png",
+      "view": "base"
+    },
+    "lifter-7": {
+      "label": "Lifter picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10240,
+          "length": 128
+        }
+      ],
+      "file": "lifter-7.png",
+      "view": "base"
+    },
+    "lifter-8": {
+      "label": "Lifter picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10368,
+          "length": 128
+        }
+      ],
+      "file": "lifter-8.png",
+      "view": "base"
+    },
+    "lifter-9": {
+      "label": "Lifter picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10496,
+          "length": 128
+        }
+      ],
+      "file": "lifter-9.png",
+      "view": "base"
+    },
+    "lifter-10": {
+      "label": "Lifter picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10624,
+          "length": 128
+        }
+      ],
+      "file": "lifter-10.png",
+      "view": "base"
+    },
+    "lifter-11": {
+      "label": "Lifter picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10752,
+          "length": 256
+        }
+      ],
+      "file": "lifter-11.png",
+      "view": "base"
+    },
+    "lifter-12": {
+      "label": "Lifter picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 11008,
+          "length": 128
+        }
+      ],
+      "file": "lifter-12.png",
+      "view": "base"
+    },
+    "lifter-13": {
+      "label": "Lifter picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 11136,
+          "length": 128
+        }
+      ],
+      "file": "lifter-13.png",
+      "view": "base"
+    },
+    "lifter-14": {
+      "label": "Lifter picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 11264,
+          "length": 128
+        }
+      ],
+      "file": "lifter-14.png",
+      "view": "base"
+    },
+    "lifter-15": {
+      "label": "Lifter picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 11392,
+          "length": 256
+        }
+      ],
+      "file": "lifter-15.png",
+      "view": "base"
+    },
+    "lifter-16": {
+      "label": "Lifter picture 16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#ffffff",
+          "#00ffff",
+          "#0000ff",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff00ff",
+          "#ffff00",
+          "#00ffff",
+          "#00ff00",
+          "#ff0000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 11648,
+          "length": 384
+        },
+        {
+          "bank": 20,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "lifter-16.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4138,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "b1b4498fc15f31515cd3c5804dae2b997ad50ed11fd6f4986d7fae2b8a8d1732",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Imagine, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "hyper_sports_sprites",
+      "nex_md5": "52b90786ed38038622f23bffa845c3d7",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Solid figures without colour clash in all six events. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "9821970ec087a18a9582ba2c49e57687a99e9ea44c54ed670fd79a7eb30c4d01",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-29 (NexClash record hyper_sports)",
+      "replay_when": "2026-12-29",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.17%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "a2e0bebf589c9e6c3c03fcdb21431bcc0a52a1835364009ee292f4273526578b"
+}

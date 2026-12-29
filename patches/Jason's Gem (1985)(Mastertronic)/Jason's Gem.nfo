@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Jason's Gem
+  Publisher   Mastertronic, 1985
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        jasons_gem.z80
+  MD5         ee5dbe762779c1ee0e9923d7bddc8620
+
+  File        Jason's Gem (1985)(Mastertronic).tap
+  MD5         064e43080efee1a79ef0be6574426ebb
+
+  File        Jason's Gem (1985)(Mastertronic).tzx
+  MD5         85b05d4b4087d637c4c7a02c01caa39a
+
+  File        Jason's Gem (1985)(Mastertronic)[a].tap
+  MD5         4539441698808e295bba24e492c2886c
+
+  File        Jason's Gem (1985)(Mastertronic)[a].tzx
+  MD5         3ea05e3b521dff390f967babc15af5cf
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        New features: Creatures no longer invert the scenery behind
+              them; Creatures no longer blink while they move. Pictures: made
+              from your own copy of the game when it starts. Options on the
+              menu, all off by default: Original see-through: The figures as
+              in the original: the scenery shows through them; No figure
+              outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Mastertronic, 1985, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record jasons_gem)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
