@@ -247,6 +247,22 @@ class PlayMenu(unittest.TestCase):
         for free in ((at, now, was), (at, was, was), (at, was, now[:1]), (HOOK + 4, WAS[4:], b"\1"), (0x3000, was, now), (0x8020, self.banks[2][0x20:0x21], b"\1"),
                      (0x8007, self.banks[2][7:8], bytes((self.banks[2][7] ^ 1,)))):
             with self.subTest(free), self.assertRaises(nxc.Wrong): self.menu(free=free)
+        for n in (P.FREE_MAX, P.FREE_MAX + 1):                  # two keys' code, and what is between
+            was = self.banks[2][0x3000:0x3000 + n]; now = bytes((was[0] ^ 1,)) + was[1:-1] + bytes((was[-1] ^ 1,))
+            if n > P.FREE_MAX:
+                with self.assertRaises(nxc.Wrong): self.menu(free=(0xB000, was, now))
+                continue
+            new = nxc.apply(self.menu(free=(0xB000, was, now)), game=self.game)
+            self.assertEqual(new[offsets(new)[2] + 0x3000:][:n], now); self.assertIn((2, 0x3000 + n - 1), P.places(new))
+
+    def test_a_key_freed_in_code_the_game_moves(self) -> None:
+        moved = ((2, 0x0010, 0x40, 0x7FD0),); base = nxc.apply(self.moving, game=self.game); at = offsets(base)
+        was = base[at[2] + 0x38:][:2]; now = bytes((was[0] ^ 1, was[1] ^ 1)); free = (0x7FF8, was, now)
+        new = nxc.apply(self.menu(self.moving, free=free, moved=moved), game=self.game)
+        self.assertEqual(new[offsets(new)[2] + 0x38:][:2], now); self.assertTrue({(2, 0x38), (2, 0x39)} <= P.places(new))
+        end = base[at[2] + 0x4F:][:2]                            # the second byte is past the end of what is moved
+        for wrong in (dict(free=free), dict(free=(0x800F, end, bytes((end[0] ^ 1, end[1]))), moved=moved)):
+            with self.subTest(wrong), self.assertRaises(nxc.Wrong): self.menu(self.moving, **wrong)
 
     def test_every_accepted_file_makes_it(self) -> None:
         built = nxc.apply(self.patch, game=self.game); part = built[offsets(built)[2]:][:nxc.BANK]

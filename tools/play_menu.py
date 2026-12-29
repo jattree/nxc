@@ -53,6 +53,7 @@ COPY_END = 0x0F0A                                         # what is compared of 
 COPY_CRC = 0x7404F647                                     # the CRC-32 of 0x0EAC to 0x0F0A in the 48K ROM
 FONT, FONT_CRC = 0x3B00, 0xA71A1CF0                      # where the bank has the font; the 48K ROM's
 DESC_MAX = 0x2000
+FREE_MAX = 128                                            # the bytes --free may change, those between two keys' code included
 MARK = b'NXPM\x01'
 
 
@@ -287,12 +288,15 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
         if any(p[0] == b and p[1] < o + len(v) and o < p[1] + len(expect) for (b, o), v in changes.items()): raise nxc.Wrong('the hook is in the way in')
         changes[p] = jump
     if free:
-        at_, was, now = free; p = in_memory(at_) if 0x4000 <= at_ < 0x10000 else (None, 0)
-        if not 1 <= len(was) == len(now) <= 8 or was == now: raise nxc.Wrong('the freed key takes 1 to 8 bytes and as many in their place')
-        if p[0] not in offs or p[1] + len(was) > nxc.BANK or base[offs[p[0]] + p[1]:][:len(was)] != was: raise nxc.Wrong('the build does not have those bytes at 0x%04X' % at_)
+        at_, was, now = free; p = in_build(at_, moved) if 0x4000 <= at_ < 0x10000 else (None, 0)
+        if not 1 <= len(was) == len(now) <= FREE_MAX or was == now: raise nxc.Wrong('the freed key takes 1 to %d bytes and as many in their place' % FREE_MAX)
+        if p[0] not in offs or p[1] + len(was) > nxc.BANK or in_build(min(at_ + len(was) - 1, 0xFFFF), moved) != (p[0], p[1] + len(was) - 1) or base[offs[p[0]] + p[1]:][:len(was)] != was: raise nxc.Wrong('the build does not have those bytes at 0x%04X' % at_)
         held = {q: max(len(v), len(expect) if q in places else 0) for q, v in changes.items()}
         if any(b == p[0] and p[1] < o + n and o < p[1] + len(was) for (b, o), n in held.items()): raise nxc.Wrong('the freed key is in the hook or the way in')
-        changes[p] = now; struct.pack_into('<HB', M, at['free'], at_, len(now))
+        changes[p] = now
+        if p == in_memory(at_): struct.pack_into('<HB', M, at['free'], at_, len(now))
+        elif put: raise nxc.Wrong('--put and a freed key in code the game moves take the same place in the menu')
+        else: struct.pack_into('<BHB', M, at['put'], *p, len(now))
     return bank, bytes(M), changes, {p: expect for p in places}
 
 

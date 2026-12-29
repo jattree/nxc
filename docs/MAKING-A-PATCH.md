@@ -150,7 +150,7 @@ the player's file doesn't hold, and the patch then holds it, encrypted.
 switched on or off there and then. It is part of the patch, so it works on any loader and needs nothing from one.
 
 ```sh
-python tools/play_menu.py Game.nxc Game.z80 --hook 9F1F --expect 237eb7 -o Out.nxc
+python tools/play_menu.py Game.nxc Game.z80 --hook 0x9F1F --expect 237eb7 -o Out.nxc
 python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
 ```
 
@@ -159,12 +159,26 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   `EI`, `DI` or read of the ROM. The tool refuses what cannot be moved, a hook no build has, and a cheat or option that
   changes those bytes.
 - **`--way ADDR`** is for a build with no ROM copy of its own, or with another ROM mapped in play: 27 bytes of zeros that
-  the game never uses, for the way in and out.
+  the game never uses, for the way in and out. A game without 27 together can have 8 there and 5 at **`--off ADDR`**, if
+  the hook only ever runs with interrupts off. **`--low PAGE`** names the 8K page at 0 at the hook when it is not the ROM.
+- **`--bank N`** picks the menu's bank. The tool takes the highest below 48 that neither the build nor an option uses, but
+  it cannot see a bank that the game itself fills in play: look at that bank's memory after some play, and give another if
+  it has changed.
+- **`--leave N`** leaves cheat N out of the menu in play. The menu writes a cheat only where the game's own bytes or the
+  cheat's are, so leave out one whose place holds a counter or something else in play: it can still be chosen at the start.
 - **`--free ADDR:WAS:NOW`** is for a game that uses G or H for something else in play, such as a pause on any key from A to
-  G: a change of up to 8 of its own bytes so that it no longer does. Say so in the patch's notes.
+  G: a change of its own bytes, up to 128 in one run, so that it no longer does. Say so in the patch's notes.
+- **A game that is not in play where the build has it:** `--moved BANK:OFFSET:LENGTH:ADDR` for a part that the start copies
+  elsewhere; `--live N:BANK:OFFSET:WAS:NOW` for cheat N's bytes in play when the game was packed or scrambled, with
+  `--late BANK:OFFSET:HEX:GO`, an instruction of the build that runs once it is unpacked and puts the hook in, or
+  `--put BANK:OFFSET:WAS:NOW`, a change to a list the patch's own start code works through. `play_menu.py`'s head has them all.
 - **Choose the hook from real play,** not the title, a demo or a pause, in more than one place in the game, and not in an
   interrupt routine that can come while the build has another page at 0, nor in memory the build switches.
-- **Then try it in play:** it opens, every cheat goes on and off, the picture and sound come back, and the game goes on. A
+  A place that never runs before play is best: a routine that also runs at the title or while a level is unpacked can stop
+  the game there. Some games unpack with the R register as the key, and one more instruction in their interrupt breaks it.
+- **Look at it with every cheat on:** a cheat such as "no enemies" skips the routine it is for, and a hook in that routine
+  opens the menu once and never again.
+- **Then try it in play:** from the patch's own start, and with H pressed a moment before G and G before H: it opens, every cheat goes on and off, the picture and sound come back, and the game goes on. A
   cheat chosen before the start shows as on, unless the game has since written over it; leave out a cheat like that.
 - **Add it last** but for the recipe: after cheats, colours, languages and help. It works out `PAK1` and `PKS1` again. A new
   cheat later means adding the menu again, to the patch as it was without it.

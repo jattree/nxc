@@ -744,7 +744,9 @@ cd firmware && sjasmplus --nologo --raw=nxcplay.bin nxcplay.asm
 - **Opened,** it keeps the ULA screen's first 6,912 bytes, its palette and clip window, the NextREGs it changes and the one
   that was selected, Layer 2's port and the volumes of the sound chip that was selected, and puts them all back. The
   Copper, Layer 2, the tilemap, the sprites and the NMI buttons are off while it is up.
-- **Known limits:** it needs the ROM at 0 where the hook is. With more than one sound chip in use, the others hold their
+- **A cheat is written** only if every byte of it in memory is the game's own or the cheat's. Anything else there, such as
+  another level's code, is left alone, and the line shows as off when the menu is opened again.
+- **Known limits:** with more than one sound chip in use, the others hold their
   last note while the menu is up. A sound the Next plays by DMA goes on.
 - `tests/test_play_menu_run.py` runs it on the Z80 emulator and compares the whole machine with a run where it is not
   opened. Nothing has run on a Next yet.
