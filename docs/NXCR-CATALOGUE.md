@@ -1,6 +1,6 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 246 released patches against 1,934 supported original file sets. It reconstructed 6,952 target and view combinations. The 3,704 asset entries include 2,292 with verified edit footprints. The other 1,412 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 246 released patches against 1,933 supported original file sets. It reconstructed 6,949 target and view combinations. The 3,704 asset entries include 2,292 with verified edit footprints. The other 1,412 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
 75 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
@@ -47,7 +47,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Arkanoid (1987)(Imagine) | 11 | 3 | 2 | 0 | — | Yes | Yes |
 | Army Moves (1987)(Imagine)(128K)[re-release] | 5 | 4 | 160 | 160 | palettes, sprites, tiles | Yes | Yes |
 | Atic Atac (1983)(Ultimate Play The Game) | 7 | 11 | 2 | 0 | — | Yes | Yes |
-| Atom Ant (1990)(Hi-Tec)(48K-128K) | 3 | 4 | 2 | 0 | — | Yes | Yes |
+| Atom Ant (1990)(Hi-Tec)(48K-128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
 | Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | 10 | 2 | 2 | 0 | — | Yes | Yes |
 | Avenger (1986)(Gremlin Graphics)(128K) | 17 | 12 | 0 | 0 | — | — | — |
 | B.C. Bill (1984)(Imagine Software) | 7 | 5 | 0 | 0 | — | — | — |

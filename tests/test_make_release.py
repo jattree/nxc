@@ -264,6 +264,15 @@ class Release(unittest.TestCase):
                        b"Open INSTALL.NEX again: it puts the line back"):
             self.assertIn(phrase, words)
 
+    def test_the_loader_on_the_next_takes_every_patch(self):
+        """No published patch is of level 3, the PC tool's alone: one .sna added to a patch of tapes makes it that, and
+        the loader on the Next then refuses the patch with its tapes too."""
+        import nxc
+        for row in manifest_rows(ROOT / "patches"):
+            level = dict(nxc.blocks((ROOT / "patches" / row[0]).read_bytes())[1])[b"OPT1"][0]
+            with self.subTest(patch=row[0]):
+                self.assertLessEqual(level, 2)
+
     def test_only_published_patches_and_never_a_game(self):
         release = self.build(patches=str(self.fake_patches()), make_zip=False)
         self.assertEqual(sorted(k for k in files(release) if k.startswith("nxc/")),
