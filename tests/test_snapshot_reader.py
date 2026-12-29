@@ -46,7 +46,8 @@ def listed_games() -> list[Path]:
     p = Path(spec)
     if p.is_dir():
         return sorted(Path(x) for x in glob.glob(str(p / "**" / "*.z80"), recursive=True))
-    return [Path(line.strip()) for line in p.read_text().splitlines() if line.strip()]
+    paths = (Path(line.strip()) for line in p.read_text().splitlines() if line.strip())
+    return [x for x in paths if x.suffix.lower() == ".z80"]     # the list may name tapes too, for other tests
 
 
 def pack(data: bytes) -> bytes:

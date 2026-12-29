@@ -4,7 +4,7 @@ firmware/menu.asm runs it, on a Z80 emulator with the Next's paging (nex_harness
 The rule tested throughout: with choices X made on its menu, the game starts in exactly the state the bare .nex for X
 starts in, every listed bank, every register but R, IFF, I, the MMU and the stack. Also the menu's look (text and
 colours), its keys and rules, help text, the refusals, the command line, and that the stub in the repository is what its
-source assembles to. Real patches are tried when NXC_MENU_GAMES names a JSON file of {patch: [[game files]]}.
+source assembles to. The published patches, with their games: test_nexclash_published.py.
 """
 from __future__ import annotations
 
@@ -299,29 +299,6 @@ class Writer(unittest.TestCase):
             self.assertEqual(out.read_bytes(), nxc.stub_binary(rules=True))
             subprocess.run(["sjasmplus", "--nologo", "-DMENU_RULES", "-DMENU_LANG", f"--raw={out}", "nxcstub.asm"], cwd=ROOT / "firmware", check=True, capture_output=True)
             self.assertEqual(out.read_bytes(), nxc.stub_binary(lang=True))
-
-
-@unittest.skipUnless(N.z80 is not None and os.environ.get("NXC_MENU_GAMES"), "no real games listed: set NXC_MENU_GAMES")
-class RealPatches(unittest.TestCase):
-    def test_each(self):
-        listed = json.loads(Path(os.environ["NXC_MENU_GAMES"]).read_text())
-        for pf, targets in listed.items():
-            files = targets[0]
-            if not all(files) or not Path(pf).exists():
-                continue
-            game = Path(files[0]).read_bytes() if len(files) == 1 else nxc.FileSet([Path(x).read_bytes() for x in files], [nxc.kind_of_name(x) for x in files])
-            f = Path(pf).read_bytes()
-            lines = nxc.menu_lines(f)
-            trainers = [str(i + 1) for i, line in enumerate(lines) if line[0] == 0]
-            with self.subTest(patch=Path(pf).name):
-                same_start(self, f, game, ())
-                if trainers:
-                    same_start(self, f, game, trainers, chosen=trainers)
-                for i, (kind, name, _, payload) in enumerate(lines):
-                    if kind == 2:
-                        same_start(self, f, game, (str(i + 1),), **{"colours" if name == "Enhanced colours" else "language": payload[0]["name"].decode()})
-                    if kind == 3:
-                        same_start(self, f, game, (str((i + 1) % 10),), toggles=[name])
 
 
 if __name__ == "__main__":

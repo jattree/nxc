@@ -295,8 +295,8 @@ def published_games() -> dict[str, tuple[bytes, str]]:
     if not spec:
         return {}
     p = Path(spec)
-    files = [x for x in sorted(p.rglob("*")) if x.suffix.lower() in (".z80", ".tap", ".tzx")] if p.is_dir() \
-        else [Path(line.strip()) for line in p.read_text().splitlines() if line.strip()]
+    files = sorted(p.rglob("*")) if p.is_dir() else [Path(line.strip()) for line in p.read_text().splitlines() if line.strip()]
+    files = [x for x in files if x.suffix.lower() in (".z80", ".tap", ".tzx")]      # the loader takes no .sna
     wanted = {}
     for path in sorted(glob.glob(str(T.ROOT / "patches" / "*" / "*.nxc"))):
         f = Path(path).read_bytes()
