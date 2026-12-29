@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Comando Tracer
   Publisher   Dinamic Software
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -84,6 +84,9 @@
               the python tool only)
               1.3: G and H held together in play open the cheats.
               1.4: accepts 10 more known dumps
+              1.5: repaired a rare fault that could leave the game's
+              interrupts switched off (found by checking the code, not seen in
+              play)
 
   Note        Language: Spanish, as the game is, or English: the menu, key
               labels, intro, briefing, phase title and closing message from
@@ -116,7 +119,8 @@
   Tested      1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
               good. 1.1 (English text, game-over and end-of-planet screens)
               played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+              good. 1.5: the NexClash replays run again in full, all passed;
+              not yet played on a ZX Spectrum Next.
 
   Replay      71287 archive frames, 3050 retail frames and a 27240-frame
               retail route through game over, the score table and a second
@@ -124,7 +128,9 @@
               input/IRQ replay, with the shown picture compared with the
               original screen whenever the game draws over the playfield
               itself; the English set rechecked on the retail recording with
-              English text on both sides.
+              English text on both sides. (NexClash record comando_tracer,
+              verified 2026-12-29; this build is that one with the cheat menu
+              in play added).
 
   Emulator    OverSpec Next core and JNext.
 

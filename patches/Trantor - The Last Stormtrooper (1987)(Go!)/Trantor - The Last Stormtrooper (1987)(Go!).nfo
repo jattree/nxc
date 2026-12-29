@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Trantor
   Publisher   Go!, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -51,6 +51,9 @@
               the python tool only)
               1.2: G and H held together in play open the cheats.
               1.3: accepts 1 more known dumps
+              1.4: repaired a rare fault that could leave the game's
+              interrupts switched off (found by checking the code, not seen in
+              play)
 
   Note        Hold G and H together in play for the cheats.
 
@@ -76,19 +79,20 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+  Tested      1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good. 1.4: the NexClash replays run again in full, all passed;
+              not yet played on a ZX Spectrum Next.
 
   Replay      Three native recordings, 3,206 compared pictures with zero wrong
               pixels, the continuous ending, pace (within 1.4% of the
               original, every window within 2%) and interrupt checks (NexClash
-              record trantor, verified 2026-11-28; this build is byte-
-              identical to it).
+              record trantor, verified 2026-12-29; this build is that one with
+              the cheat menu in play added).
 
   Emulator    OverSpec and JNext.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played
+              by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

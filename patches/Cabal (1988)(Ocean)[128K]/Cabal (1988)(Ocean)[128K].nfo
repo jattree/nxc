@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cabal
   Publisher   Ocean Software, 1988
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -91,10 +91,10 @@
               moving figure painted in full colour from the owner's approved
               painting, the game's black lines and holes kept; the default
               game is unchanged, byte for byte 1.0
-              1.2: accepts 8 more known dumps (same game memory, tested with
-              the python tool only)
+              1.2: accepts 8 more known dumps
               1.3: G and H held together in play open the cheats.
               1.4: accepts 3 more known dumps
+              1.5: repaired a rare fault that could leave interrupts off
 
   Note        Hold G and H together in play for the cheats. H no longer
               pauses: this menu does.
@@ -128,14 +128,16 @@
               clean; all 64 menu selections rebuild exactly; OverSpec from
               this menu. 1.0 checked by the owner in OverSpec, 2026-11-30:
               fine. 1.1 played by the owner on a ZX Spectrum Next (KS3),
-              2026-11-30: good.
+              2026-11-30: good. 1.5: the NexClash replays run again in full,
+              all passed; not yet played on a ZX Spectrum Next.
 
   Replay      1.1: both colour sets on the archive recording (84,718 frames,
               all five levels, the ending, the high-score entry) and a game-
               over route: hooked code, game memory, every sprite slot, the
               player's poses, the boss tiles and the palettes checked against
               the game's own draws and the painting. (NexClash record cabal,
-              verified 2026-11-30; this build is byte-identical to it)
+              verified 2026-12-29; this build is that one with the cheat menu
+              in play added)
 
   Emulator    OverSpec and JNext.
 

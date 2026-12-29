@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "trantor",
     "title": "Trantor"
@@ -125,7 +125,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "03413de43669b3ae3570517439107694cba626d004f2fe27d1233ebd0ae18c81",
+      "banks_sha256": "396436a8fd5334ea193f5623a78485d482c9d98f4bde2af409965229b9aa7514",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -189,8 +189,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "90802f91eb88120f13f6c1fabadce1ec4a4a33b8b17a8c05300c4f61f8513c03",
-    "patch_version": "1.3",
+    "patch_sha256": "2fa6fdfe4d1dd00ba0db891a9388d26e26213d12ce4ac8b1961de66f83cddb10",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -237,25 +237,25 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "f8fd1e9f13e85f7395048b1a0236478ddfff6fca3ee0ad661d496c06da1ee3fd",
+    "patch_proof_sha256": "863a46e4e2f5a15e90659b2f5f2faf7005f92ca236d0a8779b9ba83ed145c8fb",
     "patch_info": {
       "publisher": "Go!, 1987",
       "patch_by": "Jon Attree",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
-      "nex_md5": "680e8dbee09a0ceda11a76d2a5e83ec2",
+      "nex_md5": "4ca65bfafb91befca77834dd7fd96271",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dumps",
+      "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.4: the NexClash replays run again in full, all passed; not yet played on a ZX Spectrum Next.",
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dumps | 1.4: repaired a rare fault that could leave the game's interrupts switched off (found by checking the code, not seen in play)",
       "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default.",
       "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
-      "replay": "Three native recordings, 3,206 compared pictures with zero wrong pixels, the continuous ending, pace (within 1.4% of the original, every window within 2%) and interrupt checks (NexClash record trantor, verified 2026-11-28; this build is byte-identical to it).",
-      "replay_when": "2026-11-28",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "replay": "Three native recordings, 3,206 compared pictures with zero wrong pixels, the continuous ending, pace (within 1.4% of the original, every window within 2%) and interrupt checks (NexClash record trantor, verified 2026-12-29; this build is that one with the cheat menu in play added).",
+      "replay_when": "2026-12-29",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played by the owner, good",
       "hardware_when": "2026-11-29",
       "emulator": "OverSpec and JNext."
     },
@@ -264,7 +264,7 @@
         "record": "trantor",
         "output": "loading",
         "engine": "trantor",
-        "nex_sha256": "583171ab636bfedeac76b02f45bdfbfc7bcece3e465401c94c21b48344148915"
+        "nex_sha256": "6ba666cb03b333131f5882c54f844f6cf21de4a0d7202197aa78e2a8ad98c02e"
       }
     }
   }
