@@ -158,8 +158,8 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   ROM mapped at 0. **`--expect`** is the whole instructions there, 3 to 8 bytes, which the menu runs itself: no jump, call,
   `EI`, `DI` or read of the ROM. The tool refuses what cannot be moved, a hook no build has, and a cheat or option that
   changes those bytes.
-- **`--way ADDR`** is for a build with no ROM copy of its own, or with another ROM mapped in play: 27 bytes of zeros that
-  the game never uses, for the way in and out. A game without 27 together can have 8 there and 5 at **`--off ADDR`**, if
+- **`--way ADDR`** is for a build with no ROM copy of its own, or with another ROM mapped in play: 24 bytes of zeros that
+  the game never uses, for the way in and out. A game without 24 together can have 8 there and 7 at **`--off ADDR`**, if
   the hook only ever runs with interrupts off. **`--low PAGE`** names the 8K page at 0 at the hook when it is not the ROM.
 - **`--bank N`** picks the menu's bank. The tool takes the highest below 48 that neither the build nor an option uses, but
   it cannot see a bank that the game itself fills in play: look at that bank's memory after some play, and give another if

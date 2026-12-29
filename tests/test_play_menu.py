@@ -191,7 +191,7 @@ class PlayMenu(unittest.TestCase):
 
     def test_a_page_of_the_games_own_at_0(self) -> None:
         new = nxc.apply(self.menu(way_at=0x5B80, low=0x1A), game=self.game); way = new[offsets(new)[5] + 0x1B80:][:P.WAY_SIZE]
-        self.assertEqual(way[16:], bytes.fromhex("ed91501afbc9ed91501ac9"))
+        self.assertEqual(way[16:], bytes.fromhex("fbed91501ac3") + struct.pack("<H", HOOK + len(WAS)))
         own = nxc.apply(self.menu(low=24), game=self.game); at = offsets(own); usual = nxc.apply(self.menu(), game=self.game)      # bank 12's first half: the ROM copy
         self.assertEqual([own[at[47] + i] for i in (P.PLAY_BACK - 1, P.PLAY_RET - 1)], [24, 24])
         self.assertEqual(own[at[12]:][:nxc.BANK], usual[offsets(usual)[12]:][:nxc.BANK])
@@ -212,9 +212,9 @@ class PlayMenu(unittest.TestCase):
         for patch in (self.patch, self.norom):
             old = nxc.apply(patch, game=self.game); new = nxc.apply(self.menu(patch, way_at=0x5B80, off=0xA100), game=self.game); a, b = offsets(old), offsets(new)
             changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[b[k] + i]}
-            self.assertTrue(changed <= {(2, 0x1000 + i) for i in range(3)} | {(5, 0x1B80 + i) for i in range(8)} | {(2, 0x2100 + i) for i in range(5)})
-            self.assertEqual((new[b[5] + 0x1B80:][:8], new[b[2] + 0x2100:][:5]), (bytes.fromhex("f3ed91505ec3020f"), bytes.fromhex("ed9150ffc9")))
-            self.assertTrue(changed <= P.places(new) and len(P.places(new)) == 17)
+            self.assertTrue(changed <= {(2, 0x1000 + i) for i in range(3)} | {(5, 0x1B80 + i) for i in range(8)} | {(2, 0x2100 + i) for i in range(7)})
+            self.assertEqual((new[b[5] + 0x1B80:][:8], new[b[2] + 0x2100:][:7]), (bytes.fromhex("f3ed91505ec30e0f"), bytes.fromhex("ed9150ffc3") + struct.pack("<H", HOOK + len(WAS))))
+            self.assertTrue(changed <= P.places(new) and len(P.places(new)) == 19)
         for more in (dict(off=0xA100), dict(way_at=0x5B80, off=0x5B86), dict(way_at=0x5B80, off=0x8010), dict(way_at=0x5B80, off=0xFFFD), dict(way_at=0x5B80, off=0x3000)):
             with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
 
@@ -234,7 +234,7 @@ class PlayMenu(unittest.TestCase):
             self.assertTrue(changed <= {(2, 0x1000 + i) for i in range(3)} | {(5, 0x1B80 + i) for i in range(P.WAY_SIZE)})
             self.assertEqual(new[b[2] + 0x1000:b[2] + 0x1003], b"\xc3\x80\x5b")
             page = new[b[47]:][:nxc.BANK]
-            self.assertEqual((page[P.PLAY_BACK - 4:P.PLAY_BACK - 1], page[P.PLAY_RET - 4:P.PLAY_RET - 1]), (b"\xc3\x90\x5b", b"\xc3\x96\x5b"))
+            self.assertEqual((page[P.PLAY_BACK - 5:P.PLAY_BACK - 2], page.count(b"\xc3\x91\x5b")), (b"\xc3\x90\x5b", 1))      # with EI, and without
             self.assertEqual(page[8], int(patch is self.norom))
         for at in (0x4000, 0x3000, 0x7FF0, HOOK - 8):
             with self.assertRaises(nxc.Wrong): self.menu(way_at=at)
