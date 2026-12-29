@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Draconus
   Publisher   Zeppelin Games, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -58,11 +58,13 @@
 
   Pace        original (+2.49% measured)
 
+  Changes     1.1: G and H held together in play open the cheats.
+
   Note        New features: Solid figures in one colour each; Thin figure
               outlines (option: No figure outlines). Pictures: made from your
               own copy of the game when it starts. Options on the menu, all
               off by default: No figure outlines: The figures without the thin
-              line round them.
+              line round them. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

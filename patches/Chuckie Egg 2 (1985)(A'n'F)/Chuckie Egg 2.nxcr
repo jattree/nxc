@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chuckie-egg-2",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "chuckie-egg-2",
     "title": "Chuckie Egg 2"
@@ -128,7 +128,7 @@
       "mask": [],
       "banks_sha256": "2bc800f897d2735235096450604666aec702af96bd2e6c98a15a087ec4924a83",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -145,9 +145,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "ef5d3d0efaf8291624f61f6e2aee4216b318f2814abce3dd52867f77a5c777d9",
+      "banks_sha256": "4e6469ef81f8e01b3dbba6eff476505388aa1d3f919bf31bd2150844a6160142",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -173,9 +173,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "16b08f742efef1bc2183594bc9247f63ad16ea50a18240e731bc047ecd1ca3a4",
+      "banks_sha256": "98ff65e8c3da2bc24d8cc4984a5e97dd3eb1ab80f7f6f60c049739cf1d730c29",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -366,6 +366,20 @@
         "ostrich-fd4a",
         "ostrich-fd7c",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -6179,10 +6193,15 @@
         "name": "No figure outlines"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "b7a9fd6743cc63fb84e7c75bd3c40c4dcde48cee9461498b560b1c973121454b",
+    "patch_version": "1.1",
+    "patch_sha256": "129fa7a2baab83274d35a80cb314690cb22c450356039ed7c6bc74d15bb27bb5",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -6202,13 +6221,15 @@
     "patch_info": {
       "publisher": "A'n'F, 1985",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "chuckie_egg_2_sprites",
-      "nex_md5": "27cdd8e0d720db2fcdd116e3ed56a6d2",
+      "nex_md5": "3916cd4330647b33630f8e1222dc1f7d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Figures keep their own colour, with no colour clash; Thin outline round the figures (option to switch off). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "notes": "New features: Figures keep their own colour, with no colour clash; Thin outline round the figures (option to switch off). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "cheats_source": "published POKE for this game (Spectrum Games Database), tested in this build in an emulator",
+      "changes": "1.1: cheats added; G and H held together in play open them."
     },
     "patch_proof_sha256": "8922184eaa2505fa50dce1bc8a32cc62d596c63cfd9ffa15f702f9a07ae5a8ea",
     "patch_proof": {

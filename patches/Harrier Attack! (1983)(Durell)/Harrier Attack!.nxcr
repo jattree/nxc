@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.harrier-attack",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "harrier-attack",
     "title": "Harrier Attack!"
@@ -115,7 +115,7 @@
       "mask": [],
       "banks_sha256": "43d5c4eaef67709e7896b6cb1b3d310fcf6dc8693ac20fc256ecef913e8d09bf",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -131,9 +131,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "79dd7534d2fec320bd7bcd67327d7c59bb9aad73a131d844455a611a8b07b89e",
+      "banks_sha256": "d9f586a327d8e3ec706c6499c99241616ee953a71d03bb0b360dd7eab5cfaba7",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -157,9 +157,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "46c9341646da38160dabf1c0926a89b3887341b156604582995393b6dfce1e33",
+      "banks_sha256": "66f8355681713c743ebe87a7fa64817da07f0f69a309c5360e2698f60ed3a10e",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -183,9 +183,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "0b0d62ae6a7de1a5271bebd39ee04f758442d892a7bd6f7d5cb3fef43764beb5",
+      "banks_sha256": "77b7b778013b2c6d98a4154d65bde97906e30d910fbae8b38c38a059bfeddbcd",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -214,9 +214,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "118faf0a748a7bcd2cea324e78f2605a3548bb9fb15015f654ec8b739e7b4014",
+      "banks_sha256": "f40106b08a37cad1b142704acdccd709fd8bb15c89a6e24c7ee44502ec0cfe69",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -295,6 +295,22 @@
         "flak-96",
         "flak-97",
         "explosion-98"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -1225,10 +1241,23 @@
         "name": "Joystick: Cursor"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 2,
+        "name": "Infinite rockets"
+      },
+      {
+        "number": 3,
+        "name": "Infinite bombs"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "301aefb3d358c819cefedf4e3f4d755edcace0b09117af504ec8a18fa4e3e92e",
+    "patch_version": "1.1",
+    "patch_sha256": "f0cdd5f0d57b4a66e135f4a92bca9d78435bb5ded800f4b141c69677dcce3da8",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1249,13 +1278,15 @@
     "patch_info": {
       "publisher": "Durell, 1983",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "harrier_attack_sprites",
-      "nex_md5": "0d14d30d07b57813b190c4e393e05b83",
+      "nex_md5": "ea19bb974ac8091caef0dee2b355e7c0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Planes pass behind the clouds and show through gaps; The Harrier no longer flickers as the land scrolls; Crash pieces keep their own pictures as they fall; Joystick support: an option, off by default. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Joystick: Cursor: Play with a joystick. Needs core3.01.10+.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "notes": "New features: Planes pass behind the clouds and show through gaps; The Harrier no longer flickers as the land scrolls; Crash pieces keep their own pictures as they fall; Joystick support: an option, off by default. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Joystick: Cursor: Play with a joystick. Needs core3.01.10+. Hold G and H together in play for the cheats.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "cheats_source": "new, tested in this build in an emulator",
+      "changes": "1.1: cheats added; G and H held together in play open them."
     },
     "patch_proof_sha256": "8ebd8a86104449bdd94cbb774d722aae7ead85f2d6df9a2c0fe695703beb6537",
     "patch_proof": {
