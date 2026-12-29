@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rambo: First Blood II
   Publisher   Ocean, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,44 @@
 
   File        Rambo - First Blood Part II (1985)(Ocean)[a2].tap
   MD5         5d8a67e6a1c27be6bc3c0a1cd7e1b9f4
+
+  File        Rambo (1985)(Ocean Software Ltd).tap
+  MD5         1f7d965f886799bab9323efc7f4df1c5
+
+  File        Rambo2_sk.tap
+  MD5         b4317fcea879497c06a6204ee219c57a
+
+  File        Rambo (1986)(Erbe)(ES)(en).tzx
+  MD5         a09b983a4b8c6d5f93e70184022cc666
+
+  File        Rambo (1988)(IBSA)(ES)(en).tzx
+  MD5         0d147afaaf14a0388090f707eeb02ec0
+
+  File        Rambo - First Blood Part II (1985)(Ocean).tzx
+  MD5         5e5c03bcaaa8336dc997c819b10554e8
+
+  File        Rambo - First Blood Part II (1985)(Ocean)[SpeedLock 1].tzx
+  MD5         f71b4fcf66c28bd3fb8d6b61eb80ed8d
+
+  File        MOVIE COLLECTION 01 - Rambo (1989)(Hit Squad, The)[SpeedLock
+              7].tzx
+  MD5         8799e44d42284ff99887f67ffc0885f6
+
+  File        They Sold a Million 3 - Rambo (1986)(Erbe)(ES)(en)[re-
+              release].tzx
+  MD5         e8e232fe49d92c61a54a98be3b82745c
+
+  File        Rambo - First Blood Part II (1985)(Ocean)[cr Vatroslav].tzx
+  MD5         0a2bdff5193e917179d8bc9cff868386
+
+  File        Rambo - First Blood Part II (1985)(Ocean)[a].tap
+  MD5         4a07d0cc1ffe06587e35694ba0c4ece8
+
+  File        Rambo (1985)(Ocean Software).z80
+  MD5         61043c3fc28d45a2f1b7b5f2282fb8d8
+
+  File        Rambo (1985)(Ocean Software).sna
+  MD5         85b37769f73db14817d20e70a6099db3
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -50,6 +88,7 @@
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 12 more known dumps
 
   Note        Known issues: when you board the helicopter, its rotor tips are
               drawn where they belong, where the original wraps them onto the

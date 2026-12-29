@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.firelord-1986-hewson-consultants",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "firelord",
     "title": "Firelord"
@@ -61,6 +61,66 @@
           "sha256": "832222daa9d873c23b95db63954235c3dc36fa215f87948340f675b656c11f9d"
         }
       ]
+    },
+    "target-4": {
+      "release": "Players, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Players)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50023,
+          "sha256": "a9d7cebc6a888a4371c6d5f22720fb18ec66754c3facf02137670e2c48e4450b"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Hewson Consultants)[a].tzx",
+          "kind": "tzx",
+          "size": 49867,
+          "sha256": "5fdb7d0ff4f1b853ef79e6df40c3dfbf78a4bf96d86300a916f984f41ac660ac"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Hewson Consultants)[a2].tzx",
+          "kind": "tzx",
+          "size": 49993,
+          "sha256": "55feaa20790fa779278692c2b39450675f2047aa844ef13d2805518e01efd190"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Hewson Consultants).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "abbfb7b6fe2f9cf3a55daa729fc61293352fb4e7b0940db589f14f6879cc9949"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Hewson Consultants) [2].z80",
+          "kind": "z80",
+          "size": 45117,
+          "sha256": "eebfd5cf909a2e69a1fd3f61a860d9e2eee678dc35fe1dc3bdefea490e176abc"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +131,10 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "fae8d2bd428df4473747fcbe075eca44a8ed4a36b973707562965f537483d3d9",
@@ -87,10 +150,15 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "28b991b61ab3e037c9f2a983113245b11aa544f0c4f834d6e7b7bc4c15a3bdf1",
+      "banks_sha256": "cdf9abe41fb210c04fb70891886d086de07302c603aa3c35f3576b81a11b3078",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -104,11 +172,37 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "28b991b61ab3e037c9f2a983113245b11aa544f0c4f834d6e7b7bc4c15a3bdf1",
+      "banks_sha256": "cdf9abe41fb210c04fb70891886d086de07302c603aa3c35f3576b81a11b3078",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "8d1f1557f4b4fd8c6fe6cd5f6551dfb7421c0f22ef1575262352c307d0198058",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "2a5b891689d42d74492cadd66edbdb0eb27347e850ca88f5ec86347988df7489",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -160,8 +254,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1807257974751a673e6acaba228c611f068cef3d68d7ecb374d99f412fe3fb2e",
-    "patch_version": "1.2",
+    "patch_sha256": "195b286cc107bd6590ab7f1d50111744db1badc9d3568ee3781ccb85d9999708",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -217,12 +311,12 @@
       "publisher": "Hewson Consultants, 1986",
       "fix_label": "Colour clash",
       "build_screen": "111",
-      "version": "1.2",
+      "version": "1.3",
       "build": "actor",
-      "nex_md5": "9f8aca1c0ec4289f6a186be7fc79e647",
+      "nex_md5": "ab254c4307b430cfb9b9587d3b1a693a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 5 more known dumps",
       "cheats_source": "Unlimited lives and Immune to fire are the archive POKEs for this release, checked in play. Survive empty energy, Keep weapon shots, Keep barter power, Skip enemy updates and Trade at empty power were found in the game's code and tested in every combination. All seven off by default.",
       "notes": "Hold G and H together in play for the cheats."
     },

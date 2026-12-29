@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hysteria-1987-software-projects",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "hysteria",
     "title": "Hysteria"
@@ -56,6 +56,210 @@
           "sha256": "fb13c336c5f3b1de7ca3b2a992dea0c4216947f03782d946f36def478e6c777b"
         }
       ]
+    },
+    "target-3": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - A Year After Mix (1989)(Alternative).tzx",
+          "kind": "tzx",
+          "size": 47452,
+          "sha256": "da77564f3a3028e78b8955990f9b8ba73cd6f0203e6b9d95b16161898ad49897"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - A Year After Mix (1987)(Software Projects).tap",
+          "kind": "tap",
+          "size": 47394,
+          "sha256": "f901f235691aca67edff09fc27108ead01867568260e554c7159c71bf7e7db11"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects).tap",
+          "kind": "tap",
+          "size": 47294,
+          "sha256": "5c17d6dd13830969b9f52cd4dfef53d2cbb1804b67ddd210d256ce26a14636e8"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects).tzx",
+          "kind": "tzx",
+          "size": 57243,
+          "sha256": "a7d4f0c632546719020c8b10c696e80ac576c08cf540354b55f942b514710166"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a].tap",
+          "kind": "tap",
+          "size": 48071,
+          "sha256": "bf94d74462b4ee15e55217f93f6b156a0d853570be0b07464a58553bd19d9f43"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a].tzx",
+          "kind": "tzx",
+          "size": 56722,
+          "sha256": "1b3099ce110beff6ee9978e935abc2e67f2855d5dbf6a7c16fced9d4add6b313"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a2].tap",
+          "kind": "tap",
+          "size": 47289,
+          "sha256": "3f006c87df7baf56b74aadc396cee3da5f6304999ae254c13f78e58c1b6fa97e"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects)[a2].tzx",
+          "kind": "tzx",
+          "size": 56932,
+          "sha256": "12565bf5b69c11233564e1060a9df125a8016ec6252d5b20f7e298e24f90fa72"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47347,
+          "sha256": "08e430f6b3a596ce766fa5106c47f0fac9390b9dd54c50dfd1035ac47fe9aa0b"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "IBSA, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(IBSA)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47509,
+          "sha256": "ef7633c9ced1e43c08d7aa4e1ffe32d7b2c6f54e6532b82c65034101789a9d5c"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Erbe)(ES)(en)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 47438,
+          "sha256": "7893d74cb19178f1cfe13eae0187925076a5b3dcf12262fd17ed5b5c81e96d74"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria (1987)(Software Projects) [2].z80",
+          "kind": "z80",
+          "size": 41754,
+          "sha256": "a868b6e09cb3ad05e32376a75aff0db09c9ed8ec2a6dafff9bcaf1f457f1638d"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria (1987)(Software Projects).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "29d336e59b623b0cc0ae9154f2d0e270a3460039c28ac92263fee03680007d63"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects) [2].z80",
+          "kind": "z80",
+          "size": 39500,
+          "sha256": "9ad257a6be858202e499b5c2ad32b2969ad32be8a8a09ae2d15859911a0da595"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - Thalbert Dock Mix (1987)(Software Projects).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "9062b4a9512b20ee2bd8f4be807e02d02eb73110594d9c187dc74c83e5014897"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Alternative Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - A Year After Mix (1987)(Alternative Software)[re-release].z80",
+          "kind": "z80",
+          "size": 39501,
+          "sha256": "86c4e537e6de6800169d86daeac535d956e3168f940a4932bbdfb495e901b6b8"
+        }
+      ]
+    },
+    "target-19": {
+      "release": "Alternative Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria - A Year After Mix (1987)(Alternative Software)[re-release].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "ec69a0e0fffec58352cbc7cd4f4b4745a24245b2c44ba31dca46c0393e2c1ea3"
+        }
+      ]
     }
   },
   "views": {
@@ -65,7 +269,18 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "63921455e99636e3f6bbdcbe049569d6094b1b1cb61dcbbf32ff472f0d1bf38c",
@@ -80,10 +295,27 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19"
       ],
       "mask": [],
-      "banks_sha256": "7ac0ede30a7d2414214f89b1016af870331367a2898290c291444760bbbbf344",
+      "banks_sha256": "1574de2fbb7aea8628aee442acd5df6d073cbcdb8ee668b39a051728e6c47047",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -102,10 +334,105 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19"
       ],
       "mask": [],
-      "banks_sha256": "7b468a6a78992dcacdc1e2c0bde3425f8c317849e33771c99f3e763592cdfc3d",
+      "banks_sha256": "3d2e3a1e1d4cf5d8a16aa2556cb284c9ee061c8def331c79ab5583cbd8c89507",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "fc673b1e93b2af6336124a85bce3158ca46665bbd6e482865db350228ce21c89",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "8eec331a23617f68f083fa06abc5dafed946b0bea11a3f79ef90c6cf47724103",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "63b573dbf9aa7ec45a27f90ddbeac9ac568c6c2fdd8e35cbc27178172cbbd9cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-17": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-17"
+      ],
+      "mask": [],
+      "banks_sha256": "4405a6ca65299b6ff7918aec077f27037c6eae35342155310b03716f22298e42",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-18": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "01dfd6be6cb6d25f71e230f2798761152d59f3ecc700d53882b9fc24339074ab",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-19": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-19"
+      ],
+      "mask": [],
+      "banks_sha256": "de8881024b63e23c97b870c0e1dee052cc4b8aa597d121a4489714411d5f12ea",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -125,7 +452,24 @@
         "sha256": {
           "target-0": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
           "target-1": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
-          "target-2": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded"
+          "target-2": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-3": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-4": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-5": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-6": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-7": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-8": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-9": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-10": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-11": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-12": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-13": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-14": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-15": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-16": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-17": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-18": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-19": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded"
         }
       },
       "spans": []
@@ -184,8 +528,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e4996791eee6e577347e2ecd34dcdf34ecdcae232769774388a2d66761d03de2",
-    "patch_version": "1.3",
+    "patch_sha256": "d973df7b891712aa0e8a2d5eeffa68902934dfefbbd588da19fc8b6c2a701a3f",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -230,13 +574,13 @@
       "fix_label": "Colour clash fix",
       "colours_label": "Enhanced colours",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "hysteria_sprites_loading",
-      "nex_md5": "8abc5de79058a7aef176a7abd2921e07",
+      "nex_md5": "aa740da7688b9681d36db4407fbb62ae",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "nexclash": "bleughb/nexclash main 9e0843d2 (#407): the hysteria engine with the Enhanced colour set (asm/hysteria_enhanced.asm, nexclash/hysteria_paint.py); record hysteria, verified 2026-11-30",
       "notes": "Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move, Space fires. Hold G and H together in play for the cheats.",
-      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 17 more known dumps",
       "enhanced_1": "Every moving figure painted in full colour from Jon Attree's own painting: the time warrior with cream skin, black hair and dark trousers; the Primeval Entity in reds; the horses in brown; the skeletons in bone and grey; the flyers red with gold; the shots, rings, clues and targets in their own colours. The game's black lines are kept, and holes and the edge round each figure show the scenery behind. With the game's COLOUR option on ZX81 the figures stay bright white with black detail.",
       "cheats_source": "Infinite energy is the archive POKE for this release. Move after contact was found in the game's contact routine: after a hit you can move again on the next update. Both off by default.",
       "tested": "1.1, both colour sets: NexClash differential verification on the whole recording (18,952 frames, 3 level ends), three retail games through game over and three with the ZX81 colour option, every figure pixel in its kind's colour by default or as painted with Enhanced on (39.6 million painted pixels on the recording, holes and edges never drawn); with Enhanced on the retail games keep every original tick and the recording keeps every event in step, its final boss scene up to 1.2 ms late; pace +0.00% in JNext both ways, flicker clean, a 15-minute retail soak without a freeze; all 8 menu choices rebuild exactly; OverSpec from this menu on NextZXOS. 1.0 checked by the owner in OverSpec, 2026-11-29: fine."

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dizzy - The Ultimate Cartoon Adventure
   Publisher   Code Masters, 1987
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -26,6 +26,33 @@
 
   File        Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters).tzx
   MD5         8e405b0255997bcc3714cb26e7359160
+
+  File        Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters).tap
+  MD5         6a1fc19a7dc402d0e8c420fc565bcc9a
+
+  File        Dizzy - The Ultimate Cartoon Adventure - Smash Tape 29
+              (1987)(Code Masters)(Side A)[m tzxtools][Your Sinclair
+              Covertape].tap
+  MD5         084edbcd50f4daf61bb32de025352dbd
+
+  File        Dizzy - The Ultimate Cartoon Adventure (1987)(Code
+              Masters)[a2].z80
+  MD5         f75512f104196a8d153939ba82893289
+
+  File        Dizzy - The Ultimate Cartoon Adventure (1987)(Code
+              Masters)[a3].z80
+  MD5         552c1695e8ff3f91fa59afa4e437f8b1
+
+  File        Dizzy - The Ultimate Cartoon Adventure (1987)(Code
+              Masters)[a].z80
+  MD5         b9abb494f335b0291705455a7cb7ed3d
+
+  File        Dizzy (1987)(Code Masters Ltd).sna
+  MD5         99ec495286da1759c7a73d59e5e5f2d6
+
+  File        Dizzy - The Ultimate Cartoon Adventure (1987)(Code
+              Masters)(128K).z80
+  MD5         cd7aba6ed7cc7cc5b3e79a7da155aa5f
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -73,6 +100,7 @@
               1.5: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
               1.6: G and H held together in play open the cheats.
+              1.7: accepts 7 more known dumps
 
   Note        Keys: Z and X walk, Space jumps and starts the game, P pauses.
               The default keeps the published look: the game's own colours

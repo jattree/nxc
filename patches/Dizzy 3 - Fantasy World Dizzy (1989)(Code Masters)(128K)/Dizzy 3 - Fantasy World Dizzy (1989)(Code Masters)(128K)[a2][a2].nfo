@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fantasy World Dizzy
   Publisher   Code Masters, 1989
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -26,6 +26,12 @@
   File        Dizzy 3 - Fantasy World Dizzy (1989)(Code
               Masters)(48K-128K)[a].tzx
   MD5         7891a099946b896899da117d2816146e
+
+  File        Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2].z80
+  MD5         975d3dda0b3dbb91dd58ad8b2974b82a
+
+  File        Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K).z80
+  MD5         c7d3e56708f90ea524e0b70d0fdf6b36
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -58,6 +64,7 @@
   Changes     1.6: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
               1.7: G and H held together in play open the cheats.
+              1.8: accepts 2 more known dumps
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's Fantasy
               World Dizzy build: Dizzy is four hardware sprites, so he no

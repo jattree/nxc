@@ -7,26 +7,66 @@
 -- GAME ----------------------------------------------------------------------
   Title       Altered Beast (128K)
   Publisher   Activision, 1988
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Altered Beast (1988)(Activision)[128K].z80
   MD5         9df49e056fdf38a2f6da21fc4dfbf34f
 
+  Set 2
   File        Toda Maquina II, A - Altered Beast (1990)(Erbe)(ES)(en).tzx
   MD5         d503af31213934dd58625c56a67418d8
 
+  Set 3
   File        Altered Beast (1989)(Activision)(48K-128K).tzx
   MD5         ed0e4f70ba7bf6d2eeb50907fff356df
 
+  Set 4
   File        Altered Beast (1989)(Activision)(48K-128K)[a2].tzx
   MD5         851c2a6c433b430dc355b079cb16d49f
 
+  Set 5
   File        Altered Beast (1989)(MCM)(48K-128K)(ES)(en)[re-release].tzx
   MD5         06e971dde4e40940e5b7527e5ff208ef
+
+  Set 6
+  File        Power Up - Altered Beast (1991)(Ocean).tzx
+  MD5         79d633ee2c493e2955d7ed9e691773e5
+
+  Set 7
+  File        Power Up - Altered Beast (1991)(Ocean)(Side A).tzx
+  MD5         68e22194911a71f2c066863b6ca11243
+
+  Set 8
+  File        ARCADE COLLECTION 38 - Altered Beast (1991)(Hit Squad,
+              The)(48K-128K).tzx
+  MD5         ed4da6154ba6331955c0e7200f0525c3
+
+  Set 9
+  File        Altered Beast (1989)(Activision)(48K-128K)(Side A).tzx
+  MD5         831ae35702060e38bedd975ec59cfd8c
+  File        Altered Beast (1989)(Activision)(48K-128K)(Side B).tzx
+  MD5         3840fa32ab9cb1dc71cafff0c07b59b1
+
+  Set 10
+  File        Altered Beast (1989)(Activision)(48K-128K)[a].tzx
+  MD5         f0aea482013194f4ec6d3f6ce24a2aa8
+
+  Set 11
+  File        Altered Beast (1989)(MCM)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         d563bddd2de413fd2c39a4cb47c61e71
+  File        Altered Beast (1989)(MCM)(48K-128K)(ES)(en)(Side B)[re-
+              release].tzx
+  MD5         e7945b41a8c3279910cfebccb163b97a
+
+  Set 12
+  File        Altered Beast (1989)(Activision)(48K-128K)[h Mac].tap
+  MD5         26c7defd54b53ed2230faf24b91d36d1
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -57,6 +97,7 @@
               1.5: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
               1.6: G and H held together in play open the cheats.
+              1.7: accepts 7 more known dumps
 
   Note        Keys: SPACE starts; 6 left, 7 right, 8 duck, 9 jump, 0 punch;
               ENTER on the menu adds a second player. Every figure, graves and

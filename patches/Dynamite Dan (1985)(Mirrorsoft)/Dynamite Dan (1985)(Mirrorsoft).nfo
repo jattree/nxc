@@ -7,13 +7,50 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dynamite Dan
   Publisher   Mirrorsoft, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Dynamite Dan (1985)(Mirrorsoft).z80
   MD5         3470d12b21edb24d6b665dfac5e8d84d
+
+  File        Dynamite Dan (1985)(Mirrorsoft).tap
+  MD5         baf46a8ea92c793522544e793cac21a3
+
+  File        Dynamite Dan (1988)(MCM)(ES)(en).tzx
+  MD5         71f09b28005284dde3cb4d035a0a8c2e
+
+  File        Dynamite Dan (1985)(Mirrorsoft Ltd).tap
+  MD5         701532b33ff019e934a3aa6c4ccc394e
+
+  File        Dynamite Dan (1985)(Mirrorsoft)[a3].tzx
+  MD5         8a22e9cf2ef1a81dac21cb9c4d9db07b
+
+  File        Dynamite Dan (1985)(Silverbird)[re-release].tzx
+  MD5         be733196ac03ec03c33712559a401739
+
+  File        Dynamite Dan (1985)(Mirrorsoft)[t +4].tap
+  MD5         3cf15be94450dff4b7d863a7490a4f1a
+
+  File        Dynamite Dan (1985)(Mirrorsoft)[t +4].tzx
+  MD5         f8e98260ce222bb591e129c64053f8e9
+
+  File        Dynamite Dan (1985)(Mirrorsoft)[a].z80
+  MD5         371c55a0238555fa7a7571fee24cd7f3
+
+  File        Dynamite Dan (1985)(Mirrorsoft)[a2].z80
+  MD5         86bf83439b4a16af84685795463188dc
+
+  File        Dynamite Dan (1985)(Mirrorsoft) [2].z80
+  MD5         797c30bfac2b0a80d5a172b9a9cd0e22
+
+  File        Dynamite Dan (1985)(Mirrorsoft).sna
+  MD5         4fa932cdfe8bd6cf791bf08356a8ac1b
+
+  File        Dynamite Dan_unaided.z80
+  MD5         56eb6f8380fa5b60b9d2e05c7f24a5c4
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -54,6 +91,7 @@
               the enemies painted as sprites
               1.4: the loading picture shows while the patch applies
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 12 more known dumps
 
   Note        Keys: a key on the loading screen, then ENTER on the menu. In
               play A left, S right, SPACE jump, P pause, Q quit. On by

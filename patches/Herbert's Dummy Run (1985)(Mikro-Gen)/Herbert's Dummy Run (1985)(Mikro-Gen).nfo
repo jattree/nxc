@@ -7,13 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Herbert's Dummy Run
   Publisher   Mikro-Gen, 1985
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Herbert's Dummy Run (1985)(Mikro-Gen).z80
   MD5         b5570016396fc2ec823da33a2a095ba3
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen)[a].tap
+  MD5         815758056762cf2849fe21c0272a8f7b
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen)[a2].z80
+  MD5         70d3a5a1f86a745352ae45e7c1f4939a
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen) [2].z80
+  MD5         ca61acb84337c0fda1d5fe8559be1c3f
+
+  File        Herbert's Dummy Run (1985)(Mikro-Gen).sna
+  MD5         f154d324ad016a65e7451c6f207723eb
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -46,6 +59,7 @@
               those pixels showed the picture underneath; it is now E7, the
               next shade, and nothing else in the build changed
               1.6: G and H held together in play open the cheats.
+              1.7: accepts 4 more known dumps
 
   Note        Controls: Q and W move, Caps Shift jumps. Herbert's drawing code
               is the same family as Everyone's a Wally and Three Weeks in

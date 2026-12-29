@@ -7,13 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Army Moves
   Publisher   Imagine / Dinamic, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Army Moves (1987)(Imagine)(128K)[re-release].z80
   MD5         9c14e2564e3f9956ff6ff973dac77537
+
+  File        Army Moves (1987)(Imagine)(128K)[re-release].tzx
+  MD5         1648109177c8d644b307b36a688e9f02
+
+  File        Army Moves (1987)(Imagine)(128K)[a][re-release].tap
+  MD5         95dcc506e15e27255804e5d6958bc8e0
+
+  File        Army Moves (1987)(Imagine)(128K)(Side B)[re-release].tzx
+  MD5         d1a43e27df1faf413b53411a6aa93b09
+
+  File        Army Moves (1987)(Imagine)(128K)[re-release].tap
+  MD5         79d51f108f79ec6b3bb7b0539cea9caf
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -64,6 +77,7 @@
               the patch; their line is Painted scenery (was Backdrop off), off
               by default
               1.4: G and H held together in play open the cheats.
+              1.5: accepts 4 more known dumps
 
   Note        Keys: on the game's menu 1 keys (redefine), 2 joystick, 3 play,
               4 part 2, M music on or off; part 2 asks for the access code the

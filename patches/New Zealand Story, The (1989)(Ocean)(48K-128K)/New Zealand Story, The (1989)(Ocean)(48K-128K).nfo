@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The New Zealand Story
   Publisher   Ocean, 1989
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,20 @@
   MD5         b0711e0daa7e1906e641ecfe513a0c7e
   File        New Zealand Story, The (1989)(Ocean)(48K-128K)(Side B).tzx
   MD5         f1c1ee16beacf5c9b4ef19c5b539765e
+
+  Set 3
+  File        Arcadia - The New Zealand Story (1989)(Ocean)(48K-128K).tzx
+  MD5         2d2395c8b2fca30684da29d0fb221e45
+
+  Set 4
+  File        New Zealand Story, The (1989)(Ocean)(48K-128K)(Side A)[SpeedLock
+              7].tzx
+  MD5         c8bed82927da1470f49a38937b7d2398
+
+  Set 5
+  File        ARCADE COLLECTION 32 - The New Zealand Story (1991)(Hit Squad,
+              The)(48K-128K)[SpeedLock 7].tzx
+  MD5         fbc5caf6a1b22ea75c6f549c1dca06bb
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -67,6 +81,7 @@
               they need a .NEXCLASH loader that knows picture packs. The main
               line reads Colour clash fix
               1.8: G and H held together in play open the cheats.
+              1.9: accepts 3 more known dumps
 
   Note        The whole game in colour: scenery on the Next's tilemap from the
               game's own map, every figure, fruit and item a painted sprite.

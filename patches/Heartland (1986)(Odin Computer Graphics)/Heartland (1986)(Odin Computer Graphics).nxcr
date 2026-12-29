@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.heartland-1986-odin-computer-graphics",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "heartland",
     "title": "Heartland"
@@ -49,6 +49,42 @@
           "sha256": "60427ef5783ff19bf3cff35372fdcebbd1a654104ee512ece3586064ae9345c1"
         }
       ]
+    },
+    "target-3": {
+      "release": "Odin Computer Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartland (1986)(Odin Computer Graphics)[aka Kimera].tzx",
+          "kind": "tzx",
+          "size": 44107,
+          "sha256": "b6d00258131f2d44434ae7d26a681a89c7a52c0a6e6bb8f22974a4c68dc8532a"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Odin Computer Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartland (1986)(Odin Computer Graphics)[a][aka Kimera].tzx",
+          "kind": "tzx",
+          "size": 43305,
+          "sha256": "6e5852a238425099305a5f8f730db8a269aebd3d952fc007c7423405a0c7dc3b"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Odin Computer Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartland (1986)(Odin Computer Graphics)[Sinclair User Covertape][aka Kimera][password PLANE].tzx",
+          "kind": "tzx",
+          "size": 40863,
+          "sha256": "bcefab6054bfd154051cc6e396c95b02092d4e2e6f1691ea958a416a25e08917"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +94,10 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "904b7a37e6644188e5269cbfefb623428d6ae1b881ea0acd7d07801c8e7ccf82",
@@ -73,10 +112,13 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "9fb1094e5d53d29770b2776fa1632b2879ba23b98bd21c768ccb25de59d98499",
+      "banks_sha256": "7b183260a83d271d35f363896a3215ab52be81a90c6fbc073d8c420399710222",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -97,7 +139,10 @@
         "sha256": {
           "target-0": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
           "target-1": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
-          "target-2": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305"
+          "target-2": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
+          "target-3": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
+          "target-4": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
+          "target-5": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305"
         }
       },
       "spans": []
@@ -137,8 +182,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "03ad6422af61568a7e431f759dc2a4547ca50c759a881388ada1a1874f8637c8",
-    "patch_version": "1.3",
+    "patch_sha256": "ee4b2bcf4a4997544d82964c0677f10e0daeed6070fcedbd6ca940c6eeab4b5c",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -174,12 +219,12 @@
       "publisher": "Odin Computer Graphics, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "heartland_sprites",
-      "nex_md5": "ab0b8b9537071756a0db23bee115c6e7",
+      "nex_md5": "08bcce91fb5bc9ab508caefecbc8c145",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "NexClash differential verification against the seven recordings listed under Replay; unit cases; simulated boot. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 3 more known dumps",
       "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {

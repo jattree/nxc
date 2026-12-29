@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Target: Renegade
   Publisher   Imagine, 1988
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,6 +29,19 @@
   File        Target - Renegade (1988)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
               release].tzx
   MD5         588d5302969019330bd02649042d0857
+
+  File        Target - Renegade (1988)(Imagine)(48K-128K)[SpeedLock 4].tzx
+  MD5         e22d238a060e8af1f44bfcbd92eb9414
+
+  File        Target - Renegade (1988)(Imagine)(48K-128K)[SpeedLock 7].tzx
+  MD5         0cc2128a2dad866b6c10795da15b9897
+
+  File        ARCADE COLLECTION 19 - Target - Renegade (1990)(Hit Squad,
+              The)(48K-128K)[SpeedLock 7].tzx
+  MD5         a4df9b353389e68e2dd9b500f9d81dad
+
+  File        Target - Renegade (1988)(Imagine)(48K-128K)[a][SpeedLock 7].tzx
+  MD5         77cf9e4e7650fbee5298f324a9f026cc
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -67,6 +80,7 @@
               1.4: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 4 more known dumps
 
   Note        Needs a 1MB Next: the faster hooks keep built sprite images in
               spare RAM. Known issues: Enhanced is a first pass: the level 2

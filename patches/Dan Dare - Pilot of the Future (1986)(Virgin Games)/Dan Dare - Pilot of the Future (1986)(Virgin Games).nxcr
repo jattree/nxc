@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dan-dare-pilot-of-the-future-1986-virgin-games",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "dan-dare-pilot-of-the-future",
     "title": "Dan Dare: Pilot of the Future"
@@ -56,6 +56,66 @@
           "sha256": "5561515c424a9233835ca741a6ae3ce3794f9e26bae6fb8df9a09facc5b8d0f2"
         }
       ]
+    },
+    "target-3": {
+      "release": "Virgin Games, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot Of The Future (1986)(Virgin Games).tap",
+          "kind": "tap",
+          "size": 47114,
+          "sha256": "3dfed1d6c1f6901d85612f4d69cdb0b164478e50543d818360ebf69a9becfe74"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Virgin Games, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Virgin Games)(2).tzx",
+          "kind": "tzx",
+          "size": 47829,
+          "sha256": "5069d1b2f2b4647928e9bd445324b6eb575bf7e303d7a0e134b9a447d50ad95c"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Virgin Games, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Virgin Games)[a3].tap",
+          "kind": "tap",
+          "size": 49698,
+          "sha256": "da35938bfe28385981a3643ed763a5175f7a5681e42f14e6db6d08698dc2228d"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ricochet, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Ricochet)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47172,
+          "sha256": "5a133604812a6e34776f588ec1c9f0c5b91a079a06472dc416b29b9731fd2c9a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Dro Soft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Dro Soft)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47262,
+          "sha256": "95bf3062f5ab2ecd7dbfc3bd2e702e0f48b3805a71d1146fbfaca9dcf5ecf6ef"
+        }
+      ]
     }
   },
   "views": {
@@ -65,7 +125,12 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "b2d2f4cf111013eb98a168dd0caa2eadb02c53ca5b9406008e67aae8b74cdd25",
@@ -80,10 +145,15 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "829ef77e75e3737686297fb787db11cdb1019de3da437f3194d02e3f25f54779",
+      "banks_sha256": "8c34fc4ea2f6df0dd73e2e7cd5c8d5c66a83241bf85819e842adc1c6e54a250a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -105,7 +175,12 @@
         "sha256": {
           "target-0": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
           "target-1": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
-          "target-2": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949"
+          "target-2": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-3": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-4": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-5": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-6": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-7": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949"
         }
       },
       "spans": []
@@ -167,8 +242,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e4293d90ad38359cbe327c14ba94931bf79e3b471331b7dab7a0364c7e397b21",
-    "patch_version": "1.2",
+    "patch_sha256": "3d66897097d0a77d2ee7d8e79645ac43a3986edc694aa2b56638dd6e132122ae",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -211,12 +286,12 @@
       "publisher": "Virgin Games, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "dan_dare_sprites_loading",
-      "nex_md5": "e3eb29b4a920914a0e2de2419f6ab7f4",
+      "nex_md5": "907f00da5469f0a103827639d5975e20",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: FIRE (SPACE) at the title, or I for the options; Q A O P, SPACE fire. Dan, the Treens, the flying mines, the Mekon, the wall guns' shots and every bullet are Next sprites in colours of their own (a proposal for the owner); the scenery keeps its own colours where they pass, and figures still go behind the scenery the game puts in front of them. The patch starts at the game's own entry: no 'press a key' twice after the loading picture. Hold G and H together in play for the cheats.",
-      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 5 more known dumps",
       "cheats_source": "Kept from the archive (each tested in replay): Infinite ammo, Infinite time, No roof/wall/floor guns. Infinite energy is new: the archive's POKE left the bar empty; this one keeps the refills, so the bar fills and stays full. Dropped: Energy (a map byte) and Lives (the game has none).",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good."
     },

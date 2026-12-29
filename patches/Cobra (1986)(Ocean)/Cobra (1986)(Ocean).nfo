@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cobra
   Publisher   Ocean, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,40 @@
 
   File        Cobra (1986)(Ocean)[t +2].tap
   MD5         55032a10736b466d0e74ddcebe7f06e3
+
+  File        MOVIE COLLECTION 02 - Cobra (1989)(Hit Squad, The)[SpeedLock
+              7].tzx
+  MD5         cdebe0ac0dd3180d94bbcb39f44f2a1f
+
+  File        Cobra (1986)(Ocean)[a2].tzx
+  MD5         fa18aa3ea07660d501a0a56cc3c43be7
+
+  File        Cobra (1986)(Ocean)[a3].tzx
+  MD5         2f78c2ff3fd422c65a2910d0ce5e6dce
+
+  File        Cobra (1986)(Erbe)(ES)(en)[re-release].tzx
+  MD5         ee00f57dd28f51768a4ac0ec908b1a90
+
+  File        Cobra (1986)(IBSA)(ES)(en)[re-release].tzx
+  MD5         8fd7ae449efb3c2cdbbfad94feca9f5f
+
+  File        Cobra (1986)(Erbe)(ES)(en)[a][re-release].tzx
+  MD5         2651d46ccef12f93599d4b691d545719
+
+  File        Cobra (1986)(Ocean).tap
+  MD5         3de6b248768070df6dc5a5cb52bf96c8
+
+  File        Cobra (1986)(Ocean)[a].tap
+  MD5         5d9c35fc2e3029d1d8ee6a14f3b35ae9
+
+  File        Cobra (1986)(Ocean Software).z80
+  MD5         04a24daf42884f4e4d92c4134766c3eb
+
+  File        Cobra (1986)(Ocean Software).sna
+  MD5         08f33c5213d5bd1579f27593f26b5f6f
+
+  File        Cobra (1986)(The Hit Squad)[re-release].z80
+  MD5         1cdf541e75d5467300683c5bb6586950
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -59,6 +93,7 @@
               1.5: needs the NXC loader of 26.12.16 or later for Painted
               scenery
               1.7: G and H held together in play open the cheats.
+              1.8: accepts 11 more known dumps
 
   Note        Keys: any key on the loading screen and the credits, then 1 on
               the menu (5 first swaps COLOUR and MONO). In play P right, O

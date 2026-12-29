@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-the-ultimate-cartoon-adventure-1987-code-masters",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "dizzy-the-ultimate-cartoon-adventure",
     "title": "Dizzy - The Ultimate Cartoon Adventure"
@@ -61,6 +61,90 @@
           "sha256": "37752e39f97c1388f50613c276fa1a93df1473e0172495c807bdeca6010cfc76"
         }
       ]
+    },
+    "target-4": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters).tap",
+          "kind": "tap",
+          "size": 48901,
+          "sha256": "4995e7d74e1fa2b81b5f7e46bc8c3162f1ac05bd55b81780c83b27eb4bb926ba"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure - Smash Tape 29 (1987)(Code Masters)(Side A)[m tzxtools][Your Sinclair Covertape].tap",
+          "kind": "tap",
+          "size": 49867,
+          "sha256": "2c1e579c2f5698cbc821f4df5f64fd32716b427e7dd8c1933242c54f761b3d34"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a2].z80",
+          "kind": "z80",
+          "size": 45599,
+          "sha256": "bdae8fa4893643f39c7ed5970316e0e503b64a24507776204ceebc9a61e62618"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a3].z80",
+          "kind": "z80",
+          "size": 46569,
+          "sha256": "501621645f042955b52d56d49e5cddd33e84e9bfa54518ebf7260a23628483df"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a].z80",
+          "kind": "z80",
+          "size": 45590,
+          "sha256": "0248dc20644c4bfaf4fd7be094e2f517e96ecc08dd2f5f0b0092b2268b6aa54a"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Code Masters Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy (1987)(Code Masters Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "5e84dc6205d1a09a6d51cd35b4c8f43328d4065483bfa25212766ec7aac5cd88"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)(128K).z80",
+          "kind": "z80",
+          "size": 47149,
+          "sha256": "5b5257f15805d557cbf08269568035f68d8f4a88b4f357c333e0660eca60b68f"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +155,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "a624f51b74ee5a0825eef69ec84415f6ecabccd2626358229aba40f9f38c84c9",
@@ -87,10 +173,17 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "e887641e6f74819939c0220c88c8045b10923b38480768964d0b39d3e7fcb593",
+      "banks_sha256": "421b03100b86dafd649d9fa388c87cc8a26dfd2c1518647e1fd99d99ab97abc0",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -110,10 +203,82 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "1a7c9f252d0310fdfee2c3bcc23c018807d2eb1927180703cc6aacd95745b335",
+      "banks_sha256": "61ba421dbd697ff2c2faf6dec3d392a3c86c024f21cb7f3fcf850fcbbe43e6c2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d7ac120088b494be39973bc85cb84302387b50a286e4aaecd950b1f1c6e4bfcb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "fd9cd6c3102a8e5f72a8b49356602b3b26922df4f1f135c8e3f69f5256eee893",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "4587db76c0c8a1000eddfc7fe6887d27cd1bcf3bdb4fccb3a168daef351e6057",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "c56ff901d437b7ec2727b5d8155a9e460db3a822dce3ae16520b7a921700f95d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "b4566b648a5a924437b698db7a2f2f0383c0fd6ebf640cfaff7b6479a467b5d8",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -134,7 +299,14 @@
           "target-0": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
           "target-1": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
           "target-2": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
-          "target-3": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
+          "target-3": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-4": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-5": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-6": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-7": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-8": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-9": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-10": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
         }
       },
       "spans": []
@@ -193,8 +365,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2222596cb334bdbe757c7568c8a0b34bdcd55a33817535623c7750a983471f0e",
-    "patch_version": "1.6",
+    "patch_sha256": "bcd6448d3e0dc7b0de838813a0079a36137a2bfef8fb7a43ca140fc25049ac46",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -245,13 +417,13 @@
       "patch_by": "Dean Woodyatt",
       "colours_by": "Jao Paulo",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "title": "Dizzy - The Ultimate Cartoon Adventure",
       "build": "dizzy1 rework series (Dizzy series colours; NexClash main 7940c27a)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
-      "nex_md5": "a3c42cd99be31bc24b106a582c44cd95",
+      "nex_md5": "3e55be24750f966e415e9a34269a877a",
       "notes": "Keys: Z and X walk, Space jumps and starts the game, P pauses. The default keeps the published look: the game's own colours with the clash removed. Enhanced repaints the scenery, creatures and items in Jao Paulo's Spec256 colours and Dizzy in Treasure Island Dizzy's (the same Dizzy in every Dizzy game); off by default. The patch carries Sinclair's whole 48K ROM, so it runs on NextZXOS 26.11. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the game's own screen-copy and rotate effects stay in Spectrum colours; a room redraw can show a brief attribute change, slightly more than the original does (18 cells against 12 in testing); in JNext quiet play runs from 1.8 percent faster to 0.9 percent slower than the original, busy scenes from 2.8 percent faster to 1.3 percent slower. Missing: natural play to the end was not reached in testing; the archive's cheats that ask for a value (Lives, Walk Speed). Hold G and H together in play for the cheats.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at, at the original's pace. 1.2: Enhanced colours from Jao Paulo's Spec256 conversion, off by default; Sinclair's whole 48K ROM as the alt ROM, so the game's ROM reads get the right bytes; R kept as the original's at every hook; faster particle and scenery drawing. The default look is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off | 1.3: the loading picture shows while the patch applies | 1.4: Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game (he was yellow); the scenery keeps Jao Paulo's Dizzy 1 colours | 1.4: the hooks read the CPU speed right from the first one after start-up (1.3 could take another NextReg's value as the speed) | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at, at the original's pace. 1.2: Enhanced colours from Jao Paulo's Spec256 conversion, off by default; Sinclair's whole 48K ROM as the alt ROM, so the game's ROM reads get the right bytes; R kept as the original's at every hook; faster particle and scenery drawing. The default look is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off | 1.3: the loading picture shows while the patch applies | 1.4: Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game (he was yellow); the scenery keeps Jao Paulo's Dizzy 1 colours | 1.4: the hooks read the CPU speed right from the first one after start-up (1.3 could take another NextReg's value as the speed) | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 7 more known dumps",
       "tested": "1.2 played by the owner in JNext 1.1.104, 2026-11-07: approved; run by script through the real loader on NextZXOS 26.11 card copies; 1.1 played by the owner in JNext 1.1.104, 2026-11-07: approved; 1.0 played by Jon Attree in JNext through the real loader, 2026-11-03. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.4 checked by the owner in OverSpec, 2026-11-30: good.",
       "cheats_source": "The archive's Dizzy.pok. Its Infinite Lives address (62745) is wrong for this release; the patch uses the DEC A at 62746. Left out: Lives and Walk Speed, which ask for a value.",
       "trainers_played": "Each checked on and off against the original routines and both patch modes in the simulator; each changes exactly its expected bytes when applied; all four together through the real loader, the bytes checked in memory; not played by a person.",

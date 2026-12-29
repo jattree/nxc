@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.3d-stock-car-championship",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "game-3d-stock-car-championship",
     "title": "3D Stock Car Championship"
@@ -25,6 +25,126 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Firebird, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird).tap",
+          "kind": "tap",
+          "size": 49209,
+          "sha256": "3f00e0dea05f56f8c56758565491ab593f8b07724b3a3a46dcf5657beb472c33"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Firebird Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird Software)(2).z80",
+          "kind": "z80",
+          "size": 41442,
+          "sha256": "b244f73cda6404a1fb32d3938f5296184d57c01fe18ec877869971948ded83c3"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Firebird Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b04f7565d35109ad8ac685635f40868e8d48aa479023fb744a3c48e5b5f15d86"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Firebird, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird)[a].z80",
+          "kind": "z80",
+          "size": 41470,
+          "sha256": "5fc17dfe220333c7317bea5488e1a36041368ca1900bfa30ef13c040515fb31f"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Firebird, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird)[a2].z80",
+          "kind": "z80",
+          "size": 41487,
+          "sha256": "285d645c50a220e58f4dbf8d9241b42e06fafe677dd91b892342474443809500"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Firebird, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird)[a3].z80",
+          "kind": "z80",
+          "size": 42385,
+          "sha256": "fa6e00d24ad88598f51540e5df49c7ae4dedf9f3264df5dd2e364f15f442a8ee"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Special Playgames, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hot Speed Championship (1989)(Special Playgames)(it).z80",
+          "kind": "z80",
+          "size": 41179,
+          "sha256": "9617ba2d9f32aa7f86acfb8d88216be940a4b899cbe095c0be0122632d2e8de5"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Special Playgames, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hot Speed Championship (1989)(Special Playgames)(it)[a].z80",
+          "kind": "z80",
+          "size": 41179,
+          "sha256": "58e3fcf30b358c3f26bffc1d05dbbdc344c12dd42c051236a2839b91e717fa2c"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Firebird Software Ltd, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird Software Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "78f467b5c0a770971b12286353843ef7edc3c0f13965c987ff3d0fb6d56a626b"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Firebird Software Ltd, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird Software Ltd).z80",
+          "kind": "z80",
+          "size": 41038,
+          "sha256": "ed54270cd688a0bd511b1acde874fbec6475f6d8acee319eaf02ac3762792e19"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +152,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "d4922998314e3c42f6cb709127e016f2f9b3875fff361759964edbcb2c62f7f0",
@@ -44,7 +165,17 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -63,7 +194,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "64d14c7f138cf3f9b7e9fdcd276d6a4a7d0a39fdc069aafca1cc309d29944ff4",
+      "banks_sha256": "9335fce66b2c3eba88a59989c3892ec0be14f7c0adbca5997835365deb09213c",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -83,7 +214,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -102,7 +243,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "64d14c7f138cf3f9b7e9fdcd276d6a4a7d0a39fdc069aafca1cc309d29944ff4",
+      "banks_sha256": "9335fce66b2c3eba88a59989c3892ec0be14f7c0adbca5997835365deb09213c",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -122,7 +263,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -141,7 +292,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "314c416bfeb2e7f162279ea72f484d6698d306004f001098d64ad6d4b94cdd1c",
+      "banks_sha256": "1b8d69e23f7c12d8dbb94ef09364b90c7af398b8d10b1f062083cbfd7c7386f6",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -161,7 +312,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -180,7 +341,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "c15fb5fc6e7e9762d3efbe9be6ed038a70fa9b24915c824d9620e7123f0811b9",
+      "banks_sha256": "a91364ed4ad6f1101b2ef4e234036813050f5d345f944c52362e5585f88a1ab5",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -207,7 +368,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -226,7 +397,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "314c416bfeb2e7f162279ea72f484d6698d306004f001098d64ad6d4b94cdd1c",
+      "banks_sha256": "1b8d69e23f7c12d8dbb94ef09364b90c7af398b8d10b1f062083cbfd7c7386f6",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -251,7 +422,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -270,7 +451,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "c15fb5fc6e7e9762d3efbe9be6ed038a70fa9b24915c824d9620e7123f0811b9",
+      "banks_sha256": "a91364ed4ad6f1101b2ef4e234036813050f5d345f944c52362e5585f88a1ab5",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -297,7 +478,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -316,7 +507,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "f2d477b459d892a8a685fae798f520da6a0028cedf464202d9f1c60d9788d736",
+      "banks_sha256": "3ccdea3bc0c6929eb701883baab1b3565063cd4f3a497839e07b1491e9e00332",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -348,7 +539,17 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -367,7 +568,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "f2d477b459d892a8a685fae798f520da6a0028cedf464202d9f1c60d9788d736",
+      "banks_sha256": "3ccdea3bc0c6929eb701883baab1b3565063cd4f3a497839e07b1491e9e00332",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -377,6 +578,103 @@
         "sfx": "partial",
         "playfields": "partial",
         "menus": "partial"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "049bbe35b8e7fac57cc117a1e4a7e8d9fd8f3f8801e7b96063b37c541a76566d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "164d49904dbdff1bd492bc5a6c76e62c97cca2fd043ba32fa8adec20617cbe4b",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "528d15cda8f066725ec2d3d5e78eeffdd199f4523a8e47b1fd1e28be8fc534cf",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "f247e35e4f0708b997c3de7ac7f729aa01bc01ea869cade39546eaa247724273",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "779baac8170c76ddf130232ec4b2695286184500149a1a9de3528b0fd6b83bfe",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "8c5ec50ca025a9ce9390e8f093fcd4332807ac9268337b6dc53eabb7caf00952",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "9a40d3a3e5a8395ac85ef6b34d7a7753a2147848939331944528755aa086a90f",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "2da22bf75e6c45282b0774acd3ede1b8126e6d4c740afb502cf23029e2cf793b",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -675,7 +973,17 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d"
+          "target-0": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-1": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-2": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-3": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-4": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-5": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-6": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-7": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-8": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-9": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d",
+          "target-10": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d"
         }
       },
       "spans": [],
@@ -769,8 +1077,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "424db47dc6e717a741568c986f5f298d7b8f6d515548b6605f5cebff604b1ca1",
+    "patch_version": "1.4",
+    "patch_sha256": "10a15b010a8eb90bb7f04c4aa142ab604f8770be42d81b7bbaf0e8860331447b",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -789,15 +1097,15 @@
       "patch_by": "Jon Attree",
       "fix_label": "Colour",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "nxb": "3d-stock-car-championship-1988 stock-car-3d.circuits.1 3 13:1024",
       "build": "3d_stock_car_championship_v1_2_nxb",
-      "nex_md5": "7c368fcf7a7423b08c2bcca95ba85f7f",
+      "nex_md5": "ded31c6bf1b09b8b790460c746d25032",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted cars, circuits and menu: Jon Attree",
       "notes": "The four cars are Next sprites over the game's own cars, which still decide every collision. Game logic is unchanged. The base keeps the game's own car shapes and colours. Enhanced colours paints the cars. Painted scenery adds a painted picture for each of the 25 circuits and the menu, read one at a time from the picture pack: the .nxb file of the same name, which must be beside this patch. Without it, or with another pack, the game plays with its own scenery. Painted scenery needs the NXC loader of 26.12.16 or later. Engines adds an engine note for every car and crash and skid noise on the Next's sound chips; the game's own beeper sound stays. Every option fits a 1MB Next. Known issues: a short pause while a circuit's picture is read and unpacked; Engines does not follow the game's SOUND OFF setting. Hold G and H together in play for the cheats.",
       "cheats_source": "Written for this patch and tested against this exact release: qualifying of one minute; computer cars slower or faster through the game's own skill setting. All off by default.",
       "tested": "NexClash differential verification on the build with every option on and on the base build, the others by unit tests; the picture pack's reader by its own unit tests on a simulated card; simulated boot of every build; every byte of ROM the game runs as recorded. Emulator: OverSpec under NextZXOS with a test build that has the pack's path written in. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
-      "changes": "1.2: Painted scenery (was Backgrounds) is read from the .nxb picture pack beside the patch, one picture at a time, and is no longer carried in the .nxc; it is now a toggle, independent of Enhanced colours, and every option fits a 1MB Next | 1.2: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.3: G and H held together in play open the cheats."
+      "changes": "1.2: Painted scenery (was Backgrounds) is read from the .nxb picture pack beside the patch, one picture at a time, and is no longer carried in the .nxc; it is now a toggle, independent of Enhanced colours, and every option fits a 1MB Next | 1.2: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.3: G and H held together in play open the cheats. | 1.4: accepts 10 more known dumps"
     },
     "patch_proof_sha256": "38f2f59affda1a3ae6859ab4188426566ef9838a411d6d6839b4c56db34316c5",
     "patch_proof": {

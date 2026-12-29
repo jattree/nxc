@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "trantor",
     "title": "Trantor"
@@ -80,6 +80,18 @@
           "sha256": "1a54c463c0f9719c2c6de3f644435d50bdf87fbbf915dd42be2e22f55ed14254"
         }
       ]
+    },
+    "target-5": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!)[Sinclair User Covertape].tzx",
+          "kind": "tzx",
+          "size": 44936,
+          "sha256": "4fcd1bfe63fbdd2e243b405d81000383d4361ee4436a05972d0d727c5500e9d5"
+        }
+      ]
     }
   },
   "views": {
@@ -91,7 +103,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "303ea964d8f2effaaa0ba5292085ba937a6eddc1d6b634a8a3b2f4f8b000888d",
@@ -108,10 +121,11 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "58ac6133135af9bc4aa31d4b6bab76e894100469c3fdc37b2f6f362117278991",
+      "banks_sha256": "03413de43669b3ae3570517439107694cba626d004f2fe27d1233ebd0ae18c81",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -134,7 +148,8 @@
           "target-1": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
           "target-2": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
           "target-3": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
-          "target-4": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
+          "target-4": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-5": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
         }
       },
       "spans": []
@@ -174,8 +189,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5aa9bbbf39e8e3bff60c65f393e91bed0cdc02fc9e44751c25af03e39a4c8863",
-    "patch_version": "1.2",
+    "patch_sha256": "90802f91eb88120f13f6c1fabadce1ec4a4a33b8b17a8c05300c4f61f8513c03",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -228,12 +243,12 @@
       "patch_by": "Jon Attree",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
-      "nex_md5": "4113e8037414e91fb3d8c754752e7168",
+      "nex_md5": "680e8dbee09a0ceda11a76d2a5e83ec2",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dumps",
       "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default.",
       "notes": "Hold G and H together in play for the cheats."
     },

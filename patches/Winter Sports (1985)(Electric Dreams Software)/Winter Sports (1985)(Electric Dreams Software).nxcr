@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.winter-sports-1985-electric-dreams-software",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "winter-sports",
     "title": "Winter Sports"
@@ -49,6 +49,18 @@
           "sha256": "9e50173f7c4235faaffc57782406e6ae2c4b8f22f81d2b5c58d7683b0cb0bf5f"
         }
       ]
+    },
+    "target-3": {
+      "release": "Electric Dreams, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Winter Sports (1985)(Electric Dreams)(Side A).tzx",
+          "kind": "tzx",
+          "size": 114430,
+          "sha256": "c90b7751ec9adade2b6cc37e12f7da8b6e3c49b40dabd19a6b0ac56641de1705"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +70,8 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "1f1c9ac27f1f9918afc0401dbf7d6ba46e3f53182124fda9951136c9063cb80a",
@@ -73,10 +86,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "b8a6e1d46e46a2333ab8528b2e706f1af84fb042e8d67753513911e67d888ee4",
+      "banks_sha256": "887fd79e877e3b3cbcf644c585a2922a6a636f4833ebaaca0155944f03540a64",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -95,10 +109,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "8b9056308b092308c7faa66b0ee2030bbbf0e54ac5280edf8f6d2cc5fdb38077",
+      "banks_sha256": "9f8327d91a92963310883306cef09427eede0e52e6e1320407a05ac52391d1f3",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -116,10 +131,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "fe8106f9dec4fdee20ed88ff3a8430cae31dfe4ed51e9547d240de728c7c8d31",
+      "banks_sha256": "c4dff787f807e9bd177350216957ac71604080fff3d71f0286c44fe16ce248a0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -142,10 +158,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "e17ca73a396d0a153a9e9cb022b9519798534402ac1278005eb1ce7dd5e84266",
+      "banks_sha256": "e13a3adf7e63267cd3eab0b3607c9b7c154561513cc09916f54a2bdb22736de6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -158,7 +175,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "b8a6e1d46e46a2333ab8528b2e706f1af84fb042e8d67753513911e67d888ee4",
+      "banks_sha256": "887fd79e877e3b3cbcf644c585a2922a6a636f4833ebaaca0155944f03540a64",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -172,7 +189,21 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "b8a6e1d46e46a2333ab8528b2e706f1af84fb042e8d67753513911e67d888ee4",
+      "banks_sha256": "887fd79e877e3b3cbcf644c585a2922a6a636f4833ebaaca0155944f03540a64",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "887fd79e877e3b3cbcf644c585a2922a6a636f4833ebaaca0155944f03540a64",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -223,6 +254,22 @@
         "offset": 275
       },
       "spans": []
+    },
+    "loading-screen-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "34234bea45c7111e5e06eb3304bd693d5ffb863a1f641dc815c655623c4ca4aa"
+        },
+        "offset": 799
+      },
+      "spans": []
     }
   },
   "features": {
@@ -269,6 +316,7 @@
         "base",
         "base-loading-screen",
         "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
         "set-0",
         "set-0-1",
         "set-1"
@@ -283,8 +331,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "329a327484ca1377997593ebfd695a60e50966afa1234aa3822de323578cf27b",
-    "patch_version": "1.2",
+    "patch_sha256": "ce70021e80ae22bbccd2f58d0f2de6166f73a8501e828e824e01e52f7b95d918",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -335,13 +383,13 @@
       "publisher": "Electric Dreams Software, 1985",
       "patch_by": "Dean Woodyatt",
       "build_screen": "253",
-      "version": "1.2",
+      "version": "1.3",
       "build": "winter_sports_nxc_sprites",
-      "nex_md5": "1a801a955550435df13b3f87b9080be0",
+      "nex_md5": "1205c4a547da98244be00bd51d3e92b2",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Six events in one game: the patch rebuilds all of them. Smoother, similar play in the game's own 16 colours: Downhill scrolls on Layer 2 and every event draws at 28 MHz from the frame interrupt (no tearing). Toggle Original pace restores the original timing. Ski Jumping is unchanged. The tape's loading screen shows from ENTER. Hold G and H together in play for the cheats.",
       "enhanced_1": "Downhill: painted extended-colour mountain panorama (the other events keep the original 16 colours).",
-      "changes": "1.0: first NXC patch, from nexclash winter_sports with no loading-screen hold | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.0: first NXC patch, from nexclash winter_sports with no loading-screen hold | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dumps",
       "tested": "Plain build played by the owner on a Spectrum Next, 2026-11-22 (loads, Downhill runs). The other events, Enhanced, Original pace and this patch through the real loader: simulator and JNext checks only, not yet played on hardware. Cheats: each checked in the simulator on the original game, and against every build's bytes.",
       "cheats_source": "No POKEs were published for this game, so these were found by tracing it: Your clock stops (Downhill, Slalom, Giant Slalom and Speed Skating), Missed gates count (the three skiing events), Endless stamina (Biathlon). Each was checked in the simulator; they work with the colour clash fix on."
     },

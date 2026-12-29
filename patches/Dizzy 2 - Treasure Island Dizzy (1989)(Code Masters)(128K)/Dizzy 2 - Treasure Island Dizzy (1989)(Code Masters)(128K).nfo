@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Treasure Island Dizzy
   Publisher   Code Masters, 1989
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,6 +29,14 @@
 
   File        Treasure Island Dizzy (1989)(Code Masters)(48K-128K).tzx
   MD5         e8c31db3f76f35c56f3d9039f7801eab
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code
+              Masters)(128K)[a2].z80
+  MD5         be18ee7415e74507bd635fd3884f2fda
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code
+              Masters)(128K)[a].z80
+  MD5         54ded478832d8aa21f967481180835ce
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -73,6 +81,7 @@
               objects, the panel, the lettering); the default is 1.5's
               1.7: accepts 4 more known dumps
               1.8: G and H held together in play open the cheats.
+              1.9: accepts 2 more known dumps
 
   Note        Keys: Z and X walk, Space jumps; the game's controls menu has
               the rest. The 128K release with its AY music. Default: the

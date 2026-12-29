@@ -7,13 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Metabolis
   Publisher   Gremlin Graphics Software, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Metabolis (1985)(Gremlin Graphics Software).z80
   MD5         3ed7616a0f06647a0a97e0027291d897
+
+  File        Metabolis (1985)(Gremlin Graphics)[a].tap
+  MD5         847624804c9cd25ef7fc5e8c901fd722
+
+  File        Metabolis (1985)(Gremlin Graphics)[a].tzx
+  MD5         4d63185fc2f43b3b4098b6d0156069e9
+
+  File        Metabolis (1985)(Gremlin Graphics)[a2].tzx
+  MD5         0fc94a62d509a420789167ac48181333
+
+  File        Metabolis (1985)(Gremlin Graphics Software).sna
+  MD5         4b50bd8c22d884509a01028be40a8356
+
+  File        Metabolis (1985)(Gremlin Graphics Software)(2).z80
+  MD5         93e671de47befc6f5db0d6df73aadc14
+
+  File        Metabolis (1985)(Gremlin Graphics)[a2].z80
+  MD5         0aaac18ca0e9287653bd6869c0dd29f5
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -31,6 +50,7 @@
               drawing. The scenery, the HUD and the game's timing are
               unchanged.
               1.1: G and H held together in play open the cheats.
+              1.2: accepts 6 more known dumps
 
   Note        Figures as hardware sprites over the original scenery. Hold G
               and H together in play for the cheats.

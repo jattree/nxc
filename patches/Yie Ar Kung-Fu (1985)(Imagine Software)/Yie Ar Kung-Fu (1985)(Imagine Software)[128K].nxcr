@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.yie-ar-kung-fu-1985-imagine-software-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "yie-ar-kung-fu-128k",
     "title": "Yie Ar Kung-Fu (128K)"
@@ -32,6 +32,18 @@
           "sha256": "828e11b68a82fedc5b48d1fe09e2872901d7eab19fa0854d9b2629413fd83770"
         }
       ]
+    },
+    "target-1": {
+      "release": "Imagine, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Yie Ar Kung-Fu (1985)(Imagine)(128K)[a].z80",
+          "kind": "z80",
+          "size": 88024,
+          "sha256": "2e4959b7b20962708b0cdd1b54a32123b04e1d233528d066fa31d461b376dc25"
+        }
+      ]
     }
   },
   "views": {
@@ -52,10 +64,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "0551d73512ec6744ca435b16563f762034aff9b4c685b32061cbf6c27ca8c372",
+      "banks_sha256": "79c2ab5192b5ed1f195a8f7cbccf2dcf2f7e8416ffa73f26c203451f4eff88ad",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +85,24 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "d7b227b4098017684cf566f4c22e639e9a7aa5a3965278ea5aa93724bff557d3",
+      "banks_sha256": "69b687c86140949d1f13e8095d921ac2481a161d572ac6f64635b8aa14e4aad7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "8313baab4e7e896df214c7a00f5bb312946d43a51d2c8e0085cb193dd1c12362",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +120,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "1c5deb0ade450e5447850587902357f777823121a3d0ef1cc577c7c23d2c49aa"
+          "target-0": "1c5deb0ade450e5447850587902357f777823121a3d0ef1cc577c7c23d2c49aa",
+          "target-1": "1c5deb0ade450e5447850587902357f777823121a3d0ef1cc577c7c23d2c49aa"
         }
       },
       "spans": []
@@ -148,8 +176,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6fad6049234578029040d42659856d0a1a1c51e2c4e9806b62729aac7b393289",
-    "patch_version": "1.1",
+    "patch_sha256": "33a591f4c8ddf77055cf6e5ed7659da435984a128a6c7bc485fa45c3d412e413",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -191,12 +219,12 @@
       "publisher": "Imagine, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Yie Ar Kung-Fu (1985)(Imagine Software)[128K]_sprites_loading",
-      "nex_md5": "2af6d2e843c005898bc040deac2fc8a8",
+      "nex_md5": "80dd1cbbfa3448e6f6c5455be0c84062",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: Space at the title or the scores, then 1 for one player. In a fight A and D move, hold S with a direction to attack, and Space switches between punches and kicks. Oolong and his opponents, the thrown stars and the chain are Next sprites over the figures the game still draws: black lines, bodies in the ground's colour as in the original (cyan on the lawn, yellow in the courtyard), and the same look wherever they move instead of the colours of the cells they cross; the hit spark no longer colours its cell. At Feedle the waiting fighters stay hidden in the black caves. Known issues: the pace has not been compared with the original on a Next. Missing: a real Next run. Hold G and H together in play for the cheats.",
-      "changes": "1.0: the fighters as Next sprites (the colour clash fix), Enhanced colours, two checked cheats and the loading screen while patching | 1.1: G and H held together in play open the cheats.",
+      "changes": "1.0: the fighters as Next sprites (the colour clash fix), Enhanced colours, two checked cheats and the loading screen while patching | 1.1: G and H held together in play open the cheats. | 1.2: accepts 1 more known dumps",
       "tested": "NexClash differential verification against three machine-played recordings; simulated boot of every build; run from its menu in OverSpec with every colour and cheat combination. Played by the owner in OverSpec, 2026-11-28: good. Not on real hardware.",
       "enhanced_1": "Oolong and all eleven opponents in full colour: clothes, skin, hair and weapons, in flat colours with the game's black lines kept and no white edge. Off by default.",
       "cheats_source": "Cheats are the archive's POKEs for this release, each checked against the code; dropped: seven entries that hit reloadable opponent data, change a CALL or JP target, or remove a real extra-life award."

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.quazatron-1986-hewson-consultants-aka-ziggurat",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "quazatron",
     "title": "Quazatron"
@@ -44,6 +44,114 @@
           "sha256": "afadf659abe0f6ef30028437f1ced281961fa3bfeb07744b1cdf118c69063fb0"
         }
       ]
+    },
+    "target-2": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[aka Ziggurat].tap",
+          "kind": "tap",
+          "size": 32258,
+          "sha256": "c08d5f8873b776a3056fd3223a8aab990f6359487bf68001cf9ec453f55664f3"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 33681,
+          "sha256": "423d0181ba083dce4974102a258c4b7e8a02dfb08998ff9393bc2d81f669fa84"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[aka Ziggurat].tzx",
+          "kind": "tzx",
+          "size": 32319,
+          "sha256": "2e37e7e9bf2d4ca670156c203042129acb4127b04e2d472dc5a32061063654fc"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[a][aka Ziggurat].tzx",
+          "kind": "tzx",
+          "size": 32319,
+          "sha256": "50f85fd17083e3f8025fc5893b53e336b96a13da3469c01879e7c083edc4dcfd"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[a2][aka Ziggurat].tzx",
+          "kind": "tzx",
+          "size": 32475,
+          "sha256": "535c3e4437e391a6b8032a9170ee4d4ae00cbce35d78d0d69458e564b4883b2c"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[a3][aka Ziggurat].tap",
+          "kind": "tap",
+          "size": 32444,
+          "sha256": "4218ee80389cd3e11d32cefb44528a09e693c7f69e422b38dd45390fbc774b64"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants).z80",
+          "kind": "z80",
+          "size": 32283,
+          "sha256": "851440cfa78d78593518c2dd790bab6bf54867eb60ac245295b81a02e15185f5"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "680c6114ca6dab759b7db19f731a2b073ee485e0fdde95d18c8a5bbf019e8b91"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[a][aka Ziggurat].z80",
+          "kind": "z80",
+          "size": 32251,
+          "sha256": "5b93aa6655781c035249c3b8bb3c3757274adcbb58548bf06f597518f5618cef"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +160,13 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "8325b3ecdb3086c2cf4a60ff8768ab39ef57c3b61e076d2899bdb766c2b70da6",
@@ -66,10 +180,19 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "a150c29a367c5d3bc027fe24c90f83824d336357f764f8e7f4fcb5cf32b2483b",
+      "banks_sha256": "b439ec84f96903c35cc6ba579c19780b83cb53ad3f57e4f2ea0a64acb10cb387",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -87,10 +210,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "f98758dba74c4a3a3a952bbc832c8b999f047a44a70f8cf066dff0461cd9a12a",
+      "banks_sha256": "323f15ce46cec3d7d78a166bf0fd327cad6c3f12de387aed19dea7665391d830",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -107,10 +239,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "2e477a10c255aa7afe3c958c29ba553a14ca4d2e3b69cdf89fa55043f3b3a0e2",
+      "banks_sha256": "546eb267d50a63f2eca243b06dbc096585e832e5c799f32da347b6de2dd72cd1",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -127,10 +268,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "24f7ece3f8704897bbdbc1d7f9775a6bd0cb3b9320f4d5a0f1971da9981e8f74",
+      "banks_sha256": "2c539cf4db2ff98895d08f6496a529dfda67dd23373eef13bcaf5a091ce5dea1",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -152,10 +302,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "05bb1f16bb5f1ba4a49a357ac881148c351469b7b8d238f75bdc9562af1d71d5",
+      "banks_sha256": "0071e812fb761951e90c05b71225759d91788ebf31990c19cf8bd09edb764629",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -177,10 +336,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "2a452187a12d01ef366ce9b05782bd222ab9f0af0b65c53b78259ebfd13c92dc",
+      "banks_sha256": "751f58abcd437b1405ecfd78a0ac6bfdfe6aa99860b18298d7e774180c6752aa",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -202,10 +370,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "a250647f25fccf30bb155dead31bc06fc7cc3f84cbc0392a6032efe158b85c7e",
+      "banks_sha256": "718ddc3e46c350feb7ef6a86b0c8bba8a8e636a0d9388db9a1727a0db365ff1e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -227,10 +404,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "509ff32aaa431c7f236d7462141e4c413b13fa2fa199b6f3cdee819eff361f25",
+      "banks_sha256": "ab99cac13ba339ac91c4d2e454f969dfe4106594502c806a90b8d83412da38f0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -257,10 +443,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "d7f78416fb0bef449c754c7dca0d59eb8542ab8e7181e14dee75f385a2a4384a",
+      "banks_sha256": "2a98acc6259fc6c51bf981d33826f5bcc6bddd9b2e5cdd1bbb3b7e23b146ac1f",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -287,10 +482,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "337be689151b28a85fe66fe23bc2b2eee1a127ec2f789ba508f2bdcb009c3fe0",
+      "banks_sha256": "df745743efd24ac4db0294a078fdbf663f756705f31e4f966067403f87336d99",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -317,10 +521,19 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "a27190178a77a148a6fad9bad0aa81f83f4d4572959b60cc44a97b6f30139e29",
+      "banks_sha256": "d8af2fce3cb51d1570aa7a19745d61c8dfa4005fca0bd046411489870a8691a0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -352,10 +565,58 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "bfcbe3281fe1438d9e6a0feb8e2f37ad9c02c86b96a19e81734243bcb1c94c8b",
+      "banks_sha256": "bc6e8e802b8e549e223746122785aa04b5bcc3ee2a8256023b270f6454905ad4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "fdbaee83fb4a54f9dce90b8e3d4da0ce9407df197cde46af727a9c434aee274f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "9fba7baff2e3c45f0725e33e17d7c021c6289053c37d587f007c04e329a8ef08",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "a5f01e3f60270dcf30f85e0abed1a07df6dcc535bf82ca81be618e0f9406d389",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -505,8 +766,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "239fe656ebda7e5e86817d8c0411e4b9d4958b4b17e99fe22a92129ced5fe7e3",
-    "patch_version": "1.7",
+    "patch_sha256": "c487e1b476e1dde4e17c592b581eb484f47f0881612eff9562dd441c31467b26",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -565,13 +826,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "fix_label": "Next build",
-      "version": "1.7",
+      "version": "1.8",
       "title": "Quazatron",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "quazatron (NexClash branch nexttang/quazatron-pace-lib: the engine on the shared pace library hlib_pace)",
-      "nex_md5": "23674ed7e8a87ba737118213d23b339d",
+      "nex_md5": "7b8fe91aeda1639929f5bfdea128cd14",
       "notes": "Controls: choose 2 on CONTROL SELECTION for the cursor keys (fire 0), or 4 for a Kempston joystick. Space also fires (off by default): with 2, SPACE fires too. Colour (the Enhanced colours line): on, the colour game; off, the game's own picture. Smooth scrolling (off by default) glides the view. Centred view (off by default; turns Smooth scrolling on) keeps your droid mid-screen, about 0.12 s behind; other droids and shots glide between the game's updates. It changes the game: the view decides which droids move. P pauses; fire resumes. Known issues: in Centred view a few pixels at the edge of the play area can show, for some frames, what the game never drew there (the void's colour, or scenery from elsewhere, sometimes black), in about 1 frame in 18 in the simulator; Centred view runs about 1% slower than the original in long scrolling; on fast diagonal walks its view can jump up to 6 px in a frame; with a lot of sound a few more interrupts are missed than in the original. Missing: an even update rhythm, so the camera still wobbles 0.6-1.5 px on steady walks; the play area's edges in Centred view drawn ahead of the camera. JNext only; hardware untested.",
-      "changes": "1.3: the pace limiter now uses NexClash's shared pace library; the game's pace as 1.2 (within 0.4%). 1.2: droids in front of and behind each other as in the original (v1.2's drafts drew them the wrong way round); no black strips from new scenery at the view's edge; Centred view's pace; droids and shots glide in Centred view; fewer missed interrupts; the Space also fires option. 1.1: Centred view toggle. 1.0: colour scenery and painted sprites, Smooth scrolling, the original's pace kept by a pace limiter | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Colour hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.6: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats.",
+      "changes": "1.3: the pace limiter now uses NexClash's shared pace library; the game's pace as 1.2 (within 0.4%). 1.2: droids in front of and behind each other as in the original (v1.2's drafts drew them the wrong way round); no black strips from new scenery at the view's edge; Centred view's pace; droids and shots glide in Centred view; fewer missed interrupts; the Space also fires option. 1.1: Centred view toggle. 1.0: colour scenery and painted sprites, Smooth scrolling, the original's pace kept by a pace limiter | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Colour hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.6: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats. | 1.8: accepts 9 more known dumps",
       "tested": "1.5: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; 1.0 played by the owner in JNext 2026-11-06: approved; 1.1 (Centred view) approved; 1.2 played by the owner in JNext 2026-11-06: approved; 1.3 approved by the owner 2026-11-07, run by script against v1.2 and the original",
       "enhanced_1": "The monochrome decks in colour: floors, walls, ramps, arrow panels, objects and pads each in their own tone, taken from the deck's own colour; every droid painted by its parts as a hardware sprite, the player's droid included. The panel below the play area is unchanged."
     },

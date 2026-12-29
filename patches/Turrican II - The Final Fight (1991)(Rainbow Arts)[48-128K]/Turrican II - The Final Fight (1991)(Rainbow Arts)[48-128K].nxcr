@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.turrican-ii-the-final-fight-1991-rainbow-arts-48-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "turrican-ii-the-final-fight",
     "title": "Turrican II: The Final Fight"
@@ -32,6 +32,42 @@
           "sha256": "034faa3d7ce18d5e8dff66169e97fd203e5db3db01d2e3e58ce66e50f2ef270d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Turrican II (1991)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 176093,
+          "sha256": "36a02f12f704a8c66c3bde463e25bed7ef63617a768a393e599dac18076172f3"
+        },
+        {
+          "name": "Turrican II (1991)(Erbe)(48K-128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 179774,
+          "sha256": "078ecc47d4c5cfceaf4508987af3b567a2114e692631311e3d78da3d67fb1b9c"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Rainbow Arts, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Turrican II - The Final Fight (1991)(Rainbow Arts)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 176169,
+          "sha256": "4dbe59e011ae047e20fdc961a941e98b442e7a97e8551c01aae04219888fa751"
+        },
+        {
+          "name": "Turrican II - The Final Fight (1991)(Rainbow Arts)(48K-128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 179887,
+          "sha256": "97e8c2dfbb915404b326844d8e41a19bff771ebe688771723c6cea54577458c8"
+        }
+      ]
     }
   },
   "views": {
@@ -39,10 +75,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "9d4db9da2365dca2eae74d4f73c5ffc41c51bf20450f81401478aa7e785207b8",
+      "banks_sha256": "a27caee9c034bb818edae1fb73d47bcfe383a0e67c9135a828ec40629ae692d1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial"
@@ -58,10 +96,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "409cea542513793493c8ad1da253d378a379ee1d91429a09505b3331dffca1fb",
+      "banks_sha256": "7e0ea18e6587d896224638b20ea8156c7c535693145152a8606eaf7079d36c46",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -77,10 +117,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "a95e5d9017cc56834dbd1f9cae55b266b8b502c07870612eb2c6cc22da16eba7",
+      "banks_sha256": "cd67beeedd0b1ada1146779fc32bac3cf06c3b6d5f98865186abcd36039202c2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -97,10 +139,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "016a7c504eddf8d81941417334ec4aeb4c7bdd8fdb413be14594791751b37811",
+      "banks_sha256": "cb1728584f498c11186d15a9bd385dc629250f87c471cde79a01964afc1f1305",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -121,10 +165,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "08d054fb6f44f80dd185000874c3b5a6aede8e1c4195782696078214ad42be7e",
+      "banks_sha256": "429ce68f9251c510393289e9fb55ed22f49a30ac1ad51ff8ba00fb012fa4147a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -146,10 +192,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "2144eee017609ea246a1ece68238e400fd239806eb8882f7c85b2a9e22f75ae9",
+      "banks_sha256": "5131a878d52841ad93a765f91538fd4f22bf8d9f6e6a88f2894fa3e9fa66eb38",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -170,10 +218,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "f97191ed479d6ad2130d43c3623b264666b3ac22635b4331fea5477f63c0563d",
+      "banks_sha256": "da014f5ebf1c4232923ed0440f8446a8fd1c5b824710c3636936906a1bbe51f4",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -200,10 +250,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "fa2419ae37fb193a280a8d86ab0891ef083249d1eaeae241c53f08004a1c645c",
+      "banks_sha256": "70b1a19040885b5997b17dee506391f006cee4cf55cfa93b0438a86439d96111",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -1177,8 +1229,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "201b8f7386a2492bcc82229cdabc7ad9eae74ac4d458ea1b8757baa60bcbe225",
-    "patch_version": "1.5",
+    "patch_sha256": "a41afbe787fcd9b85f9cf95e98656c02dc5b601845ba40ffa31ca5200caf4623",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 1,
@@ -1224,14 +1276,14 @@
     "patch_info": {
       "publisher": "Rainbow Arts, 1991",
       "patch_by": "Jon Attree",
-      "version": "1.5",
+      "version": "1.6",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: the cheat works with the clash fix off too; release checks. | 1.1: with the fix on no STOP TAPE, START TAPE or REWIND: every level comes from memory, 5 to 10 seconds sooner; Steady speed, a menu choice that starts off, keeps busy scenes at the game's quiet speed. | 1.2: Enhanced colours, a menu choice that starts off: every figure in the owner's painted colours (370 painted pictures). | 1.3: with the colour clash fix off, the game runs from the patch alone too, with no tape steps (the game's own tape messages still show). | 1.4: Atari ST music, a menu choice that starts off: the Atari ST score (music Chris Huelsbeck, ST conversion Jochen Hippel) in place of the 128K tune, and music in every level, on the Next's second AY chip, with the ST's drum samples on the DACs; the game's sound effects stay on the first chip. With it off the game is 1.3's. | 1.5: G and H held together in play open the cheats.",
+      "changes": "1.0: the cheat works with the clash fix off too; release checks. | 1.1: with the fix on no STOP TAPE, START TAPE or REWIND: every level comes from memory, 5 to 10 seconds sooner; Steady speed, a menu choice that starts off, keeps busy scenes at the game's quiet speed. | 1.2: Enhanced colours, a menu choice that starts off: every figure in the owner's painted colours (370 painted pictures). | 1.3: with the colour clash fix off, the game runs from the patch alone too, with no tape steps (the game's own tape messages still show). | 1.4: Atari ST music, a menu choice that starts off: the Atari ST score (music Chris Huelsbeck, ST conversion Jochen Hippel) in place of the 128K tune, and music in every level, on the Next's second AY chip, with the ST's drum samples on the DACs; the game's sound effects stay on the first chip. With it off the game is 1.3's. | 1.5: G and H held together in play open the cheats. | 1.6: accepts 2 more known dumps",
       "notes": "All five worlds have the clash fix: the player and the world 3 ship bright white with black detail, the player's shots and the small round shots bright yellow, enemies, pickups and bosses in their own colours. With the fix on every level loads from memory and the game's START TAPE, STOP TAPE and REWIND messages and their waits are gone: one level goes straight to the next. Steady speed (off to begin with): the game at 28 MHz with a fixed beat per level, the original's pace in quiet scenes, so busy scenes no longer slow down. With the fix off you get the original game, its own START TAPE and REWIND messages included, but every level comes from memory: no tape steps. Enhanced colours (off to begin with): every figure the painted sheet holds in its painted colours (370 pictures, 7 palette slices); off, the per-cell colours. No loading picture: the tape has none. Atari ST music (off to begin with): the ST score by Chris Huelsbeck, ST conversion by Jochen Hippel (the SNDH archive's rip), 14 of its 29 tunes: the title plays the ST's start of game tune (the ST's own title music is a sampled piece, not on its sound chip), each level the tune the ST plays in it, the end screen the ST's game complete fanfare; the ST's boss and mid-level tunes are not used yet. The music keeps the ST's 50 Hz with the Next's CTC timer, so it runs at the ST's tempo whatever the game's speed.",
       "tested": "NexClash differential verification of all 11 levels (every recording and a scripted route through time out, game over, continue and a second game); level changes without the tape messages against 1.0; Steady speed against the default build update by update; Enhanced colours on every recording against the painted pictures (34,886,213 sprite pixels, 0 wrong); pace, flicker and 15-minute soaks in JNext; OverSpec from this menu. 1.2 played by the owner on a ZX Spectrum Next (KS3): good. 1.3's fix-off start checked against the real tape at every level change. Atari ST music: all 11 recordings and the route in lockstep with the original with it on (its own memory aside); the second AY after every music tick equal to the converted ST tune; pace -0.46% to +0.58%. 1.4 with Atari ST music played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: the music perfect. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.4 good.",
       "trainers_played": "Infinite lives and time: the archive POKE for this release, put into each level's own code as it loads (11 levels), with the clash fix on or off: the time, the lives and the specials hold; the energy bar still runs down, so the player still dies but keeps the life. Checked in the NexClash simulator in all 11 levels both ways (with the fix off: each level handed over with its POKE in place, the rest as the real tape leaves it).",
       "cheats_source": "The archive POKE for this release (Spectrum Computing), one per level, applied as each level loads. Off by default.",
-      "nex_md5": "cd2fed13b4819c53d4ff1ad8e962e730",
+      "nex_md5": "b1c3034318c23e7d2a242491ece53586",
       "game_language": "en",
       "build": "turrican_2_start_default; Atari ST music: turrican_2_start_music",
       "nexclash": "bleughb/nexclash main ce0ba4eb (#424): the turrican_2 engine with Atari ST music (nexclash/turrican_2_music.py, the mu_ blocks of asm/turrican_2_hooks.asm); record turrican_2, verified 2026-11-30"

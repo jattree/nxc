@@ -156,7 +156,17 @@ class Release(unittest.TestCase):
         self.assertEqual(stock[1:], ["3D Stock Car Championship (1988)(Firebird Software)",
                                      "3D Stock Car Championship (1988)(Firebird Software).nxc", "Ace Software, 1988",
                                      stock[4], "nex", "E", "3",
-                                     "3D Stock Car Championship (1988)(Firebird Software).z80*41412"])
+                                     "3D Stock Car Championship (1988)(Firebird Software).z80*41412|"
+                                     "3D Stock Car Championship (1988)(Firebird).tap*49209|"
+                                     "3D Stock Car Championship (1988)(Firebird Software)(2).z80*41442|"
+                                     "3D Stock Car Championship (1988)(Firebird Software).sna*49179|"
+                                     "3D Stock Car Championship (1988)(Firebird)[a].z80*41470|"
+                                     "3D Stock Car Championship (1988)(Firebird)[a2].z80*41487|"
+                                     "3D Stock Car Championship (1988)(Firebird)[a3].z80*42385|"
+                                     "Hot Speed Championship (1989)(Special Playgames)(it).z80*41179|"
+                                     "Hot Speed Championship (1989)(Special Playgames)(it)[a].z80*41179|"
+                                     "3D Stock Car Championship (1988)(Firebird Software Ltd).sna*49179|"
+                                     "3D Stock Car Championship (1988)(Firebird Software Ltd).z80*41038"])
         self.assertEqual(next(r for r in rows if r[0] == "Commando")[6], "EB")        # an option that needs a 2MB Next
         for r in rows:
             self.assertTrue((release / "nxc" / r[1] / r[2]).is_file(), r[2])
@@ -253,6 +263,15 @@ class Release(unittest.TestCase):
                        b"No game files are included, ever", b"your own copy of each game beside its .nxc",
                        b"Open INSTALL.NEX again: it puts the line back"):
             self.assertIn(phrase, words)
+
+    def test_the_loader_on_the_next_takes_every_patch(self):
+        """No published patch is of level 3, the PC tool's alone: one .sna added to a patch of tapes makes it that, and
+        the loader on the Next then refuses the patch with its tapes too."""
+        import nxc
+        for row in manifest_rows(ROOT / "patches"):
+            level = dict(nxc.blocks((ROOT / "patches" / row[0]).read_bytes())[1])[b"OPT1"][0]
+            with self.subTest(patch=row[0]):
+                self.assertLessEqual(level, 2)
 
     def test_only_published_patches_and_never_a_game(self):
         release = self.build(patches=str(self.fake_patches()), make_zip=False)

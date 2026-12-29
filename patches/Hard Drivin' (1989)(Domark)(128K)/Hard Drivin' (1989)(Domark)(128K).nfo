@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hard Drivin'
   Publisher   Domark, 1989
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,15 @@
 
   File        Hard Drivin' (1989)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx
   MD5         1626a5acaa7838a8644d851549d0178f
+
+  File        Hard Drivin' (1989)(Domark)(128K).z80
+  MD5         6b943bffb7f5232cfd07b9a1e469f330
+
+  File        Hard Drivin' (1989)(Domark)(128K)[a2].z80
+  MD5         b67660575665b3924dc390939e9f2e6e
+
+  File        Hard Drivin' (1989)(Domark)(128K)[a].z80
+  MD5         7e98f70e4913980007a2556ff66f3d8f
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -52,6 +61,7 @@
               1.2: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 3 more known dumps
 
   Note        Keys as the original. Finer time steps: each game update is
               split into 2 to 4 sub-steps run at 28 MHz and paced to real time

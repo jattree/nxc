@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.lunar-jetman-1983-ultimate-play-the-game",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "lunar-jetman",
     "title": "Lunar Jetman"
@@ -49,6 +49,54 @@
           "sha256": "68044f4dc848dab5e26b232186960f170fbd00bfbbfcdb4e4fc0a9c4c977f39c"
         }
       ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Lunar Jetman (1983)(Ultimate Play The Game)[a].tap",
+          "kind": "tap",
+          "size": 39213,
+          "sha256": "976ea6f10d605c9b484274e2616bde574e161891d8420b1e1bc11aa3a165cd23"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Lunar Jetman (1983)(Ultimate Play The Game)[a].tzx",
+          "kind": "tzx",
+          "size": 39259,
+          "sha256": "7fe447459161831375a1041c8a294b2d384d8743ace7208c07226542ae954c7b"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Lunar Jetman (1983)(Ultimate Play The Game)[a2].tap",
+          "kind": "tap",
+          "size": 38908,
+          "sha256": "2099820ce93ff5af4948ec04eb84509bb694c914d46031e2ee7535451094b6d5"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Lunar Jetman (1983)(Ultimate Play The Game)[a2].tzx",
+          "kind": "tzx",
+          "size": 39259,
+          "sha256": "a04e0ba15b2108b19496f1ce97715efa05586d39d226d4e1b2dfadfbdadbe5ab"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +106,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "1136f120e223b8f0579bf287071e0f7a119f7291cc9946d5c280d28bd2a701aa",
@@ -73,10 +125,14 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "10e5c5c4c5f1b5dd91db921e7e4647539b81037d8e7f848c156e50731d0c4cbe",
+      "banks_sha256": "4aea8555ffa7738e0d96f1d642ca3cc029fe23b2e14e30c2e033ad2e3dfdbc3f",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -95,10 +151,14 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "8766ecaed6b5cdc00687acabba282febfbf056a0bf1c1fe07ef1b37f1ad14e5b",
+      "banks_sha256": "7fd002bad2954b8b67961dea720baf58aea73117b6b00211998ac24af63d709e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -118,7 +178,11 @@
         "sha256": {
           "target-0": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5",
           "target-1": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5",
-          "target-2": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5"
+          "target-2": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5",
+          "target-3": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5",
+          "target-4": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5",
+          "target-5": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5",
+          "target-6": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5"
         }
       },
       "spans": []
@@ -173,8 +237,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4b39d032cec3e89c7789fdc50eae4fefcadd3e56b030e1fbce14fe15253f4789",
-    "patch_version": "1.7",
+    "patch_sha256": "955ca6291fc8169fd0da2fab0ff18f0be7fa47f94db72f0714290b0c3d3f3e2e",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -220,14 +284,14 @@
       "publisher": "Ultimate, 1983",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Jetman's Enhanced suit from an older Spec256 Jetpac conversion, painter not established",
       "build": "lunar_jetman_sprites (NexClash lunar-jetman-play-area 0ea57262)",
-      "nex_md5": "9b98051178bdcb1e44ef361717a5e7ec",
+      "nex_md5": "c694169d76fe65e2ec80b8024d32441b",
       "notes": "The patch writes the whole alt ROM image (Sinclair's ROM plus its hooks), so the ROM's own interrupt code can never run the hooks. From 1.2 the figures and the rover share their sprite images, uploaded only when no pattern already holds them, and the hooks leave R as the original would, so the game's random numbers are the original's. From 1.5 the sprites are clipped to the play area, columns 1 to 30: the original keeps columns 0 and 31 black on black, so nothing it draws there shows. Known issues: about 0.4% slower than the original (replay pace, the same game on both sides: +0.37% to +0.57% over three recordings, up to +1.8% in the quietest third of game updates); 1.0 was about 14% slower, the unreleased 1.1 about 4%. Missing: the cheats are unplayed by a person; not reached in testing: the alien base, the missile's flight, the rover carrying items and later levels. Hold G and H together in play for the cheats.",
       "tested": "1.5, 2026-11-30: rebuilt and verified (below), OverSpec from this menu; checked by the owner in OverSpec, 2026-12-01: good; not yet played on a Next. 1.4 played by the owner in OverSpec, 2026-11-21: approved; Tang FPGA board: loads and plays; 1.2 played by the owner in JNext 1.1.104, 2026-11-07: approved; 1.1 never released; 1.0 played by Jon Attree in JNext through the real loader, 2026-11-04",
       "enhanced_1": "Jetman in the suit of the Spec256 Jetpac; every alien family painted by its parts in its own colours; the moon rover in blue and cyan with dark grey tyres and light grey spokes. No white outlines or edges.",
-      "changes": "1.1: (never released) plays closer to the original's pace (about 4% slow, was about 14%); the hooks hand back the CPU speed the game was running at | 1.2: plays within about half a percent of the original's pace; sprite images are shared between figures and uploaded only when no pattern holds them; the game's random numbers (taken from R) as the original's | 1.3: Starts with the Next's DivMMC automap switched off | 1.4: every figure has a black outline in the default build (it was white round figures whose ink is not white), so no white ring shows on the black play area | 1.4: the loading picture shows while the patch applies | 1.5: nothing shows in the black columns at the left and right edges of the screen, as in the original: aliens, Jetman and the rover no longer appear there (jattree/nxc#7) | 1.6: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats.",
+      "changes": "1.1: (never released) plays closer to the original's pace (about 4% slow, was about 14%); the hooks hand back the CPU speed the game was running at | 1.2: plays within about half a percent of the original's pace; sprite images are shared between figures and uploaded only when no pattern holds them; the game's random numbers (taken from R) as the original's | 1.3: Starts with the Next's DivMMC automap switched off | 1.4: every figure has a black outline in the default build (it was white round figures whose ink is not white), so no white ring shows on the black play area | 1.4: the loading picture shows while the patch applies | 1.5: nothing shows in the black columns at the left and right edges of the screen, as in the original: aliens, Jetman and the rover no longer appear there (jattree/nxc#7) | 1.6: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats. | 1.8: accepts 4 more known dumps",
       "nexclash": "bleughb/nexclash branch lunar-jetman-play-area 0ea57262 (record lunar_jetman; the published 1.4's engine with the play area's clip)"
     },
     "patch_proof": {

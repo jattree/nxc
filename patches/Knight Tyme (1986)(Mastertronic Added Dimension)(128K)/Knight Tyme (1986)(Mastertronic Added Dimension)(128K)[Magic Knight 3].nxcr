@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.knight-tyme-1986-mastertronic-added-dimension-128k-magic-knight-3",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "knight-tyme",
     "title": "Knight Tyme"
@@ -61,6 +61,30 @@
           "sha256": "ad23aeb7084d36b4e09e953ad2c8f58255e59ca6539e6a6f01562b7c2b11883e"
         }
       ]
+    },
+    "target-4": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic Knight 3](2).z80",
+          "kind": "z80",
+          "size": 103598,
+          "sha256": "8883672f7d4d1550a084368a770728670e2772d14e0f9e1162c9cd9470cf9024"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[a][Magic Knight 3].z80",
+          "kind": "z80",
+          "size": 103619,
+          "sha256": "45c6977609547b158f5a8d24d8c244e05f438e196722e800ced529b76c019390"
+        }
+      ]
     }
   },
   "views": {
@@ -87,10 +111,12 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "4257de9f5820035028181653b4ed8423b02fa56019165f8877a95a46eab1ca2d",
+      "banks_sha256": "83c16066ff5c816f496bd9cd39b1688187092450aa2c3033d6c280f4ccd5f5f8",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -110,10 +136,38 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "ca77a0702c610ca0813e252839e0811bfb103d23890e83f1374ada5b449cdd89",
+      "banks_sha256": "f9a8520f998f7cb36334838a63290524d3721541be56b248e0e0ec4903a18651",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d436096ab692cdd505e1b15c0c3543fab88420ffcc7c871be6041ca9f837ef13",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "0cb058d3c17b647a02203f807000f9556eb8d8ad8da7365c3a3386519e27aa81",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -134,7 +188,9 @@
           "target-0": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
           "target-1": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
           "target-2": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
-          "target-3": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
+          "target-3": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-4": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-5": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
         }
       },
       "spans": []
@@ -189,8 +245,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6274463d414bff1191666a951b3c36aaff878ae14f7451dc3df96441a31f3c22",
-    "patch_version": "1.8",
+    "patch_sha256": "8ece1309e2beca6b729dd23b191d5cfaabef9ccfe5b181f8844a61d60aa9d0ba",
+    "patch_version": "1.9",
     "sets": [
       {
         "stream": 0,
@@ -252,11 +308,11 @@
       "publisher": "Mastertronic Added Dimension, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.8",
+      "version": "1.9",
       "build": "knight_tyme_sprites_loading",
-      "nex_md5": "551b2ab51d17bfb42c92815ae12b9b2c",
+      "nex_md5": "fdbb5ec2c38e9d65a60d6397dd4f0b34",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. 1.2: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; no change to what you see. 1.3: the Knight's pictures are made about three times faster, so the start of play and his colour changes no longer slow the game; the same pictures, pixel for pixel. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.6: no added white outline: the Knight, the crew and the objects keep their own ink and black mask in both colour sets; the loading picture shows while the patch applies | 1.7: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.8: G and H held together in play open the cheats.",
+      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. 1.2: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; no change to what you see. 1.3: the Knight's pictures are made about three times faster, so the start of play and his colour changes no longer slow the game; the same pictures, pixel for pixel. | 1.4: Starts with the Next's DivMMC automap switched off | 1.5: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.6: no added white outline: the Knight, the crew and the objects keep their own ink and black mask in both colour sets; the loading picture shows while the patch applies | 1.7: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.8: G and H held together in play open the cheats. | 1.9: accepts 2 more known dumps",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.3 approved by the owner, 2026-11-07; run by script through the real loader in JNext on a NextZXOS card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.6 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "notes": "Known issues: the star map reads data from the Next's ROM rather than the 128K machine's; whether it looks different is not checked; plays 0.1% slower than the original in JNext (the same pace once walking; the first second of play +3%). Enhanced: only the Magic Knight is painted so far. Missing: the cheats are unplayed by a person (strength and fuel not run); not reached in testing: the story puzzles, transporter trips by play and the ending; on hardware only a Tang FPGA board run. Hold G and H together in play for the cheats.",
       "enhanced_1": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours."

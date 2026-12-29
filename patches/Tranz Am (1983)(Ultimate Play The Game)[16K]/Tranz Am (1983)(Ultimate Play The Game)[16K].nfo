@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Tranz Am
   Publisher   Ultimate Play The Game, 1983
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -27,6 +27,15 @@
 
   File        Tranz Am (1983)(Ultimate Play The Game).tap
   MD5         68375a09b5b953d525c7406b894e1a45
+
+  File        Tranz Am (1983)(Ultimate Play The Game).z80
+  MD5         f43dba9e77f317d6430d611552e04d40
+
+  File        Tranz Am (1983)(Ultimate Play The Game).sna
+  MD5         2ba9d71e831ec3b96d8b361e5e506cf1
+
+  File        Tranz Am (1983)(Ultimate Play The Game)(16K)[a].z80
+  MD5         762ef97612a1eb4b774dceee86810270
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -54,6 +63,7 @@
               1.3: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
               1.4: G and H held together in play open the cheats.
+              1.5: accepts 3 more known dumps
 
   Note        The cars and the roadside items are hardware sprites in their
               own colours, laid on the pixels the game still draws, so the car

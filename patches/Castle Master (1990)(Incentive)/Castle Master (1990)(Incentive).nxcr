@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.castle-master-1990-incentive",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "castle-master",
     "title": "Castle Master"
@@ -73,6 +73,18 @@
           "sha256": "7097c3db0fed8855851a8d6f2191560d6755af44a016e09e320ae429bc57ddb9"
         }
       ]
+    },
+    "target-5": {
+      "release": "Domark, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Castle Master (1990)(Domark).z80",
+          "kind": "z80",
+          "size": 42239,
+          "sha256": "2dd080a51ef9a4189c9f3dcb23d933a7543fe5a73e2d9fb0e9d70193e39cb1e6"
+        }
+      ]
     }
   },
   "views": {
@@ -101,10 +113,11 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "ec54a6bee26f1ecdbfe33e996cfa95eebd537cf2c9f7e84906316cc798c8eee8",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -125,10 +138,11 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "5c395a28f73fc9977b142b1bf41da83f4957603c838fe379d8cc56ca902ac905",
+      "banks_sha256": "343109966a173ce2950a2a87dd9d717e9232307f920f130a583c9f5f55ea85a0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -141,7 +155,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "ec54a6bee26f1ecdbfe33e996cfa95eebd537cf2c9f7e84906316cc798c8eee8",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -155,7 +169,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "ec54a6bee26f1ecdbfe33e996cfa95eebd537cf2c9f7e84906316cc798c8eee8",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -169,7 +183,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "ec54a6bee26f1ecdbfe33e996cfa95eebd537cf2c9f7e84906316cc798c8eee8",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -183,7 +197,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "ec54a6bee26f1ecdbfe33e996cfa95eebd537cf2c9f7e84906316cc798c8eee8",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -197,11 +211,24 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "ec54a6bee26f1ecdbfe33e996cfa95eebd537cf2c9f7e84906316cc798c8eee8",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "945281d3acf5229d8e380da4884db7a646925283c4719cea33a8fdde8bc705cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -341,8 +368,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "44c0bd5cc1aa08310e2cd0b659a9ad8e871544ebe3eefe665a4281bbae1aca01",
-    "patch_version": "1.4",
+    "patch_sha256": "e6c3be3ea266b625a7f2fb7cc7fac98261949d11b4985ff16f879ad4a151a47d",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -385,12 +412,12 @@
       "patch_by": "Dean Woodyatt",
       "fix_label": "Colour and smooth views",
       "build_screen": "513",
-      "version": "1.4",
+      "version": "1.5",
       "build": "castle_master_m3d_09",
-      "nex_md5": "2b84f2633634c20e0f854ddb55cfa972",
+      "nex_md5": "bb835e396a638a52271c6c52f02aaba3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Not a sprite build: the 3D view is redrawn by a Next renderer on Layer 2, each surface in its own colour with the original's dither kept, and extra in-between views make movement smoother while the game keeps its own pace. The sight, pointer and messages are sprites over the view. The original loading screen shows from ENTER while the loader builds the game. Original colours on the menu gives the game's own two colours with the smooth views. Keys as the original. Hold G and H together in play for the cheats.",
-      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
+      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 1 more known dumps",
       "tested": "Version 1.1 played by the owner on a Spectrum Next from its patch through the real loader, 2026-11-22; the cheats not played. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good."
     },
     "patch_proof": {

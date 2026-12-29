@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.where-time-stood-still",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "where-time-stood-still",
     "title": "Where Time Stood Still"
@@ -73,6 +73,102 @@
           "sha256": "74610354b2a5bd148f549787721dcf0d0ea34a481784f9be0388aed77a75fd59"
         }
       ]
+    },
+    "target-5": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[aka Land That Time Forgot, The][aka Tibet].tzx",
+          "kind": "tzx",
+          "size": 126274,
+          "sha256": "10d2f1cdc169697db0290b0e621d5ff0c83d93bebeca70a14f5daa56f7f89bc4"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[SpeedLock 7][aka Land That Time Forgot, The][aka Tibet].tzx",
+          "kind": "tzx",
+          "size": 125128,
+          "sha256": "b59cd0cf14f68613c813654f3425825e3d00fa9b4fcf03a323d5faabe14686a7"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[a][aka Land That Time Forgot, The][aka Tibet].z80",
+          "kind": "z80",
+          "size": 105894,
+          "sha256": "4f435d43206e5e39f9443be3bdace329d8833d37e977e15f5e0db6f4eb90831a"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[a2][aka Land That Time Forgot, The][aka Tibet].z80",
+          "kind": "z80",
+          "size": 105894,
+          "sha256": "f64a5de30bc6b5a8abbe9069dfb21382c6d958961571af6edb34b21ab451b319"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[aka Land That Time Forgot, The][aka Tibet].z80",
+          "kind": "z80",
+          "size": 105894,
+          "sha256": "2597ab9fc6dd463cc0560a1faa1fd2015b7ee6f3bc212cb8988d13a3aa8aba30"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean Software, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean Software)(128K).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "9800fe7ef253c5af3f8069b0b7744c2196c97e7f060a60a2de7f5eedd791c53d"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "WTSS.Z80",
+          "kind": "z80",
+          "size": 105391,
+          "sha256": "0fd2785075b52a43eb985a780c1f5f4bbbaa0f1183f2f08f174e7143ac33d8d4"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[a3][aka Land That Time Forgot, The][aka Tibet].z80",
+          "kind": "z80",
+          "size": 103345,
+          "sha256": "158a61b51e0abf04f85f813a53662f4555151e78684c50345ec86632d96bf378"
+        }
+      ]
     }
   },
   "views": {
@@ -84,7 +180,9 @@
         "target-0",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "4bcace5f5ec13ceb0ead772400143c1176a90b6e19869dce0eaef4d3f9470b22",
@@ -100,7 +198,15 @@
         "target-0",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "483d2b8a93cff10d76077bacb2ce0ac9c4c1db28a41c193d02e97761033a7cf9",
@@ -172,6 +278,78 @@
         "music": "partial",
         "sfx": "partial",
         "title": "partial"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "38a2e600e5d70dc28f283502a97536011185981538edb145b24af6c78ecd8731",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "fee54a3213a0a60c701f574eb74d5ca656c1df28a6eacf9b94ac0183cce2ff05",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "1a55333ea148c687105d9aebc68ee9cccb4e9808631d55d2aa5ccb93407eabfa",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "f23fce977bdc495cccb3c77002f1405ec5668bb8d8437da4f3bc0aa72fffdfbd",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "ba77efcd5c532133119568f55f6ff34c0d831f16b77ac613f3c5a5510369ff76",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "cadd1a64511ef7e453be4921aacb0e0ceff9905e131df77fb0eb0a730431b895",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -50682,8 +50860,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "bd0b5bea109426726e50bdfcc0ecf25f4aa4a820d8ec4a510e420fc497634c7f",
+    "patch_version": "1.2",
+    "patch_sha256": "5db4e9823fa0646e8430d603124a7f6d2b3ec602a4317f300f27120e3c8c8262",
     "unassessed_categories": [
       "palettes",
       "translations",
@@ -50692,14 +50870,15 @@
     "patch_info": {
       "publisher": "Ocean, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.0",
+      "version": "1.2",
       "build": "where_time_stood_still_sprites",
       "nex_md5": "12c88f57c0798655fde5821f03f26ac1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "the archive POKEs for the release, each checked against the game's code",
       "trainers_played": "Each read in the game's code. In the recording's replay (probes in the work folder) the strength instruction runs 4,500 times on bytes 1-3 and 6 of the members' records and the ammo instruction 5 times on byte 4; the food instruction is never reached (no meal in the recording). The strength POKE replayed: the members' bytes stay 255 where the original's fall. Chosen on the patch menu: the POKE's byte in bank 3, checked in both builds with every accepted file. Switched in the in-game menu (G and H, Options): the same bytes, put back when switched off. All start off.",
       "tested": "Verified against its recording (the whole replay identical, NextZXOS ROM modelled); played headless in OverSpec through the NXC menu (G+H menu, trainers), 2026-12-08; not yet played on a ZX Spectrum Next.",
-      "notes": "In play G and H together open the in-game menu: ENTER resumes, 2 Options (the three trainers, live). The figures are hardware sprites."
+      "notes": "In play G and H together open the in-game menu: ENTER resumes, 2 Options (the three trainers, live). The figures are hardware sprites.",
+      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "f75473b5e37ecdd4ed0ef884944ef77f62b31eb5fce1a4ade749d42853d7ee5a",
     "patch_proof": {

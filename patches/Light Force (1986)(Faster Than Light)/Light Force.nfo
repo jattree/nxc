@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Light Force
   Publisher   Faster Than Light, 1986
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -40,6 +40,27 @@
   File        Light Force (1986)(Rack-It)[a][re-release].tzx
   MD5         e6b5052b3492955c58eee644556a7077
 
+  File        Lightforce (1986)(Faster Than Light)[a2].tap
+  MD5         70c8d26ffd1b0b5cb203848360f05205
+
+  File        Lightforce (1986)(Faster Than Light).z80
+  MD5         20cf4fca0fa0e3850e80c5a805a3bf8a
+
+  File        Lightforce (1986)(Faster Than Light)[a2].z80
+  MD5         61ba4e1ebafed1311be4f1e643373367
+
+  File        Lightforce (1986)(Faster Than Light)[a].z80
+  MD5         82eadefe738ba3c9ff5659863f4d66b2
+
+  File        Lightforce (1986)(Faster Than Light)[a3].z80
+  MD5         efcae3f9c707bab8f2eb1c4807339d0d
+
+  File        Light Force (1986)(Faster Than Light).z80
+  MD5         0f993b082b52331266cebb39918503f1
+
+  File        Light Force (1986)(Faster Than Light).sna
+  MD5         c60feb42adfbaffa9385d6c16ff73189
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -54,6 +75,11 @@
               menu, off by default.
   Enhanced    The game's own graphics, with its colour clash. A painted set,
               colourist not named.
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.2: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Keys: K, your five keys (left, right, up, down, fire), ENTER,
               then fire. In play G and H together open the in-game menu: ENTER

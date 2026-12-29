@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Arkanoid
   Publisher   Imagine, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,34 @@
 
   File        Arkanoid (1987)(Erbe)(ES)(en)[a][re-release].tzx
   MD5         bc270380f522d3d6e42912d04caeab0e
+
+  File        Arkanoid (1987)(Imagine).tzx
+  MD5         dc93198d211b845a1977b0b38506ce50
+
+  File        Arkanoid (1987)(Imagine)[SpeedLock 2].tzx
+  MD5         11ad23effe69dd7d98d5ee9a30fd93ef
+
+  File        ARCADE COLLECTION 07 - Arkanoid (1990)(Hit Squad, The)[SpeedLock
+              5].tzx
+  MD5         eea8ef444ac47c9657f432bec94eb18d
+
+  File        Arkanoid (1987)(Imagine)[a].tzx
+  MD5         7f07039eae02d66274d1c45f98990b62
+
+  File        Arkanoid (1987)(Imagine)[a2].tzx
+  MD5         bc2b5e2f8b5651e2141d38ffc452e386
+
+  File        Arkanoid (1987)(Imagine)[a3].tap
+  MD5         bd6fba9b64241b46fd348381600ab43c
+
+  File        Arkanoid (1987)(Erbe)(ES)(en)[re-release].tap
+  MD5         35f84867f55352de2b87800f99400fd8
+
+  File        Arkanoid (1987)(Erbe)(ES)(en)[re-release].tzx
+  MD5         993e810b9962acebf8c9d144ac1a3c0c
+
+  File        Arkanoid (1987)(Imagine).tap
+  MD5         e24ed8361218b5905cf7a41f7db207be
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -46,6 +74,7 @@
               1.2: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 9 more known dumps
 
   Note        Keys: any key past the title, the scores and the story; Z left,
               M right (bottom rows), A to G or ENTER to launch and fire; a

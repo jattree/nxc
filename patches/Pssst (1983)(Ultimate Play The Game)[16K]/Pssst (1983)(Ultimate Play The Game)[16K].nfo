@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pssst
   Publisher   Ultimate Play The Game, 1983
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -30,6 +30,18 @@
 
   File        Pssst (1983)(Ultimate Play The Game)(16k).tap
   MD5         26193865f680c52a781c67f6fcfe6299
+
+  File        Pssst (1983)(Ultimate Play The Game)(16K)[aka Fumigator].tzx
+  MD5         33659a99f0dc8b4da64be90d39c3d64d
+
+  File        Pssst (1983)(Ultimate Play The Game)(16K).sna
+  MD5         95c236d54a124c36b3416d80eb603cec
+
+  File        Pssst (1983)(Ultimate Play The Game)(16K) [2].z80
+  MD5         508d07ff70e71e6c28b1ddf6b978cf54
+
+  File        Pssst (1983)(Ultimate Play The Game)(16K)[a2].z80
+  MD5         9fe5c9d81e6a35a0e4149965be1a6d03
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -60,6 +72,7 @@
               1.2: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 4 more known dumps
 
   Note        Robbie, his spray cans, the spray and the pests are hardware
               sprites in their own colours, laid on the pixels the game still

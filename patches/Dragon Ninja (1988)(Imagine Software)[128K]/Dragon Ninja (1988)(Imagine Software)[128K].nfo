@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dragon Ninja
   Publisher   Imagine Software, 1988
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,6 +32,22 @@
   File        Dragon Ninja (1988)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx
   MD5         02e131a2856f4e8819dddd7b1fe9c240
 
+  File        ARCADE COLLECTION 25 - Dragon Ninja (1991)(Hit Squad,
+              The)(128K).tzx
+  MD5         34ff55c60eec5f0813591cb94bc97849
+
+  File        Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a].tzx
+  MD5         e9079ca8561a5c238181020930acfecf
+
+  File        Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a2].z80
+  MD5         08b569cba1377819fe229db98f33a354
+
+  File        Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a].z80
+  MD5         59963269e413a1ad922c9fdb3d8e37b6
+
+  File        Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a3].z80
+  MD5         818b5aad4597277ab9244070f0c9dfc8
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -54,6 +70,7 @@
               1.2: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
               1.3: cheats added; G and H held together in play open them.
+              1.4: accepts 5 more known dumps
 
   Note        From the NXC patch menu, choose Enhanced colours and optionally
               Atari ST music. The original control menu uses 0 to start. The

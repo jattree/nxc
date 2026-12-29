@@ -7,13 +7,30 @@
 -- GAME ----------------------------------------------------------------------
   Title       Sabre Wulf
   Publisher   Ultimate, 1984
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Sabre Wulf (1984)(Ultimate Play The Game).z80
   MD5         d8fb649ba5d8fa086cac43d0cd1c497e
+
+  File        Sabre Wulf (1984)(Ultimate Play The Game).tap
+  MD5         785591a41a69cd3a5bd2e9cdfad688fd
+
+  File        Sabre Wulf (1984)(Ultimate Play The Game).tzx
+  MD5         b47e90c4e862b05b184a7688a8d6a7a4
+
+  File        Sabre Wulf (1984)(Ultimate Play The Game)[a].tap
+  MD5         02eb8b9fe1c8fd0a38e45b8ade8d66bd
+
+  File        Sabre Wulf (1984)(Ultimate Play The Game)[a].tzx
+  MD5         04581d017205ca95b049bd2a702d2165
+
+  File        Sabre Wulf (1984)(Ultimate Play The Game)(Tape 2 of 2 Side A)[m
+              tzxtools].tap
+  MD5         40c6df40ba2df6c91e029e1c931c75d9
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -54,6 +71,7 @@
               game or spoil its drawing
               1.4: the loading picture shows while the patch applies
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 5 more known dumps
 
   Note        Keys: any key on the loading screen, then 0 on the menu (1 or 2
               players, 3-6 controls). In play Q left, W right, E up, R down, T

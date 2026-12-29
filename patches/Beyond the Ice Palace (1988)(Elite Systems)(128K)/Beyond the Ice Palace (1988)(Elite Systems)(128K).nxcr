@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.beyond-the-ice-palace-1988-elite-systems-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "beyond-the-ice-palace",
     "title": "Beyond the Ice Palace"
@@ -44,6 +44,84 @@
           "sha256": "7a00b90078cd3b5fc1b7759b604814955efe2d9f1665cdd8dedad116f5f4e57a"
         }
       ]
+    },
+    "target-2": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(Elite Systems)(128K).tap",
+          "kind": "tap",
+          "size": 46217,
+          "sha256": "6740864138fd1a38e4bef9921ea9d7b892dbf8dce8992bad14648e0958c2abd2"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(Elite Systems)(128K).tzx",
+          "kind": "tzx",
+          "size": 46275,
+          "sha256": "fa87e5bc2d271744ee20b97e4e9f2d463ad53cc11dca3b31b6f4edefd2d2c40f"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(Elite Systems)(128K)[a].tap",
+          "kind": "tap",
+          "size": 47762,
+          "sha256": "fece9c030e398373a5aab771b2998c5ec34b7d1ea353918ffa9ba877d5b006f6"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "MCM, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(MCM)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48148,
+          "sha256": "eb6a89d21e39032eea3c109b4ade12cb3f6ec79f87e8b08e2bc8e365e95f1f48"
+        },
+        {
+          "name": "Beyond the Ice Palace (1988)(MCM)(48K-128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48149,
+          "sha256": "7a00b90078cd3b5fc1b7759b604814955efe2d9f1665cdd8dedad116f5f4e57a"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(Elite Systems)(48K-128K).tap",
+          "kind": "tap",
+          "size": 46226,
+          "sha256": "bfbb68755a400223cd2ed58a180f05678182e96cf571811a8d6ff5f5576f373a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(Elite Systems)(48K-128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 46275,
+          "sha256": "1d1ad5f2cbd9fd9e94077bba047db49977ff4157707a9301990108ceadb587d6"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +130,13 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "06339ae6ecdbadb2c87029b1021096d992a16ca1e375782a36c8153aad6fc036",
@@ -66,10 +150,16 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "b79a4703d603d160eddda21e48b44992a721dcce104e0c3213c4c8e61f918e68",
+      "banks_sha256": "72c92074aceee77e1eb03d035781e884065633b87bccc71e1ec17dfde477e0f8",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -89,7 +179,13 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
-          "target-1": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631"
+          "target-1": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-2": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-3": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-4": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-5": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-6": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-7": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631"
         }
       },
       "spans": []
@@ -129,8 +225,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "abc7bf1cc4dd061cf1c767c3b4548d9e93c2116b8dc52b3edceb6a0b5a959128",
-    "patch_version": "1.3",
+    "patch_sha256": "661c2868d422a53642cf90c1381b33c056287421283f9f61213608adb8ecd578",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -178,13 +274,13 @@
       "publisher": "Elite Systems, 1988",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "title": "Beyond the Ice Palace",
       "build": "beyond_the_ice_palace",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "nex_md5": "205f014309bc2535b8a00e76d1547cea",
+      "nex_md5": "4684b53e0759a921cc9932f40fa2d46f",
       "notes": "Original colours with the colour clash removed: the figures are Next sprites drawn from the game's own masks and pictures, and the scenery keeps its attributes. Original pace (a limiter caps the faster drawing) and the original loading screen. With Start with 99 lives the display still shows at most nine hearts, as the original does. Known issues: sound effects use the same AY writes in the same order, but their timing within an update can differ from the original by a few milliseconds; one of the eight hook sites (a screen-copy caller) was only checked by a direct test, not in play. Missing: no Enhanced colour set; not every level was played to completion; tested through the loader on NextZXOS v2.09, not yet checked on v2.10. Hold G and H together in play for the cheats.",
-      "changes": "1.0: Two original plotter families become hardware sprites with their original masks and colours. Scenery colours restored without changing collision buffers. Incoming CPU speed, MMU and R restored. No added outlines. Archive trainers translated from their mislabelled 48K addresses to this 128K release. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: Two original plotter families become hardware sprites with their original masks and colours. Scenery colours restored without changing collision buffers. Incoming CPU speed, MMU and R restored. No added outlines. Archive trainers translated from their mislabelled 48K addresses to this 128K release. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's POKEs for this release use 48K addresses that do not match this 128K version; these five were translated to its code and each one was tested."
     },

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.lode-runner-1984-software-projects-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "lode-runner",
     "title": "Lode Runner"
@@ -25,6 +25,18 @@
           "sha256": "449e940475f316fe664d8885829047bdbc597d0b8a0f3ee826cbb5d171b2bd9d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Software Projects Ltd, 1984",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Lode Runner (1984)(Software Projects Ltd).tap",
+          "kind": "tap",
+          "size": 72726,
+          "sha256": "f052d5edabcd9bafc6cdcffa2f4d03e69584eb8ec2ebcbf7650949b79fcac659"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "77d07c47bf7629b8195bd65e2accbf8e9d158e8b34ab50e488f16e312e07327b",
@@ -45,10 +58,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "6b04c6029ae0f142a7437145bec909b6c8348e3aea8e2de5e668704f2ba1ee3f",
+      "banks_sha256": "8cd692a259fd84917ba195684059d708397fc4075ee6e168fb90be854a1fed99",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +79,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "4f551394ec8e722b41a007a6e1cbfb1446787d05404a0163e36423da3f398d56",
+      "banks_sha256": "1cc4af36fc58eb24862a06d6053ee5305edee3b23a03cc74af57381a88a48ad5",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -89,10 +104,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "4533d8e12c6d6a3fe982b3146b8966bece1d53d19eb3210dac0eff0827c29e10",
+      "banks_sha256": "8e2e2722a060527dc2a62849639f91f167bb8bc47357560ad9a94f67c2ba8021",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -111,7 +127,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "6001d9740b8624aebab178a23d484baf9a6ee898240d2bf71b530b4df11976f1"
+          "target-0": "6001d9740b8624aebab178a23d484baf9a6ee898240d2bf71b530b4df11976f1",
+          "target-1": "6001d9740b8624aebab178a23d484baf9a6ee898240d2bf71b530b4df11976f1"
         }
       },
       "spans": []
@@ -239,8 +256,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f8ab873cb4059e4ee9b46339d5d9734921f3ace08d86dee9cb5c77d04a750f98",
-    "patch_version": "1.3",
+    "patch_sha256": "11edd80ebbeef6ac4691bbe7ecf72c524e8bf1fbf7dc63fef932bd13ff2eac0e",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -289,12 +306,12 @@
       "patch_by": "Jon Attree",
       "colours_by": "Spec256 team",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "lode_runner_v3 (NexClash fdfbc23, local)",
-      "nex_md5": "ec3ba7413347601d9f3e186912162f16",
+      "nex_md5": "32e1d60a5103563c14d12e9a3cc8e7c3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Spec256 team (Spec256)",
       "notes": "Keys: menu 1 keyboard, 0 start, any key begins a level; I left, P right, Q up, A down, N and M dig; menu 5 redefines. The 128K release, AY music. Default: Dean Woodyatt's engine, runner and guards as hardware sprites in the game's colours. Enhanced (off): a white runner, shaded guards, bricks, ladders and gold on the tile layer. Backdrop (off; turning it on turns Enhanced on): a dimmed night picture behind the level, title and menus. Known issues: pace in JNext against the original, 5 seeds a scene, in lockstep: whole runs default +0.00 to +0.15%, Enhanced and Backdrop -0.20 to +0.00%, slowest 20 updates +0.20%. In Enhanced, bricks being dug or refilling show the game's red frames; between lives the scenery stays up while the text fades; the level editor keeps the game's colours. Missing: a guard carrying gold looks like the others; tape load and save not run; level complete and the hall of fame by a test copy only; the editor's Test and Move, Kempston, Interface 2 and Cursor unchecked; hardware untested.",
-      "changes": "1.0: Dean Woodyatt's Lode Runner engine rebuilt on the 128K release (AY music), with the whole alt ROM image and the start-up checks. 1.1: Enhanced colours, an option on the menu; Backdrop, an option with it; the tape's loading screen; R left as the original's at every hook; the level editor keeps its start positions and guards, which 1.0 lost on leaving the editor | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: Dean Woodyatt's Lode Runner engine rebuilt on the 128K release (AY music), with the whole alt ROM image and the start-up checks. 1.1: Enhanced colours, an option on the menu; Backdrop, an option with it; the tape's loading screen; R left as the original's at every hook; the level editor keeps its start positions and guards, which 1.0 lost on leaving the editor | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats. | 1.4: accepts 1 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05: approved (1.0); 1.1 through the real loader in JNext on a NextZXOS 26.11 card copy, default, Enhanced, Backdrop and with cheats; 1.1 not yet played by the owner; published at his request",
       "enhanced_1": "Based on the Spec256 colours, with a white runner. Also changed from them: shaded runner and guards, shaded orange-red bricks, cyan ladders with a light and a dark rail, gold as a solid bright bar, a shadow under the yellow bars, shaded status bar. Optional with it: Backdrop, the Spec256 night picture dimmed behind the level."
     },

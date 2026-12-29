@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Space Harrier
   Publisher   Elite Systems, 1986
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -26,6 +26,9 @@
   File        Thrill Time Platinum - Space Harrier (1990)(Elite Systems)(Side
               B).tzx
   MD5         66b324845da0288a12df5beef0c83c95
+
+  File        Space Harrier (1986)(Elite Systems)[a].z80
+  MD5         b179e169fbb44e836207b22f13f78c83
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -58,6 +61,7 @@
               1.3: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
               1.4: G and H held together in play open the cheats.
+              1.5: accepts 1 more known dumps
 
   Note        Figures as hardware sprites over the original scenery. Hold G
               and H together in play for the cheats.

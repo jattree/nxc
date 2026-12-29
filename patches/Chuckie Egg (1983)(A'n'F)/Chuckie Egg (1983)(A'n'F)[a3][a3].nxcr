@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chuckie-egg-1983-a-n-f-a3-a3",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "chuckie-egg",
     "title": "Chuckie Egg"
@@ -109,6 +109,78 @@
           "sha256": "fab32434d76a90f1bc0cca21b5c4702687cf2add9747426dccdd6067d001e6f0"
         }
       ]
+    },
+    "target-8": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a2].tzx",
+          "kind": "tzx",
+          "size": 19605,
+          "sha256": "fcfe7b8412131049e2ce876900a9bbcf695893ddddeecd6e9c5cd4f779eec29d"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F).tap",
+          "kind": "tap",
+          "size": 20575,
+          "sha256": "a08e03d4df2d7b4e7bef98fbc2a189534ffd296314ecaf4fb69a8fdfcfe6a651"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "A & F Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A & F Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "9aec89dbe7fac817f14cadfa5aa0713bc751a84ad153cfdf015fc90f88d526be"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "A & F Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A & F Software).z80",
+          "kind": "z80",
+          "size": 19547,
+          "sha256": "50ebd5fc958bf8f143e0c28bc2282ba2f4e5e295df8840befd30784612c56fcc"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a2].z80",
+          "kind": "z80",
+          "size": 19808,
+          "sha256": "4aa34b7351986270604575397523a7a8b9a64ae099cc55eebf9be25199db1e45"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F).z80",
+          "kind": "z80",
+          "size": 19595,
+          "sha256": "0c8bedc99b4bd5f1d55d7f697214bdf87e71cc4ca1252d526179fa589469b970"
+        }
+      ]
     }
   },
   "views": {
@@ -123,7 +195,9 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "b7d6af7c207c7ff6fb9ff5fa42f9253d05e6b213361a3b982a46dc4af8c98b97",
@@ -143,7 +217,13 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [
         {
@@ -152,7 +232,7 @@
           "length": 208
         }
       ],
-      "banks_sha256": "62e3b89fbd22b13fd02b825aa93e41710309f6b36a7a9bde6947bf6a4769b342",
+      "banks_sha256": "cddcbec729e7b745c3d9a147057fff7c1c66f79b478df9005378d957ae0ce223",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -178,7 +258,13 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [
         {
@@ -187,12 +273,64 @@
           "length": 208
         }
       ],
-      "banks_sha256": "6178ea4a55f02ba5047b9386828bb1812a8d75b41a40841b4f9e22bc1e0b379c",
+      "banks_sha256": "4c39adf4b0a237091727c3cf4d8af102695c89ebb02c70adc66abb5587393734",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
         "fonts": "partial",
         "sprites": "partial"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "a50d352c0e20c397129315cb126e221b005fa45c6f3cea72f00c4983c5758251",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "a738e69f64f24e27d67f5974d22923ed3b55c2b0f0d963da0ff5a47b444ab484",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "42c0052bc6e491c806a3320d4383567c3fe1e156e342cfc9ca1592354addddf4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "5eee4f87b26405942318c694b145cf0f66b791d96224c5748b8d5bc55072efaf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -214,7 +352,13 @@
           "target-4": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
           "target-5": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
           "target-6": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
-          "target-7": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b"
+          "target-7": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-8": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-9": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-10": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-11": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-12": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-13": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b"
         }
       },
       "spans": []
@@ -396,8 +540,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6688562a2939ebe9be65c614086b449cd729fca046239b025c3e80d8575899cf",
-    "patch_version": "1.4",
+    "patch_sha256": "e11498f285b3d1b3da5c7bf2af200b60dc73e1cbee35c75f773a9fa66e9469ca",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -457,14 +601,14 @@
       "publisher": "A'n'F, 1983",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "chuckie_egg_sprites_rom3fix",
-      "nex_md5": "54685558d73fe4ec48448dc33d2f4529",
+      "nex_md5": "82f92099c5d762d0c66581b7fbade84a",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Pass level instead of dying (in the published patch; it does pass the level at a death (simulator: level 1->2 at frame 4971, lives held), but it swaps JP NZ for JP Z at A672, so a level finished by collecting all eggs (6EE6=0, exit at 9A10-9A16) takes the death path instead: harmful in normal play), Return to BASIC (junk), Infinite Lives (alt) (alt duplicate), Infinite Lives (alt) (alt) (alt duplicate), [P1]Lives .. [P4]Lives, Starting lives (all players) (ask for a value), No Sound after death, No Sound after death (alt) (not a cheat)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the MVV package), painter not established",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "enhanced_1": "Harry gets a brown hat, skin and a blue-and-white outfit; the hens and the caged duck turn bright yellow.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps",
       "notes": "Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: pace not measured against the original; the Enhanced colours (from the Spec256 version) were judged by eye in one room only; the archive's Pass level cheat is left out (a level finished by collecting the eggs would take the death path). Hold G and H together in play for the cheats."
     },
     "patch_proof": {

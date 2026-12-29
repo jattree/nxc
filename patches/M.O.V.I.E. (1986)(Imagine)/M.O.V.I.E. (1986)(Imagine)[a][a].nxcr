@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.m-o-v-i-e-1986-imagine-a-a",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "movie",
     "title": "Movie"
@@ -128,6 +128,78 @@
           "sha256": "ed951606240efbc10c9a1b1dca57e1071470dffdf6eb14c25551d3c27a7df38e"
         }
       ]
+    },
+    "target-9": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "M.O.V.I.E. (1986)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 63603,
+          "sha256": "8931201d103ece2e28069c9a8c0d3d3ab8a40ba39a0a9769a04a4d34b8a8b8f1"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "M.O.V.I.E. (1986)(Imagine)[a6].tzx",
+          "kind": "tzx",
+          "size": 73409,
+          "sha256": "2b951976dc562279d5c8ca8e043449e3691b18f6285b5811d6ddb3d66f36de52"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "M.O.V.I.E. (1986)(Imagine)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50625,
+          "sha256": "53f310dca75b650e98dd88e912625547e901660357e665e88b50c3dc531af673"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Movie (1986)(Imagine Software).z80",
+          "kind": "z80",
+          "size": 41629,
+          "sha256": "2a853d43eee278d6319c0b3cd5e6d8572433bf506724ca68368344f15c2fe843"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Movie (1986)(Imagine Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4518096094849bc9a684fee7c919ed4e4faea085d3ab6c6c0441a60cb10202c2"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "M.O.V.I.E. (1986)(Imagine).z80",
+          "kind": "z80",
+          "size": 46593,
+          "sha256": "c6d150b395b538a1e87834fab37b1c6697d81c9893d7d91a0b51c34ebc125f06"
+        }
+      ]
     }
   },
   "views": {
@@ -143,7 +215,10 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "f245541b303990e4396ad73a1562689e9168c439d55f91ef49fd74f284c047f6",
@@ -164,10 +239,16 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "6beb1337e2865af1bb4ff97ac3aace3017352dff42f72e2d06324da1b78ad0cb",
+      "banks_sha256": "e908265225aa8e220d310277079283294cab52e426163adda8817e2cf68d76cd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -192,10 +273,16 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "0dd553abff3ce32ac826e7af773633564a354c659a646ee4560b77d1f4e93d77",
+      "banks_sha256": "69dba5838743bc10709ecc62beb4ab4cf485737c724c6c359b0ec7a621493967",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -219,10 +306,16 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "35594de181f622deb145d5981f53c0780ae8c4c08433f16ad5c64d901f970223",
+      "banks_sha256": "0742109666af1bb0893dbe4cbec12d003df5743b2dde3eeb97e233151e323143",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -251,10 +344,55 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "247f4ca4b18c68e59616be538c87fc6cbdec9daf37356b1e1a806f155dcf814e",
+      "banks_sha256": "a02590019b748c57f548c2e3933abb1a94df852606fc1d6353e69641b9ea234e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "b219657ef24713372dc6a5d4aaef3fe73503f22d4bd8a26aa8083e479f76d2c9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "08049d125af57b62d7e9d2f5aa2dad367a2ef08a6e01ad2ffb6c03edf0f76a07",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "c19c297657eca8e86bfefbe4ec65dcab43e407b4ffd385aee79ea29ecfb89fe7",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -280,7 +418,13 @@
           "target-5": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
           "target-6": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
           "target-7": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
-          "target-8": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd"
+          "target-8": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-9": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-10": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-11": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-12": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-13": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-14": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd"
         }
       },
       "spans": []
@@ -357,8 +501,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "13e3a0eef2a8dfdc5fdfd220b68098ad57767132aea81f425d26e670ae06e6c3",
-    "patch_version": "1.3",
+    "patch_sha256": "2c5b2791ba2e118ad843bc0638ee8e9b789d25ba3c5d317fc6db6b132f5eb2b3",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -419,14 +563,14 @@
       "colours_by": "Jon Attree",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "title": "Movie",
       "build": "movie_v1.0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "nex_md5": "c2748406df940ab045ba2efdfc01a4bd",
+      "nex_md5": "262164c1c7105e1ecdfbb5e25295e2e7",
       "notes": "48K release with its beeper sound and the original loading screen. Default keeps the original monochrome look; no colour-clash-removal claim. Enhanced, off by default: painted 1930s noir colours for the figures, rooms and the icon panel; the moving selector keeps its original yellow. Disable DMA is a CPU-copy fallback. Fits a 1MB Next. Known issues: the female character's Enhanced sprite still needs work. In JNext, Enhanced is up to 1.75 percent slower than the original in sampled windows, within the 2 percent target. Missing: natural play to the end. Hold G and H together in play for the cheats.",
       "enhanced_1": "Painted 1930s noir colours: the hero, the other characters, furniture, walls and floors, and the icon panel with metal frames, ivory symbols and a wood-gripped pistol; the moving selector keeps its original yellow.",
-      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps",
       "tested": "Recorded-input checks of registers with R, game memory and pixels against an independent painted model, deliberate faults, interrupt and speed injection, and native pace trials. Real-loader runs on disposable NextZXOS 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good (DMA left on).",
       "cheats_source": "Archive Movie POK (MD5 7955ff07). Shooting and final-film entries translated to verified sites; the archive's broad return and film edits were unsafe. The film options are helpers, not instant completion.",
       "trainers_played": "Five options, all off by default; each checked natively on and off and through the real loader."

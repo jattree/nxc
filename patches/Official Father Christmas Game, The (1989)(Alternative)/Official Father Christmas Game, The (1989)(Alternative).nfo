@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Official Father Christmas Game
   Publisher   Alternative Software, 1989
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,14 @@
   File        Official Father Christmas Game, The (1989)(Alternative Software
               Ltd).tap
   MD5         1933aed7322f53b9c439226e988d209d
+
+  File        The Official Father Christmas Game (1989)(Alternative Software
+              Ltd) [aka The Official Father Christmas].z80
+  MD5         e8acb8936e2b414813e4d701e7ec7f55
+
+  File        The Official Father Christmas Game (1989)(Alternative Software
+              Ltd) [aka The Official Father Christmas].sna
+  MD5         f75203dd1d67901bbe813555b35c22c2
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -56,6 +64,7 @@
               1.2: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 2 more known dumps
 
   Note        Keys: on the menu 1 keyboard, 2 Sinclair, 3 Kempston; on the
               name wheel O and P turn it, Space picks, ED. ends it. In play P

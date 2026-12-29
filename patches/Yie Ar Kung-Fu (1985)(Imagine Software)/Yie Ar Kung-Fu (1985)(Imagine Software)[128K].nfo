@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Yie Ar Kung-Fu (128K)
   Publisher   Imagine, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Yie Ar Kung-Fu (1985)(Imagine Software)[128K].z80
   MD5         954472db58451ab0183075154cd70169
+
+  File        Yie Ar Kung-Fu (1985)(Imagine)(128K)[a].z80
+  MD5         241926b4526de5b6bfdab747a001b71e
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -36,6 +40,7 @@
               Enhanced colours, two checked cheats and the loading screen
               while patching
               1.1: G and H held together in play open the cheats.
+              1.2: accepts 1 more known dumps
 
   Note        Keys: Space at the title or the scores, then 1 for one player.
               In a fight A and D move, hold S with a direction to attack, and

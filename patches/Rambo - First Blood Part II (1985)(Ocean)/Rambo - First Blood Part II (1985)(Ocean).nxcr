@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rambo-first-blood-part-ii-1985-ocean",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "rambo-first-blood-ii",
     "title": "Rambo: First Blood II"
@@ -37,6 +37,150 @@
           "sha256": "98b55b8c82c5cbc570dae50d8cf52f3496af200678c8adc930b13a6176c34707"
         }
       ]
+    },
+    "target-2": {
+      "release": "Ocean Software Ltd, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo (1985)(Ocean Software Ltd).tap",
+          "kind": "tap",
+          "size": 46552,
+          "sha256": "fe5e8eb0a537b36d6cdba6fcc83540abc4cb0db6a2809345e268466875622ebf"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo2_sk.tap",
+          "kind": "tap",
+          "size": 46500,
+          "sha256": "6ac3d1c1147e78b23a5c801cbfc4a4c4ec4c5cefed609e35985c82f3159b1021"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo (1986)(Erbe)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 50517,
+          "sha256": "ae58f72f2478e11906c03e373b50af1e2d18318b5b4a02fea576d14bf16fcc08"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "IBSA, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo (1988)(IBSA)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 50667,
+          "sha256": "601aa9e0b2bba2e89e9d365680d015070c731eb4419e406d20d0189692e9de9f"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo - First Blood Part II (1985)(Ocean).tzx",
+          "kind": "tzx",
+          "size": 45019,
+          "sha256": "cc4eb5f3ed4fd9ced37e0dcb2b1725527ca870a7abcad52a74a82fd4559bf02c"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo - First Blood Part II (1985)(Ocean)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 45769,
+          "sha256": "f7073bba7922e162e1943a6a9b8a4b428ab93e731286978a3740652e20bb0225"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 01 - Rambo (1989)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 52533,
+          "sha256": "db1f482b1c52ad4d223db0a28faab8493cdc2c16372953d5e675e903518cd91d"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "They Sold a Million 3 - Rambo (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50578,
+          "sha256": "92d8327315ffb380445229d7a991a9a5ac33dc1bb4dce4e47220090dc575efe6"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo - First Blood Part II (1985)(Ocean)[cr Vatroslav].tzx",
+          "kind": "tzx",
+          "size": 43710,
+          "sha256": "e931a744183022ea457a57477203f2aaf1342f2cf41fe63491dd209304a3efa3"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo - First Blood Part II (1985)(Ocean)[a].tap",
+          "kind": "tap",
+          "size": 46563,
+          "sha256": "a1f9f9e4fe89cd34ef9965220e67246bb221ae043636b56b64236f92aafa8ea4"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Ocean Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo (1985)(Ocean Software).z80",
+          "kind": "z80",
+          "size": 35102,
+          "sha256": "40c283026f567effb4de786a5a30bf165264a55f6ae354743ef448daa6ef55ff"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Ocean Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo (1985)(Ocean Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "5f00404ea9ce3312ec30a63571f48c8a585d0511ba713fd1f53df259014ef914"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +189,17 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "6637207c720b056270e276cce4558c37db21713785c43e3c6e61cb66e410c1ce",
@@ -59,10 +213,22 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
-      "banks_sha256": "94dba47bea3d77d5f30116f51fc4a5af13857cc7de0f36c33ae87757c5aecb1b",
+      "banks_sha256": "b5d6ed29f7198d063c1c507c1f59e0dea3c64569252e13028abed1fecdbd0efd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -80,10 +246,48 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
-      "banks_sha256": "831b75c7f0121e7d25e73c39476d556fe7fd156b8150bbe3c1dfc9c2dfa74b94",
+      "banks_sha256": "419e2f377bbd1e42af6ab17af5acbf513a8c281153671083bccd27c6e86bd96c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "db8604f574fa83044455877a973dbb8167628c6f7749dd21bd85a10f0fd9f9a9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "71b18a300218b25753d2130f58139b797c5e8c0066def3df51e507cbb0c529d7",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -102,7 +306,19 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
-          "target-1": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918"
+          "target-1": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-2": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-3": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-4": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-5": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-6": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-7": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-8": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-9": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-10": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-11": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-12": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-13": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918"
         }
       },
       "spans": []
@@ -157,8 +373,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2cce4922087cbb5dabd852d06317714dfd279a34b84aceef592f6a9d6a358f49",
-    "patch_version": "1.5",
+    "patch_sha256": "9c72db3c8fb0860226ece2e3afb625a90f19bf36cd9f6ce10c6696c6063b8d88",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -208,14 +424,14 @@
       "publisher": "Ocean, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "rambo_sprites (NexClash main 102091f; loading screen)",
-      "nex_md5": "2a6a818c927215a477dcaffc1e970176",
+      "nex_md5": "3542c4764ec013161102fd84c0c9c808",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.3, 2026-12-02: OverSpec opening gameplay and the live HUD checked on the 1.3 art candidate (rc3). Played by the owner on a ZX Spectrum Next (KS3), reported 2026-12-03: good. 1.2 played on the KS3, 2026-12-02.",
       "enhanced_1": "Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots.",
       "notes": "Known issues: when you board the helicopter, its rotor tips are drawn where they belong, where the original wraps them onto the next row (a small difference from the original). Missing: pace against the original not measured like for like: the game has no frame sync and keeps interrupts off, so a run parts from the original's within a few updates; such runs scattered from -4.7% to +2.2% (JNext, 2026-11-07), and against 1.0 this version measured +0.8%; the cheats are unplayed by a person; not reached in testing: the prison camp and several enemy types. Intermittent scenery flashing was reported during the art review. The update aligns newly entering scenery with ground scroll; a longer playtest is pending. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
-      "changes": "1.1: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots. Scenery paint now follows the ground scroll as new objects enter. | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats."
+      "changes": "1.1: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots. Scenery paint now follows the ground scroll as new objects enter. | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 12 more known dumps"
     },
     "patch_proof": {
       "replay": "1.1 (NexClash main 102091f, selftest --game rambo --verify): 3 recordings IDENTICAL for the default and the Enhanced build (55,281 frames each), unit 1,224 cases PASS, negatives 17/17. 3 script recordings, 55281 frames, IDENTICAL, default and Enhanced builds, plus long1 30059 frames IDENTICAL; dirt checked against the scenery at every blit, offset 0; 17/17 negatives detected; heli hand-made state: 2 blits differ, the original's rotor wrap; loading stub unchanged since its JNext check",

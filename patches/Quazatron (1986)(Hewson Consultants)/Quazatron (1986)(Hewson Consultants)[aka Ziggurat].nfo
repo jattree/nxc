@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Quazatron
   Publisher   Hewson, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,33 @@
 
   File        Quazatron (1986)(Hewson Consultants)[a2][aka Ziggurat].tap
   MD5         d99c00405f97744319c69f96595bbab0
+
+  File        Quazatron (1986)(Hewson Consultants)[aka Ziggurat].tap
+  MD5         b98b6aaceb406d4875d6d3f6c6cb0e09
+
+  File        Quazatron (1986)(Erbe)(ES)(en)[re-release].tzx
+  MD5         142c6bf1c30b3cf61b1de21196bdfb0a
+
+  File        Quazatron (1986)(Hewson Consultants)[aka Ziggurat].tzx
+  MD5         2153f5aeec7fb1439804114e59b0cdb3
+
+  File        Quazatron (1986)(Hewson Consultants)[a][aka Ziggurat].tzx
+  MD5         90c2282c9f2171402fbb81566e460d7b
+
+  File        Quazatron (1986)(Hewson Consultants)[a2][aka Ziggurat].tzx
+  MD5         bd81b684d725df8a49516b50b86d094f
+
+  File        Quazatron (1986)(Hewson Consultants)[a3][aka Ziggurat].tap
+  MD5         8534a6cf9361cb7a023337f2d63bfc03
+
+  File        Quazatron (1986)(Hewson Consultants).z80
+  MD5         e4f90867bf4c54cc0e4c7853aeb9191c
+
+  File        Quazatron (1986)(Hewson Consultants).sna
+  MD5         b50b50eb1d91d84f01ecefb8a3c7f486
+
+  File        Quazatron (1986)(Hewson Consultants)[a][aka Ziggurat].z80
+  MD5         268b4702aa2254d61e8af027c66a3ed2
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -57,6 +84,7 @@
               1.6: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.7: G and H held together in play open the cheats.
+              1.8: accepts 9 more known dumps
 
   Note        Controls: choose 2 on CONTROL SELECTION for the cursor keys
               (fire 0), or 4 for a Kempston joystick. Space also fires (off by

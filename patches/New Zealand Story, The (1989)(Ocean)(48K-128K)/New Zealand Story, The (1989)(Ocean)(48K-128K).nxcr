@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-new-zealand-story",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "the-new-zealand-story",
     "title": "The New Zealand Story"
@@ -49,6 +49,42 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arcadia - The New Zealand Story (1989)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 342842,
+          "sha256": "096ed6593bfc31cff65d0c9ffa67bf4da9beee8f7e82f92fe0916a8fa4d00f29"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "New Zealand Story, The (1989)(Ocean)(48K-128K)(Side A)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 200590,
+          "sha256": "cee66ddddd4409f67a0dbf126407218693d6c1265d8695b41d1365d4146c8299"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 32 - The New Zealand Story (1991)(Hit Squad, The)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 200855,
+          "sha256": "dc4ff22c9aa46689a6d487111bda94ce7843c5e0256cbe2932b80defb4f3c34f"
+        }
+      ]
     }
   },
   "views": {
@@ -57,7 +93,10 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -326,7 +365,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "fe2e64f5181d6b4b12149dfc9564f8601d4b427eec0f8041387b9d70a0803840",
+      "banks_sha256": "ebe4709cf9a847a0e2813fa7e0a6fb5d8bf135e037df61c01db3731673a7f38c",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -347,7 +386,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -616,7 +658,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "43b44fc7e1845582347db6c1eda5df088050cfe9dfc547d58fcbbd83c52e3456",
+      "banks_sha256": "f45febc334c5d8fa8fe7e196aae2ed0e1722ac730766b2d4a5048da4e986653d",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -637,7 +679,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -906,7 +951,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "e0db1b640ccc55de0036f756b34053f1e2a77abf3c48a78cc57b81c29bb6b29b",
+      "banks_sha256": "c93f3dc8f5812aca73dd5afd752d5becf4ba4edefc7b0c4c821c50d1700bc797",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -933,7 +978,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [
         {
@@ -1202,7 +1250,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "f006849d1e65f0b97ec0b21b5d955ea2bdb8ebefbba02f0d2ee40c3a89689bf8",
+      "banks_sha256": "3ff9ed917374076063fad490846b516a431e2365f7bb80d7432ced3b456e5f66",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -1911,7 +1959,10 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
-          "target-1": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea"
+          "target-1": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
+          "target-2": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
+          "target-3": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea",
+          "target-4": "33452845839255ff681c9767ae4e68f5b2db5c321e924282ac4f2d1ebc55f8ea"
         }
       },
       "spans": [],
@@ -1962,8 +2013,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.8",
-    "patch_sha256": "013747680a0aae342bbde30a078f3dea292512b7e41c4964b2929eb080213b80",
+    "patch_version": "1.9",
+    "patch_sha256": "1db6d27744e02ab755cbd41fb235b63258f8d45c23f4aa56e55629ec1364beee",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1982,13 +2033,13 @@
       "publisher": "Ocean, 1989",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.8",
+      "version": "1.9",
       "nxb": "the-new-zealand-story-1989 new-zealand-story.backdrops.1 2 40:1024",
       "build": "new_zealand_story_v1_7_nxb",
-      "nex_md5": "2c38e9575c54337404a4cb0a9c180fb8",
+      "nex_md5": "30b92dd8070b5d18c2f663155c9bce6a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "The whole game in colour: scenery on the Next's tilemap from the game's own map, every figure, fruit and item a painted sprite. Painted scenery, off by default (try it on), shows original painted backdrops behind the stages, one a world, varied per stage, from the .nxb picture pack of the same name beside this patch (without it, the plain sky; needs a .NEXCLASH loader that knows picture packs). Loads from Ocean's two tape files, the Side A .tap (or .tzx) and the Side B .tzx, side by side. Smooth scrolling, off by default, glides the camera between the game's steps. Needs a core with the tilemap. Known issues: pace against the original in JNext, level 1-1, 4 runs of 800 updates each mode: each update takes the original's time up to 81 ms: light scenes within 2% (slowest 20-update stretch +1.9%), busy scenes 14 to 26% faster on purpose; one stretch reads +38% where a 1 s pause lands on another update. A stage start or new life takes about a quarter of a second longer while the backdrop is drawn; no parallax. Missing: a backdrop of its own for every stage; other worlds' pace; no complete playthrough checked.",
-      "changes": "1.0: the colour build (tested by Dean Woodyatt). | 1.1: busy scenes no longer slow down; sprite/scenery handover and occasional scroll jumps fixed; Smooth scrolling reworked so the camera moves evenly. | 1.2: Backdrops: original painted backdrops behind every stage, one set per world. | 1.3: works on NextZXOS v2.10 (System/Next 26.11). | 1.4: light scenes keep the original's pace; busy scenes keep their speed-up; a rare fault that left the game running too fast is gone. | 1.5: Starts with the Next's DivMMC automap switched off | 1.6: no added white outline: the kiwi, the enemies and the items keep their painted colours and black ink in all four modes; the loading picture shows while the patch applies. | 1.7: Backdrops is now Painted scenery: its pictures are read once, at start-up, from the .nxb picture pack beside the patch; they need a .NEXCLASH loader that knows picture packs. The main line reads Colour clash fix | 1.8: G and H held together in play open the cheats.",
+      "changes": "1.0: the colour build (tested by Dean Woodyatt). | 1.1: busy scenes no longer slow down; sprite/scenery handover and occasional scroll jumps fixed; Smooth scrolling reworked so the camera moves evenly. | 1.2: Backdrops: original painted backdrops behind every stage, one set per world. | 1.3: works on NextZXOS v2.10 (System/Next 26.11). | 1.4: light scenes keep the original's pace; busy scenes keep their speed-up; a rare fault that left the game running too fast is gone. | 1.5: Starts with the Next's DivMMC automap switched off | 1.6: no added white outline: the kiwi, the enemies and the items keep their painted colours and black ink in all four modes; the loading picture shows while the patch applies. | 1.7: Backdrops is now Painted scenery: its pictures are read once, at start-up, from the .nxb picture pack beside the patch; they need a .NEXCLASH loader that knows picture packs. The main line reads Colour clash fix | 1.8: G and H held together in play open the cheats. | 1.9: accepts 3 more known dumps",
       "tested": "1.0 tested by Dean Woodyatt; 1.2 played by the owner in JNext 2026-11-06 (Backdrops): approved; 1.3 approved by the owner in JNext, 2026-11-07; 1.4 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on NextZXOS 26.11 card copies. 1.6 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.7 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good."
     },
     "patch_proof_sha256": "2d6ca448606a65d850ffd6167145df83d6a3f14114626c2629ae5545fb0d9eaa",

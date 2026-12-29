@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Heartland
   Publisher   Odin Computer Graphics, 1986
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,16 @@
 
   File        Heartland (1986)(Odin Computer Graphics)[a][aka Kimera].z80
   MD5         7758a2921419fc893184ae47ed6d5d8c
+
+  File        Heartland (1986)(Odin Computer Graphics)[aka Kimera].tzx
+  MD5         69a5dd002bde6014639aa3a9bb413e82
+
+  File        Heartland (1986)(Odin Computer Graphics)[a][aka Kimera].tzx
+  MD5         4e8e5906bc1a6ee5d8a397749efbb7c5
+
+  File        Heartland (1986)(Odin Computer Graphics)[Sinclair User
+              Covertape][aka Kimera][password PLANE].tzx
+  MD5         aa37138c062d1d0e89f3ca46db2a8153
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -39,6 +49,7 @@
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 3 more known dumps
 
   Note        Hold G and H together in play for the cheats.
 

@@ -7,13 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rick Dangerous 2
   Publisher   Micro Style, 1990
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Rick Dangerous 2 (1990)(Micro Style).tap
   MD5         c17a9e368a24030bd625458d39112910
+
+  File        Rick Dangerous 2 (1990)(Micro Style)(48K-128K)[t +4].tap
+  MD5         e0237536aea823963bbd45d5493fcc88
+
+  File        Rick Dangerous 2 (1990)(Micro Style)(48K-128K)[cr Rajsoft].tap
+  MD5         9b5bd550d70a79a9f55263008977d5fc
+
+  File        Rick Dangerous 2 (1990)(Micro Style)(48K-128K)[cr Rajsoft].tzx
+  MD5         f132bb62cf6a2e98f5701696a01e4433
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -40,6 +50,7 @@
               the Enhanced colours line, the five levels served from memory
               with the tape messages and key waits gone, eight trainers
               1.1: G and H held together in play open the cheats.
+              1.2: accepts 3 more known dumps
 
   Note        Moving figures as hardware sprites, one colour each by kind (the
               approved colours), black lines kept; Enhanced colours paints

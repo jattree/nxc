@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bruce-lee-1985-u-s-gold",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "bruce-lee",
     "title": "Bruce Lee"
@@ -56,6 +56,66 @@
           "sha256": "32f88a72fc910315deb5a147e5d1128068b400d64165b059f1e735c1659f892d"
         }
       ]
+    },
+    "target-3": {
+      "release": "Americana, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bruce Lee (1988)(Americana)[SpeedLock 2][re-release].tzx",
+          "kind": "tzx",
+          "size": 42604,
+          "sha256": "cab378fecfc15f36fe3ab96a5c3281b39fc234afeb18b9cbef74f17973577d4a"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Erbe, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bruce Lee (1985)(Erbe)(ES)(en)[re-release][small case].tzx",
+          "kind": "tzx",
+          "size": 43865,
+          "sha256": "d433efa425228ef6e4ff06927e7ce0d275061e6329d5eaf38aae6447c9221349"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Dro Soft, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bruce Lee (1988)(Dro Soft)(ES)(en)[SpeedLock 2][re-release].tzx",
+          "kind": "tzx",
+          "size": 42607,
+          "sha256": "5049807a144669bcf075edfefb0a116326c28514ecc8688791385f74f95b910c"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Disprosoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bruce Lee (1986)(Disprosoft)(BR).tzx",
+          "kind": "tzx",
+          "size": 43133,
+          "sha256": "a24edbe87be00eb2f60c691d24211680872c637bcaa9885dc083ca84b31c40ba"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "U.S. Gold, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bruce Lee (1985)(U.S. Gold)[a7].z80",
+          "kind": "z80",
+          "size": 42258,
+          "sha256": "67b7b1d91cb677ae016e38503bbad66b14e2dc3e1f47a65fc7d6e05bb2f8b7ed"
+        }
+      ]
     }
   },
   "views": {
@@ -65,7 +125,11 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "bc53f83b228bbf9817fc59f21bed806b855fc121766f9435cb494eecb414cc68",
@@ -80,10 +144,15 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "905d763d3f4d7784ed7027e81091cef243430c3c2df5f1c0f2d14c5844d9761d",
+      "banks_sha256": "2783d018cd46131d93a5405e31a0b1d1341f2045bdb53a53a72778912de82cb5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -103,14 +172,32 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "3ca1a608b35228017476c8cf0cefdf44d50d954ca4f40b14884e3693803e0304",
+      "banks_sha256": "cc7ae3e2d639e21c13e226651d734d764d79b726625000eb380a0abc3d44d808",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
         "sprites": "partial"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "c0ec41a2168682ce8008040b8d8b8937c439cd9c0b2bfc9ce002bd3ab2710099",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -127,7 +214,12 @@
         "sha256": {
           "target-0": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
           "target-1": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
-          "target-2": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609"
+          "target-2": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
+          "target-3": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
+          "target-4": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
+          "target-5": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
+          "target-6": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609",
+          "target-7": "ced11ee6f5995d59f406e33b73422e88372bc4a372272720d424ca33993ac609"
         }
       },
       "spans": []
@@ -356,8 +448,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4f598f39af30fe1149e3ecdd62141ab5aaf4f958d89b6b618707ef0a293a82d8",
-    "patch_version": "1.4",
+    "patch_sha256": "bb8e83d4eb287eac459ecaf6f0c4db0369dd289abdeeb4ea4eee42ff473510f1",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -408,7 +500,7 @@
       "colours_by": "Armando Quaranta",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "title": "Bruce Lee",
       "build": "bruce_lee_v1_0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Armando Quaranta (Spec256)",
@@ -416,8 +508,8 @@
       "enhanced_1": "Approved figure and room colours. Optional, off by default. Native editable sprite and scenery sheets.",
       "cheats_source": "Archive POK translated to this exact 48K release. Infinite lives, walking sound off, faster movement, no enemies. All off by default.",
       "tested": "1.2: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; Frozen selftest verification and exact rebuild; normal/NEXLOAD boot and full hidden ROM; continuous original/sprite composition, all figure frames, all 20 room layouts, registers/R/RAM and five broken builds; native pace and interrupt injection. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
-      "nex_md5": "b436bf33767abf84866071ba0ce678a1"
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 5 more known dumps",
+      "nex_md5": "985b58a6d611cdaf4e8283241547c73e"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

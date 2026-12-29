@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-4-magicland-dizzy-1990-code-masters-128k",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "magicland-dizzy",
     "title": "Magicland Dizzy"
@@ -25,6 +25,42 @@
           "sha256": "7f069c2ab28bb0acb7667955f02b3e19dbbdd121653ff6af49be1c6dcdb7a789"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 4 - Magicland Dizzy (1990)(Code Masters)(128K).tap",
+          "kind": "tap",
+          "size": 64959,
+          "sha256": "4d7ebdb98d7ec1c68a89a41893fcb35f79b45890fbad0a404268e159d5e97171"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters Ltd, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy IV - Magicland Dizzy (1989)(Code Masters Ltd)(128K).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "7373e57aeb1255b6ff61eaaac6fb6e58952e0d1a39ed297d938e395d84b76920"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 4 - Magicland Dizzy (1990)(Code Masters)(128K)[a].z80",
+          "kind": "z80",
+          "size": 57611,
+          "sha256": "7702813b1efe6c6d811e0be3d2760b191176f97be70fb037ce9d1fb16aa56989"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "cbba4a1b8b77cf12a04c6d3796198d3964aee5052f61e5c264bc159e034b22fb",
@@ -45,10 +82,13 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "05f4051cb67c2c369bdba1b8ddbb4d8c85af15371939d91d88105e84a14a865f",
+      "banks_sha256": "cd450b9c741600f29e1bc710f3214f769d14b750463a7bdff464d2ad12179f21",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +105,39 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "edd4de43b8a1eeaaadda224132d1bf8cbc6a996d7ede41134a8177c32410951c",
+      "banks_sha256": "ff4a2a898e3a5c4f286db7b0bab035771c4dedad5072f5024f3795d340ed9b18",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "6fc5752cd8513220a8e4b16dc05954fe49b5d34d0334b6274f2b596a57c79979",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "3c740fa863ca062f3c3579c371979f4045e557e3dfd7bfd585c0c5ac23bea6a6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -86,7 +155,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "60b47147c9b25dbbe1c87e06b56bbea1a9939d577ad17dee4a5163d920580429"
+          "target-0": "60b47147c9b25dbbe1c87e06b56bbea1a9939d577ad17dee4a5163d920580429",
+          "target-1": "60b47147c9b25dbbe1c87e06b56bbea1a9939d577ad17dee4a5163d920580429",
+          "target-2": "60b47147c9b25dbbe1c87e06b56bbea1a9939d577ad17dee4a5163d920580429",
+          "target-3": "60b47147c9b25dbbe1c87e06b56bbea1a9939d577ad17dee4a5163d920580429"
         }
       },
       "spans": []
@@ -145,8 +217,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "600bfc4266ce2891a3f7ecf4f228388d9fc967905a2f91310c55dcdd88dd9b5a",
-    "patch_version": "1.5",
+    "patch_sha256": "915205abc45f3f92c751b2d335f635bfc30de3eb8c181da8f8b9bd5909f9598b",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -213,12 +285,12 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "magicland128 rework v13 + v14_enhanced, painted (every picture)",
-      "nex_md5": "ef6b47b0428a8fba725c44d272d20bb6",
+      "nex_md5": "ed36c8ddf3f6fbd5300000bb8bb3f63e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "notes": "The 128K release, so the AY music plays. Dean Woodyatt's Magicland Dizzy build: Dizzy is four hardware sprites, so he no longer takes the colours of the scenery he walks through; his plot hook now runs at 28 MHz. The game's own table at 0x5B00 (mirrored objects) is put back after loading. Loading screen from the tape. Known issues: where the original's eraser leaves a small hole in the background, this build does not (5 of 101,594 pixel checks). only the first rooms checked in testing. Default: Dizzy bright white, as the original draws him. Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a colour layer over the Spectrum screen, with black outlines and holes kept; the lettering in the game's own colours. Known issue: while a room is drawn, its painted pictures can show a moment before the rest. Hold G and H together in play for the cheats.",
-      "changes": "1.0: Dean Woodyatt's Magicland Dizzy build moved to the 128K release (AY music), his plot hook at 28 MHz, whole alt ROM image, printer buffer put back after loading, loading screen | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: All 128 hardware sprites are hidden at the start, not just Dizzy's four, so sprites left by a game played before no longer show over the rooms | 1.2: the loading picture shows while the patch applies | 1.3: Dizzy is bright white, as the original draws him (he was light grey) | 1.3: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game | 1.4: Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a Layer 2 colour layer, the lettering in the game's own colours; the default is 1.3's | 1.5: G and H held together in play open the cheats.",
+      "changes": "1.0: Dean Woodyatt's Magicland Dizzy build moved to the 128K release (AY music), his plot hook at 28 MHz, whole alt ROM image, printer buffer put back after loading, loading screen | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: All 128 hardware sprites are hidden at the start, not just Dizzy's four, so sprites left by a game played before no longer show over the rooms | 1.2: the loading picture shows while the patch applies | 1.3: Dizzy is bright white, as the original draws him (he was light grey) | 1.3: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game | 1.4: Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a Layer 2 colour layer, the lettering in the game's own colours; the default is 1.3's | 1.5: G and H held together in play open the cheats. | 1.6: accepts 3 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 checked by the owner in OverSpec, 2026-11-30: good. 1.4 (every picture painted as Enhanced colours) checked by the owner, 2026-11-30: good.",
       "enhanced_1": "Every picture painted: Dizzy, the Yolkfolk, the items, creatures and scenery, with their black outlines and holes kept; the lettering in the game's own colours.",
       "nexclash": "bleughb/nexclash dizzy-tid-full-colour aecc0afe"

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.moley-christmas-1987-gremlin-graphics-software-your-sinclair",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "moley-christmas",
     "title": "Moley Christmas"
@@ -44,6 +44,54 @@
           "sha256": "09a4e8eb0ca998e80d2eb4b5a7a2f309d24653b85dd73e84b460043e1571e69c"
         }
       ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics Software - Your Sinclair, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair).tap",
+          "kind": "tap",
+          "size": 41135,
+          "sha256": "182fa3dec6169347ddea5fb08423a512656175b3be760409db17b858b89f63cb"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Your Sinclair, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Moley Christmas (1988)(Your Sinclair)(48K-128K)[aka Free Monty Game].tap",
+          "kind": "tap",
+          "size": 41361,
+          "sha256": "59dc443a0b7ad076296903e2f0c4718e2498f56b332ac14b2fa136997b42c7b5"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Your Sinclair, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Moley Christmas (1987)(Your Sinclair).z80",
+          "kind": "z80",
+          "size": 32200,
+          "sha256": "d03e0611fa2cafc59bbbbbab95552a1bc31a2f80a2e6af000ce958aad53e3507"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Your Sinclair, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Moley Christmas (1987)(Your Sinclair).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "65dfb5316d7d5a4ac707d58f2ffdcb9bc27865a1bc50dc578d1ffaaccf210fdf"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +100,9 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "cb81bb1828ed045e0bdda2e4648aa496dad30e31249c961eb5bc2352fa9ce3bc",
@@ -66,14 +116,44 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "cd0ccc1fa8b2f77601b2bd184b7b7a2fb2131b8bd3633bd5294de2611a12a38d",
+      "banks_sha256": "d9fe9618cfc9d8105b5796a8a752fc2ec1db11536e11f8c4052cb41af4ccf8bb",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "1ec75061ffa1df45ad2be0b8b6bb356ab7f123b94be81fcbd2b8ecfc2ff8c39d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "1672092c63a1a2bf1fe6b89be92c06107a98c462338d782987e70407bdd8afb2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -89,7 +169,11 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16",
-          "target-1": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16"
+          "target-1": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16",
+          "target-2": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16",
+          "target-3": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16",
+          "target-4": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16",
+          "target-5": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16"
         }
       },
       "spans": []
@@ -129,8 +213,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0784d5f1c6f2fefeff5d3c28b1857f5079e62fc2cf693b43eb6307d26297c12e",
-    "patch_version": "1.2",
+    "patch_sha256": "fc9c00342a59e154b38f90d4dbe6a5b366b96f4dad0da5838197f4a31f597867",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -162,12 +246,12 @@
       "publisher": "Gremlin / Your Sinclair, 1987",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair)_sprites_loading",
-      "nex_md5": "7caa13ed5873971862f1a22dacf2b1f0",
+      "nex_md5": "d0dc5ad32c089a2298195421de834322",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: Z left, X right, O up, K down, Space jump; Sinclair and Kempston joysticks work without choosing them. Monty, the enemies and the pickups are Next sprites in their own colours, so they no longer take on the scenery's colours; the screen underneath stays exactly as the game draws it, because the game checks it for collisions. Known issues: the picture changes more often per game update than the original's (2.24 against 1.04), so overlapping figures may flicker. Missing: a real Next run. Hold G and H together in play for the cheats.",
-      "changes": "1.0: Monty, the enemies and the pickups as Next sprites; Infinite lives covers both ways of losing a life | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.0: Monty, the enemies and the pickups as Next sprites; Infinite lives covers both ways of losing a life | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 4 more known dumps",
       "tested": "NexClash differential verification against five recordings (the archive playthrough, and the ordinary and trap deaths with the cheat off and on); simulated boot of every build; run from its menu in OverSpec. Played by the owner in OverSpec, 2026-11-28: good. Not on real hardware.",
       "cheats_source": "Cheats are the archive's POKEs for this release, both writes, checked on the ordinary and the trap death. A widely shared tape copy already has one of them applied; this patch needs the clean TOSEC file."
     },
