@@ -15,7 +15,8 @@
 ;
 ; A patch without a ROM copy has the way in and out in 27 bytes of memory the game leaves
 ; alone instead (tools/play_menu.py --way): the same instructions, a JP to the first byte
-; after play_page, and the two ways out, which this bank's own are then a JP to.
+; after play_page, and the two ways out, which this bank's own are then a JP to. Those map what the game had at 0, which
+; is the ROM or, with --low, a page of its own.
 ;
 ; Nothing of the menu is kept in the game's memory. A line reads ON when the game's
 ; memory holds its POKEs, whoever put them there, so that a cheat chosen at the start
@@ -59,6 +60,10 @@ P_FONT: db      0                       ; 0: the font is in this bank; 1: it is 
 P_HOOK: dw      0                       ; where the JP is, for the tools
 P_FREE: dw      0                       ; and what of the game's was changed so that G or H does nothing else
         db      0                       ; how many bytes
+P_SITE: db      $ff                     ; where the build has the JP: its bank ($FF: each ROM copy, at P_HOOK)
+        dw      0                       ; and the offset in it
+P_LATE: dw      late_data               ; for a game that unpacks itself: below
+        dw      play_late
 
         include "menu.asm"
 
@@ -102,6 +107,85 @@ play_c2: db     0,0
         db      $ed,$91,$50,$ff         ; the ROM again: RET there
         assert  $ == PLAY_RET
         db      0
+
+; ---------------------------------------------------------------- the hook, put in late
+; A game that unpacks itself has no place for the hook in the build. The tool then puts the
+; JP at an instruction that runs after that (play_menu.py --late), and a JP to here at
+; play_x_end. Each time it runs, the place of the real hook is looked at. Once its bytes are
+; there the hook is put in, and the first JP and the one at play_x_end are taken out.
+late_data:
+late_page: db   0                       ; the hook's 8K page, its address with that page at 0xE000, how many bytes it takes
+late_at: dw     0
+late_n: db      0
+late_way: dw    0                       ; where its JP goes
+late_page1: db  0                       ; and the first JP's page and address
+late_at1: dw    0
+        dw      play_late.d1, play_late.d2
+play_late:
+        push    af                      ; as at play_x_end: P/V is the interrupts
+        push    bc
+        push    de
+        push    hl
+        ld      bc,$243b
+        in      a,(c)
+        ld      (.sel),a
+        ld      a,$57
+        out     (c),a
+        inc     b
+        in      a,(c)
+        ld      (.was),a
+        ld      a,(late_page)
+        db      $ed,$92,$57             ; NEXTREG $57,A
+        ld      hl,(late_at)
+        ld      de,play_d1
+        ld      a,(late_n)
+        ld      b,a
+.c:     ld      a,(de)
+        cp      (hl)
+        jr      nz,.no
+        inc     hl
+        inc     de
+        djnz    .c
+        ld      hl,(late_at)
+        ld      (hl),$c3
+        inc     hl
+        ld      de,(late_way)
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        ld      a,(late_page1)
+        db      $ed,$92,$57
+        ld      de,(late_at1)
+        ld      hl,.d1
+        ld      bc,3
+        ldir
+        ld      hl,.first
+        ld      de,play_x_end
+        ld      bc,3
+        ldir
+.no:    db      $ed,$91,$57             ; NEXTREG $57: what the game had
+.was:   db      0
+        ld      bc,$243b
+        ld      a,(.sel)
+        out     (c),a
+        pop     hl
+        pop     de
+        pop     bc
+        pop     af
+        jp      pe,.ei
+        pop     af
+.d1:    ds      8,0                     ; the instructions the first JP took the place of
+        db      $ed,$8a
+        db      0,0
+        jp      PLAY_RET - 4
+.ei:    pop     af
+.d2:    ds      8,0
+        db      $ed,$8a
+        db      0,0
+        jp      PLAY_BACK - 4
+.sel:   db      0
+.first: push    af                ; what is at play_x_end
+        ld      a,$bf
 
 ; ---------------------------------------------------------------- the menu, up
 play_open:
@@ -456,7 +540,9 @@ lines_state:
         jr      .l
 
 ; The lines the player changed: first those now off get the game's own bytes back, then
-; every line that is on is written, so that one going off never undoes another.
+; every line that is on is written, so that one going off never undoes another. A line is
+; written only where every byte is the game's own or the POKE's already: a game can have
+; other code or data there at that moment.
 lines_write:
         ld      c,0
         call    .pass
@@ -483,7 +569,22 @@ lines_write:
         ld      a,(hl)
         or      a
         jr      z,.n
-.do:    ld      a,(de)
+.do:    push    de
+        bit     0,c
+        jr      z,.w
+        ld      a,(de)
+        ld      b,a
+        inc     de
+.f:     call    poke_at
+        cp      (hl)
+        jr      z,.g
+        ld      a,(de)
+        cp      (hl)
+        jr      nz,.no                  ; neither the value nor the game's own byte: something else is there now
+.g:     inc     de
+        djnz    .f
+.w:     pop     de
+        ld      a,(de)
         ld      b,a
         inc     de
 .p:     call    poke_at                 ; A: the value; DE: at the game's own byte
@@ -493,6 +594,8 @@ lines_write:
 .v:     ld      (hl),a
         inc     de
         djnz    .p
+        jr      .n
+.no:    pop     de
 .n:     ld      a,(G_LINE)
         inc     a
         jr      .l

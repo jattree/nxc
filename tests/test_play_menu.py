@@ -81,6 +81,7 @@ class PlayMenu(unittest.TestCase):
         norom = dict(built); norom[12] = noise(256).ljust(16384, b"\0")
         (tmp / "norom.nex").write_bytes(nex(norom))
         cls.norom = make("norom.nex")
+        cls.moving = make("out.nex", cheats=[("There", [(2, 0x30, 0x5D)]), ("Here", [(5, 0x2004, 0x5D)])])
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -110,6 +111,61 @@ class PlayMenu(unittest.TestCase):
         fields = nxc.text_fields(self.menu(), b"INF1")
         self.assertEqual(fields["nex_md5"], hashlib.md5(new).hexdigest())
         self.assertIn(WAS, page)
+
+    def test_a_line_left_out(self) -> None:
+        page = lambda **more: (lambda new: new[offsets(new)[47]:][:nxc.BANK])(nxc.apply(self.menu(**more), game=self.game))
+        whole, part = page(), page(leave=(2,))
+        for name, _ in self.cheats: self.assertIn(name.encode() + b"\0", whole)
+        self.assertEqual([name.encode() + b"\0" in part for name, _ in self.cheats], [True, False, True])
+        self.assertEqual(nxc.trainers(self.menu(leave=(2,))), nxc.trainers(self.patch))
+        for leave in ((4,), (0,), (1, 2, 3)):
+            with self.subTest(leave), self.assertRaises(nxc.Wrong): self.menu(leave=leave)
+
+    def test_code_the_game_moves(self) -> None:
+        moved = ((2, 0x0010, 0x40, 0x7FD0),)                      # over the end of a bank in play
+        base = nxc.apply(self.moving, game=self.game); at = offsets(base)
+        z = next(z for z in range(0x7FD0, 0x7FFA) if self.can(base[at[2] + z - 0x7FC0:][:3])); was = base[at[2] + z - 0x7FC0:][:3]
+        got = self.menu(self.moving, z, was, moved=moved); new = nxc.apply(got, game=self.game); now = offsets(new)
+        self.assertEqual(new[now[2] + z - 0x7FC0:][:3], b"\xc3" + struct.pack("<H", P.PLAY_AT))
+        page = new[now[47]:][:nxc.BANK]
+        self.assertEqual(struct.unpack_from("<H", page, 9)[0], z)
+        self.assertEqual(page.count(struct.pack("<BHBB", 11, 0x1FF0, 0x5D, base[at[2] + 0x30])), 1)          # 0x7FF0: bank 5's second half
+        self.assertEqual(page.count(struct.pack("<BHBB", 11, 0x0004, 0x5D, base[at[5] + 0x2004])), 1)
+        self.assertTrue({(2, z - 0x7FC0 + i) for i in range(3)} <= P.places(new))
+        self.assertEqual(P.places(base), set())
+        for wrong in (((3, 0, 0x4000, 0x3000),), ((2, 0x3000, 0x2000, 0x8000),), ((50, 0, 16, 0x8000),), ((2, 0, 0, 0x8000),), ((2, 0, 0x40, 0xFFF0),)):
+            with self.subTest(wrong), self.assertRaises(nxc.Wrong): self.menu(self.moving, moved=wrong)
+        with self.assertRaises(nxc.Wrong): self.menu(self.moving, z, was)
+
+    def test_a_game_that_unpacks_itself(self) -> None:
+        late = (2, 0x0800, bytes(3), 0x8803); live = ((1, 2, 0x20, b"\x11\x22", b"\x33\x44"), (3, 0, 0x1FFF, b"\1\2", b"\3\4"))
+        base = nxc.apply(self.patch, game=self.game); at = offsets(base)
+        new = nxc.apply(self.menu(hook=0xA123, was=WAS, late=late, live=live, leave=(2,)), game=self.game); now = offsets(new)
+        self.assertEqual(new[now[2] + 0x800:][:3], b"\xc3" + struct.pack("<H", P.PLAY_AT))
+        self.assertEqual(new[now[2]:][:0x800] + new[now[2] + 0x803:][:0x37FD], base[at[2]:][:0x800] + base[at[2] + 0x803:][:0x37FD])
+        page = new[now[47]:][:nxc.BANK]
+        self.assertIn(b"\2" + struct.pack("<BHBB", 4, 0x20, 0x33, 0x11) + struct.pack("<BHBB", 4, 0x21, 0x44, 0x22), page)
+        self.assertIn(b"\2" + struct.pack("<BHBB", 0, 0x1FFF, 3, 1) + struct.pack("<BHBB", 1, 0, 4, 2), page)
+        self.assertTrue({(2, 0x800 + i) for i in range(3)} <= P.places(new) and len(P.places(new)) < 40)
+        for more in (dict(late=(2, 0x800, bytes(2), 0x8802)), dict(late=(2, 0x800, b"\1\0\0", 0x8803)), dict(late=(50, 0, bytes(3), 0x8003)), dict(late=(2, 0x800, b"\xc3\0\0", 0x8803)),
+                     dict(late=(2, 0x1FFE, bytes(3), 0xA001)), dict(late=late, hook=0x0038), dict(late=late, hook=0x9FFE), dict(live=((4, 2, 0, b"\1", b"\2"),)), dict(live=((1, 2, 0, b"\1", b"\1"),)),
+                     dict(live=((1, 2, 0, b"", b""),)), dict(live=((1, 2, 0x3FFF, b"\1\2", b"\2\3"),)), dict(live=((2, 2, 0, b"\1", b"\2"),), leave=(2,))):
+            with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
+
+    def test_a_page_of_the_games_own_at_0(self) -> None:
+        new = nxc.apply(self.menu(way_at=0x5B80, low=0x1A), game=self.game); way = new[offsets(new)[5] + 0x1B80:][:P.WAY_SIZE]
+        self.assertEqual(way[16:], bytes.fromhex("ed91501afbc9ed91501ac9"))
+        for more in (dict(low=0x1A), dict(low=0xE0, way_at=0x5B80), dict(low=-1, way_at=0x5B80)):
+            with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
+
+    def test_a_start_that_goes_on_inside_the_hook(self) -> None:
+        built = nxc.apply(self.patch, game=self.game); built = built[:139] + b"\1" + built[140:]; at = offsets(built)[1] + 0x3000
+        self.assertEqual(built[at:at + 3], bytes(3))
+        for to, wrong in ((HOOK, False), (HOOK + 1, True), (HOOK + 4, True), (HOOK + 5, False)):
+            start = built[:at] + b"\xc3" + struct.pack("<H", to) + built[at + 3:]
+            with self.subTest(hex(to)):
+                if wrong: self.assertRaises(nxc.Wrong, P.plan, self.patch, start, HOOK, WAS)
+                else: P.plan(self.patch, start, HOOK, WAS)
 
     def test_a_way_in_in_memory(self) -> None:
         for patch in (self.patch, self.norom):

@@ -73,6 +73,11 @@ class PlayMachine(N.NexMachine):
         self.up.append((self.l2, self.nextregs[0x14], self.nextregs[0x06] & 0x18, self.nextregs[0x62], tuple(self.ay.values())))
         return super().keyboard(row_mask)
 
+    def poke(self, bank, at, value):
+        n = 2 * bank + (at >> 13); self.page(n)[at & 0x1FFF] = value
+        for slot, page in self.mmu.items():
+            if page == n: self.m.memory[slot * N.PAGE + (at & 0x1FFF)] = value
+
     def go(self, bank, hook, to):
         m = self.m; page = {0: 2 * bank, 1: 2 * bank + 1}
         code = bytes(self.page(2 * bank)) + bytes(self.page(2 * bank + 1)) + bytes(2)
@@ -114,11 +119,12 @@ class PlayMenuRun(unittest.TestCase):
         cls.kinds = {name: T.nxc.apply(fix.menu(patch, **more), game=fix.game) for name, patch, more in
                      (("in the ROM copy", fix.patch, {}), ("in memory", fix.patch, dict(way_at=0x5B80)), ("no ROM copy", fix.norom, dict(way_at=0x5B80)))}
 
-    def run_one(self, kind, keys, iff):
+    def run_one(self, kind, keys, iff, there=()):
         nex = self.kinds[kind]; offs = T.offsets(nex)
         rom = bytearray(nex[offs[12]:][:0x4000] if kind != "no ROM copy" else N.ROM)
         with mock.patch.object(N, "ROM", rom):
             m = PlayMachine(nex, iff, keys); m.m.sp = 0xBF00
+            for b, o, v in there: m.poke(b, o, v)
             return m.go(47, T.HOOK, T.HOOK + len(T.WAS))
 
     def test_not_opened_it_is_the_instructions_it_replaces(self):
@@ -151,6 +157,39 @@ class PlayMenuRun(unittest.TestCase):
                     self.assertEqual(m.roms, [0x30, 0x80] if kind == "no ROM copy" else [0x80])       # the 48K ROM for its font
                     shown = m.screens[-1]
                     for i in cheats: self.assertRegex(shown, r"%d %s +\[%s\]" % (i, cheats[i][0], " ON" if i in on or keys[-1] != "enter" and str(i) in keys else "OFF"))
+
+    def test_a_cheat_is_not_written_over_something_else(self):
+        cheats = dict(enumerate(T.PlayMenu.cheats, 1)); (b1, o1, _), (b2, o2, v2) = cheats[2][1]
+        for kind in self.kinds:
+            for there, on in (([(b2, o2, 0xEE)], (1,)), ([(b1, o1, 0xEE)], (1,)), ([(b2, o2, v2)], (1, 2))):
+                with self.subTest(kind, there=there):
+                    m = self.run_one(kind, ("1", "2", "enter"), True, there); got = m.all()["banks"]
+                    want = {(b, o): v for i in (1, 2) for b, o, v in cheats[i][1]} if on == (1, 2) else {**{(b, o): self.own(kind, b, o) for b, o, _ in cheats[2][1]}, **{(b, o): v for b, o, v in there}, (2, 0x20): 0xC9}
+                    self.assertEqual({(b, o): got[b][o] for b, o in want}, want)
+
+    def test_a_hook_put_in_once_the_game_has_unpacked_itself(self):
+        fix = T.PlayMenu(); (_, pokes), hook, was = T.PlayMenu.cheats[0], 0xA123, T.WAS; b, o = 2, hook - 0x8000
+        for name, patch, more in (("in the ROM copy", fix.patch, {}), ("in memory", fix.patch, dict(way_at=0x5B80)), ("no ROM copy", fix.norom, dict(way_at=0x5B80))):
+            self.kinds["late"] = T.nxc.apply(fix.menu(patch, hook=hook, was=was, late=(2, 0x0800, bytes(3), 0x8803), **more), game=fix.game)
+            nex = self.kinds.pop("late"); rom = bytearray(nex[T.offsets(nex)[12]:][:0x4000] if name != "no ROM copy" else N.ROM); jump = b"\xc3" + (b"\x80\x5b" if more else b"\xac\x0e")
+            for iff in (False, True):
+                with self.subTest(name, iff=iff), mock.patch.object(N, "ROM", rom):
+                    m = PlayMachine(nex, iff, ("1", "enter")); m.m.sp = 0xBF00; at = lambda a, n: bytes(m.m.memory[a:a + n])
+                    regs = lambda: {**{k: v for k, v in m.all()["regs"].items()}, "pc": 0}
+                    first = {**REGS, "sp": 0xBF00, "pc": 0, "iff1": int(iff), "iff2": int(iff)}
+                    m.go(47, 0x8800, 0x8803)                       # not unpacked yet: nothing but the instructions
+                    self.assertEqual((regs(), at(hook, 5), at(0x8800, 3), m.selected), (first, bytes(5), jump, 0x4B))
+                    for i, v in enumerate(was): m.poke(b, o + i, v)
+                    slots = dict(m.mmu); m.go(47, 0x8800, 0x8803)
+                    self.assertEqual((regs(), at(hook, 5), at(0x8800, 3), m.selected, m.mmu), (first, jump + was[3:], bytes(3), 0x4B, slots))
+                    m.go(47, hook, hook + 5)                       # and now the menu, with a cheat
+                    self.assertEqual(at(0x8000 + pokes[0][1], 1), bytes((pokes[0][2],)))
+                    self.assertEqual(regs(), {**first, "hl": 0x5C00, "sp": 0xBEFC})
+                    self.assertEqual(at(0xBEFC, 4), b"\xf0\xde\x45\x12")
+
+    def own(self, kind, bank, at):
+        nex = self.kinds[kind]
+        return nex[T.offsets(nex)[bank] + at]
 
 
 if __name__ == "__main__":
