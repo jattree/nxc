@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rebelstar-1-player",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "rebelstar-1-player",
     "title": "Rebelstar - 1 Player"
@@ -73,6 +73,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Firebird Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rebelstar (1986)(Firebird Software)[1 Player].z80",
+          "kind": "z80",
+          "size": 34731,
+          "sha256": "66f261b86a8c97dfa3c8be192e5b122fc111677f93a7f5220592347e0eb1ec2b"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Firebird Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rebelstar (1986)(Firebird Software)[1 Player].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "2a12229b8c6a91c2881d340fc5b383346a455a27064f9632bf2e23dcab20be80"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Firebird, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rebelstar - 1 Player (1986)(Firebird)[a].z80",
+          "kind": "z80",
+          "size": 34701,
+          "sha256": "ded5574b9fb7ca20c5f9fed9b7f67ae310ad524b7b89c7c36227b0a82b4f4d3c"
+        }
+      ]
     }
   },
   "views": {
@@ -100,13 +136,52 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "f447a2213949db9664c80d885391baa582f91cb9c4c9b53213c7d90e59b46062",
       "coverage": {
         "trainers": "not-applicable",
         "sprites": "partial"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "7326de702750b2a363a7e6ac3448604b92e79a71acc5059a60378bf2613afa44",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "b792194ca77077649f6b9802efd1e61bd16166b6de5055d3bb79d7e3f9569bfa",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "2c875202cbf7c9d19e1bbf7340da4437c02415202602e1bfc770c0289d53f777",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -172,8 +247,8 @@
     "sets": [],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "f76680cb9f61f6b5f3d105714754723c891e641e83b3facd4150d9921b8a06db",
+    "patch_version": "1.1",
+    "patch_sha256": "9a25cc236f94242bed8d31032d4a8c5c215db9583452bbb020a7592022cbac7d",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -195,13 +270,14 @@
     "patch_info": {
       "publisher": "Firebird, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "bronze",
+      "version": "1.1",
       "build": "rebelstar_sprites",
       "nex_md5": "f1e2854010e0cfa0d0a35548e06a5b1c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Faster computer turns (option).",
-      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version."
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version.",
+      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "f12b6c524f0d07e147f59d14cd799d0883d26565f74b799135be67e69f10fb3b",
     "patch_proof": {

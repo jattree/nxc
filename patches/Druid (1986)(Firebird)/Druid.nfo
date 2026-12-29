@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Druid
   Publisher   Firebird, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,6 +19,12 @@
   File        Druid (1986)(Firebird)[a].tap
   MD5         ba1bee8f045a26ea5553afd6efa41242
 
+  File        Druid (1986)(Firebird Software).z80
+  MD5         1289a898fbacf33031f4465443fe8def
+
+  File        Druid (1986)(Firebird Software).sna
+  MD5         bb9c3d9a22b3275c741859643e223c73
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -28,6 +34,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.00% measured)
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite spells

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nebulus
   Publisher   Hewson Consultants, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,18 @@
   File        Nebulus (1987)(Erbe)(ES)(en)[Hewson Slowload][re-release].tzx
   MD5         d5314423fa5fecc6b4012512ebe9e7bb
 
+  File        Nebulus (1987)(Hewson Consultants) [2].z80
+  MD5         6a41fdd01ba1510c7958520f9947eb4f
+
+  File        Nebulus (1987)(Hewson Consultants).sna
+  MD5         94ee74f782d4d28b56474349244c9aec
+
+  File        Nebulus (1987)(Hewson Consultants)[a].z80
+  MD5         58a24e5bfd36ca735537bd99d58e3955
+
+  File        Nebulus (1987)(Hewson Consultants).z80
+  MD5         8f3f37ae6373f2cc58af00c39dbfe9ef
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -38,6 +50,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

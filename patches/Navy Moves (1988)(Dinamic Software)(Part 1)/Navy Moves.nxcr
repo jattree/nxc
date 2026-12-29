@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.navy-moves",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "navy-moves",
     "title": "Navy Moves"
@@ -61,6 +61,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 43 - Navy Moves (1992)(Hit Squad, The)(Tape 1 of 2 Side A).tzx",
+          "kind": "tzx",
+          "size": 47232,
+          "sha256": "12abb0997111403106ffe4224d25a133d2f274182938b4838f67b529aea746d0"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Navy Moves (1988)(Dinamic)(ES)(en)(Part 1 of 2).z80",
+          "kind": "z80",
+          "size": 36567,
+          "sha256": "48fe0548e243d5d1b16e351311cce5ac87635e6ac5f1b20c6aa75397795b0007"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy Moves (1988)(Dinamic)(128K)(ES)(en)(Part 1 of 2).z80",
+          "kind": "z80",
+          "size": 44543,
+          "sha256": "becd8461a9b16b3e436a00a7f8a17d5099452ee08932526f8395a6c8ccd10651"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +107,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "760bf004457e7545e6795520fe0b64b345256b934dec9346d3570a404814aea0",
@@ -86,7 +123,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "7b81c5b01b1c002fdc1febd6c61b4805d2d848b19b1bbe4e6a8887e5dd9cab53",
@@ -108,7 +148,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "c9b0446626f92e9ee79c8443619461ae02bb71f0be62b1c92994c48bf1bbaf77",
@@ -130,7 +173,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "13e771ae3bfe5bc6bc93a63696f8554a27b07b0b9748bbb193837df4a77c747c",
@@ -157,13 +203,40 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "e43f4902ed19c3354a6647ddc8b1553d12f3faffe907785b9fe13c97ec900ec0",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "a75207c99e9734a21deff5c2de8d5917a9aa39802c04d4273a3b3f7252354f13",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "da0d57220df67e981dbf2a8be7336800952ac49651692c6e527af2ecbd593305",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -234,8 +307,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "1a0bcb5e8bc63f59bbaad353e168a3c379e361dd6f968537adcc2ac812ac29cb",
+    "patch_version": "1.2",
+    "patch_sha256": "5da5c9e0aac2499b574c4f2e796fa79d472250393ef69302af0636d54d819975",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -257,15 +330,16 @@
     "patch_info": {
       "publisher": "Dinamic Software, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "navy_moves_sprites",
       "nex_md5": "66dd8e8a03b51785670a94d4fe6cb7ce",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "3c1547725441242468a630849c29aa6054d7989945e3f094b20dba0ff29943fb",
     "patch_proof": {

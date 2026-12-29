@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.batman-the-movie",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "batman-the-movie",
     "title": "Batman - The Movie"
@@ -145,6 +145,42 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-11": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Batman - The Movie (1989)(Ocean)(48K-128K)[a4].tzx",
+          "kind": "tzx",
+          "size": 125337,
+          "sha256": "e4fa1e924b37eeb833d3b2dc921dd0c38ac9a06a3119275c5e369896f19a6149"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Batman - The Movie (1989)(Ocean)(48K-128K)[t].tzx",
+          "kind": "tzx",
+          "size": 122187,
+          "sha256": "5d5c141797a528ede62ce540d16a0e243b27612c674eb255a77372a3ba30cd18"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Batman - The Movie (1989)(Ocean)(48K-128K).tap",
+          "kind": "tap",
+          "size": 125438,
+          "sha256": "2efd24cff7c5fb6fdd0872b757a16f528fde0da629baf85a1022b9cc70d8e713"
+        }
+      ]
     }
   },
   "views": {
@@ -162,7 +198,10 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "1165b63dbf44009d7541c05eefc1a9b2d87cadf26cf6ebefe95c91d5d5f3ed78",
@@ -184,7 +223,10 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "a459cf13b940c1154b436a659e8a25cb63e5abdd25ceee311c20855b2b1c9293",
@@ -213,7 +255,10 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "1c14d1825b28e78b0ebbc91dda622a5d82cadad690182613f7deaec3416f6037",
@@ -242,7 +287,10 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "eb58ae0aeb279d981c2b053047e5d882b2a10b781278fb8e6f41e8db3d0fd113",
@@ -276,7 +324,10 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "80999b73b413f4774a7d7bc3b1f143c857f54c34f46131377a132bd1f544ba49",
@@ -345,8 +396,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "7043df45b7ca5852ce9561c647efe63d3ed704cd83cd554da7d0dc30b6c4a10f",
+    "patch_version": "1.2",
+    "patch_sha256": "cff717cd173a217e329e750c7a3a70243e06168899e68f685723f66bb0a5530c",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -368,15 +419,16 @@
     "patch_info": {
       "publisher": "Ocean, 1989",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "batman_the_movie_sprites",
       "nex_md5": "3b03caded104a70176c8b12113798cc1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Player in game colour: The player in the game's own fixed colour."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Player in game colour: The player in the game's own fixed colour.",
+      "changes": "1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "269996bc5aaf384c4837f43bfa8f09e3a0faf5e48695f67561a7920772c9dc67",
     "patch_proof": {

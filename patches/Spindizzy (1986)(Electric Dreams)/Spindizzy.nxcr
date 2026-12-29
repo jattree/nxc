@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.spindizzy",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "spindizzy",
     "title": "Spindizzy"
@@ -85,6 +85,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Electric Dreams, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Spindizzy (1986)(Electric Dreams)[a2].tzx",
+          "kind": "tzx",
+          "size": 50117,
+          "sha256": "d3d6f729a5db7f04fec8128c58fad12d4848a3980ae5188b2431cd04c571508f"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +109,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "2dae1adf76015d569f6722f5b2d11ef7df749af53bd5523624248be8b7cb9638",
@@ -114,7 +127,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "d63e3a9d56190eb25b9844dc566b2e9ca3a3d72d55b2b42f53f1a97fc429272a",
@@ -138,7 +152,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "d87b6616d902683472a9530de3d4baf8d6ead67e9a76f16cd939d4b3a24ae932",
@@ -176,8 +191,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "0c2b234ab741bb4e7e18a29b9c54e65d1f6ea3f289d7f99928d9e4beab038046",
+    "patch_version": "1.1",
+    "patch_sha256": "c7a3305b8115b86397255b671514ec55ca1bd0e3a26b7519112570ab4ddb23d1",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -199,13 +214,14 @@
     "patch_info": {
       "publisher": "Electric Dreams, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "spindizzy_sprites",
       "nex_md5": "965a60820a06467ef9e2bae4fc2dd343",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "8aeba246e1f79df3e3bd2c73b0c6b40e31d46d5d63e7bdae76e5028b95850b98",
     "patch_proof": {

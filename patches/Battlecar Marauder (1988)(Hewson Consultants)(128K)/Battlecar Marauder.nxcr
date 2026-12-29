@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.battlecar-marauder",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "battlecar-marauder",
     "title": "Battlecar Marauder"
@@ -121,6 +121,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-9": {
+      "release": "Hewson Consultants, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Battlecar Marauder (1988)(Hewson Consultants)(128K)[a].z80",
+          "kind": "z80",
+          "size": 53636,
+          "sha256": "a3da49857a71faa1006c46182c758976fba6ad6b5caf7f6446ea04d8a813a4f1"
+        }
+      ]
     }
   },
   "views": {
@@ -156,7 +168,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9"
       ],
       "mask": [
         {
@@ -310,7 +323,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9"
       ],
       "mask": [
         {
@@ -464,7 +478,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9"
       ],
       "mask": [
         {
@@ -623,7 +638,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9"
       ],
       "mask": [
         {
@@ -757,6 +773,18 @@
         "trainers": "not-applicable",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "693b4a2d2ecb3ad7fb1c66b226c901b66296ee99d5d784329d326d4ce16b5160",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -6580,8 +6608,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "199695b79e06ce9247263c8fb59339e36b3204a812bda9ac9d30d2a1d12b645d",
+    "patch_version": "1.1",
+    "patch_sha256": "7948c33fc1e324b7dbd8f2dab5b5aa23a0a81e58e9541659bd0c787f4ffafd0f",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -6602,13 +6630,14 @@
     "patch_info": {
       "publisher": "Hewson Consultants, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "marauder_sprites",
       "nex_md5": "500db8c7461a33aeafa184af0cf7e686",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: Original see-through: The figures as in the original: the scenery shows through them; No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: Original see-through: The figures as in the original: the scenery shows through them; No figure outlines: The figures without the thin line round them.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "423782a2aec92676f52703dc9329c7cd791353029be156443016bab6be66a6c8",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Sai Combat
   Publisher   Mirrorsoft, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,18 @@
   File        Kendo (1986)(Atomica)(PL)[aka Sai Combat][re-release].tap
   MD5         8eeeef5f3df6c7c72647abf89c7a8e69
 
+  File        Sai Combat (1986)(Mirrorsoft)[a].z80
+  MD5         78213727f6ce809046100a0ee7e0052a
+
+  File        Sai Combat (1986)(Mirrorsoft)[a2].z80
+  MD5         ba70653a2e55502e78076b32d558c93d
+
+  File        Sai Combat (1986)(Mirrorsoft).sna
+  MD5         acafadb01cf520e396b565d51437af02
+
+  File        Sai Combat (1986)(Mirrorsoft) [2].z80
+  MD5         b1f479c8861637f75c34373e9b35fbf7
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -49,6 +61,9 @@
               colourist not named.
 
   Pace        original (+0.39% measured)
+
+  Changes     1.1: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

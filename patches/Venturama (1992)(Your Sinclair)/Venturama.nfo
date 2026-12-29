@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Venturama
   Publisher   Your Sinclair, 1992
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,6 +19,18 @@
   File        Venturama (1992)(Your Sinclair).tzx
   MD5         b9f2bae02889a1722b7ce01013b6fd7e
 
+  File        Venturama (1992)(Your Sinclair).z80
+  MD5         5e20c82f134ccc06517620c9608dfece
+
+  File        Venturama (1992)(Your Sinclair).sna
+  MD5         b02e912c75dd26e024602078d21abc27
+
+  File        Venturama (1992)(Your Sinclair)[a2].z80
+  MD5         58dc92edd4062c0788e8076a489a141c
+
+  File        Venturama (1992)(Your Sinclair)[a].z80
+  MD5         64b7a8b52ac1c8922cb0a6c37f1d8f7c
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -28,6 +40,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-2.84% measured)
+
+  Changes     1.1: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: Smooth movement instead of whole-cell jumps.
               Options on the menu, all off by default: No figure outlines: The

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.fantastic-voyage",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "fantastic-voyage",
     "title": "Fantastic Voyage"
@@ -109,6 +109,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-8": {
+      "release": "Super Spectrum, 1984",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mutua - Ussl (1984)(Super Spectrum)(it).tap",
+          "kind": "tap",
+          "size": 35328,
+          "sha256": "9c24ab7a2adc37e632b4fcae9812ca13225f3803efb97dcbe96bc3a54970326d"
+        }
+      ]
     }
   },
   "views": {
@@ -123,7 +135,8 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "8d43b40916ed71ad2518b3f181b90be7277c52965f129f77d2e93029d356a4c0",
@@ -142,7 +155,8 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "2c3325840aef24e231e96409ff0a2c6a005472fea8e12e33af68992e1d10e315",
@@ -170,7 +184,8 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "2fb90cb3e5de04952d5b7b3dcc7cf2dd18d3fea53e58121c34c5e03338eea045",
@@ -297,8 +312,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "88eca44f716b3a9fb54eee6fdf12e58852ce1263c87ac94d36db8945c3b18cc9",
+    "patch_version": "1.2",
+    "patch_sha256": "aa7f798dbe60634043661eafb14fefe00645657e52f6aeadb8cf765fc65d61db",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -318,13 +333,14 @@
     "patch_info": {
       "publisher": "Quicksilva, 1984",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "bronze",
+      "version": "1.2",
       "build": "fantastic_voyage_sprites",
       "nex_md5": "7719a819ecefc7c4ed853e6c9b0a4f85",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "3bea26569bc6e9cf4a037498542b7df62135c576e878d8b2f3788cd4d8361872",
     "patch_proof": {

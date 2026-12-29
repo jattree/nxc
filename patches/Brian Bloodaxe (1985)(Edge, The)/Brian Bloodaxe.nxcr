@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.brian-bloodaxe",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "brian-bloodaxe",
     "title": "Brian Bloodaxe"
@@ -61,6 +61,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Edge, The, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Brian Bloodaxe (1985)(Edge, The)[a].z80",
+          "kind": "z80",
+          "size": 43871,
+          "sha256": "d78d6cc22eaeb4ab056127fd0580349e2f227ec247d781840d39633b5017289b"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Edge, The, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Brian Bloodaxe (1985)(Edge, The).z80",
+          "kind": "z80",
+          "size": 43871,
+          "sha256": "bcf0d0616cd79de1658379585086a41521527e82c57c2654695f7447f5cca19a"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "The Edge Software, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Brian Bloodaxe (1985)(The Edge Software).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "f0a8a2d5f846b8d37cf2448c148ec4e8a074698425c51db8843d9242f7587f2b"
+        }
+      ]
     }
   },
   "views": {
@@ -86,7 +122,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "5c7138bc8e7c804eae1604c87daf0c3b9fa169a434256444c9b20fccc8984525",
@@ -108,7 +147,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "fb6757f016dc42f82687f17ed4b8f7e1e19c41c1f8d19120e938c84293f6bf2f",
@@ -130,7 +172,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "df4e6dd4471dfba96bf4beca5f4ecd1c2278f7b6bd0c1a281d2b5054ed12919d",
@@ -152,7 +197,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "9f85d181cd64e9a6036c04f3d6f15678eb1d7fb21adbe52c055b6c08f41bd746",
@@ -179,7 +227,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "c2267367d8c5912d0e9113da2f2e8d324c9578ad98df4a1468c1d86a944f21c6",
@@ -206,7 +257,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "961630610da157aa3979667cf89904a040387c1cbcbd75422f3e8fe24b91de48",
@@ -233,7 +287,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "0ed36169b9797db291535151601cdd3322342b651a1bcfe3e3a0d5e1bb9d26ea",
@@ -265,13 +322,52 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "e878b0d3c28badc1dcacd9c2bb01c999b60102b67592d50966e0de4bf9f9e03b",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "3c3721b11625e3b72354770d468f463638d623de4e9b95402ca4dae6d20a8599",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "3613ee7b19d701e1a8948fcb36095f0352bd7a6c8a8ce677563192cfa4e3caf7",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "589526b1a413817bf325c0e461f5c74a52012871f27c13636d7b43a35de11f62",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -357,8 +453,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "c26a3aa9862ecd49a741ea2e778d40426dd9db3bc0eab34004767209e14b27b6",
+    "patch_version": "1.4",
+    "patch_sha256": "b8a99ebea6aff34259fa9d4e77bc311759b06549cecc00b8b4502c2fc853514f",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -380,15 +476,16 @@
     "patch_info": {
       "publisher": "The Edge, 1985",
       "patch_by": "Bleugh",
-      "version": "1.3",
       "mark": "beta",
+      "version": "1.4",
       "build": "brian_bloodaxe_sprites",
       "nex_md5": "8f1973b110a87c2314da12beee810629",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Any key or fire skips the long text screen; A killer stays whole while the helmet falls. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them; Original cut killer.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "813adb1551e09fe274fcc48066db11b2f0f2ecfdca8047bd0431965b2eefd442",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pogo",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "pogo",
     "title": "Pogo"
@@ -85,6 +85,54 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pogo (1984)(Ocean).z80",
+          "kind": "z80",
+          "size": 35411,
+          "sha256": "186fce0da84f4cbc29bff66bf821a9b6df3c7d2bbc65c91524dac64b63041f7d"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pogo (1983)(Ocean Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "1ebbb29fcb92ebb53ac423b3e67f494081859a6ebad278d685cf019689060a5f"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pogo (1984)(Ocean)[a2].z80",
+          "kind": "z80",
+          "size": 31771,
+          "sha256": "8a1785874e109d530e82ffbbeb7992f08d2fe5a09927cb7720bdaf17ee9975d9"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pogo (1984)(Ocean)[a].z80",
+          "kind": "z80",
+          "size": 31771,
+          "sha256": "167f357f16b088a4ff1a64dd2d69bf6a9d3f6607195e86388364981fd94f2bd0"
+        }
+      ]
     }
   },
   "views": {
@@ -114,7 +162,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "d53977f821025bf28688ef0912c7d649e43596b4b7a6e96584d21fdf1cf3c690",
@@ -138,7 +190,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "0e3b3aa3bcfa91e76b556f20ff31340637d0bdd24d7ddbb5f55b517f89c94251",
@@ -162,7 +218,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "238d6819bb819b771fa84ebd465a3bc7dc7dd677fe392ae4bae19bc3a833a4e6",
@@ -186,7 +246,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "a050cbcbb0e97f413bc59235cd209ecd85e205721564448a2a372830083a905d",
@@ -215,7 +279,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "c83ec78819008651d80ef882afa73ffcc4d5b6d79a127cc1577022b492aeede9",
@@ -244,7 +312,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "c5804d6ce4a551956368a22aab1ac7b178c4e3ba8908ea9c85b2d4b3fd266108",
@@ -273,7 +345,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "bd88decd555ff42981668ff3caf76c62aef1f8156e544e223134fca9c4e3944b",
@@ -307,13 +383,65 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "18a7a63b6c2c164796f3ea16c0712ded5c66c0890dc6b2ce1dac0298acc1d6c9",
       "coverage": {
         "trainers": "not-applicable",
         "options": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "bfda851fe4d177b9d2ffc77ebe1d346cc1c8f2a4389ebac9dde1f04804fffc28",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "5140a5d031396c20c2dd63c205a9df6a864d38c984529d22f9f0ee45cabf6167",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "a7bf8705a5cf843dd485906a67f16df935acc8c102539fbe0ebde11a39ccf4e7",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "43d164e560b416ab0f295375771fdc9cfabd20f59daafc825e8358db243ca2d5",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -394,8 +522,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "8e14087b0b41a57c623d77b83b4c2f57367ca77fe6f7575406c8fbc93b5f4b37",
+    "patch_version": "1.3",
+    "patch_sha256": "f43e138dc6be16e307d79271a635ff7c6ac14b3f66aeef2706bae9d2f9336ec1",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -417,13 +545,14 @@
     "patch_info": {
       "publisher": "Ocean Software, 1984",
       "patch_by": "Bleugh",
-      "version": "1.2",
       "mark": "bronze",
+      "version": "1.3",
       "build": "pogo_sprites",
       "nex_md5": "0024c304bc52affdccc5593c45b883f0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Lost life: a solid speech bubble, Pogo whole; The goal cube no longer flashes black marks. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Solid figures: Solid figures: nothing shows through them; Solid, Pogo magenta: The solid figures.",
-      "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24; this version has not been yet."
+      "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24; this version has not been yet.",
+      "changes": "1.3: accepts 4 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "cfafaf91f2abaf42201cbccae82b4a39d39e8b9cceb545875dafc13c7a5a2b60",
     "patch_proof": {

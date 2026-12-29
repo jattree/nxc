@@ -7,23 +7,53 @@
 -- GAME ----------------------------------------------------------------------
   Title       International Karate
   Publisher   System 3, 1985
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        international_karate.z80
   MD5         0cb0df334d620ece5a5315a26cf75d77
 
+  Set 2
   File        International Karate (1985)(System 3)(Side B).tzx
   MD5         5660d7732ab7cd8f07c3c9cdd82efd87
 
+  Set 3
   File        International Karate (1986)(Endurance Games)(Side B).tzx
   MD5         f5f4898ee79f1762ca6f76cdf43d167c
 
+  Set 4
   File        International Karate (1985)(System 3)(Side B)[cr Alexandros].tzx
   MD5         a934b4d3cd1fd6650f2b48bc4aad25c5
+
+  Set 5
+  File        International Karate (1985)(System 3)(Side A).tzx
+  MD5         f0ed53eb2d64730d42742761f670713a
+  File        International Karate (1985)(System 3)(Side B).tzx
+  MD5         5660d7732ab7cd8f07c3c9cdd82efd87
+
+  Set 6
+  File        International Karate (1986)(Endurance Games)(Side A).tzx
+  MD5         a05372b00271e61adb1720568056709f
+  File        International Karate (1986)(Endurance Games)(Side B).tzx
+  MD5         f5f4898ee79f1762ca6f76cdf43d167c
+
+  Set 7
+  File        International Karate (1985)(System 3)(Side A)[cr Alexandros].tzx
+  MD5         7ad2fc695a43a4557839aea8156bf501
+  File        International Karate (1985)(System 3)(Side B)[cr Alexandros].tzx
+  MD5         a934b4d3cd1fd6650f2b48bc4aad25c5
+
+  Set 8
+  File        International Karate (1985)(System 3)(Part 2 of 2 Side B).z80
+  MD5         7c57e39af007754ca898dc2510e3ca91
+
+  Set 9
+  File        International Karate (1985)(System 3)[AY data][a].z80
+  MD5         37393a2595801261b1b5d067415e4cd1
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -34,6 +64,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+2.90% measured)
+
+  Changes     1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite time (IK A)

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robocop-2",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "robocop-2",
     "title": "RoboCop 2"
@@ -85,6 +85,54 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Ocean Software, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop 2 (1990)(Ocean Software)(128K)[+2].tzx",
+          "kind": "tzx",
+          "size": 124552,
+          "sha256": "cf1932f217b0dfcd22bbea0e1ebdc1e9be214da8a2eba541557a1234ef80449f"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop 2 (1990)(Ocean)(128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 124552,
+          "sha256": "3fd0fa64200befb45dbe8e1f9aa08416d066f374957e1cd9479e968985d193fb"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop 2 (1990)(Ocean)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 124552,
+          "sha256": "5fa4cda90d0d2be67d1327a07d73577f89ac8bf850a78a10f2f49d699e173a39"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop 2 (1990)(Ocean)(128K)[a].z80",
+          "kind": "z80",
+          "size": 116542,
+          "sha256": "7fe12384c7d60f9a75760baf4cd9e7d97ecd4e0b459d7345ecf6113adc9d4ac8"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +145,10 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "9d8eb0e074a2102e0292ab70cb56cffc6b94608db88bac607ebdeed26388bc3e",
@@ -114,7 +165,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "6f215f79f6b21a52e25ee17df2afdbe45f969ec8bedb84518db323e6e75e0090",
@@ -138,13 +193,29 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "36bec86ff72e2a43190c70aec28647307902ffb5ab5d1a2b306e79ca934e97cc",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "f3e49be506b0aaca117350a3b08873d0458915e00d4d8967a817f2d5d4d0b92f",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -185,8 +256,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "fe9c4271145f8ab5d8159811de176fe2b6de0ff450776ba78b874d6880c27cf5",
+    "patch_version": "1.2",
+    "patch_sha256": "25aa7396d3c21e5ed60ddf7b02904dc2c4f10f091e09099adb1e37c89f2dd354",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -208,15 +279,16 @@
     "patch_info": {
       "publisher": "Ocean, 1990",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "robocop_2_sprites",
       "nex_md5": "d4c4a5d412b21e9daec4c7096e6d8cf0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: figures in fixed colours, solid, with a black outline. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "710158c1d3b2c8a7dd91cd20f56a7ac1394e4e7e26d8159aebc2eb6a846068b0",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Kokotoni Wilf
   Publisher   Elite Systems, 1984
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -40,6 +40,12 @@
   File        Kokotoni Wilf (1989)(MCM)(ES)(en)[re-release].tzx
   MD5         084b6a13aa5c1f17b51e1fc790b49b97
 
+  File        Kokotoni Wilf (1984)(Elite Systems) [2].z80
+  MD5         9aeda336f7935965f402d5540ab9ac90
+
+  File        Kokotoni Wilf (1984)(Elite Systems).sna
+  MD5         1d3194cafeb4d22983d06403e50b2163
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -49,6 +55,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.28% measured)
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
   No cheats.

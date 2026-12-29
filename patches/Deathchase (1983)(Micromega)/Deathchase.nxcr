@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.deathchase",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "deathchase",
     "title": "Deathchase"
@@ -145,6 +145,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-11": {
+      "release": "Micromega, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K)[a3].z80",
+          "kind": "z80",
+          "size": 16147,
+          "sha256": "8ca8b393e571c72b25955ebf8f6ba0545fbbf2e0a73f6888ccd631fac4c5c0f4"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Micromega, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega) [aka 3D Deathchase].z80",
+          "kind": "z80",
+          "size": 19542,
+          "sha256": "0d428f28f5cbf31a54428cac5dfe30ed4f8b5bebbfc5e17642296370098fa11d"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Micromega, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega) [aka 3D Deathchase] [2].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "58453056c8f10dd2975a796a2166c4d87de5fd1f4f8f98bdfa382839b5440c04"
+        }
+      ]
     }
   },
   "views": {
@@ -184,10 +220,49 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "0b34d5064689345a7b04738c614b1ff400a2f13e9a9f171a93c336dc808cf73b",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "2d9fa2ee043c8005d2aad5448fa926cf10a5784576bd18d669499262e760cb5f",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "b11e37dd9b55c0338d7cf216b49e923017f17f21e89049b699957c1f76014696",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "4e3e10f26f6932d42c56884de57d439b61ad8b3fb3f2bbcafdce597579dca8de",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -199,8 +274,8 @@
     "sets": [],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "4d28eebf8a3906ea8c28bde74191ee010de8726a5f370ad672b91efd929991b5",
+    "patch_version": "1.1",
+    "patch_sha256": "3e87d77b1a6827abe553035ab7208041d20080b11708446c727e0ce58a0b0280",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -223,12 +298,13 @@
     "patch_info": {
       "publisher": "Micromega, 1983",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "silver",
+      "version": "1.1",
       "build": "deathchase_1983_micromega_16k_sprites",
       "nex_md5": "8a8d25d8a3d40fca196a7e58b55d13d8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next."
+      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next.",
+      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "d9bfdc49d57adf2e79b6a2d4db923ec4f57f99f5064fa2d34da90877b517c39b",
     "patch_proof": {

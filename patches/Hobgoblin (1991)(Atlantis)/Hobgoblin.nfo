@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hobgoblin
   Publisher   Atlantis, 1991
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,9 @@
   File        Hobgoblin (1991)(Atlantis Software Ltd).tap
   MD5         07843548fa8ff5fea11013474b326bfd
 
+  File        Hobgoblin (1991)(Atlantis).tap
+  MD5         c2288f92161b5a0a08bfcabe1ae083df
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -31,6 +34,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.01% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.soldier-of-fortune",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "soldier-of-fortune",
     "title": "Soldier of Fortune"
@@ -37,6 +37,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Firebird Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Soldier of Fortune (1988)(Firebird Software).z80",
+          "kind": "z80",
+          "size": 40324,
+          "sha256": "04d8b07e57a90d44cf9b446521d7281fc65bf078e5525dd0479ab00cd90f2012"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Firebird Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Soldier of Fortune (1988)(Firebird Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "20462544e672bbcbd081d7427df079686ae7f1ed51071e5fb6d19c03caa9b8ae"
+        }
+      ]
     }
   },
   "views": {
@@ -58,10 +82,36 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "205981c0153ff516bd59d5364c32d49a33c0f428b8ee64c4857fa40bdcf42355",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "569921b57df986cc2b46d508a84a5e45430456223cf982d152d283ad4d412506",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "e51674304a5b3defcf26ee957ef5c240c37347dbaaacdf9fe2ef98137bc04728",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -73,8 +123,8 @@
     "sets": [],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "cc6c18f65d36a7ea5d2f4e553b9b6a0ee4359339266266587410a621e8325ba9",
+    "patch_version": "1.1",
+    "patch_sha256": "443d1a4e5bfbad34d26ea487ec0a341d9310c88c446fc3223d9873d65190aee5",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -97,12 +147,13 @@
     "patch_info": {
       "publisher": "Firebird, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "silver",
+      "version": "1.1",
       "build": "soldier_of_fortune_1988_firebird_sprites",
       "nex_md5": "92db4480d48754f9019802a27fbfdeed",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next."
+      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "6ed217e6f9577a6bda9ddb8b5fbd1c2b63615eb5ee2f4e1e6b77ed803b900d3b",
     "patch_proof": {

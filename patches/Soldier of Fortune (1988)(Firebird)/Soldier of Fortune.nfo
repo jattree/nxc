@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Soldier of Fortune
   Publisher   Firebird, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,6 +19,12 @@
   File        Soldier of Fortune (1988)(Firebird)[a].tap
   MD5         1c9ceb2e0d504fe4321fa5f54d112a87
 
+  File        Soldier of Fortune (1988)(Firebird Software).z80
+  MD5         4eed6959166d3060688b2b426263a9f7
+
+  File        Soldier of Fortune (1988)(Firebird Software).sna
+  MD5         a37e5ff17c697c0813e691cfe554fe03
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -26,6 +32,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
   No cheats.

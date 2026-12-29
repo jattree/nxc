@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Oddi The Viking
   Publisher   Digital Brains, 2010
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,9 @@
   File        Oddi The Viking (2010)(Digital Brains)(128K).tzx
   MD5         afa6fbe3226a6f8acb2a887400194b6c
 
+  File        Oddi The Viking (2010)(Digital Brains)(128K)(ES)(en-es).z80
+  MD5         0e84ab9c24d48034cd19b6fc776e3425
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -31,6 +34,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.00% measured)
+
+  Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

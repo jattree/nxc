@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dustin
   Publisher   Dinamic, 1987
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -55,6 +55,18 @@
   File        Army Moves + Dustin (1987)(Dinamic)(48K-128K)(ES)(Side B).tzx
   MD5         f2afbc49ff26f16fb9f6ef05ae6516d3
 
+  File        Dustin (1987)(Dinamic)(ES).tap
+  MD5         851f9ec34ac66eb6aca33795812c3e97
+
+  File        Dustin (1987)(Dinamic)(ES)[a].tap
+  MD5         a15c1b6dc80e8f9cdc29fe36d76b14d4
+
+  File        Dustin (1987)(Dinamic)(ES)(en).z80
+  MD5         26b652ac017f8c25e481ae10edc3d70b
+
+  File        Dustin (1988)(Hewson Consultants)[re-release].sna
+  MD5         5629ca743f1e8a21d5354f397ec44f9b
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -64,6 +76,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-1.50% measured)
+
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

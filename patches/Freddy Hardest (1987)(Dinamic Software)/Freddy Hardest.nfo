@@ -7,33 +7,100 @@
 -- GAME ----------------------------------------------------------------------
   Title       Freddy Hardest
   Publisher   Dinamic Software, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        freddy_hardest.z80
   MD5         865bbea7dd54c334f5ae41c24a0f2096
 
+  Set 2
   File        Freddy Hardest (1987)(Dinamic)(ES).tap
   MD5         681d638f5f1a5c1c9972ad9ddf7fb070
 
+  Set 3
   File        Freddy Hardest (1987)(Dinamic Software).tap
   MD5         526706384baeb90970aa8ec904b7e5ea
 
+  Set 4
   File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx
   MD5         3200a82b665bb5385790e7dd6b35db31
 
+  Set 5
   File        Freddy Hardest (1987)(Imagine)[re-release].tap
   MD5         792a1d8e5805fe1c08fb71295952547d
 
+  Set 6
   File        Freddy Hardest (1987)(Dinamic)(ES)(Side B)[a].tzx
   MD5         01ecd8e360282f2f748cdcbba7d09b78
 
+  Set 7
   File        Lo Mejor de Dinamic - Freddy Hardest (1988)(Dinamic)(ES)(Tape 1
               of 2 Side A).tap
   MD5         db3c3f25b7501cdf279f37167da859bb
+
+  Set 8
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side A).tzx
+  MD5         4b0fce2e1c5c7b4906b66c8c325e6e1a
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx
+  MD5         3200a82b665bb5385790e7dd6b35db31
+
+  Set 9
+  File        Freddy Hardest (1987)(Imagine)(Side B)[re-release].tzx
+  MD5         3baada23d679bb3e2bbf1ce7c5992802
+
+  Set 10
+  File        Freddy Hardest (1987)(Imagine)(Side B)[a][re-release].tzx
+  MD5         30be49ba597af3c45c7e4254c3d60872
+
+  Set 11
+  File        Freddy Hardest (1987)(Imagine)(Side B)[a2][re-release].tzx
+  MD5         00ea4bce203d76f66570aa356a97a81c
+
+  Set 12
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side A)[a].tzx
+  MD5         2589c4102dfca7e665d9336f7732a69a
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx
+  MD5         3200a82b665bb5385790e7dd6b35db31
+
+  Set 13
+  File        Freddy Hardest (1987)(Imagine)(Side A)[a][re-release].tzx
+  MD5         ae6e040561b311be7c46cf2f7fb9d876
+  File        Freddy Hardest (1987)(Imagine)(Side B)[a2][re-release].tzx
+  MD5         00ea4bce203d76f66570aa356a97a81c
+
+  Set 14
+  File        Freddy Hardest (1987)(Imagine)(Side A)[a2][re-release].tzx
+  MD5         cd8b6545136da976e4a746939ee1d96a
+  File        Freddy Hardest (1987)(Imagine)(Side B)[a2][re-release].tzx
+  MD5         00ea4bce203d76f66570aa356a97a81c
+
+  Set 15
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tap
+  MD5         5ebba8d098d8b29d520025a5ece951f6
+
+  Set 16
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side A).tap
+  MD5         2d2c3a55252458150ca5d54528fad6e2
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tap
+  MD5         5ebba8d098d8b29d520025a5ece951f6
+
+  Set 17
+  File        Freddy Hardest (1987)(Imagine)(Tape 2 of 2)[re-release].tzx
+  MD5         1d096374dad3fb520439e05e2638e85c
+
+  Set 18
+  File        Freddy Hardest (1987)(Alternative)(Tape 2 of 2)[re-release].tzx
+  MD5         8c07caf32252a04609c2e9457dc55d96
+
+  Set 19
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side A)[a].tap
+  MD5         8637d63a1a0ffa87fb112514ee68a84a
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tap
+  MD5         5ebba8d098d8b29d520025a5ece951f6
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -42,6 +109,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 12 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
   No cheats.

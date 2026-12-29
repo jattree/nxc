@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.under-ground",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "under-ground",
     "title": "Under Ground"
@@ -85,6 +85,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "System 4, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underground (1988)(System 4)(es).z80",
+          "kind": "z80",
+          "size": 39057,
+          "sha256": "9c0cdffc489977bd6bbf874341804f2b463d0611753218301a1bb33150c908ae"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "System 4, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underground (1988)(System 4)(es).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "eead59c5d4d056a3a1d865186619152f33c89a9a7840b4cc46183f392ec373ce"
+        }
+      ]
     }
   },
   "views": {
@@ -114,7 +138,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "c98f82a032998d02ef516770add8a21b001dad66e04c27882faf50b7924c73f2",
@@ -139,7 +165,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "8fef285478f4cf2a44f0df70a3e01c8193ab69731419de2d70128a62ab1a99a4",
@@ -164,7 +192,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "538f3fbb502aa4d9d7f80c7d3bbb5570499f95cf4e9cf7526c6d5672e2cd3f1b",
@@ -172,6 +202,30 @@
         "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "538e6cc1caabce7f2fce6c911958736e09628a6ba690ca29f95e9442d8d26e8a",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "06579f78270c9ff303c496e23a78fc640dad9ee3f377046e1e56e72eee5f0366",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -287,8 +341,8 @@
     "option_rules": [
       "No figure outlines excludes Original see-through"
     ],
-    "patch_version": "1.1",
-    "patch_sha256": "91a1710225f5d1109abb4d6e38161545063e0ffc423c861ec3bbecce7415f488",
+    "patch_version": "1.2",
+    "patch_sha256": "f1ced2e7d90eadda254761de292e8db20d1497407735c1ecdd24b667a27610a1",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -309,15 +363,16 @@
     "patch_info": {
       "publisher": "System 4, 1988",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "underground_sprites",
       "nex_md5": "b4c3cfcfe9ac126d5aac1efca8ce4435",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them.",
+      "changes": "1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "dcf4910b6ce5d85844e664ffc6c2f69a1b65a354b18da015e2961ea227c705af",
     "patch_proof": {
