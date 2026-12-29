@@ -129,6 +129,9 @@ To accept another dump, which must rebuild the same banks or is refused:
 python tools/nxc.py add-dump Game.nxc Game.z80 Other.z80 -o Out.nxc
 ```
 
+A `.sna` is for this tool alone; the loader on the Next takes the patch's other files. With a `.sna` and no `.z80` among them it
+refuses the whole patch, tapes too, so `add-dump` refuses such a file unless you pass `--pc-only`.
+
 A published patch has its recipe beside it, which names the patch's checksum, its version and every file it accepts. After
 `add-dump`, `version`, `set`, `credit` or `help`, bring the recipe up to date, or the recipe tools refuse the pair:
 

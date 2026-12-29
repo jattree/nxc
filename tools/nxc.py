@@ -33,6 +33,7 @@ KIND_Z80 = 1; KIND_SNA = 2; KIND_TAP = 3; KIND_TZX = 4
 KIND_NAMES = {KIND_Z80: 'z80', KIND_SNA: 'sna', KIND_TAP: 'tap', KIND_TZX: 'tzx'}
 SNAPSHOT_KINDS = (KIND_Z80, KIND_SNA); TAPE_KINDS = (KIND_TAP, KIND_TZX)
 LOADER_LEVEL = 3                                   # this tool does all there is; the Z80 loader is level 2
+DOT_LEVEL = 2                                      # the level of that loader, firmware/nexclash.asm
 OPT_TAPE = 1; OPT_TAPE_SET = 2; OPT_RULES = 4; OPT_TAPE_MAPS = 8   # OPT1 byte 1: what a patch needs besides its level
 LOADER_FLAGS = OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS   # this tool reads tapes and sets of them, keeps to OPR1, and reads byte maps
 MAP_XOR = 1; MAP_ADD = 2; MAP_ROTATE = 3; MAP_STEPS_MAX = 8      # a byte map's steps: XOR, ADD, rotate left; at most 8 of them
@@ -1301,13 +1302,14 @@ def options_for(kinds, screen=False):
     flags = (0 if snaps else OPT_TAPE) | (OPT_TAPE_SET if all(k & KIND_SET for k in kinds) else 0)
     return (3 if snaps and KIND_Z80 not in snaps else 2 if screen else 1), flags
 
-def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_maps=None):
+def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_maps=None, pc_only=False):
     """The patch accepting one more dump. known_game unlocks it. Refused unless the new dump rebuilds the same .nex, byte
     for byte; only the banks matter, as the .nex carries its own start-up state.
     A tape joins the TAP1 of a tape it rebuilds the same banks with, which changes only that block's clear head. Otherwise
     it gets a TAP1 of its own, under the next stream index, made from the known dump's banks and start state: its extra
     banks must be wholly on the new tape. tape_maps: the new tape's byte maps, as make takes them; a table that uses one
-    sets OPT1's byte-map flag, which stays set."""
+    sets OPT1's byte-map flag, which stays set. Refused too if the loader on the Next takes the patch and would no longer:
+    one .sna beside tapes alone makes it level 3, and that loader then refuses its tapes as well; pc_only allows it."""
     opened = check_key(f, known_game); st, bl = opened[:2]
     have = targets(f)
     if len(have) >= TARGETS_MAX: raise Wrong('a patch can accept at most %d dumps' % TARGETS_MAX)
@@ -1347,6 +1349,8 @@ def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_ma
     for e in out:
         if e[0] == b'OPT1':
             level, flags = options_for(kinds, any(t == b'SCR1' for t, _ in bl))
+            if level > DOT_LEVEL >= e[1][0] and not pc_only:
+                raise Wrong('with a .sna as its only snapshot, the loader on the Next would refuse this patch, its tapes too: add a .z80 first, or pass --pc-only')
             # the targets decide the tape flags; the byte-map and rules flags are the tables' and OPR1's, and stay
             e[1] = bytes((level, flags | (e[1][1] & (OPT_TAPE_MAPS | OPT_RULES)) | (OPT_TAPE_MAPS if mapped else 0))) + e[1][2:3]
     made = seal(f[:CHECK_AT], out, st)
@@ -3267,12 +3271,13 @@ def run(argv):
         ap.add_argument('--known-also', action='append', default=[], metavar='TAPE', help='a further file of the known release; repeatable, in order')
         ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the new release; repeatable, in order')
         ap.add_argument('--tape-map', action='append', default=[], metavar='BLOCK=STEPS', help='for a tape: as for make')
+        ap.add_argument('--pc-only', action='store_true', help='allow a .sna that makes the loader on the Next refuse the whole patch')
         a = ap.parse_args(argv[1:])
         refuse_same(a.output, a.known, a.new, *a.known_also, *a.also)
         fields = dict(file=a.file or os.path.basename(a.new), zxdb_entry=a.zxdb, title=a.title, source=a.source)
         if a.also: fields['file'] = [fields['file']] + [os.path.basename(x) for x in a.also]
         f = add_target(read_file(a.patch), game_arg(a.known, a.known_also), game_arg(a.new, a.also), kind_of_name(a.new), fields, a.residual_max,
-                       dict(parse_tape_map(x) for x in a.tape_map) or None)
+                       dict(parse_tape_map(x) for x in a.tape_map) or None, a.pc_only)
         with open(a.output, 'wb') as g: g.write(f)
         print('accepts', len(targets(f)), 'dumps; wrote', a.output, len(f), 'bytes')
         return

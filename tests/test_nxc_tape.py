@@ -347,6 +347,22 @@ class Rebuild(unittest.TestCase):
         with self.assertRaises(nxc.Wrong):                                      # with an extra bank it cannot
             nxc.add_target(self.patch, self.tap, self.z80, nxc.KIND_Z80, dict(file="start.z80"))
 
+    def test_a_lone_sna_does_not_shut_the_loader_out(self) -> None:
+        """A .sna as the only snapshot makes a patch level 3, which the loader on the Next refuses with its tapes too."""
+        from test_nxc_format import sna
+        patch, nex, tap, tzx, z80, banks = made(is128=False, tape_banks=())
+        snap = sna(banks)
+        with self.assertRaises(nxc.Wrong) as e:
+            nxc.add_target(patch, tap, snap, nxc.KIND_SNA, dict(file="game.sna"))
+        self.assertIn("--pc-only", str(e.exception))
+        alone = nxc.add_target(patch, tap, snap, nxc.KIND_SNA, dict(file="game.sna"), pc_only=True)
+        self.assertEqual(dict(nxc.blocks(alone)[1])[b"OPT1"][0], nxc.DOT_LEVEL + 1)
+        beside = nxc.add_target(patch, tap, z80, nxc.KIND_Z80, dict(file="start.z80"))      # a .z80 among them: it stays
+        beside = nxc.add_target(beside, tap, snap, nxc.KIND_SNA, dict(file="game.sna"))
+        self.assertLessEqual(dict(nxc.blocks(beside)[1])[b"OPT1"][0], nxc.DOT_LEVEL)
+        for f in (alone, beside):
+            self.assertEqual(nxc.apply(f, game=snap), nex)
+
     def test_a_release_laid_out_differently_gets_its_own_table(self) -> None:
         blocks = G.data_blocks()
         other = G.tzx(blocks, before=b"\x10" + struct.pack("<HH", 0, 5) + b"extra")
