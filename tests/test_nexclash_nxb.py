@@ -325,11 +325,13 @@ class PackLoader(T.Base):
         self.assertNotEqual(card[NEX], self.enter(["Painted scenery"], path="C:/MORE/Pack Game.nxb"),
                             "a loader that does not write the path on a cache hit passed")
         # The toggle's key taken with the pack missing: the toggle on, and no path.
-        binary, symbols = H.assemble([("""        push    hl
+        binary, symbols = H.assemble([("""        jr      z,.yes
+        push    hl
         sbc     hl,de                       ; (carry clear from the or)
-        pop     hl
-        ret     z
-""", "")])
+""", """        jr      .yes
+        push    hl
+        sbc     hl,de                       ; (carry clear from the or)
+""")])
         m = self.go(self.card(None), [self.key, "enter"], binary=binary, symbols=symbols)
         self.assertNotEqual(bytes(m.written[NEX]), self.enter(), "a loader that lets the toggle on without its pack passed")
         # The key's end not checked: nxb= with something after BANK:OFFSET taken as a pack.

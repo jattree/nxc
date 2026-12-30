@@ -92,14 +92,14 @@ class HandoffBas(unittest.TestCase):
         self.assertEqual(d[15], 0)
         length, start, variables = struct.unpack_from("<HHH", d, 16)
         self.assertEqual((length, start, variables), (len(d) - 128, 0x8000, len(d) - 128))
-        lines, at = [], 128                                                      # its lines: 0, 1, 9000 to 9002
+        lines, at = [], 128                                                      # its lines: 0 to 7, 9000 to 9002
         while at < len(d):
             n, size = d[at] << 8 | d[at + 1], struct.unpack_from("<H", d, at + 2)[0]
             self.assertEqual(d[at + 3 + size], 13, n)                              # each ends in ENTER
             lines.append(n)
             at += 4 + size
         self.assertEqual(at, len(d))
-        self.assertEqual(lines, [0, 1, 9000, 9001, 9002])
+        self.assertEqual(lines, [*range(8), 9000, 9001, 9002])
         self.assertIn(b".nexload nexclash.nex", d)
         self.assertIn(b".nxc back:", d)
 

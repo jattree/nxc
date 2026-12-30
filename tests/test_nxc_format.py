@@ -954,11 +954,12 @@ class Sets(Case):
                                                            T.row("3", "Enhanced colours", "[OFF]"), T.row("4", "Language", "[Espanol]")])
         self.assertEqual(bytes(m.written[NEX]), self.want(None, "Espanol"))
 
-    def test_with_the_fix_off_each_line_is_not_available_and_comes_back(self) -> None:
-        m, failed, message = self.go(self.patch2, keys=["3", "4", "2", "3", "4", "2", "enter"])
+    def test_the_fix_off_turns_each_line_off_and_a_line_turns_it_on(self) -> None:
+        m, failed, message = self.go(self.patch2, keys=["3", "4", "2", "4", "3", "enter"])
         self.assertFalse(failed, message)
-        self.assertIn(T.row("4", "Language", "[N/A]"), m.screens[4])
-        self.assertIn(T.row("3", "Enhanced colours", "[N/A]"), m.screens[4])
+        self.assertEqual([[x for x in m.screens[4].split("\n") if label in x][0].split("[")[1] for label in ("clash fix", "colours", "Language")],
+                         ["OFF]"] * 3)
+        self.assertIn(T.row("2", "Colour clash fix", "[ ON]"), m.screens[5])           # with the language
         self.assertEqual(bytes(m.written[NEX]), self.want("Red", "Deutsch"))
         m, failed, message = self.go(self.patch2, keys=["3", "4", "2", "enter"])
         self.assertFalse(failed, message)

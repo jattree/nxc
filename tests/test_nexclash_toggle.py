@@ -87,10 +87,10 @@ class ToggleLoader(T.Base):
         m, failed, message = self.go(["4", "5", "4", "3", "enter"])                # one off, and there is room again
         self.assertEqual(bytes(m.written[NEX]), self.want(LIFT, PAINT))
 
-    def test_not_available_with_the_fix_off(self) -> None:
-        m, failed, message = self.go(["2", "4", "enter"])
+    def test_the_fix_off_turns_it_off(self) -> None:
+        m, failed, message = self.go(["4", "2", "enter"])
         self.assertFalse(failed, message)
-        self.assertIn(T.row("4", "Smooth scrolling", "[N/A]"), m.screens[-2])
+        self.assertIn(T.row("4", "Smooth scrolling", "[OFF]"), m.screens[-2])
         want = nxc.original_with_pokes(self.patch, self.tap, [])
         self.assertEqual(list(m.written), [T.fix_off_name(want)])            # never the fixed build
         self.assertEqual(bytes(m.written[T.fix_off_name(want)]), want)

@@ -2890,16 +2890,28 @@ def handoff_bas():
     at 10 and end before 9000). Line 0: IF %x=1 THEN CLS:.nexload nexclash.nex, the loader's .nex. Line 1: IF %x=3 THEN
     GO TO 9000, the loader's menu left (BACK, C or BREAK) when NXC Games started it (NR $7F), which then ends with no
     report: 9000 runs NXC Games again on that game (.nxc back), and a game chosen there is merged in and started as the
-    item starts one; none, the program ends (GO TO 9999), and NextZXOS's menu is back. %x=2, the .z80, falls through to
-    the snapshot loader. A browser.cfg line cannot branch by itself: IF ... ELSE and ON both fell through to the menu
-    when tried from a browser line under JNext, so the branch has to be in a program. "%x=0" is a line of its own, as
-    a dot command after it on its line was not run (OverSpec, NextZXOS 26.11). A +3DOS file, tokenised by hand."""
+    item starts one; none, the program ends (GO TO 9999), and NextZXOS's menu is back. %x=2, the .z80, goes on to lines
+    2 to 7 and the snapshot loader. Lines 2 to 7: the loader shows its "To begin loading, press ENTER" page for every
+    snapshot with no options saved, so they save its own defaults for the game (SNAPLOAD.BAS's saveOpts with nothing
+    changed: 3 MHz, the joysticks left as they are) with NextZXOS's .metadata, unless there are some, as its
+    decodeOpts asks. Where .metadata fails or is missing (it needs NextZXOS 2.09), ON ERROR goes on, and the page
+    shows. A browser.cfg line cannot branch by itself: IF ... ELSE and ON both fell through to the menu when tried
+    from a browser line under JNext, so the branch has to be in a program. "%x=0" is a line of its own, as a dot
+    command after it on its line was not run (OverSpec, NextZXOS 26.11). A +3DOS file, tokenised by hand."""
     def num(n):                                     # a number in a line: its digits, then 14 and the 5-byte form
         return str(n).encode() + b'\x0e\x00\x00' + struct.pack('<H', n) + b'\x00'
     IF, THEN, CLS, GO_TO, MERGE, CD = b'\xfa', b'\xcb', b'\xfb', b'\xec', b'\xd5', b'\xa0'
+    DIM, OPEN, CLOSE, RETURN, TO, ON_ERROR = b'\xe9', b'\xd3', b'\xd4', b'\xfe', b'\xcc', b'\x90\x8f'
+    game = b'"c:/tmp/nexclash.z80" LOAD'
     lines = [
         (0, IF + b'%x=1' + THEN + CLS + b':.nexload nexclash.nex'),
         (1, IF + b'%x=3' + THEN + GO_TO + num(9000)),
+        (2, ON_ERROR + CLOSE + num(2) + b':' + ON_ERROR + b':' + GO_TO + num(8)),
+        (3, DIM + b'v$(' + num(100) + b'):' + OPEN + num(2) + b',"v>v$"'),
+        (4, b'.metadata r ' + game),
+        (5, RETURN + b'#' + num(2) + TO + b'n:' + CLOSE + num(2)),
+        (6, IF + b'n<' + num(10) + THEN + b'.metadata w ' + game + b' l0001E0000 0'),
+        (7, ON_ERROR),
         (9000, b'%x=0'),
         (9001, b'.nxc back:' + IF + b'%g' + THEN + MERGE + b'"c:/tmp/nxcgame.bas":' + CD + b'd$:.$ nxcload p$:' + CD
          + b'"c:/tmp":' + GO_TO + num(0)),

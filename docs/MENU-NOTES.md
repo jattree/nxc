@@ -74,7 +74,7 @@ change it. To keep the help clear of row 20, the longest menu (ten lines, both s
 
 ## For you to decide
 
-- Decided and in the spec: the main line in a `.nex` fixed `[ ON]`; BREAK in a `.nex` resets; the loader's ENTER is the
+- Decided and in the spec: every line of the command's menu starts off, the main line too (from 26.12.30); the main line in a `.nex` fixed `[ ON]`; BREAK in a `.nex` resets; the loader's ENTER is the
   bare file (no menu twice); no highlight or cursor keys; no engine line on the bar (Dean is credited in `credit` and the `.nfo`), since replaced by the fixed footer above.
 - **zx0.** A pure-Python compressor was considered and not written: `zx0`'s optimal parse searches every offset for every
   byte, which in Python would take minutes a bank, and matching its output byte for byte means porting its exact tie

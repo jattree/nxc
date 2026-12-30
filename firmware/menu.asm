@@ -40,6 +40,11 @@
 ; line's number in A, gives NZ and HL at a name for it when it is a toggle INF1's toggle_on_N names
 ; (keeping BC, DE): the line shows that name, and reads [ ON] with its set not chosen and [OFF] with
 ; it; its state, its key and the rules are as before (spec, "INF1").
+; With MENU_FIX_KEY (the dot command's own menu only, never a stub: there the main line is fixed on),
+; a set's or a toggle's key turns the main line on with it, and the main line off turns every set and
+; toggle off, so that no line ever shows a choice that is not applied. MENU_FIX_KEY names a routine
+; that gives Z when the line at HL cannot be chosen at all, keeping HL and BC; its includer's
+; mp_kind_allowed gives Z for that too, and for a line that needs the main line on while it is off.
 ; With MENU_PAD (the dot command's own menu only, never a stub), the routine named
 ; draws the menu (menu_draw) and then its own over it, and MENU_IDLE gives in A a
 ; key of the includer's, as menu_key would (a joystick's), or 0.
@@ -151,7 +156,8 @@ menu_run:
 
 ; Act on line A: a trainer or the main line turns on or off (the main line not
 ; if it is fixed); a kind of set steps, a toggle turns on or off, both only with
-; the main line on, and from off only while fewer than N are on.
+; the main line on (with MENU_FIX_KEY: turning it on), and from off only while
+; fewer than N are on.
 md_act: call    md_line
         ld      a,(hl)
         inc     hl                      ; at the state
@@ -169,6 +175,9 @@ md_act: call    md_line
         endif
         pop     hl
         pop     bc                      ; B: kind - 1
+        ifdef MENU_FIX_KEY
+        call    z,md_fix_with           ; the main line is off: on with this one
+        endif
         ret     z                       ; the main line is off: nothing
         ld      a,(hl)
         or      a
@@ -201,11 +210,17 @@ md_act: call    md_line
         ret
 .off:   ld      (hl),0
         ret
+        ifdef MENU_FIX_KEY
+.fix:   call    .flip
+        ret     nz
+        jp      md_rules.fail           ; the main line off: every set and toggle off
+        else
 .fix:   ld      de,(MV_DESC)
         ld      a,(de)
         rra
         ret     c                       ; fixed on
         jr      .flip
+        endif
 
         ifdef MENU_RULES
 ; After line MV_SEL's key: with rules, lines are changed until every rule is kept,
@@ -395,6 +410,29 @@ md_note:
         jr      .done
 .put:   ld      (hl),c
 .done:  or      a
+        ret
+        endif
+
+        ifdef MENU_FIX_KEY
+; The key of a set's or a toggle's line, HL at its state, B its kind - 1, that may not be chosen yet:
+; the main line on, if that is why. NZ: now it may. Z: it cannot be chosen at all, or it reads [ ON]
+; with nothing chosen (colours_on, toggle_on_N), so that the main line turned it on. Keeps HL, BC.
+md_fix_with:
+        push    bc
+        push    hl
+        dec     hl
+        ld      (MV_REC),hl
+        ld      a,(MV_SEL)
+        ld      (MV_LINE),a
+        call    md_value
+        cp      2                       ; N/A
+        jr      z,.out
+        call    md_fix_on               ; it is off, so HL is at its state
+        ld      (hl),1
+        call    md_value                ; as the line reads now
+        dec     a
+.out:   pop     hl
+        pop     bc
         ret
         endif
 
@@ -957,8 +995,8 @@ md_value:
         cp      2
         jr      c,.state                ; a trainer, the main line
         push    af
-        ifdef MENU_STOCK_PROFILE
-        call    mp_kind_allowed
+        ifdef MENU_FIX_KEY
+        call    MENU_FIX_KEY            ; with the main line off nothing is chosen, and the line says so
         else
         call    md_fix_on
         endif
@@ -1014,8 +1052,12 @@ md_value:
         dec     a
         jr      nz,.named
         call    .state
+        ifdef MENU_FIX_KEY
+        jr      .other
+        else
         xor     1
         ret
+        endif
 .named: dec     hl                      ; the state
         ld      a,(hl)
         or      a
@@ -1044,7 +1086,17 @@ md_value:
         call    MENU_TOGGLE_ON
         ld      a,c
         ret     z
+        ifndef MENU_FIX_KEY
         xor     1
+        ret
+        endif
+        endif
+        ifdef MENU_FIX_KEY
+.other: xor     1                       ; on with nothing chosen, but only with the main line on
+        ret     z
+        call    md_fix_on
+        ret     z
+        ld      a,1
         ret
         endif
 
