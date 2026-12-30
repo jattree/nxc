@@ -1,0 +1,360 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.how-to-be-a-complete-bastard",
+  "revision": 1,
+  "game": {
+    "id": "how-to-be-a-complete-bastard",
+    "title": "How to be a Complete Bastard"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Virgin Games, 1987",
+      "files": [
+        {
+          "name": "How to be a Complete Bastard Game (1987)(Virgin Games)(48K-128K).tap",
+          "kind": "tap",
+          "size": 46663,
+          "sha256": "c69cd7a5f7c7b62adf5095245dc8c2b31b08719af7ed4b43490e34d34f2479ad"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Virgin Games, 1987",
+      "files": [
+        {
+          "name": "How to be a Complete Bastard Game (1987)(Virgin Games)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54229,
+          "sha256": "aaff74279b954e6f6ab9ac8b0c67a6f22b36113baafe3e3bb3258abd0fda6dad"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Virgin Games, 1987",
+      "files": [
+        {
+          "name": "How to be a Complete Bastard (1987)(Ricochet)(48K-128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 46893,
+          "sha256": "5a9a221f017693ea8c546a1800141b677aa36e17311eef2bca7bc88580f42f33"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Virgin Games, 1987",
+      "files": [
+        {
+          "name": "How to be a Complete Bastard Game (1987)(Virgin Games)(48K-128K)[a].tap",
+          "kind": "tap",
+          "size": 46835,
+          "sha256": "d3175fa427fc943e0b3b1e170d65bcb78113519c4a9e018e62712f43d4a571e4"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Virgin Games, 1987",
+      "files": [
+        {
+          "name": "complete_bastard.z80",
+          "kind": "z80",
+          "size": 39637,
+          "sha256": "3fb33c8700dd0a52de28b4bb23d5e021b5cef8ec2f655acdfc4887b9e44f9955"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a47699a33bf22f74e67420fa8f867b0cdfbe2fa4c3fa30ffd21980914cb3f815",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "627ab26f371f7cec9f69a91026e9869cd1c405c84f49e10e4d00fa63f0e0109d",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "40f037f99bfd09dd963caeba20d08c032de6dac7392eb0b93077f39f0cee2b1d",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Guests in black"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d2ca4c2387482560ff59e52b2f92f014edae501f06fba26e3233f6e7c2b2a9ca",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b595cc5c384c20b7d44b4f7101f176d2ffb49e33c68ab438229b4ad900e9d5bf",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "15a9a4354acd74c73e5a1624344455b315940c364adc191ef26653e6ba482994",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Guests in black"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2385192f20938d0f8c19ac9a0cde5a01d7be9fa286a06b65aa94d7166bd2f538",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Guests in black",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Guests in black"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "all guests black like Adrian, with a line in the colour of the wall",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Original look",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original look"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "people and rooms in one black, as the original shows them",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Guests in black"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original look"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [
+      "No figure outlines excludes Guests in black"
+    ],
+    "patch_version": "1.0",
+    "patch_sha256": "e315e142ddfe218ebb2c400e213e0629804b71821999665afc8ca79789e89a8c",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Virgin Games, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "complete_bastard_sprites",
+      "nex_md5": "cc364fbcff52835df38cec006a77fd76",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Every party guest in a colour of his own; Outline round everybody in the wall's colour (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Guests in black: All guests black like Adrian; Original look: People and rooms in one black, as the original shows them.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "0cba2bb31d5ddbf8e3d4a56fc2782bb95d8008624fcd2763a44f90cea7773145",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-28 (NexClash record complete_bastard)",
+      "replay_when": "2026-12-28",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.41%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "779d0f5fdb8fbff1177191b1bc6fe1ae98663d34395a64ab1c4e31cd2913dcc0"
+}

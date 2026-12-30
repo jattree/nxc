@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 259 released patches against 2,011 supported original file sets. It reconstructed 7,259 target and view combinations. The 4,570 asset entries include 2,292 with verified edit footprints. The other 2,278 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 263 released patches against 2,029 supported original file sets. It reconstructed 7,329 target and view combinations. The 4,594 asset entries include 2,292 with verified edit footprints. The other 2,302 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-86 games have mapped gameplay art, a title, a menu, a palette or audio. The other 173 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+87 games have mapped gameplay art, a title, a menu, a palette or audio. The other 176 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -41,6 +41,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Alien Highway (1986)(Vortex)[aka Encounter 2] | 6 | 5 | 4 | 0 | — | Yes | Yes |
 | Alter Ego (2011)(RetroSouls)(RU) | 4 | 10 | 33 | 33 | sprites | — | — |
 | Altered Beast (1988)(Activision)[128K] | 12 | 5 | 2 | 0 | — | Yes | Yes |
+| Amaurote (1987)(Mastertronic Added Dimension) | 5 | 3 | 24 | 0 | sprites | — | — |
 | Ant Attack (1983)(Quicksilva) | 10 | 3 | 0 | 0 | — | — | — |
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 6 | 5 | 2 | 0 | — | Yes | Yes |
@@ -51,6 +52,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | 10 | 2 | 2 | 0 | — | Yes | Yes |
 | Avenger (1986)(Gremlin Graphics)(128K) | 17 | 12 | 0 | 0 | — | — | — |
 | B.C. Bill (1984)(Imagine Software) | 7 | 5 | 0 | 0 | — | — | — |
+| Barbarian - The Ultimate Warrior (1987)(Palace) | 4 | 2 | 0 | 0 | — | — | — |
 | Barbarian II - The Dungeon of Drax (1988)(Palace) | 5 | 4 | 0 | 0 | — | — | — |
 | Batman (1986)(Ocean)[48-128K] | 17 | 16 | 9 | 0 | — | Yes | Yes |
 | Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean) | 4 | 5 | 52 | 45 | sprites | — | — |
@@ -151,6 +153,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Highway Encounter (1985)(Vortex) | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Hobgoblin (1991)(Atlantis) | 4 | 3 | 1 | 0 | sprites | — | — |
 | Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K) | 5 | 7 | 1 | 0 | sprites | — | — |
+| How to be a Complete Bastard (1987)(Virgin Games) | 5 | 7 | 0 | 0 | — | — | — |
 | Hudson Hawk (1991)(Ocean)(128K) | 2 | 5 | 0 | 0 | — | — | — |
 | Hydrofool (1987)(Faster Than Light) | 10 | 5 | 1 | 0 | palettes | — | — |
 | Hyper Sports (1985)(Imagine) | 9 | 3 | 204 | 0 | palettes, sprites | — | — |
@@ -181,6 +184,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | M.O.V.I.E. (1986)(Imagine) | 15 | 8 | 2 | 0 | — | Yes | Yes |
 | Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | 5 | 3 | 2 | 0 | — | Yes | Yes |
 | Mad Mix Game (1988)(Topo Soft)(ES) | 10 | 3 | 64 | 41 | palettes, sprites | — | — |
+| Magnetron (1988)(Firebird) | 4 | 3 | 0 | 0 | — | — | — |
 | Majikazo (2012)(RetroWorks) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Manic Miner (1983)(Bug-Byte Software) | 25 | 12 | 2 | 0 | sprites | — | Yes |
 | Marsport (1985)(Gargoyle Games) | 9 | 4 | 0 | 0 | — | — | — |
