@@ -1,0 +1,621 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.fat-worm-blows-a-sparky",
+  "revision": 2,
+  "game": {
+    "id": "fat-worm-blows-a-sparky",
+    "title": "Fat Worm Blows a Sparky"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Durell, 1986",
+      "files": [
+        {
+          "name": "Fat Worm Blows a Sparky (1986)(Durell).tzx",
+          "kind": "tzx",
+          "size": 49407,
+          "sha256": "20c7b8f5c0b9022ba5142b3489d8b8848dcdd8697077f48d7020b6b6a3ec597a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Durell, 1986",
+      "files": [
+        {
+          "name": "Fat Worm Blows a Sparky (1986)(Durell)[a].tzx",
+          "kind": "tzx",
+          "size": 49493,
+          "sha256": "ee3ead9f254e75705a7b0fad5dddbddf8b4978f82d2ee90e0c4d3716a97180ea"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Durell, 1986",
+      "files": [
+        {
+          "name": "Fat Worm Blows a Sparky (1986)(Durell)[a2].tzx",
+          "kind": "tzx",
+          "size": 49423,
+          "sha256": "9bbf6bf9913db475611b409b2af3fcea3e734aa64567bda067008d0b4616b6ec"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Durell, 1986",
+      "files": [
+        {
+          "name": "Fat Worm Blows a Sparky (1986)(Durell).z80",
+          "kind": "z80",
+          "size": 44750,
+          "sha256": "827a0f3dd8cf0cc4136cb009c9a9966d9becb621a98c3438c9ce26120d4cb6b2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Durell, 1986",
+      "files": [
+        {
+          "name": "Fat Worm Blows a Sparky (1986)(Durell)[a2].tap",
+          "kind": "tap",
+          "size": 47616,
+          "sha256": "02bdda4c09a2edf936d1a6115fe92f21d4ba08f20b311628abc6602512a4187e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "355128b3399c25c18258e6ec61ba9c16b193938b370dfe7182540d24aeac612e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "56b002c6eca5d70c52964d37e5504e012b1b1acef879d217c7aa9a3e1e41c874",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "5f0c666cb7ffa3c44cb6a58c51d8c5d4b5c243e351384aa47f551f8a4523c5d7",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Enhanced scrolling"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "40cb4539af9fd649f914327eb9cc7dca5d5dc9aaa690c284fc71c89ac0a55564",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Let go to brake"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "329197df05f21384235aa904fdd2e204b81aa5aa384e824a301a776429a7154d",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Enhanced scrolling"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d77d23f9da2ea812fb6089bae43439f00a0f3a1c517c38a58302953c446395f9",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Let go to brake"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "58843b68fe8940df663e58980f7ecfb7c46eb2039338b6d1804d361b93357ae4",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Enhanced scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Let go to brake"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "ca22f260c6e161852796a0d800a3b94e01c211cf939af0da08b4e525cc136411",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Enhanced scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Let go to brake"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "565bdb5f2c23f1ecd8ff920ea486a8918a4ea3d3cd1fc8c3832caa90ec2127d8",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped"
+      }
+    },
+    "plain-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "d6a9e702d48a381481233567106a104d00a66e9acb1e0074b2eb3c5462509091",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced speed",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Enhanced speed"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "One byte at $7C4E: the hooks round the drawing run it at 28 MHz and show a picture every 6 frames.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Enhanced scrolling",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Enhanced scrolling"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "One byte at $7C51: as Enhanced speed, and up to two pictures between two steps of the game, drawn by its own routines with the places on their way.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Let go to brake",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Let go to brake"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "One byte at $7C4F: the controls hook adds the slower key when faster is not held.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "steady-pace": {
+      "binding": "base",
+      "label": "A step every 6 frames, by the menu",
+      "effect": "other",
+      "categories": [
+        "options"
+      ],
+      "description": "Hooks at $765C $765F $7662 $7665 $7668 $766B $768E $B34D. With the lines about pace off each goes straight on to the game's own routine at 3.5 MHz. With one on they run the drawing at 28 MHz and wait on the video line, so that the picture is copied every 6 frames (5 with the faster game) as the beam leaves it. Code from $2000 on, in bank 11, mapped at $2000 in play.",
+      "verification": "The time of every copy in 18 scenes logged in OverSpec, on and off, and compared with a 48K.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "between": {
+      "binding": "base",
+      "label": "Pictures between two steps, by the menu",
+      "effect": "other",
+      "categories": [
+        "options"
+      ],
+      "description": "With Enhanced scrolling the hooks keep the places of the step before, put the places on their way to the new ones in copies of the game's pages (banks 11 to 14), run the game's own drawing on those copies and show the picture 2 and 4 frames after the step's own, or 3 or 5 when there is no time before. A picture that would come late is left out. Nothing the game keeps is changed.",
+      "verification": "Memory after every step of a whole recorded game the same as the original's; every such picture equal to an independent model's.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "sound-speed": {
+      "binding": "base",
+      "label": "Sound at its own pitch",
+      "effect": "audio",
+      "categories": [
+        "sfx"
+      ],
+      "description": "The clear ($EAA9) and the copy ($E9E8) make the sounds as they run; while one sounds its loop runs at 3.5 MHz. No sound is changed.",
+      "verification": "Speaker changes timed against the original in OverSpec.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "controls": {
+      "binding": "base",
+      "label": "Keys, cursor keys and pad",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "The game's look at the keys ($7C29) also reads the cursor keys and the pad; its key table ($7BE0) starts as Q A O P SPACE, M burper, ENTER halt, X quit, with the names on its own redefine screen ($E8AD $E8E4 $E8EF) and the title line ($E859) to match; the pad works at the notice, the title and the halted screen ($D33D $E51C $7CA8).",
+      "verification": "Each control tried in OverSpec.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "bugs": {
+      "binding": "base",
+      "label": "Bugs that kill, by the menu",
+      "effect": "logic",
+      "categories": [
+        "options"
+      ],
+      "description": "At $77C9 the test for bugs on all four parts of the worm reads the two cheat lines about bugs; with both off it is the game's own.",
+      "verification": "Every number of bugs with each line, on the simulator.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "start": {
+      "binding": "base",
+      "label": "Start as after the tape",
+      "effect": "other",
+      "categories": [],
+      "description": "At $7C92 the start-up code's bytes are cleared the screen is made as the tape's loader leaves it, and bank 11 takes the place of the ROM's upper half, with the letters copied from the ROM of the machine it runs on.",
+      "verification": "The first screen looked at in OverSpec.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-2",
+        "set-1",
+        "set-1-2",
+        "set-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Enhanced speed"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Enhanced scrolling"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Let go to brake"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Bugs cannot kill"
+      },
+      {
+        "number": 2,
+        "name": "Infinite sparkies"
+      },
+      {
+        "number": 3,
+        "name": "10 spindles open the disk"
+      },
+      {
+        "number": 4,
+        "name": "Harder: 3 bugs kill"
+      },
+      {
+        "number": 5,
+        "name": "Harder: fewer sparkies"
+      },
+      {
+        "number": 6,
+        "name": "Harder: faster game"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "6a46ba1821cf4834966ee744ca226af12bb81fba37af41a0638a29cd05e662b1",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "fonts",
+      "text",
+      "translations",
+      "music"
+    ],
+    "patch_info": {
+      "publisher": "Durell, 1986",
+      "patch_by": "Jon Attree",
+      "main_line": "none",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "base",
+      "nex_md5": "f929bf416f3e7f8da5a7c019003b64c4",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Enhanced speed: the same speed in every scene; Enhanced scrolling: pictures between the steps; A new key layout, the cursor keys and pad buttons; With Enhanced speed, short taps count. No main line: the game draws in one colour, with no clash to fix. With every line off it runs at the original's own pace, slower when a lot is on screen. Enhanced speed: a step every 6 frames in every scene, where the original takes 4 to 20. Enhanced scrolling: that speed, with up to two more pictures between steps; in OverSpec 14 to 25 pictures a second in 18 scenes with the blaster held. Let go to brake: the worm slows when faster is let go. The title, the worm's death and the win play as on the tape. Keys: Q faster, A slower, O and P turn, or the cursor keys; SPACE blaster, M burper, ENTER halt, X held quits. Redefine them on the title screen. Pad: up, down speed, left, right turn, B blaster and start, C or A burper, START halt. G and H together in play: the cheats and the two Enhanced lines.",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-12-29: good (the test copy 0.2, which differs from this in its version number). The whole recorded game in simulation; run from its menu in OverSpec.",
+      "cheats_source": "Infinite sparkies from gamesexplained cheats.md; the others found in the game's code for this patch"
+    },
+    "patch_proof_sha256": "d0d729b12e2286b71d2043d04ba68de0b68547cce3c3c93537e87d3c816f5d8c",
+    "patch_proof": {
+      "toggle_1": "A picture every 6 frames in 18 scenes of the recorded game, none late, timed in OverSpec; the rules of the game unchanged.",
+      "toggle_2": "The steps of the game as with Enhanced speed; every picture shown between them over the whole recorded game is the one an independent model of the drawing gives.",
+      "toggle_3": "The worm slows as with the slower key when faster is not held; nothing else changes. Played in OverSpec.",
+      "replay": "A whole recorded game, 32,057 passes from start to win, with every line off, with each line that changes the pace and with two together: memory, picture and sound values the same as the original at every pass",
+      "display_model": "The game's own one-colour picture, nothing in it changed: the play area has no colour clash",
+      "logic": "The rules of the game are unchanged. The patch changes its keys and pad, and adds the options and cheats.",
+      "pace": "ORIGINAL",
+      "pace_measured": "18 scenes of the recorded game: +0.15%",
+      "pace_where": "OverSpec against a 48K",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): played by the owner, good",
+      "hardware_when": "2026-12-29",
+      "emulator": "OverSpec"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "a64d7ac20112fc49d2f6e06116b7fea586b5facc674aae64b14ada4670c59c20"
+}

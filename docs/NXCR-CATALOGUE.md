@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 254 released patches against 1,994 supported original file sets. It reconstructed 7,143 target and view combinations. The 4,311 asset entries include 2,292 with verified edit footprints. The other 2,019 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 255 released patches against 1,999 supported original file sets. It reconstructed 7,213 target and view combinations. The 4,311 asset entries include 2,292 with verified edit footprints. The other 2,019 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-83 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+83 games have mapped gameplay art, a title, a menu, a palette or audio. The other 172 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -118,6 +118,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Exolon (1987)(Hewson Consultants)(128K) | 9 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Fairlight (1985)(The Edge)(128K) | 3 | 3 | 0 | 0 | — | — | — |
 | Fantastic Voyage (1984)(Quicksilva) | 9 | 3 | 2 | 0 | palettes, sprites | — | — |
+| Fat Worm Blows a Sparky (1986)(Durell) | 5 | 10 | 0 | 0 | — | — | — |
 | Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 13 | 6 | 2 | 0 | — | Yes | Yes |
 | Firelord (1986)(Hewson Consultants) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 2 | 2 | 2 | 0 | — | Yes | Yes |
@@ -179,7 +180,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | 5 | 3 | 2 | 0 | — | Yes | Yes |
 | Mad Mix Game (1988)(Topo Soft)(ES) | 10 | 3 | 64 | 41 | palettes, sprites | — | — |
 | Majikazo (2012)(RetroWorks) | 2 | 2 | 1 | 0 | sprites | — | — |
-| Manic Miner (1983)(Bug-Byte Software) | 25 | 11 | 2 | 0 | sprites | — | Yes |
+| Manic Miner (1983)(Bug-Byte Software) | 25 | 12 | 2 | 0 | sprites | — | Yes |
 | Marsport (1985)(Gargoyle Games) | 9 | 4 | 0 | 0 | — | — | — |
 | Martianoids (1987)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Match Day (1984)(Ocean) | 10 | 7 | 8 | 8 | palettes, sprites | Yes | — |

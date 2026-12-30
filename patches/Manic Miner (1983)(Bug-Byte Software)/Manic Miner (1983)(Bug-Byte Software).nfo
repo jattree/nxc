@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Manic Miner
   Publisher   Bug-Byte, 1983
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -102,16 +102,25 @@
               the python tool only)
               1.2: G and H held together in play open the cheats.
               1.3: accepts 16 more known dumps
+              1.4: the option Enhanced movement: figures glide between the
+              steps of the game.
 
-  Note        Keys: O and P left and right, SPACE jumps, ENTER starts from the
-              title. Willy, the guardians, Eugene, the Skylabs, Kong, the
-              items and the portal are hardware sprites, so Willy is no longer
-              half the colour of whatever cell he stands in. The caverns and
-              the panel stay as the game draws them; the game-over boot and
-              the swordfish ending keep their clash. The Bug-Byte release,
-              from its tape. Hold G and H together in play for the cheats. G
-              no longer pauses (A, S, D and F still do) and H no longer
-              switches the tune (J, K, L and ENTER still do).
+  Note        Enhanced movement is an option, off at the start. The game takes
+              about 11 steps a second, and in each a figure jumps 2 pixels
+              across or up to 4 up or down. With the option on, figures glide
+              between those steps a pixel at a time; the game is the same,
+              step for step. They are then seen about 30 ms later, 45 in a
+              fast fall. It needs the main line on. Keys: O and P left and
+              right, SPACE jumps, ENTER starts from the title. Willy, the
+              guardians, Eugene, the Skylabs, Kong, the items and the portal
+              are hardware sprites, so Willy is no longer half the colour of
+              whatever cell he stands in. The caverns and the panel stay as
+              the game draws them; the game-over boot and the swordfish ending
+              keep their clash. The Bug-Byte release, from its tape. Hold G
+              and H together in play for the cheats; Enhanced movement is
+              chosen before the start. G no longer pauses (A, S, D and F still
+              do) and H no longer switches the tune (J, K, L and ENTER still
+              do).
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -128,23 +137,33 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later). Enhanced movement: the idea
+              and the first version, for the 48K Spectrum, are Jason Godwin's
+              (github.com/jasongodwin/manic-miner-smooth), used with thanks
+              and with Jason Godwin's permission.
   Original    Bug-Byte, 1983, by its original authors. All rights to the game
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification against four recordings;
-              simulated boot; run from its menu in OverSpec; Tang FPGA board:
-              loads and plays. Played by the owner on a ZX Spectrum Next
-              (KS3), 2026-11-27: good.
+              simulated boot; run from its menu in OverSpec. 1.4, with the
+              option Enhanced movement, played by the owner on a ZX Spectrum
+              Next (KS3), 2026-12-29: good. Without the option also: Tang FPGA
+              board, loads and plays; played by the owner on the same Next,
+              2026-11-27: good.
 
-  Replay      IDENTICAL on four recordings (37,345 frames): every blit,
-              guardian, item and portal hook and the whole game in lockstep
-              against the original; 6 broken builds detected
+  Replay      IDENTICAL on four recordings (37,345 frames, 8,345 steps of the
+              game), option off and on: memory, registers and key reads the
+              same as the original's at every step, and the screen under the
+              sprites the same with the option as without. With Enhanced
+              movement every figure ends each step where it stands without it
+              (a slow guardian a pixel behind), and every place shown lies
+              between the last and the new; 8 broken builds detected
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good (earlier: Tang Nano 20K FPGA build of the Next:
-              loads with DivMMC automap on and plays)
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.4 played by the owner,
+              2026-12-29, good; before it, without Enhanced movement, with
+              System/Next 26.11a, good (earlier: Tang Nano 20K FPGA build of
+              the Next: loads with DivMMC automap on and plays)
 
   Nothing here claims a result on real hardware unless the line above says so.
 
