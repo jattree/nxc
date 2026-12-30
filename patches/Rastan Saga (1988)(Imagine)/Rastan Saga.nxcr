@@ -1,0 +1,5503 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rastan",
+  "revision": 2,
+  "game": {
+    "id": "rastan",
+    "title": "Rastan"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1988",
+      "files": [
+        {
+          "name": "Rastan Saga (1988)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 201578,
+          "sha256": "dc3d7aa2038989f2209ea056a122e0511009827367e80f47c2e34e49ae22f388"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Imagine, 1988",
+      "files": [
+        {
+          "name": "Rastan Saga (1988)(Imagine)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 202267,
+          "sha256": "be9eee03de73a0abf78786093f4533f8274e81e8f6ab493ffccef940074642a2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Imagine, 1988",
+      "files": [
+        {
+          "name": "Rastan Saga (1988)(Imagine)(48K-128K).tap",
+          "kind": "tap",
+          "size": 190502,
+          "sha256": "3a5ca79e44ee4c3c072bc1206881ce045bb9e8ed8bcc26650c385a1aa213d613"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Imagine, 1988",
+      "files": [
+        {
+          "name": "Rastan Saga (1988)(Imagine)(128K).tzx",
+          "kind": "tzx",
+          "size": 201702,
+          "sha256": "4dabcc18286349f6e66f1a8efe25e80d53ac12e78c9c26c5d7edf63e5b41f295"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Imagine, 1988",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 17 - Rastan (1990)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 202267,
+          "sha256": "449bad1db548068d56b64c1bd99c6ff1b7d071984828a336277ad4dc5294ae80"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Imagine, 1988",
+      "files": [
+        {
+          "name": "Rastan (1988)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 197781,
+          "sha256": "d2bb2e3c388756acb7e7663843468ee5efcd61749d4d6e7d6beb5b939b94abe9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "a2cdd8a8eef94cb9361af193f8c817309e925c0ec29051eb476e9cb510cd49b8",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "cac0a75cf6bf0af0d536181a68d74d3c8f1fad775886a9c5041a5d47c97f9193",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "60a45f6dbe17a94b57a6d0b13c9425078a555e01d4347683cfc4b6a01da5d7e7",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "bab7ba20eb8671ba020b58f2d6bc3220bb8546830ff9ea6e923ba1ed26b00f29",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Enhanced",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted scenery",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Harder: hits cost double"
+      },
+      {
+        "number": 4,
+        "name": "Harder: one life only"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.4",
+    "patch_sha256": "654f3e0b3dc7854ccdeee1c6d95293e15e66cac1ebe4c9d12454a7009021a945",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Imagine, 1988",
+      "patch_by": "Jon Attree",
+      "main_line": "none",
+      "version": "1.4",
+      "build_screen": "nex",
+      "nxb": "rastan-saga-1988 rastan.parts.2 1 13:1024",
+      "build": "rastan_original_colours",
+      "nex_md5": "e7e591836b47801b484fbf538ba3033a",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: All twelve parts in memory, no tape prompts; Enhanced colours: figures in the arcade's, by round; Enhanced colours: the title's hero, GAME OVER too; A pad works from the title on, its second button jumps; Painted scenery: view, panel, figures, from a pack; Painted scenery: title, menu and end pages too. Everything optional is off at the start: the game looks as the original does. Enhanced colours: the arcade's, by round. Painted scenery: a painted view over a backdrop that moves at half speed, painted figures and panel. New in 1.4: with it the title, the menu, the pages after a castle and at the end and GAME OVER are painted too. It needs the .nxb beside the patch; without it the line is grey. A Next with 2 MB gets finer pictures. Each part starts up to 3 seconds later, while its pictures are read. The pace is the original's. A pad works from the title on: button 1 starts and strikes, button 2 jumps. SPACE ends the game, as in the original; hold G and H together in play for the cheats.",
+      "tested": "NexClash: every picture of twelve recorded parts, the whole game to its end, compared with the original; the twelve parts and their colours; the parts compared with what the tape loads; simulated boot; the painted scenery against its pictures, dot by dot, at 1,115 places of the recordings, with 1 MB and with 2 MB, and the painted pages outside play with their fades. OverSpec. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "cheats_source": "Infinite energy and Infinite lives: after the published POKEs for Rastan, as collected in the .pok files Rastan (1988)(Imagine Software) and Rastan - 48k (39895,0 and 40269,5), each a little changed: the energy bar stays full, and the last life never ends the game, as 40269,5 now and then did. New here, both harder: Hits cost double, One life only."
+    },
+    "patch_proof_sha256": "38373576226f0b4e1e335a8c717a7d94a295138c180362209f339139c2aa0f22",
+    "patch_proof": {
+      "display_model": "The play area has no colour clash: one ink and one paper a cell, drawn by the game itself. With Enhanced colours, figures, weapons and shots in colours of their own, the arcade's by round. With Painted scenery, view, figures, panel and the pages outside play from the .nxb",
+      "replay": "The whole game in twelve recorded parts: every picture as the original has it but the figures (NexClash record rastan)",
+      "pace": "ORIGINAL",
+      "pace_measured": "three parts without a key: +0.3%"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Rastan Saga (1988)(Imagine).nxb",
+      "size": 2617162,
+      "sha256": "9377999805e749d128c6875fec7741d730fd916f99af8de02e467da0f38ff791",
+      "format": "NXBP 1.0",
+      "game_id": "rastan-saga-1988",
+      "fits": "rastan.parts.2",
+      "codec": "nxc.rastan-pages-zx0@2",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "part A, small, 1 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 3568,
+          "length": 11507,
+          "crc32": "ABAECDF2"
+        },
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "part A, small, 2 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 15075,
+          "length": 11418,
+          "crc32": "2CC3868F"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "part A, small, 3 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 26493,
+          "length": 18557,
+          "crc32": "1AFD524F"
+        },
+        {
+          "key": "0x00000003",
+          "kind": 0,
+          "number": 3,
+          "what": "part A, small, 4 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 45050,
+          "length": 15815,
+          "crc32": "DB138648"
+        },
+        {
+          "key": "0x00000004",
+          "kind": 0,
+          "number": 4,
+          "what": "part A, small, 5 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 60865,
+          "length": 17974,
+          "crc32": "FDB421A6"
+        },
+        {
+          "key": "0x00000005",
+          "kind": 0,
+          "number": 5,
+          "what": "part A, small, 6 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 78839,
+          "length": 19007,
+          "crc32": "F9168E9A"
+        },
+        {
+          "key": "0x00000006",
+          "kind": 0,
+          "number": 6,
+          "what": "part A, small, 7 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 97846,
+          "length": 1331,
+          "crc32": "ED2CC165"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "part A, fine, 1 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 928198,
+          "length": 18854,
+          "crc32": "30063AD3"
+        },
+        {
+          "key": "0x00020001",
+          "kind": 2,
+          "number": 1,
+          "what": "part A, fine, 2 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 947052,
+          "length": 11418,
+          "crc32": "4DA6F3C7"
+        },
+        {
+          "key": "0x00020002",
+          "kind": 2,
+          "number": 2,
+          "what": "part A, fine, 3 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 958470,
+          "length": 18557,
+          "crc32": "8A46CEDF"
+        },
+        {
+          "key": "0x00020003",
+          "kind": 2,
+          "number": 3,
+          "what": "part A, fine, 4 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 977027,
+          "length": 15670,
+          "crc32": "F6FF4726"
+        },
+        {
+          "key": "0x00020004",
+          "kind": 2,
+          "number": 4,
+          "what": "part A, fine, 5 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 992697,
+          "length": 17652,
+          "crc32": "1AF60F35"
+        },
+        {
+          "key": "0x00020005",
+          "kind": 2,
+          "number": 5,
+          "what": "part A, fine, 6 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 1010349,
+          "length": 18134,
+          "crc32": "3FE8AB4E"
+        },
+        {
+          "key": "0x00020006",
+          "kind": 2,
+          "number": 6,
+          "what": "part A, fine, 7 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 1028483,
+          "length": 18220,
+          "crc32": "A86DD1FF"
+        },
+        {
+          "key": "0x00020007",
+          "kind": 2,
+          "number": 7,
+          "what": "part A, fine, 8 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 1046703,
+          "length": 19412,
+          "crc32": "825725C7"
+        },
+        {
+          "key": "0x00020008",
+          "kind": 2,
+          "number": 8,
+          "what": "part A, fine, 9 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 1066115,
+          "length": 18593,
+          "crc32": "7088C209"
+        },
+        {
+          "key": "0x00020009",
+          "kind": 2,
+          "number": 9,
+          "what": "part A, fine, 10 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 1084708,
+          "length": 19456,
+          "crc32": "A5DBAAB3"
+        },
+        {
+          "key": "0x0002000A",
+          "kind": 2,
+          "number": 10,
+          "what": "part A, fine, 11 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/A.png",
+              "sha256": "362059199376fe98d91b939aa0277447c926764d9b80c0b69efe6b70855d6b7c"
+            },
+            {
+              "file": "levels_small/A.png",
+              "sha256": "32316c4451a65851d62e570ae7e7c25eccc1013dea18cb01d57b43f73174b65a"
+            },
+            {
+              "file": "backdrops/A.png",
+              "sha256": "bf3d7194f844c3c5e59454f137527e3a39a09ccb0487b28eff30fcf843c88bbc"
+            }
+          ],
+          "offset": 1104164,
+          "length": 8336,
+          "crc32": "58C4A659"
+        },
+        {
+          "key": "0x00000010",
+          "kind": 0,
+          "number": 16,
+          "what": "part B, small, 1 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 99177,
+          "length": 10072,
+          "crc32": "7DB4EA51"
+        },
+        {
+          "key": "0x00000011",
+          "kind": 0,
+          "number": 17,
+          "what": "part B, small, 2 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 109249,
+          "length": 10500,
+          "crc32": "0F757200"
+        },
+        {
+          "key": "0x00000012",
+          "kind": 0,
+          "number": 18,
+          "what": "part B, small, 3 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 119749,
+          "length": 6407,
+          "crc32": "1BDBC006"
+        },
+        {
+          "key": "0x00000013",
+          "kind": 0,
+          "number": 19,
+          "what": "part B, small, 4 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 126156,
+          "length": 12868,
+          "crc32": "2DAB537B"
+        },
+        {
+          "key": "0x00000014",
+          "kind": 0,
+          "number": 20,
+          "what": "part B, small, 5 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 139024,
+          "length": 18937,
+          "crc32": "884B3239"
+        },
+        {
+          "key": "0x00000015",
+          "kind": 0,
+          "number": 21,
+          "what": "part B, small, 6 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 157961,
+          "length": 16765,
+          "crc32": "6CC38475"
+        },
+        {
+          "key": "0x00000016",
+          "kind": 0,
+          "number": 22,
+          "what": "part B, small, 7 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 174726,
+          "length": 14876,
+          "crc32": "02B031B3"
+        },
+        {
+          "key": "0x00020010",
+          "kind": 2,
+          "number": 16,
+          "what": "part B, fine, 1 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1112500,
+          "length": 18457,
+          "crc32": "D0611AD9"
+        },
+        {
+          "key": "0x00020011",
+          "kind": 2,
+          "number": 17,
+          "what": "part B, fine, 2 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1130957,
+          "length": 10500,
+          "crc32": "032F6716"
+        },
+        {
+          "key": "0x00020012",
+          "kind": 2,
+          "number": 18,
+          "what": "part B, fine, 3 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1141457,
+          "length": 6407,
+          "crc32": "1321385E"
+        },
+        {
+          "key": "0x00020013",
+          "kind": 2,
+          "number": 19,
+          "what": "part B, fine, 4 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1147864,
+          "length": 12868,
+          "crc32": "9CD42BB1"
+        },
+        {
+          "key": "0x00020014",
+          "kind": 2,
+          "number": 20,
+          "what": "part B, fine, 5 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1160732,
+          "length": 18729,
+          "crc32": "48BFEEE6"
+        },
+        {
+          "key": "0x00020015",
+          "kind": 2,
+          "number": 21,
+          "what": "part B, fine, 6 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1179461,
+          "length": 15177,
+          "crc32": "151D57C3"
+        },
+        {
+          "key": "0x00020016",
+          "kind": 2,
+          "number": 22,
+          "what": "part B, fine, 7 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1194638,
+          "length": 15031,
+          "crc32": "95B5A9E4"
+        },
+        {
+          "key": "0x00020017",
+          "kind": 2,
+          "number": 23,
+          "what": "part B, fine, 8 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1209669,
+          "length": 15678,
+          "crc32": "29581F7E"
+        },
+        {
+          "key": "0x00020018",
+          "kind": 2,
+          "number": 24,
+          "what": "part B, fine, 9 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1225347,
+          "length": 15719,
+          "crc32": "66068F24"
+        },
+        {
+          "key": "0x00020019",
+          "kind": 2,
+          "number": 25,
+          "what": "part B, fine, 10 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1241066,
+          "length": 18891,
+          "crc32": "3B5148E7"
+        },
+        {
+          "key": "0x0002001A",
+          "kind": 2,
+          "number": 26,
+          "what": "part B, fine, 11 of 11",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/B.png",
+              "sha256": "3a2c821e8d5ea607ab2326d49d8ac70cf655cf53ba15dda6cd15f764d6a27d3d"
+            },
+            {
+              "file": "levels_small/B.png",
+              "sha256": "9e3391b2a76b3d04117cc74c0f35962e6d70e29e91951ff2ed16f99cf37c9930"
+            },
+            {
+              "file": "backdrops/B.png",
+              "sha256": "00291c9f4eb08e0fda9513da25bbdfca3e4e2e74ddd94e7302de50347944e477"
+            }
+          ],
+          "offset": 1259957,
+          "length": 6773,
+          "crc32": "6164C69B"
+        },
+        {
+          "key": "0x00000020",
+          "kind": 0,
+          "number": 32,
+          "what": "part C, small, 1 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 189602,
+          "length": 6384,
+          "crc32": "158A1E61"
+        },
+        {
+          "key": "0x00000021",
+          "kind": 0,
+          "number": 33,
+          "what": "part C, small, 2 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 195986,
+          "length": 15395,
+          "crc32": "26163974"
+        },
+        {
+          "key": "0x00000022",
+          "kind": 0,
+          "number": 34,
+          "what": "part C, small, 3 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 211381,
+          "length": 16784,
+          "crc32": "93A58A3D"
+        },
+        {
+          "key": "0x00000023",
+          "kind": 0,
+          "number": 35,
+          "what": "part C, small, 4 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 228165,
+          "length": 17096,
+          "crc32": "1338B98F"
+        },
+        {
+          "key": "0x00000024",
+          "kind": 0,
+          "number": 36,
+          "what": "part C, small, 5 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 245261,
+          "length": 1552,
+          "crc32": "C8D2D937"
+        },
+        {
+          "key": "0x00020020",
+          "kind": 2,
+          "number": 32,
+          "what": "part C, fine, 1 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 1266730,
+          "length": 9839,
+          "crc32": "51D1EEA4"
+        },
+        {
+          "key": "0x00020021",
+          "kind": 2,
+          "number": 33,
+          "what": "part C, fine, 2 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 1276569,
+          "length": 15395,
+          "crc32": "85896318"
+        },
+        {
+          "key": "0x00020022",
+          "kind": 2,
+          "number": 34,
+          "what": "part C, fine, 3 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 1291964,
+          "length": 16784,
+          "crc32": "93170533"
+        },
+        {
+          "key": "0x00020023",
+          "kind": 2,
+          "number": 35,
+          "what": "part C, fine, 4 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 1308748,
+          "length": 17954,
+          "crc32": "123A19BE"
+        },
+        {
+          "key": "0x00020024",
+          "kind": 2,
+          "number": 36,
+          "what": "part C, fine, 5 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 1326702,
+          "length": 17020,
+          "crc32": "3D9FE653"
+        },
+        {
+          "key": "0x00020025",
+          "kind": 2,
+          "number": 37,
+          "what": "part C, fine, 6 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/C.png",
+              "sha256": "c7566e2e449b420e5e6e2fec349cdcd6fbb7089b98770bda3487c301835d7130"
+            },
+            {
+              "file": "levels_small/C.png",
+              "sha256": "8dbed151367206832903075211cc3edc14434c317adeea76cbd3c1fe87d346e8"
+            },
+            {
+              "file": "backdrops/C.png",
+              "sha256": "d9abee202a8291176e27f75de28897a52af3b182ef3bcaff1dfb17b8d68e60b5"
+            }
+          ],
+          "offset": 1343722,
+          "length": 12715,
+          "crc32": "4C897FCB"
+        },
+        {
+          "key": "0x00000030",
+          "kind": 0,
+          "number": 48,
+          "what": "part D, small, 1 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 246813,
+          "length": 9823,
+          "crc32": "A0319347"
+        },
+        {
+          "key": "0x00000031",
+          "kind": 0,
+          "number": 49,
+          "what": "part D, small, 2 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 256636,
+          "length": 13217,
+          "crc32": "E81EEA72"
+        },
+        {
+          "key": "0x00000032",
+          "kind": 0,
+          "number": 50,
+          "what": "part D, small, 3 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 269853,
+          "length": 16092,
+          "crc32": "121D4E9B"
+        },
+        {
+          "key": "0x00000033",
+          "kind": 0,
+          "number": 51,
+          "what": "part D, small, 4 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 285945,
+          "length": 15398,
+          "crc32": "371CEC4C"
+        },
+        {
+          "key": "0x00000034",
+          "kind": 0,
+          "number": 52,
+          "what": "part D, small, 5 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 301343,
+          "length": 19497,
+          "crc32": "1BA9CA68"
+        },
+        {
+          "key": "0x00000035",
+          "kind": 0,
+          "number": 53,
+          "what": "part D, small, 6 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 320840,
+          "length": 10603,
+          "crc32": "1C3B064C"
+        },
+        {
+          "key": "0x00020030",
+          "kind": 2,
+          "number": 48,
+          "what": "part D, fine, 1 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1356437,
+          "length": 18465,
+          "crc32": "D003BC2E"
+        },
+        {
+          "key": "0x00020031",
+          "kind": 2,
+          "number": 49,
+          "what": "part D, fine, 2 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1374902,
+          "length": 13217,
+          "crc32": "8F52AD7A"
+        },
+        {
+          "key": "0x00020032",
+          "kind": 2,
+          "number": 50,
+          "what": "part D, fine, 3 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1388119,
+          "length": 16092,
+          "crc32": "B94ECC78"
+        },
+        {
+          "key": "0x00020033",
+          "kind": 2,
+          "number": 51,
+          "what": "part D, fine, 4 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1404211,
+          "length": 15216,
+          "crc32": "23307FF0"
+        },
+        {
+          "key": "0x00020034",
+          "kind": 2,
+          "number": 52,
+          "what": "part D, fine, 5 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1419427,
+          "length": 19137,
+          "crc32": "F8A65885"
+        },
+        {
+          "key": "0x00020035",
+          "kind": 2,
+          "number": 53,
+          "what": "part D, fine, 6 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1438564,
+          "length": 18593,
+          "crc32": "365D5481"
+        },
+        {
+          "key": "0x00020036",
+          "kind": 2,
+          "number": 54,
+          "what": "part D, fine, 7 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1457157,
+          "length": 18776,
+          "crc32": "A0E784C6"
+        },
+        {
+          "key": "0x00020037",
+          "kind": 2,
+          "number": 55,
+          "what": "part D, fine, 8 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1475933,
+          "length": 19235,
+          "crc32": "93CB1F04"
+        },
+        {
+          "key": "0x00020038",
+          "kind": 2,
+          "number": 56,
+          "what": "part D, fine, 9 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1495168,
+          "length": 21104,
+          "crc32": "18A3ADBD"
+        },
+        {
+          "key": "0x00020039",
+          "kind": 2,
+          "number": 57,
+          "what": "part D, fine, 10 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/D.png",
+              "sha256": "546a00139edf761b18614a77ebe3134acf1d08af3c6c31288522b75ed1dda0f9"
+            },
+            {
+              "file": "levels_small/D.png",
+              "sha256": "6aec95c8afe2f49c3240c1de458b03dc023757c290af7f4b587de146200642fe"
+            },
+            {
+              "file": "backdrops/D.png",
+              "sha256": "705679a2f920da563fe0a180f3543a4c30314a85f06658f792a7bcc14063c530"
+            }
+          ],
+          "offset": 1516272,
+          "length": 9522,
+          "crc32": "780B1F44"
+        },
+        {
+          "key": "0x00000040",
+          "kind": 0,
+          "number": 64,
+          "what": "part E, small, 1 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 331443,
+          "length": 10865,
+          "crc32": "10D1AB20"
+        },
+        {
+          "key": "0x00000041",
+          "kind": 0,
+          "number": 65,
+          "what": "part E, small, 2 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 342308,
+          "length": 14705,
+          "crc32": "8F47F6C6"
+        },
+        {
+          "key": "0x00000042",
+          "kind": 0,
+          "number": 66,
+          "what": "part E, small, 3 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 357013,
+          "length": 16227,
+          "crc32": "C64276B4"
+        },
+        {
+          "key": "0x00000043",
+          "kind": 0,
+          "number": 67,
+          "what": "part E, small, 4 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 373240,
+          "length": 19617,
+          "crc32": "46554CF1"
+        },
+        {
+          "key": "0x00000044",
+          "kind": 0,
+          "number": 68,
+          "what": "part E, small, 5 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 392857,
+          "length": 20191,
+          "crc32": "27F996EA"
+        },
+        {
+          "key": "0x00000045",
+          "kind": 0,
+          "number": 69,
+          "what": "part E, small, 6 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 413048,
+          "length": 19142,
+          "crc32": "8A695161"
+        },
+        {
+          "key": "0x00020040",
+          "kind": 2,
+          "number": 64,
+          "what": "part E, fine, 1 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1525794,
+          "length": 19218,
+          "crc32": "D71CA54D"
+        },
+        {
+          "key": "0x00020041",
+          "kind": 2,
+          "number": 65,
+          "what": "part E, fine, 2 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1545012,
+          "length": 14705,
+          "crc32": "3C7A0688"
+        },
+        {
+          "key": "0x00020042",
+          "kind": 2,
+          "number": 66,
+          "what": "part E, fine, 3 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1559717,
+          "length": 16227,
+          "crc32": "39B2721A"
+        },
+        {
+          "key": "0x00020043",
+          "kind": 2,
+          "number": 67,
+          "what": "part E, fine, 4 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1575944,
+          "length": 16460,
+          "crc32": "B5D98966"
+        },
+        {
+          "key": "0x00020044",
+          "kind": 2,
+          "number": 68,
+          "what": "part E, fine, 5 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1592404,
+          "length": 19567,
+          "crc32": "711911CC"
+        },
+        {
+          "key": "0x00020045",
+          "kind": 2,
+          "number": 69,
+          "what": "part E, fine, 6 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1611971,
+          "length": 18740,
+          "crc32": "9A39CC96"
+        },
+        {
+          "key": "0x00020046",
+          "kind": 2,
+          "number": 70,
+          "what": "part E, fine, 7 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1630711,
+          "length": 19007,
+          "crc32": "FC073C5E"
+        },
+        {
+          "key": "0x00020047",
+          "kind": 2,
+          "number": 71,
+          "what": "part E, fine, 8 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1649718,
+          "length": 19413,
+          "crc32": "39578D54"
+        },
+        {
+          "key": "0x00020048",
+          "kind": 2,
+          "number": 72,
+          "what": "part E, fine, 9 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1669131,
+          "length": 20014,
+          "crc32": "68FD5466"
+        },
+        {
+          "key": "0x00020049",
+          "kind": 2,
+          "number": 73,
+          "what": "part E, fine, 10 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1689145,
+          "length": 19830,
+          "crc32": "395028C4"
+        },
+        {
+          "key": "0x0002004A",
+          "kind": 2,
+          "number": 74,
+          "what": "part E, fine, 11 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1708975,
+          "length": 20435,
+          "crc32": "3AF6003E"
+        },
+        {
+          "key": "0x0002004B",
+          "kind": 2,
+          "number": 75,
+          "what": "part E, fine, 12 of 12",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/E.png",
+              "sha256": "b4feb4b6832e54174c86b2a088047e8df4d272f6104f8557b86258fa6554d49b"
+            },
+            {
+              "file": "levels_small/E.png",
+              "sha256": "96dd19969383a67e285a4c5eae7bfc9be28fcbf16fedf2ae2d3ff8df853b0c88"
+            },
+            {
+              "file": "backdrops/E.png",
+              "sha256": "490f7d35a60e7b9258e68e87a832ea58b681df9d8dd59a4faec5dd10bb0a0f03"
+            }
+          ],
+          "offset": 1729410,
+          "length": 313,
+          "crc32": "65D01E47"
+        },
+        {
+          "key": "0x00000050",
+          "kind": 0,
+          "number": 80,
+          "what": "part F, small, 1 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 432190,
+          "length": 8686,
+          "crc32": "457BF8D8"
+        },
+        {
+          "key": "0x00000051",
+          "kind": 0,
+          "number": 81,
+          "what": "part F, small, 2 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 440876,
+          "length": 16773,
+          "crc32": "333F44F0"
+        },
+        {
+          "key": "0x00000052",
+          "kind": 0,
+          "number": 82,
+          "what": "part F, small, 3 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 457649,
+          "length": 14833,
+          "crc32": "EBAA9DBC"
+        },
+        {
+          "key": "0x00000053",
+          "kind": 0,
+          "number": 83,
+          "what": "part F, small, 4 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 472482,
+          "length": 16443,
+          "crc32": "B90B602B"
+        },
+        {
+          "key": "0x00000054",
+          "kind": 0,
+          "number": 84,
+          "what": "part F, small, 5 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 488925,
+          "length": 18338,
+          "crc32": "F06B0A7A"
+        },
+        {
+          "key": "0x00020050",
+          "kind": 2,
+          "number": 80,
+          "what": "part F, fine, 1 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1729723,
+          "length": 15937,
+          "crc32": "8F633801"
+        },
+        {
+          "key": "0x00020051",
+          "kind": 2,
+          "number": 81,
+          "what": "part F, fine, 2 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1745660,
+          "length": 16773,
+          "crc32": "DFDACE22"
+        },
+        {
+          "key": "0x00020052",
+          "kind": 2,
+          "number": 82,
+          "what": "part F, fine, 3 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1762433,
+          "length": 14833,
+          "crc32": "B05B247B"
+        },
+        {
+          "key": "0x00020053",
+          "kind": 2,
+          "number": 83,
+          "what": "part F, fine, 4 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1777266,
+          "length": 15788,
+          "crc32": "248A52EF"
+        },
+        {
+          "key": "0x00020054",
+          "kind": 2,
+          "number": 84,
+          "what": "part F, fine, 5 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1793054,
+          "length": 18836,
+          "crc32": "1007E0F2"
+        },
+        {
+          "key": "0x00020055",
+          "kind": 2,
+          "number": 85,
+          "what": "part F, fine, 6 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1811890,
+          "length": 18424,
+          "crc32": "6C17611E"
+        },
+        {
+          "key": "0x00020056",
+          "kind": 2,
+          "number": 86,
+          "what": "part F, fine, 7 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1830314,
+          "length": 18202,
+          "crc32": "055BC9A2"
+        },
+        {
+          "key": "0x00020057",
+          "kind": 2,
+          "number": 87,
+          "what": "part F, fine, 8 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1848516,
+          "length": 19977,
+          "crc32": "FA092F29"
+        },
+        {
+          "key": "0x00020058",
+          "kind": 2,
+          "number": 88,
+          "what": "part F, fine, 9 of 9",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/F.png",
+              "sha256": "d745099077b721ad6fe82477e8bfe26d08c6940ef7e4c17693ed1cb0ac77c18e"
+            },
+            {
+              "file": "levels_small/F.png",
+              "sha256": "7bd21bd45e37d7bbea718a949a81a28881f8b5d5f68c5ccd929334112bb55d52"
+            },
+            {
+              "file": "backdrops/F.png",
+              "sha256": "c3849d53983e0f3cdf0c88b04bc9da1c715143798b2061da31fd22e43bc53b6b"
+            }
+          ],
+          "offset": 1868493,
+          "length": 7189,
+          "crc32": "D57136A2"
+        },
+        {
+          "key": "0x00000060",
+          "kind": 0,
+          "number": 96,
+          "what": "part G, small, 1 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 507263,
+          "length": 9012,
+          "crc32": "CB59456A"
+        },
+        {
+          "key": "0x00000061",
+          "kind": 0,
+          "number": 97,
+          "what": "part G, small, 2 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 516275,
+          "length": 7221,
+          "crc32": "050710AF"
+        },
+        {
+          "key": "0x00000062",
+          "kind": 0,
+          "number": 98,
+          "what": "part G, small, 3 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 523496,
+          "length": 12444,
+          "crc32": "4F95D609"
+        },
+        {
+          "key": "0x00000063",
+          "kind": 0,
+          "number": 99,
+          "what": "part G, small, 4 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 535940,
+          "length": 16542,
+          "crc32": "E707E4CA"
+        },
+        {
+          "key": "0x00000064",
+          "kind": 0,
+          "number": 100,
+          "what": "part G, small, 5 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 552482,
+          "length": 18647,
+          "crc32": "86E40A1F"
+        },
+        {
+          "key": "0x00000065",
+          "kind": 0,
+          "number": 101,
+          "what": "part G, small, 6 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 571129,
+          "length": 4947,
+          "crc32": "8D43305B"
+        },
+        {
+          "key": "0x00020060",
+          "kind": 2,
+          "number": 96,
+          "what": "part G, fine, 1 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1875682,
+          "length": 15658,
+          "crc32": "5C2255C7"
+        },
+        {
+          "key": "0x00020061",
+          "kind": 2,
+          "number": 97,
+          "what": "part G, fine, 2 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1891340,
+          "length": 7221,
+          "crc32": "76DDF9E4"
+        },
+        {
+          "key": "0x00020062",
+          "kind": 2,
+          "number": 98,
+          "what": "part G, fine, 3 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1898561,
+          "length": 12444,
+          "crc32": "D44E8CD8"
+        },
+        {
+          "key": "0x00020063",
+          "kind": 2,
+          "number": 99,
+          "what": "part G, fine, 4 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1911005,
+          "length": 16643,
+          "crc32": "5A56E175"
+        },
+        {
+          "key": "0x00020064",
+          "kind": 2,
+          "number": 100,
+          "what": "part G, fine, 5 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1927648,
+          "length": 17982,
+          "crc32": "56C5A35B"
+        },
+        {
+          "key": "0x00020065",
+          "kind": 2,
+          "number": 101,
+          "what": "part G, fine, 6 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1945630,
+          "length": 17621,
+          "crc32": "3E4472D6"
+        },
+        {
+          "key": "0x00020066",
+          "kind": 2,
+          "number": 102,
+          "what": "part G, fine, 7 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1963251,
+          "length": 17132,
+          "crc32": "91F28C61"
+        },
+        {
+          "key": "0x00020067",
+          "kind": 2,
+          "number": 103,
+          "what": "part G, fine, 8 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1980383,
+          "length": 17597,
+          "crc32": "7D29AAB6"
+        },
+        {
+          "key": "0x00020068",
+          "kind": 2,
+          "number": 104,
+          "what": "part G, fine, 9 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 1997980,
+          "length": 17555,
+          "crc32": "F4D1834A"
+        },
+        {
+          "key": "0x00020069",
+          "kind": 2,
+          "number": 105,
+          "what": "part G, fine, 10 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/G.png",
+              "sha256": "9fe268daed7dd0d2e503e17701aaa2a1774dbe14f502686c8ab7f8b47e3c9529"
+            },
+            {
+              "file": "levels_small/G.png",
+              "sha256": "3d196bcd4e34ddc9c7220d9e6a9eea23c98dc628ed9d77480e4215cb95244b48"
+            },
+            {
+              "file": "backdrops/G.png",
+              "sha256": "59d0148a1df3b734b0974aeea79ab771bd4dc75e348c1337783c1e97030cae58"
+            }
+          ],
+          "offset": 2015535,
+          "length": 2722,
+          "crc32": "D1D322CC"
+        },
+        {
+          "key": "0x00000070",
+          "kind": 0,
+          "number": 112,
+          "what": "part H, small, 1 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 576076,
+          "length": 9819,
+          "crc32": "3EF52AA0"
+        },
+        {
+          "key": "0x00000071",
+          "kind": 0,
+          "number": 113,
+          "what": "part H, small, 2 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 585895,
+          "length": 7349,
+          "crc32": "C0B8D1A3"
+        },
+        {
+          "key": "0x00000072",
+          "kind": 0,
+          "number": 114,
+          "what": "part H, small, 3 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 593244,
+          "length": 6834,
+          "crc32": "19088EA2"
+        },
+        {
+          "key": "0x00000073",
+          "kind": 0,
+          "number": 115,
+          "what": "part H, small, 4 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 600078,
+          "length": 12877,
+          "crc32": "4B0C3300"
+        },
+        {
+          "key": "0x00000074",
+          "kind": 0,
+          "number": 116,
+          "what": "part H, small, 5 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 612955,
+          "length": 18328,
+          "crc32": "9BFE713C"
+        },
+        {
+          "key": "0x00000075",
+          "kind": 0,
+          "number": 117,
+          "what": "part H, small, 6 of 6",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 631283,
+          "length": 9940,
+          "crc32": "F40A1BF6"
+        },
+        {
+          "key": "0x00020070",
+          "kind": 2,
+          "number": 112,
+          "what": "part H, fine, 1 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2018257,
+          "length": 19233,
+          "crc32": "6AB804F9"
+        },
+        {
+          "key": "0x00020071",
+          "kind": 2,
+          "number": 113,
+          "what": "part H, fine, 2 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2037490,
+          "length": 7349,
+          "crc32": "18DFF163"
+        },
+        {
+          "key": "0x00020072",
+          "kind": 2,
+          "number": 114,
+          "what": "part H, fine, 3 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2044839,
+          "length": 6834,
+          "crc32": "1420A655"
+        },
+        {
+          "key": "0x00020073",
+          "kind": 2,
+          "number": 115,
+          "what": "part H, fine, 4 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2051673,
+          "length": 11400,
+          "crc32": "474416C8"
+        },
+        {
+          "key": "0x00020074",
+          "kind": 2,
+          "number": 116,
+          "what": "part H, fine, 5 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2063073,
+          "length": 14322,
+          "crc32": "2870B289"
+        },
+        {
+          "key": "0x00020075",
+          "kind": 2,
+          "number": 117,
+          "what": "part H, fine, 6 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2077395,
+          "length": 15948,
+          "crc32": "1C11B790"
+        },
+        {
+          "key": "0x00020076",
+          "kind": 2,
+          "number": 118,
+          "what": "part H, fine, 7 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2093343,
+          "length": 16299,
+          "crc32": "BAFB891F"
+        },
+        {
+          "key": "0x00020077",
+          "kind": 2,
+          "number": 119,
+          "what": "part H, fine, 8 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2109642,
+          "length": 16905,
+          "crc32": "033E1758"
+        },
+        {
+          "key": "0x00020078",
+          "kind": 2,
+          "number": 120,
+          "what": "part H, fine, 9 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2126547,
+          "length": 20209,
+          "crc32": "E38FAC3C"
+        },
+        {
+          "key": "0x00020079",
+          "kind": 2,
+          "number": 121,
+          "what": "part H, fine, 10 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/H.png",
+              "sha256": "38d84e20961c4757398eb0413a3d0efa9e3eb79d46505097bd7bca7b723261ae"
+            },
+            {
+              "file": "levels_small/H.png",
+              "sha256": "7e2f262df3952e30dd8526671cc0d0f54bc546cc7bc8776fc30d0206cc7533d2"
+            },
+            {
+              "file": "backdrops/H.png",
+              "sha256": "0754f12a7a7636c77eb4b9988119b947b1df3d64ee3b9d46b33e766d2408e6be"
+            }
+          ],
+          "offset": 2146756,
+          "length": 16454,
+          "crc32": "5BEDD1FD"
+        },
+        {
+          "key": "0x00000080",
+          "kind": 0,
+          "number": 128,
+          "what": "part I, small, 1 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 641223,
+          "length": 7355,
+          "crc32": "0CE5CAB4"
+        },
+        {
+          "key": "0x00000081",
+          "kind": 0,
+          "number": 129,
+          "what": "part I, small, 2 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 648578,
+          "length": 7914,
+          "crc32": "0331699E"
+        },
+        {
+          "key": "0x00000082",
+          "kind": 0,
+          "number": 130,
+          "what": "part I, small, 3 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 656492,
+          "length": 11666,
+          "crc32": "E0160764"
+        },
+        {
+          "key": "0x00000083",
+          "kind": 0,
+          "number": 131,
+          "what": "part I, small, 4 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 668158,
+          "length": 15079,
+          "crc32": "A37C12E1"
+        },
+        {
+          "key": "0x00000084",
+          "kind": 0,
+          "number": 132,
+          "what": "part I, small, 5 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 683237,
+          "length": 11956,
+          "crc32": "F42B3EB8"
+        },
+        {
+          "key": "0x00020080",
+          "kind": 2,
+          "number": 128,
+          "what": "part I, fine, 1 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2163210,
+          "length": 11403,
+          "crc32": "85A6550D"
+        },
+        {
+          "key": "0x00020081",
+          "kind": 2,
+          "number": 129,
+          "what": "part I, fine, 2 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2174613,
+          "length": 7914,
+          "crc32": "92C9CCB0"
+        },
+        {
+          "key": "0x00020082",
+          "kind": 2,
+          "number": 130,
+          "what": "part I, fine, 3 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2182527,
+          "length": 11666,
+          "crc32": "8B274888"
+        },
+        {
+          "key": "0x00020083",
+          "kind": 2,
+          "number": 131,
+          "what": "part I, fine, 4 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2194193,
+          "length": 14316,
+          "crc32": "620C707C"
+        },
+        {
+          "key": "0x00020084",
+          "kind": 2,
+          "number": 132,
+          "what": "part I, fine, 5 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2208509,
+          "length": 14678,
+          "crc32": "D9DEFE83"
+        },
+        {
+          "key": "0x00020085",
+          "kind": 2,
+          "number": 133,
+          "what": "part I, fine, 6 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2223187,
+          "length": 15523,
+          "crc32": "48A7BC9C"
+        },
+        {
+          "key": "0x00020086",
+          "kind": 2,
+          "number": 134,
+          "what": "part I, fine, 7 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2238710,
+          "length": 19009,
+          "crc32": "69163244"
+        },
+        {
+          "key": "0x00020087",
+          "kind": 2,
+          "number": 135,
+          "what": "part I, fine, 8 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/I.png",
+              "sha256": "8547c9a5f52c743d45aae974be7bc064e3f8f6348ea451ad88e872e4f554d009"
+            },
+            {
+              "file": "levels_small/I.png",
+              "sha256": "76172018a8182b65a638267082ada482f99587d2df3864884be57fb0214b44ee"
+            },
+            {
+              "file": "backdrops/I.png",
+              "sha256": "d1b57a99d5734b0d4247fe76d8a8c357c6166db8c4b268d3be2edbe3a1951b43"
+            }
+          ],
+          "offset": 2257719,
+          "length": 410,
+          "crc32": "B4A08BCC"
+        },
+        {
+          "key": "0x00000090",
+          "kind": 0,
+          "number": 144,
+          "what": "part J, small, 1 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 695193,
+          "length": 8968,
+          "crc32": "B430AECF"
+        },
+        {
+          "key": "0x00000091",
+          "kind": 0,
+          "number": 145,
+          "what": "part J, small, 2 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 704161,
+          "length": 8340,
+          "crc32": "B63F9C26"
+        },
+        {
+          "key": "0x00000092",
+          "kind": 0,
+          "number": 146,
+          "what": "part J, small, 3 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 712501,
+          "length": 4722,
+          "crc32": "73DD1468"
+        },
+        {
+          "key": "0x00000093",
+          "kind": 0,
+          "number": 147,
+          "what": "part J, small, 4 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 717223,
+          "length": 8721,
+          "crc32": "6A00AFD6"
+        },
+        {
+          "key": "0x00000094",
+          "kind": 0,
+          "number": 148,
+          "what": "part J, small, 5 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 725944,
+          "length": 12943,
+          "crc32": "065C7364"
+        },
+        {
+          "key": "0x00000095",
+          "kind": 0,
+          "number": 149,
+          "what": "part J, small, 6 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 738887,
+          "length": 18384,
+          "crc32": "D2B7858E"
+        },
+        {
+          "key": "0x00000096",
+          "kind": 0,
+          "number": 150,
+          "what": "part J, small, 7 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 757271,
+          "length": 4942,
+          "crc32": "FB264B7A"
+        },
+        {
+          "key": "0x00020090",
+          "kind": 2,
+          "number": 144,
+          "what": "part J, fine, 1 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2258129,
+          "length": 15487,
+          "crc32": "21255004"
+        },
+        {
+          "key": "0x00020091",
+          "kind": 2,
+          "number": 145,
+          "what": "part J, fine, 2 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2273616,
+          "length": 8340,
+          "crc32": "A5ADDF4E"
+        },
+        {
+          "key": "0x00020092",
+          "kind": 2,
+          "number": 146,
+          "what": "part J, fine, 3 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2281956,
+          "length": 4722,
+          "crc32": "3730E105"
+        },
+        {
+          "key": "0x00020093",
+          "kind": 2,
+          "number": 147,
+          "what": "part J, fine, 4 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2286678,
+          "length": 8721,
+          "crc32": "2F86AA0B"
+        },
+        {
+          "key": "0x00020094",
+          "kind": 2,
+          "number": 148,
+          "what": "part J, fine, 5 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2295399,
+          "length": 12866,
+          "crc32": "FBC97532"
+        },
+        {
+          "key": "0x00020095",
+          "kind": 2,
+          "number": 149,
+          "what": "part J, fine, 6 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2308265,
+          "length": 16764,
+          "crc32": "B597AE3D"
+        },
+        {
+          "key": "0x00020096",
+          "kind": 2,
+          "number": 150,
+          "what": "part J, fine, 7 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2325029,
+          "length": 16601,
+          "crc32": "4AF84282"
+        },
+        {
+          "key": "0x00020097",
+          "kind": 2,
+          "number": 151,
+          "what": "part J, fine, 8 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2341630,
+          "length": 16566,
+          "crc32": "07569722"
+        },
+        {
+          "key": "0x00020098",
+          "kind": 2,
+          "number": 152,
+          "what": "part J, fine, 9 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2358196,
+          "length": 18133,
+          "crc32": "BE425577"
+        },
+        {
+          "key": "0x00020099",
+          "kind": 2,
+          "number": 153,
+          "what": "part J, fine, 10 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/J.png",
+              "sha256": "a5740ff55c25afcef1857f48e52ff61222fa079a8ee3043282e5cb003e0b62f9"
+            },
+            {
+              "file": "levels_small/J.png",
+              "sha256": "3c23942ac9c408ccaec1f221dabee60262e83d87d45a082fed5983ada0585e3b"
+            },
+            {
+              "file": "backdrops/J.png",
+              "sha256": "6754a662aab81f8c0c7c42e42a0050c7cc8d4206b758c3821805673588dea75d"
+            }
+          ],
+          "offset": 2376329,
+          "length": 6595,
+          "crc32": "0E779A5B"
+        },
+        {
+          "key": "0x000000A0",
+          "kind": 0,
+          "number": 160,
+          "what": "part K, small, 1 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 762213,
+          "length": 7665,
+          "crc32": "A6965BFC"
+        },
+        {
+          "key": "0x000000A1",
+          "kind": 0,
+          "number": 161,
+          "what": "part K, small, 2 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 769878,
+          "length": 8746,
+          "crc32": "AD2CDD25"
+        },
+        {
+          "key": "0x000000A2",
+          "kind": 0,
+          "number": 162,
+          "what": "part K, small, 3 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 778624,
+          "length": 9594,
+          "crc32": "10A5B246"
+        },
+        {
+          "key": "0x000000A3",
+          "kind": 0,
+          "number": 163,
+          "what": "part K, small, 4 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 788218,
+          "length": 15698,
+          "crc32": "EB793802"
+        },
+        {
+          "key": "0x000000A4",
+          "kind": 0,
+          "number": 164,
+          "what": "part K, small, 5 of 5",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 803916,
+          "length": 13012,
+          "crc32": "9107A1DE"
+        },
+        {
+          "key": "0x000200A0",
+          "kind": 2,
+          "number": 160,
+          "what": "part K, fine, 1 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2382924,
+          "length": 12896,
+          "crc32": "1E43CFF4"
+        },
+        {
+          "key": "0x000200A1",
+          "kind": 2,
+          "number": 161,
+          "what": "part K, fine, 2 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2395820,
+          "length": 8746,
+          "crc32": "A64B8EDC"
+        },
+        {
+          "key": "0x000200A2",
+          "kind": 2,
+          "number": 162,
+          "what": "part K, fine, 3 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2404566,
+          "length": 9594,
+          "crc32": "4EE7B485"
+        },
+        {
+          "key": "0x000200A3",
+          "kind": 2,
+          "number": 163,
+          "what": "part K, fine, 4 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2414160,
+          "length": 15828,
+          "crc32": "1D1E7D33"
+        },
+        {
+          "key": "0x000200A4",
+          "kind": 2,
+          "number": 164,
+          "what": "part K, fine, 5 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2429988,
+          "length": 17495,
+          "crc32": "5C66124D"
+        },
+        {
+          "key": "0x000200A5",
+          "kind": 2,
+          "number": 165,
+          "what": "part K, fine, 6 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2447483,
+          "length": 17279,
+          "crc32": "49BDF1B2"
+        },
+        {
+          "key": "0x000200A6",
+          "kind": 2,
+          "number": 166,
+          "what": "part K, fine, 7 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2464762,
+          "length": 17899,
+          "crc32": "5F311F9E"
+        },
+        {
+          "key": "0x000200A7",
+          "kind": 2,
+          "number": 167,
+          "what": "part K, fine, 8 of 8",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/K.png",
+              "sha256": "5a3bb93f23fb722566e39f14e113c4adc8598c8ce3b3062ec9c74fb4815d5fed"
+            },
+            {
+              "file": "levels_small/K.png",
+              "sha256": "fb55074e01654b26edc5304703106865e469b03d115fe54ffc4590cb465b43b4"
+            },
+            {
+              "file": "backdrops/K.png",
+              "sha256": "581dfebe5d1d0d51f6a996f92c469698f830fdfec9881c24072abcf946ee8f3e"
+            }
+          ],
+          "offset": 2482661,
+          "length": 10158,
+          "crc32": "A44C26D8"
+        },
+        {
+          "key": "0x000000B0",
+          "kind": 0,
+          "number": 176,
+          "what": "part L, small, 1 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 816928,
+          "length": 8792,
+          "crc32": "378EB66B"
+        },
+        {
+          "key": "0x000000B1",
+          "kind": 0,
+          "number": 177,
+          "what": "part L, small, 2 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 825720,
+          "length": 8969,
+          "crc32": "7CD454D3"
+        },
+        {
+          "key": "0x000000B2",
+          "kind": 0,
+          "number": 178,
+          "what": "part L, small, 3 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 834689,
+          "length": 6039,
+          "crc32": "3B26D0E5"
+        },
+        {
+          "key": "0x000000B3",
+          "kind": 0,
+          "number": 179,
+          "what": "part L, small, 4 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 840728,
+          "length": 8241,
+          "crc32": "95972F75"
+        },
+        {
+          "key": "0x000000B4",
+          "kind": 0,
+          "number": 180,
+          "what": "part L, small, 5 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 848969,
+          "length": 12047,
+          "crc32": "26E4EDF2"
+        },
+        {
+          "key": "0x000000B5",
+          "kind": 0,
+          "number": 181,
+          "what": "part L, small, 6 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 861016,
+          "length": 16923,
+          "crc32": "D10F6E88"
+        },
+        {
+          "key": "0x000000B6",
+          "kind": 0,
+          "number": 182,
+          "what": "part L, small, 7 of 7",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 877939,
+          "length": 820,
+          "crc32": "BA1E32B9"
+        },
+        {
+          "key": "0x000200B0",
+          "kind": 2,
+          "number": 176,
+          "what": "part L, fine, 1 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2492819,
+          "length": 16049,
+          "crc32": "B9875ED3"
+        },
+        {
+          "key": "0x000200B1",
+          "kind": 2,
+          "number": 177,
+          "what": "part L, fine, 2 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2508868,
+          "length": 8969,
+          "crc32": "8441D934"
+        },
+        {
+          "key": "0x000200B2",
+          "kind": 2,
+          "number": 178,
+          "what": "part L, fine, 3 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2517837,
+          "length": 6039,
+          "crc32": "00A0487A"
+        },
+        {
+          "key": "0x000200B3",
+          "kind": 2,
+          "number": 179,
+          "what": "part L, fine, 4 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2523876,
+          "length": 8241,
+          "crc32": "D2E66C23"
+        },
+        {
+          "key": "0x000200B4",
+          "kind": 2,
+          "number": 180,
+          "what": "part L, fine, 5 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2532117,
+          "length": 11785,
+          "crc32": "BAFE6395"
+        },
+        {
+          "key": "0x000200B5",
+          "kind": 2,
+          "number": 181,
+          "what": "part L, fine, 6 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2543902,
+          "length": 13792,
+          "crc32": "D3DB5365"
+        },
+        {
+          "key": "0x000200B6",
+          "kind": 2,
+          "number": 182,
+          "what": "part L, fine, 7 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2557694,
+          "length": 14859,
+          "crc32": "9E4ACED1"
+        },
+        {
+          "key": "0x000200B7",
+          "kind": 2,
+          "number": 183,
+          "what": "part L, fine, 8 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2572553,
+          "length": 16480,
+          "crc32": "76E070DF"
+        },
+        {
+          "key": "0x000200B8",
+          "kind": 2,
+          "number": 184,
+          "what": "part L, fine, 9 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2589033,
+          "length": 18911,
+          "crc32": "5FD0E39B"
+        },
+        {
+          "key": "0x000200B9",
+          "kind": 2,
+          "number": 185,
+          "what": "part L, fine, 10 of 10",
+          "sources": [
+            {
+              "file": "figures.json",
+              "sha256": "2589905f925148542221f7d9157ce6ed012a5d249a2aa3a4013c39ae793df627"
+            },
+            {
+              "file": "levels/L.png",
+              "sha256": "a0c671d62886d1d8c869c5271bb22e450ef4c5955931fa826221ed9d2271428a"
+            },
+            {
+              "file": "levels_small/L.png",
+              "sha256": "48c0a8c4aad3c5829335283ff854d0d257bcb9d87164959a4ca2629cce0f1512"
+            },
+            {
+              "file": "backdrops/L.png",
+              "sha256": "60dc54c1bd33d91db2976373c79c2a05a56a4550acff8b8d613862a24c081b01"
+            }
+          ],
+          "offset": 2607944,
+          "length": 9218,
+          "crc32": "1188D713"
+        },
+        {
+          "key": "0x000000C0",
+          "kind": 0,
+          "number": 192,
+          "what": "the panel, its digits and pictures, the letters",
+          "sources": [
+            {
+              "file": "panel/panel.png",
+              "sha256": "e2951485b984266d67bd70a55c938e09691884b8a9acae0bf6dcff2ec7ca7360"
+            },
+            {
+              "file": "panel/parts.png",
+              "sha256": "10dd144cafb347a40e9c18b1e55ce923ce296b1f04cce0165619b6308c714293"
+            },
+            {
+              "file": "panel/parts.json",
+              "sha256": "af8f4522c3c105b90734c47759ce2b6aa4ec19c6c9bf5b0efb25898973a9e622"
+            },
+            {
+              "file": "panel/letters.png",
+              "sha256": "9ec9d5f5e2844ed4c79e5d931d0b88c12ff56571a1fbf77686fecd6095072908"
+            },
+            {
+              "file": "pages/gameover.png",
+              "sha256": "423af493b56b614a108fdc4f9ffc7e2052c7808a1db621c1c5a9486eed7c729f"
+            }
+          ],
+          "offset": 878759,
+          "length": 6687,
+          "crc32": "F065BBE7"
+        },
+        {
+          "key": "0x000000D0",
+          "kind": 0,
+          "number": 208,
+          "what": "page: title",
+          "sources": [
+            {
+              "file": "pages/title.png",
+              "sha256": "7cfee78eb94552f41120e9b75f803f89411c2f4f6b53d746f9bef464d159e94b"
+            },
+            {
+              "file": "panel/panel.png",
+              "sha256": "e2951485b984266d67bd70a55c938e09691884b8a9acae0bf6dcff2ec7ca7360"
+            },
+            {
+              "file": "panel/letters.png",
+              "sha256": "9ec9d5f5e2844ed4c79e5d931d0b88c12ff56571a1fbf77686fecd6095072908"
+            },
+            {
+              "file": "pages/gameover.png",
+              "sha256": "423af493b56b614a108fdc4f9ffc7e2052c7808a1db621c1c5a9486eed7c729f"
+            }
+          ],
+          "offset": 885446,
+          "length": 14274,
+          "crc32": "861AB8F7"
+        },
+        {
+          "key": "0x000000D1",
+          "kind": 0,
+          "number": 209,
+          "what": "page: castle",
+          "sources": [
+            {
+              "file": "pages/castle.png",
+              "sha256": "6b0bdad37afa363832c5c39925895bacd3469133fdb22219295c11748cf705ff"
+            },
+            {
+              "file": "panel/panel.png",
+              "sha256": "e2951485b984266d67bd70a55c938e09691884b8a9acae0bf6dcff2ec7ca7360"
+            },
+            {
+              "file": "panel/letters.png",
+              "sha256": "9ec9d5f5e2844ed4c79e5d931d0b88c12ff56571a1fbf77686fecd6095072908"
+            },
+            {
+              "file": "pages/gameover.png",
+              "sha256": "423af493b56b614a108fdc4f9ffc7e2052c7808a1db621c1c5a9486eed7c729f"
+            }
+          ],
+          "offset": 899720,
+          "length": 15733,
+          "crc32": "84567199"
+        },
+        {
+          "key": "0x000000D2",
+          "kind": 0,
+          "number": 210,
+          "what": "page: end",
+          "sources": [
+            {
+              "file": "pages/end.png",
+              "sha256": "70fcf15c15a231d8a8faf04001afd85cf9ba6146249b702f0f06c23467920edc"
+            },
+            {
+              "file": "panel/panel.png",
+              "sha256": "e2951485b984266d67bd70a55c938e09691884b8a9acae0bf6dcff2ec7ca7360"
+            },
+            {
+              "file": "panel/letters.png",
+              "sha256": "9ec9d5f5e2844ed4c79e5d931d0b88c12ff56571a1fbf77686fecd6095072908"
+            },
+            {
+              "file": "pages/gameover.png",
+              "sha256": "423af493b56b614a108fdc4f9ffc7e2052c7808a1db621c1c5a9486eed7c729f"
+            }
+          ],
+          "offset": 915453,
+          "length": 12745,
+          "crc32": "74CF2FBB"
+        }
+      ],
+      "rebuild": "python -m nexclash.rastan_scene PAINTED_FOLDER OUT.nxb"
+    }
+  ]
+}

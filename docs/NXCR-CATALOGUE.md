@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 259 released patches against 2,011 supported original file sets. It reconstructed 7,259 target and view combinations. The 4,570 asset entries include 2,292 with verified edit footprints. The other 2,278 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 262 released patches against 2,023 supported original file sets. It reconstructed 7,357 target and view combinations. The 4,568 asset entries include 2,292 with verified edit footprints. The other 2,276 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-86 games have mapped gameplay art, a title, a menu, a palette or audio. The other 173 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+85 games have mapped gameplay art, a title, a menu, a palette or audio. The other 177 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -57,7 +57,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Batman - The Movie (1989)(Ocean)(128K) | 14 | 5 | 0 | 0 | — | — | — |
 | Battlecar Marauder (1988)(Hewson Consultants)(128K) | 10 | 6 | 144 | 25 | sprites | — | — |
 | Beyond the Ice Palace (1988)(Elite Systems)(128K) | 8 | 2 | 2 | 0 | — | Yes | Yes |
-| Bomb Jack (1986)(Elite Systems) | 5 | 5 | 4 | 0 | sprites | Yes | Yes |
+| Bomb Jack (1986)(Elite Systems) | 5 | 11 | 2 | 0 | — | Yes | Yes |
 | Booty (1984)(Firebird) | 11 | 9 | 2 | 0 | — | Yes | Yes |
 | Bounder (1986)(Gremlin Graphics) | 7 | 5 | 1 | 0 | palettes | — | — |
 | Bounty Bob Strikes Back (1985)(US Gold) | 6 | 3 | 23 | 0 | sprites | — | — |
@@ -124,6 +124,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Firelord (1986)(Hewson Consultants) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 2 | 2 | 2 | 0 | — | Yes | Yes |
 | Frank N Stein Re-booted (2011)(Colin Stewart) | 2 | 5 | 852 | 852 | sprites | — | — |
+| Frankie Goes to Hollywood (1985)(Ocean)[aka Frankie - The Computer Game] | 4 | 3 | 0 | 0 | — | — | — |
 | Fred (1983)(Indescomp)(es) | 13 | 13 | 37 | 0 | fonts, sprites, text, title | Yes | — |
 | Freddy Hardest (1987)(Dinamic Software) | 19 | 2 | 0 | 0 | — | — | — |
 | Galaxians (1982)(Artic Computing) | 12 | 6 | 0 | 0 | — | — | — |
@@ -216,6 +217,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Operation Wolf (1988)(Ocean) | 23 | 13 | 0 | 0 | — | — | — |
 | Pac-Mania (1988)(Grandslam)(128K) | 9 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Pang (1990)(Ocean)(128K) | 2 | 16 | 0 | 0 | — | — | — |
 | Paperboy (1986)(Elite Systems) | 12 | 9 | 38 | 38 | sprites | — | — |
 | Pentagram (1986)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Phantomas (1986)(Dinamic)(ES) | 9 | 5 | 0 | 0 | — | — | — |
@@ -229,6 +231,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 4 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 14 | 5 | 2 | 0 | — | Yes | Yes |
+| Rastan Saga (1988)(Imagine) | 6 | 4 | 0 | 0 | — | — | — |
 | Rebelstar - 1 Player (1986)(Firebird) | 8 | 5 | 1 | 0 | sprites | — | — |
 | Renegade (1987)(Imagine)(128K) | 2 | 5 | 2 | 0 | — | Yes | Yes |
 | Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | 9 | 3 | 6 | 0 | playfields | Yes | Yes |

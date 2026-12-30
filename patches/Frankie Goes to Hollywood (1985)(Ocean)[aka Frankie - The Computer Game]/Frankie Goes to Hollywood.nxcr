@@ -1,0 +1,308 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.frankie-goes-to-hollywood",
+  "revision": 2,
+  "game": {
+    "id": "frankie-goes-to-hollywood",
+    "title": "Frankie Goes to Hollywood"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1985",
+      "files": [
+        {
+          "name": "Frankie Goes to Hollywood (1985)(Ocean)[aka Frankie - The Computer Game].tzx",
+          "kind": "tzx",
+          "size": 49112,
+          "sha256": "5c9a9b68414b4c2ab24f71f299bc598523481dc8392529926897adfb02b7e628"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Ocean, 1985",
+      "files": [
+        {
+          "name": "Frankie Goes to Hollywood (1985)(Ocean)[SpeedLock 1][aka Frankie - The Computer Game].tzx",
+          "kind": "tzx",
+          "size": 51115,
+          "sha256": "f9bbece780d68373240ab2558b5d55461ebf35446bc7a81d5a5842ededbbfbc4"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Ocean, 1985",
+      "files": [
+        {
+          "name": "Frankie Goes to Hollywood (1985)(Ocean)[a][aka Frankie - The Computer Game].tzx",
+          "kind": "tzx",
+          "size": 49851,
+          "sha256": "6c753505fcdcd77ff3af3719eec575b2dd9b28b365fa10ed91d578f1089c0904"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Ocean, 1985",
+      "files": [
+        {
+          "name": "Frankie Goes to Hollywood (1985)(Ocean)[h Love Bytes][aka Frankie - The Computer Game].tap",
+          "kind": "tap",
+          "size": 49817,
+          "sha256": "1d7598f11fa7531930f042b9aa3488081ad4d74016418718c1a102af661abc99"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "39bfc7821e04f1f97c6d517e40d96e2f176c26b70060902fd3a22cbf2ab143bb",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "8d84f8acd714d7a38ef85fde607a4cceded7e149759df3b9b51b52f92a549427",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "unmapped",
+        "masks": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "ff17d56824079344480d8633cb265aad5a472f1832c8693a0084a51cbbd5107f",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "unmapped",
+        "masks": "unmapped",
+        "sfx": "unmapped",
+        "menus": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "One byte of the hooks: the hero and the cat are drawn without their dark dots, so that the scenery shows through them as in the original.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "figures": {
+      "binding": "base",
+      "label": "Figures as hardware sprites",
+      "effect": "display",
+      "categories": [
+        "sprites",
+        "masks"
+      ],
+      "description": "At $C3EC, the one way into the game's three plotters, a JP to $29A1: the figure's notes are kept as the plotter leaves them, and its picture, read from the game's own tables, becomes 16x16 sprites in the hidden half of the 128. Cells the game's map marks as covered, and a window's frame, are left out. The hero and the cat get a dark edge of one dot; their 24 finished pictures are kept in pages 23 to 25. The code is in bank 11, mapped at $2000 in play.",
+      "verification": "Every figure of a whole recorded game: memory as the original's, the sprites as the game's own data asks.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "copy": {
+      "binding": "base",
+      "label": "Sprites shown with the picture",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "At $C92F, the copy of the changed rows to the screen, a JP to $312C: the copy runs, then the new sprites are shown and the last ones hidden.",
+      "verification": "The same recorded game: no sprite is loaded while it shows.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "pace": {
+      "binding": "base",
+      "label": "The original's pace",
+      "effect": "timing",
+      "categories": [],
+      "description": "The game's loop has no wait: its speed is the time of its work. The hooks run at 28 MHz and wait until the original's drawing would have ended.",
+      "verification": "Within 0.1% over the whole recorded game, in simulation.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "sound-speed": {
+      "binding": "base",
+      "label": "Sound at its own pitch",
+      "effect": "audio",
+      "categories": [
+        "sfx"
+      ],
+      "description": "At $8311, the interrupt that makes the sounds with timed loops, a JP to $2962: when it comes during a hook it runs at the game's own speed.",
+      "verification": "Interrupts at 65 places of a hook, at two speeds, on the simulator.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "pad-start": {
+      "binding": "base",
+      "label": "A pad's FIRE starts the game",
+      "effect": "input",
+      "categories": [
+        "menus"
+      ],
+      "description": "At $ED24, in the loop of the start menu, a CALL to $294F: FIRE alone on a Kempston pad picks the menu's Kempston line and starts.",
+      "verification": "Every direction and no pad on the simulator; tried in OverSpec.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original see-through"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Points never drop"
+      },
+      {
+        "number": 2,
+        "name": "Stay in the mini-games"
+      },
+      {
+        "number": 3,
+        "name": "Points count double"
+      },
+      {
+        "number": 4,
+        "name": "Harder: losses double"
+      },
+      {
+        "number": 5,
+        "name": "Harder: short air raid"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "326b01eb32aae81b366c874a7d3f0ed3a7f5745c3abdf375702d35ccd1b30ff8",
+    "unassessed_categories": [
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "fonts",
+      "text",
+      "translations",
+      "music"
+    ],
+    "patch_info": {
+      "publisher": "Ocean, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "frankie_goes_to_hollywood_sprites",
+      "nex_md5": "e4d35b2554a5e9bb293a368d464d26bb",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Solid figures, each in a colour of its own; Original see-through (option); A pad's FIRE starts the game. Every moving figure of the rooms and the mini-games is solid and keeps one colour; the scenery stays whole behind it. The hero has the colour the game gives him in each room, with a dark edge. Windows and panels cover the figures as in the original. The pace is the original's. FIRE on a pad starts the game with Kempston chosen; on the keyboard, 1 to 4 choose the controls and 0 starts, as on the tape. Hold G and H together in play for the cheats.",
+      "tested": "NexClash: a recorded game of 77 minutes, from start to end, compared with the original. OverSpec, from the Next's Browser. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "cheats_source": "Stay in the mini-games holds the published POKEs for Raid over Merseyside (46109,201) and the Talking Heads (38293,0 and 37815,0), as collected in the Super Collection 2011 .pok file (Ocean); its other bytes and the other cheats were found in the game's code for this patch."
+    },
+    "patch_proof_sha256": "50bca8757b9cdc75fc320ad85df785ba30a70dbcb3e34c384c9ebae060a3ea02",
+    "patch_proof": {
+      "display_model": "Every figure as hardware sprites over the game's own screen; the scenery and the panel are the game's own",
+      "replay": "A whole recorded game, 232,112 frames, 192,555 figures: the game's memory as the original's, every picture as the game's own data asks",
+      "pace": "ORIGINAL",
+      "pace_measured": "the whole recorded game: within 0.1%"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "NexClash project",
+      "role": "Engine"
+    }
+  ]
+}

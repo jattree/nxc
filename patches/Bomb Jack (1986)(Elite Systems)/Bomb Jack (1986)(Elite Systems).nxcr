@@ -1,8 +1,8 @@
 {
   "format": "NXCR",
   "format_version": "1.0",
-  "recipe_id": "nxc.bomb-jack-1986-elite-systems",
-  "revision": 5,
+  "recipe_id": "nxc.bomb-jack",
+  "revision": 2,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -16,7 +16,6 @@
   "targets": {
     "target-0": {
       "release": "Elite, 1986",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Bomb Jack (1986)(Elite Systems).z80",
@@ -24,11 +23,11 @@
           "size": 41738,
           "sha256": "73787444364c585eb6163795b76cee42c4014b5756762980f557b76782029fb5"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-1": {
-      "release": "Elite Systems, 1986",
-      "machine": "spectrum-48k",
+      "release": "Elite, 1986",
       "files": [
         {
           "name": "Bomb Jack (1986)(Elite Systems).tap",
@@ -36,11 +35,11 @@
           "size": 44642,
           "sha256": "3e22196772b4aad872cc44b0d372fa95137c3e29bfdd04f4054a1f83c8a7dc22"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-2": {
-      "release": "MCM, 1988",
-      "machine": "spectrum-48k",
+      "release": "Elite, 1986",
       "files": [
         {
           "name": "Bomb Jack (1988)(MCM)(ES)(en)[re-release].tzx",
@@ -48,11 +47,11 @@
           "size": 43370,
           "sha256": "9e59d2f2f00f74d900381c3841d789ce426e8cc3d85da2fbc664ec8b2b7c27a4"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-3": {
-      "release": "Elite Systems, 1986",
-      "machine": "spectrum-128k",
+      "release": "Elite, 1986",
       "files": [
         {
           "name": "Bomb Jack (1986)(Elite Systems)(128K).z80",
@@ -60,11 +59,11 @@
           "size": 41797,
           "sha256": "553ed6c3d32cb17631b46edf63a49815db518f694287e51ef0e271b2d1e6e015"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-4": {
-      "release": "Elite Systems, 1986",
-      "machine": "spectrum-48k",
+      "release": "Elite, 1986",
       "files": [
         {
           "name": "Bomb Jack (1986)(Elite Systems)[a8].z80",
@@ -72,7 +71,8 @@
           "size": 35819,
           "sha256": "e0cd6a5bdd4b4b5a48b3249655ef9749fd647957c60f500f4622a243a3386dec"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     }
   },
   "views": {
@@ -87,7 +87,6 @@
       "mask": [],
       "banks_sha256": "6cec2865eb37a070f1987163facdf4516cb34774e07f6bdd986d39766494d9b1",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
@@ -102,12 +101,87 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "e63110f90b53a7e3a339d91cf744c5cfe005d857d1b0efae6ee00062ff006e6c",
+      "banks_sha256": "03f9fe4447fbfcd2fe0a855801e5a494346d49d0114489602fc0034d08db29ad",
       "coverage": {
-        "options": "unmapped",
         "trainers": "partial",
-        "loading-screens": "partial",
-        "sprites": "partial"
+        "options": "unmapped",
+        "loading-screens": "partial"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "e0e11c0eca020c8baa4d5ee15b0c6a8ab00741cd98be94cffd7f9074f4324900",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "7a23893c1ea9c8a7efb62b7859b990366db38e1cee9d32ca5b35fb9e4b9eb18e",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "2a02d4539b8a523f0fd7a44077e3d73d44893d9ab20499ec0027e723a3305078",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
       }
     },
     "set-0": {
@@ -127,14 +201,108 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "b6d4bdea90bc9b17bf9cdbe0a2cd98d5f980c368d4621bb49b6444e0dc605732",
+      "banks_sha256": "acb2fc9a305489bb9f654898b063de07a82f9ee9be5198ea39bd57a8ef9af030",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped",
-        "sprites": "partial"
+        "palettes": "unmapped",
+        "options": "unmapped"
       }
     },
-    "plain-target-3": {
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "c44e50eefadeb73998e065748934224e40f316f99277be9d1214b3e9b5d0fedd",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "06f277b1061b267a97d3f08cdab833c9bea78819865e5025bf0266952bdc0a19",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "1add73b84ad4f7e7edab994270a05b1da9bd8492616cc1ff847668c072099a77",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "plain-3": {
       "base": "plain",
       "sets": [],
       "targets": [
@@ -143,11 +311,10 @@
       "mask": [],
       "banks_sha256": "39f5cdd4c8cbc11a97e957521c67772c02cb93ec23bcd4f94e5ea5da9c20af2e",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
-    "plain-target-4": {
+    "plain-4": {
       "base": "plain",
       "sets": [],
       "targets": [
@@ -156,9 +323,88 @@
       "mask": [],
       "banks_sha256": "c2bd388454e84bef73ea8fbaf14a574d50f5c057c13be492099ea89571d0bc50",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Enhanced",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted scenery",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-0-1",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-1-2",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-2",
+        "set-1",
+        "set-1-2",
+        "set-2"
+      ]
     }
   },
   "assets": {
@@ -191,223 +437,24 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
-    },
-    "uploaded-patterns-base": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "base",
-      "access": "preview",
-      "file": "uploaded-patterns-base.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55,
-          56,
-          57,
-          58,
-          59,
-          60,
-          61,
-          62,
-          63
-        ],
-        "sha256": "0a97581bbd11d14f2325c7979949c8322fa887322bcd71465ab7cc1320a85a41"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 16384
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55,
-          56,
-          57,
-          58,
-          59,
-          60,
-          61,
-          62,
-          63
-        ],
-        "sha256": "24d1ad6ecd2f315129d438bba6b068168344ee28f619f72924fafd0894ee1d2e"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 16384
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
     }
   },
-  "features": {
-    "stream-0": {
-      "label": "Enhanced",
-      "binding": {
-        "stream": 0,
-        "kind": "colours",
-        "name": "Enhanced"
-      },
-      "views": [
-        "set-0"
-      ],
-      "effect": "display",
-      "description": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    },
-    "menu-in-play": {
-      "label": "Cheat menu in play (G+H)",
-      "binding": "base",
-      "effect": "other",
-      "categories": [
-        "menus"
-      ],
-      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
-      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
-      "views": [
-        "base",
-        "set-0"
-      ]
-    }
-  },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
-    }
-  ],
-  "checks": [],
   "catalogue": {
-    "patch_sha256": "bb0b5e9abc099ddc5bd06b66a66ddce286502e9302425ceb03b0dc9913c4db7b",
-    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
         "kind": "colours",
         "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
       }
     ],
     "trainers": [
@@ -425,13 +472,15 @@
       }
     ],
     "option_rules": [],
+    "patch_version": "1.7",
+    "patch_sha256": "fe597f6ae9c8565a1c9340a6d79e7032ce3de11bd5ee45993585b2920540e088",
     "unassessed_categories": [
+      "sprites",
       "masks",
       "animations",
       "tiles",
       "maps",
       "playfields",
-      "palettes",
       "hud",
       "inventory",
       "title",
@@ -439,30 +488,207 @@
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
-    "patch_proof_sha256": "7905417db362e796de54577976557fc5808f8567f95610338911ca39839ce63d",
     "patch_info": {
       "publisher": "Elite, 1986",
       "patch_by": "Jon Attree",
+      "version": "1.7",
       "build_screen": "nex",
-      "version": "1.4",
+      "nxb": "bomb-jack-1986 bombjack.places.1 1 13:1024",
       "build": "bomb_jack_sprites",
-      "nex_md5": "de80f48528a6a23503a18d6afb07bd56",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Jack, the enemies, the balls, coins and stars are hardware sprites, and the bombs and platforms are drawn over their ULA copies, so a figure no longer takes the colours of the background it crosses. The scenery and the scores stay as the game draws them. Sinclair's whole ROM under the game, so it starts from its BASIC line on NextZXOS. Proven on sixteen recordings. Hold G and H together in play for the cheats.",
-      "enhanced_1": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
-      "tested": "NexClash differential verification against sixteen recordings; simulated boot on Sinclair's ROM and on a foreign ROM; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "nex_md5": "ca4407b19834b952e7d2af3de9b727b0",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted from the arcade",
+      "notes": "Every line of the menu starts off: the game is then the original, its colours and its clash. Lines 5, 6 and 7 switch the clash fix (4) on; 4 off switches them off. Painted scenery (6), painted from the arcade: the opening picture, five places, platforms, figures, panel, menu, high scores, name entry, bonus and GAME OVER on Layer 2; the game goes on drawing its own picture underneath. Atari ST music (7), tunes by Janko Mrsic Flogel: the game has no music; its effects stay on with the tunes. Which tune plays where is our own choice, not the ST game's: pyramids 2, temple 3, castle 4, city by day 5, city at night 7; menu, high scores, names and bonus 1; GAME OVER 6. The opening picture is silent. With the line off nothing changes. A level starts about 1/25 of a second later with 6 or 7, 1/12 with both. 8K pages used: 26, 27, 48 to 89 for the painting, 28 and 29 for the music; 1 MB is enough. Hold G and H together in play for the cheats.",
+      "tested": "NexClash: each of sixteen recordings (52,185 frames) and further scenes beside the original, frame by frame, with the clash fix, with Painted scenery, and with that and the music together; every note sent to the sound chip against the ST's; simulated boot. OverSpec, from the Next's Browser: with every line off the memory and the picture of the untouched game, dot for dot; every line alone and together, the twelve layouts, one and two players, GAME OVER, the names, the high scores, the cheats, no pack, 1 MB and 2 MB. The recordings were made by a program, not by a person. Version 1.6, with the same painting and music, was played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps"
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps | 1.5: Painted scenery, from the .nxb beside the patch; Enhanced colours has the painted figures. | 1.6: New line Atari ST music (key 7). The opening picture is painted too: the .nxb is a new one. With Painted scenery the plain menu no longer shows for a moment before the painted one. | 1.7: All lines of the menu can be on together; 1.6 refused a third one.",
+      "enhanced_1": "Jack, the enemies, the balls, coins, bombs and platforms in full colour. Only sprite colours change."
     },
+    "patch_proof_sha256": "11be3b14746d9901380bd527cd702763b60e9337ef2994842bb52eb9b4aecc8c",
     "patch_proof": {
-      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
-      "replay": "IDENTICAL on sixteen recordings (52,185 frames): every plot, erase, bomb, tile and score hook against the original, with 18 broken builds detected. Enhanced differs from the default in the sprite patterns only (bank 11).",
-      "replay_when": "2026-11-21",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays)",
-      "hardware_when": "2026-11-26"
+      "replay": "Sixteen recordings, 52,185 frames: memory and registers are the original's at every frame's end, but for values the game does not read again, with the clash fix, with Painted scenery, and with that and Atari ST music together. Painted scenery: every dot against a second drawing made from the paintings and the original's own steps, apart from the patch. Music: the right tune at every place, the effects as without it. Every one of the broken builds made for the test was found",
+      "replay_when": "2026-12-30",
+      "emulator": "OverSpec",
+      "emulator_when": "2026-12-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "one step of the game in every frame of 2,480, as the original; with Painted scenery or the music a level starts 1 or 2 frames later, 3 or 4 with both; the first one after the menu up to 6",
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws; painted: Layer 2 between them"
     }
-  }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Janko Mrsic Flogel",
+      "role": "Music of the Atari ST version"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Bomb Jack (1986)(Elite Systems).nxb",
+      "size": 86801,
+      "sha256": "ebd1dd4cf0827bf97219915e6dca96777b0e7908815098426e8f7220afd0dd1e",
+      "format": "NXBP 1.0",
+      "game_id": "bomb-jack-1986",
+      "fits": "bombjack.places.1",
+      "codec": "nxc.bomb-jack-painted-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "the place 1",
+          "sources": [
+            "places/p1.png, platforms.json"
+          ],
+          "offset": 704,
+          "length": 6796,
+          "crc32": "6CFB9633"
+        },
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "the place 2",
+          "sources": [
+            "places/p2.png, platforms.json"
+          ],
+          "offset": 7500,
+          "length": 6323,
+          "crc32": "9840E291"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "the place 3",
+          "sources": [
+            "places/p3.png, platforms.json"
+          ],
+          "offset": 13823,
+          "length": 8717,
+          "crc32": "73ABD68B"
+        },
+        {
+          "key": "0x00000003",
+          "kind": 0,
+          "number": 3,
+          "what": "the place 4",
+          "sources": [
+            "places/p4.png, platforms.json"
+          ],
+          "offset": 22540,
+          "length": 5983,
+          "crc32": "88F03A48"
+        },
+        {
+          "key": "0x00000004",
+          "kind": 0,
+          "number": 4,
+          "what": "the place 5",
+          "sources": [
+            "places/p5.png, platforms.json"
+          ],
+          "offset": 28523,
+          "length": 6123,
+          "crc32": "2621A486"
+        },
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "the menu",
+          "sources": [
+            "pages/menu.png"
+          ],
+          "offset": 34646,
+          "length": 6497,
+          "crc32": "65BE4F7E"
+        },
+        {
+          "key": "0x00010001",
+          "kind": 1,
+          "number": 1,
+          "what": "the high scores",
+          "sources": [
+            "pages/scores.png"
+          ],
+          "offset": 41143,
+          "length": 6105,
+          "crc32": "8B90ADCD"
+        },
+        {
+          "key": "0x00010002",
+          "kind": 1,
+          "number": 2,
+          "what": "name entry",
+          "sources": [
+            "pages/name.png"
+          ],
+          "offset": 47248,
+          "length": 7119,
+          "crc32": "8A19AFC5"
+        },
+        {
+          "key": "0x00010003",
+          "kind": 1,
+          "number": 3,
+          "what": "the bonus",
+          "sources": [
+            "pages/bonus.png"
+          ],
+          "offset": 54367,
+          "length": 7728,
+          "crc32": "F78AD2AF"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "panel, digits, lives, letters, platforms, the plate GAME OVER",
+          "sources": [
+            "panel.png, fonts.png, icons.png, letters.png, platforms.json, pages/over.png, pages/player_lit.png"
+          ],
+          "offset": 62095,
+          "length": 7574,
+          "crc32": "728CE7D4"
+        },
+        {
+          "key": "0x00030000",
+          "kind": 3,
+          "number": 0,
+          "what": "the figures: patterns and colours",
+          "sources": [
+            "figures.json, labels.json, platforms.json"
+          ],
+          "offset": 69669,
+          "length": 5280,
+          "crc32": "B9E2B4A6"
+        },
+        {
+          "key": "0x00040000",
+          "kind": 4,
+          "number": 0,
+          "what": "the opening picture",
+          "sources": [
+            "opening.png"
+          ],
+          "offset": 74949,
+          "length": 11852,
+          "crc32": "6F1BA9ED"
+        }
+      ],
+      "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python nexclash.py auto <game>.z80 writes <game>.nxb beside the builds"
+    }
+  ]
 }

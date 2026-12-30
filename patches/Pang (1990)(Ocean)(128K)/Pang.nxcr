@@ -1,0 +1,1452 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.pang",
+  "revision": 2,
+  "game": {
+    "id": "pang",
+    "title": "Pang"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1990",
+      "files": [
+        {
+          "name": "Pang (1990)(Ocean)(128K).tzx",
+          "kind": "tzx",
+          "size": 104369,
+          "sha256": "ec8f608dbf0bfeaec50b12fd119ff3242ca60776e32dcc6f9456b3f80716385a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-1": {
+      "release": "Ocean, 1990",
+      "files": [
+        {
+          "name": "Pang (1990)(Ocean)(128K)[a2].tap",
+          "kind": "tap",
+          "size": 100331,
+          "sha256": "594217cdd77a273d9c3f3fe9e0a4ec02d2000e1a61600a480ee9eb3304e3ae20"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "4df40a0f727cf55155d51df7cde4d58ebdaf7daca5f258c86e3546c2b94c74c3",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "2dca8b16ac24848e41240dac3c70c0b5531f22f13dbeb0b739e254efebd0c524",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "e6f2c43f14ed2ea0eb696dab8c84f740d3e5bf0e95f6775c0cdc9f314f811a87",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b5a40f06e40c940892100f93c59093f47526c24c63ce629d552e5aafe28fb54c",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "4c1d5a69ddc8429de40302443be6b4bd392049c876c4982aadb1167f5737f533",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "377cd5cc866a2d79f3f986a3b331804977419d88f7d57139e63b947ab2ffcc99",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "f4b8039d26515eb2ef7de6d05ae0a9bb8ef3136d4355dc022b519f0d4be4be3b",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "7dcf862a4625a9ce2b5641884c362feca2be589b7af79672635aa74ddd88ced5",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Yellow"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "c242c7a69ef64c2425548c61d2d46e420e4d4209bb5129fc3f2a404498e7e9cf",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Yellow"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "9a59b7a11cff72bdc4cd76aad177d50edf697acfd02e472aecf8bbb6632e8236",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Yellow"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b7513447469713a0c45a06ad2efc9538e9215ec3432a46476d69a0d398cc97ec",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Yellow"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "eac0be2f4b64b686abfd2396c8e0614b4b6af849a4c27b5efdd5fb9a26af17fe",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "colours",
+          "name": "Magenta"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "802a199dd7bee670961eea9701f060413049bb3f3c5acd314e24317cd6d58673",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "colours",
+          "name": "Magenta"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "77d481a78e4d085fb5098788be9bd2a7fc14ce6a995e70b00813c464cc08bfcf",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "colours",
+          "name": "Magenta"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "ad0d4275263d6aa96a11281e75f5ce86a64bd84cd404f2b9466b95f3ca621a23",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "colours",
+          "name": "Magenta"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "4ae11808188d5ebb32abd55fc273d4947e19c68fd29c7f48075f516ab4cf5139",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Yellow",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Yellow"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Yellow",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-2",
+        "set-0-4",
+        "set-0-2-4"
+      ]
+    },
+    "stream-1": {
+      "label": "Magenta",
+      "binding": {
+        "stream": 1,
+        "kind": "colours",
+        "name": "Magenta"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Magenta",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-1-4",
+        "set-1-2-4"
+      ]
+    },
+    "stream-2": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "No figure outlines",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-2-3",
+        "set-2-4",
+        "set-2-3-4",
+        "set-0-2",
+        "set-0-2-4",
+        "set-1-2",
+        "set-1-2-4"
+      ]
+    },
+    "stream-3": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted scenery",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-3",
+        "set-2-3",
+        "set-3-4",
+        "set-2-3-4"
+      ]
+    },
+    "stream-4": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 4,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-4",
+        "set-2-4",
+        "set-3-4",
+        "set-2-3-4",
+        "set-0-4",
+        "set-0-2-4",
+        "set-1-4",
+        "set-1-2-4"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-2",
+        "set-0-2-4",
+        "set-0-4",
+        "set-1",
+        "set-1-2",
+        "set-1-2-4",
+        "set-1-4",
+        "set-2",
+        "set-2-3",
+        "set-2-3-4",
+        "set-2-4",
+        "set-3",
+        "set-3-4",
+        "set-4"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Yellow"
+      },
+      {
+        "stream": 1,
+        "kind": "colours",
+        "name": "Magenta"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      {
+        "stream": 4,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      },
+      {
+        "number": 4,
+        "name": "One life only"
+      }
+    ],
+    "option_rules": [
+      "Painted scenery excludes Yellow",
+      "Painted scenery excludes Magenta"
+    ],
+    "patch_version": "1.3",
+    "patch_sha256": "816126c232db593fd591db7c24d477cf8a79f9099c7ddb97c1230cfa5d442235",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Ocean, 1990",
+      "patch_by": "Jon Attree",
+      "colours_label": "Ball colour",
+      "version": "1.3",
+      "build_screen": "nex",
+      "nxb": "pang-1990 pang.stages.1 2 13:1024",
+      "build": "pang_sprites",
+      "nex_md5": "e2990e9b380fe3b3defacc7ab0a289e0",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "The 128K version, one or two players, no tape or prompts. Hold G and H together in play for the cheats. Keys: 6 Ball colour, 7 No figure outlines, 8 Painted scenery (every stage and page, from the .nxb), 9 Atari ST music (tunes by Tony Williams in place of the game's own; its effects stay). Which tune plays where, the game's own order: title 10, map 7, bonus 11, last 50 seconds 5, GAME OVER 9, ending silent; Mt Fuji 1, Mt Keirin 2, Emerald Temple 3, Ankor Watt 4, Australia 5, Taj Mahal 8, Leningrad 12, Paris 13, London 14, Barcelona 15, Athens 16, Egypt 17, Kenya 2, New York 5, Antarctica 15, Easter Island 17. Ours: Maya has tune 6; the game's table has 9 there, the GAME OVER jingle, and the place would be silent after 5 seconds. Also ours: the game plays only the first four of its table, and nothing in a stage with two players; the line plays them all, with two players too. With the line off nothing changes.",
+      "changes": "1.3: New line Atari ST music (key 9). Two lines became one: Balls yellow and Balls magenta are now Ball colour (key 6), which steps through off (white), yellow and magenta. So No figure outlines has key 7 and Painted scenery key 8. The .nxb is that of 1.2 | 1.2: The opening picture is painted too | 1.1: New line Painted scenery",
+      "tested": "NexClash: the hooks compared with the original over five recorded games, all 51 stages and the ending, with Painted scenery off and on; every painted stage and page compared with its painting; every tune compared with the Atari ST's, and the right one at every place and page of the five games; a second player, a lost life, pause and GAME OVER forced; each block of stages compared with the tape's; simulated boot. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "cheats_source": "The published POKEs for Pang, as collected in the Tipshop and the Super Collection .pok files, moved to this release where they were for another. New here: One life only."
+    },
+    "patch_proof_sha256": "f348a3fb9e8e17de383ae76ca3cfcdd2c84750d99b9a316700037604eabbc488",
+    "patch_proof": {
+      "replay": "The same hooks, built from a recorded game's own start: identical over the recording (NexClash record pang). This build starts from the tape. With Atari ST music memory, registers and the game's effects are as without it, and the game's own tune is never heard.",
+      "replay_when": "2026-12-30",
+      "emulator": "OverSpec, from the Next's Browser on a virtual card: menu, map, play, the cheats menu in play (G+H), all 51 stages, the opening picture, the title, the map, the bonus page and the ending painted, a second game, Atari ST music alone and with Painted scenery, the clash fix off, the picture pack missing or damaged.",
+      "emulator_when": "2026-12-30"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Tony Williams",
+      "role": "Music of the Atari ST version"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Pang (1990)(Ocean)(128K).nxb",
+      "size": 534206,
+      "sha256": "df953300824413d06e92478481b9c7ad7db262d39c5e21759fa96f529f3c3159",
+      "format": "NXBP 1.0",
+      "game_id": "pang-1990",
+      "fits": "pang.stages.1",
+      "codec": "nxc.pang-painted-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "stage 1: place 1, day",
+          "sources": [
+            "places/p01_day.png"
+          ],
+          "offset": 1520,
+          "length": 5198,
+          "crc32": "451CAC3E"
+        },
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "stage 2: place 1, sunset",
+          "sources": [
+            "places/p01_sunset.png"
+          ],
+          "offset": 6718,
+          "length": 4769,
+          "crc32": "EA47E1D0"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "stage 3: place 1, night",
+          "sources": [
+            "places/p01_night.png"
+          ],
+          "offset": 11487,
+          "length": 5188,
+          "crc32": "BADB002E"
+        },
+        {
+          "key": "0x00000003",
+          "kind": 0,
+          "number": 3,
+          "what": "stage 4: place 2, day",
+          "sources": [
+            "places/p02_day.png"
+          ],
+          "offset": 16675,
+          "length": 10771,
+          "crc32": "0A4D2CD6"
+        },
+        {
+          "key": "0x00000004",
+          "kind": 0,
+          "number": 4,
+          "what": "stage 5: place 2, sunset",
+          "sources": [
+            "places/p02_sunset.png"
+          ],
+          "offset": 27446,
+          "length": 10141,
+          "crc32": "99E1D0EE"
+        },
+        {
+          "key": "0x00000005",
+          "kind": 0,
+          "number": 5,
+          "what": "stage 6: place 2, night",
+          "sources": [
+            "places/p02_night.png"
+          ],
+          "offset": 37587,
+          "length": 9929,
+          "crc32": "BF94566B"
+        },
+        {
+          "key": "0x00000006",
+          "kind": 0,
+          "number": 6,
+          "what": "stage 7: place 3, day",
+          "sources": [
+            "places/p03_day.png"
+          ],
+          "offset": 47516,
+          "length": 8300,
+          "crc32": "430DDC99"
+        },
+        {
+          "key": "0x00000007",
+          "kind": 0,
+          "number": 7,
+          "what": "stage 8: place 3, sunset",
+          "sources": [
+            "places/p03_sunset.png"
+          ],
+          "offset": 55816,
+          "length": 7662,
+          "crc32": "4EC71BC0"
+        },
+        {
+          "key": "0x00000008",
+          "kind": 0,
+          "number": 8,
+          "what": "stage 9: place 3, night",
+          "sources": [
+            "places/p03_night.png"
+          ],
+          "offset": 63478,
+          "length": 7437,
+          "crc32": "D84F67F6"
+        },
+        {
+          "key": "0x00000009",
+          "kind": 0,
+          "number": 9,
+          "what": "stage 10: place 4, day",
+          "sources": [
+            "places/p04_day.png"
+          ],
+          "offset": 70915,
+          "length": 7085,
+          "crc32": "E257B7BB"
+        },
+        {
+          "key": "0x0000000A",
+          "kind": 0,
+          "number": 10,
+          "what": "stage 11: place 4, sunset",
+          "sources": [
+            "places/p04_sunset.png"
+          ],
+          "offset": 78000,
+          "length": 7059,
+          "crc32": "7B9822D8"
+        },
+        {
+          "key": "0x0000000B",
+          "kind": 0,
+          "number": 11,
+          "what": "stage 12: place 4, night",
+          "sources": [
+            "places/p04_night.png"
+          ],
+          "offset": 85059,
+          "length": 7470,
+          "crc32": "1A9A978F"
+        },
+        {
+          "key": "0x0000000C",
+          "kind": 0,
+          "number": 12,
+          "what": "stage 13: place 5, day",
+          "sources": [
+            "places/p05_day.png"
+          ],
+          "offset": 92529,
+          "length": 7660,
+          "crc32": "1F7591F1"
+        },
+        {
+          "key": "0x0000000D",
+          "kind": 0,
+          "number": 13,
+          "what": "stage 14: place 5, sunset",
+          "sources": [
+            "places/p05_sunset.png"
+          ],
+          "offset": 100189,
+          "length": 7209,
+          "crc32": "D5F8BFA1"
+        },
+        {
+          "key": "0x0000000E",
+          "kind": 0,
+          "number": 14,
+          "what": "stage 15: place 5, night",
+          "sources": [
+            "places/p05_night.png"
+          ],
+          "offset": 107398,
+          "length": 7371,
+          "crc32": "169D6BBD"
+        },
+        {
+          "key": "0x0000000F",
+          "kind": 0,
+          "number": 15,
+          "what": "stage 16: place 6, day",
+          "sources": [
+            "places/p06_day.png"
+          ],
+          "offset": 114769,
+          "length": 9573,
+          "crc32": "8519A1DC"
+        },
+        {
+          "key": "0x00000010",
+          "kind": 0,
+          "number": 16,
+          "what": "stage 17: place 6, sunset",
+          "sources": [
+            "places/p06_sunset.png"
+          ],
+          "offset": 124342,
+          "length": 8653,
+          "crc32": "787CD045"
+        },
+        {
+          "key": "0x00000011",
+          "kind": 0,
+          "number": 17,
+          "what": "stage 18: place 6, night",
+          "sources": [
+            "places/p06_night.png"
+          ],
+          "offset": 132995,
+          "length": 9159,
+          "crc32": "DA5D4BB4"
+        },
+        {
+          "key": "0x00000012",
+          "kind": 0,
+          "number": 18,
+          "what": "stage 19: place 7, day",
+          "sources": [
+            "places/p07_day.png"
+          ],
+          "offset": 142154,
+          "length": 11835,
+          "crc32": "0A746B79"
+        },
+        {
+          "key": "0x00000013",
+          "kind": 0,
+          "number": 19,
+          "what": "stage 20: place 7, sunset",
+          "sources": [
+            "places/p07_sunset.png"
+          ],
+          "offset": 153989,
+          "length": 11721,
+          "crc32": "BB8D852A"
+        },
+        {
+          "key": "0x00000014",
+          "kind": 0,
+          "number": 20,
+          "what": "stage 21: place 7, night",
+          "sources": [
+            "places/p07_night.png"
+          ],
+          "offset": 165710,
+          "length": 12401,
+          "crc32": "F084D0F8"
+        },
+        {
+          "key": "0x00000015",
+          "kind": 0,
+          "number": 21,
+          "what": "stage 22: place 8, day",
+          "sources": [
+            "places/p08_day.png"
+          ],
+          "offset": 178111,
+          "length": 10654,
+          "crc32": "D530D1FF"
+        },
+        {
+          "key": "0x00000016",
+          "kind": 0,
+          "number": 22,
+          "what": "stage 23: place 8, sunset",
+          "sources": [
+            "places/p08_sunset.png"
+          ],
+          "offset": 188765,
+          "length": 10853,
+          "crc32": "C092484F"
+        },
+        {
+          "key": "0x00000017",
+          "kind": 0,
+          "number": 23,
+          "what": "stage 24: place 8, night",
+          "sources": [
+            "places/p08_night.png"
+          ],
+          "offset": 199618,
+          "length": 10513,
+          "crc32": "F98BE0E4"
+        },
+        {
+          "key": "0x00000018",
+          "kind": 0,
+          "number": 24,
+          "what": "stage 25: place 9, day",
+          "sources": [
+            "places/p09_day.png"
+          ],
+          "offset": 210131,
+          "length": 8007,
+          "crc32": "85E13E99"
+        },
+        {
+          "key": "0x00000019",
+          "kind": 0,
+          "number": 25,
+          "what": "stage 26: place 9, sunset",
+          "sources": [
+            "places/p09_sunset.png"
+          ],
+          "offset": 218138,
+          "length": 8903,
+          "crc32": "BDBA3607"
+        },
+        {
+          "key": "0x0000001A",
+          "kind": 0,
+          "number": 26,
+          "what": "stage 27: place 9, night",
+          "sources": [
+            "places/p09_night.png"
+          ],
+          "offset": 227041,
+          "length": 9028,
+          "crc32": "6635ECE2"
+        },
+        {
+          "key": "0x0000001B",
+          "kind": 0,
+          "number": 27,
+          "what": "stage 28: place 10, day",
+          "sources": [
+            "places/p10_day.png"
+          ],
+          "offset": 236069,
+          "length": 9714,
+          "crc32": "BC6DFE8C"
+        },
+        {
+          "key": "0x0000001C",
+          "kind": 0,
+          "number": 28,
+          "what": "stage 29: place 10, sunset",
+          "sources": [
+            "places/p10_sunset.png"
+          ],
+          "offset": 245783,
+          "length": 10408,
+          "crc32": "22FEF754"
+        },
+        {
+          "key": "0x0000001D",
+          "kind": 0,
+          "number": 29,
+          "what": "stage 30: place 10, night",
+          "sources": [
+            "places/p10_night.png"
+          ],
+          "offset": 256191,
+          "length": 10402,
+          "crc32": "ADDB8962"
+        },
+        {
+          "key": "0x0000001E",
+          "kind": 0,
+          "number": 30,
+          "what": "stage 31: place 11, day",
+          "sources": [
+            "places/p11_day.png"
+          ],
+          "offset": 266593,
+          "length": 11104,
+          "crc32": "B2113683"
+        },
+        {
+          "key": "0x0000001F",
+          "kind": 0,
+          "number": 31,
+          "what": "stage 32: place 11, sunset",
+          "sources": [
+            "places/p11_sunset.png"
+          ],
+          "offset": 277697,
+          "length": 11743,
+          "crc32": "F141A603"
+        },
+        {
+          "key": "0x00000020",
+          "kind": 0,
+          "number": 32,
+          "what": "stage 33: place 11, night",
+          "sources": [
+            "places/p11_night.png"
+          ],
+          "offset": 289440,
+          "length": 10665,
+          "crc32": "9B06DAA7"
+        },
+        {
+          "key": "0x00000021",
+          "kind": 0,
+          "number": 33,
+          "what": "stage 34: place 12, day",
+          "sources": [
+            "places/p12_day.png"
+          ],
+          "offset": 300105,
+          "length": 7157,
+          "crc32": "296D9B40"
+        },
+        {
+          "key": "0x00000022",
+          "kind": 0,
+          "number": 34,
+          "what": "stage 35: place 12, sunset",
+          "sources": [
+            "places/p12_sunset.png"
+          ],
+          "offset": 307262,
+          "length": 7301,
+          "crc32": "42588BD1"
+        },
+        {
+          "key": "0x00000023",
+          "kind": 0,
+          "number": 35,
+          "what": "stage 36: place 12, night",
+          "sources": [
+            "places/p12_night.png"
+          ],
+          "offset": 314563,
+          "length": 5984,
+          "crc32": "982A34CB"
+        },
+        {
+          "key": "0x00000024",
+          "kind": 0,
+          "number": 36,
+          "what": "stage 37: place 13, day",
+          "sources": [
+            "places/p13_day.png"
+          ],
+          "offset": 320547,
+          "length": 8168,
+          "crc32": "56A5A2CF"
+        },
+        {
+          "key": "0x00000025",
+          "kind": 0,
+          "number": 37,
+          "what": "stage 38: place 13, sunset",
+          "sources": [
+            "places/p13_sunset.png"
+          ],
+          "offset": 328715,
+          "length": 7453,
+          "crc32": "BEAC8C59"
+        },
+        {
+          "key": "0x00000026",
+          "kind": 0,
+          "number": 38,
+          "what": "stage 39: place 13, night",
+          "sources": [
+            "places/p13_night.png"
+          ],
+          "offset": 336168,
+          "length": 8012,
+          "crc32": "F37D8FEB"
+        },
+        {
+          "key": "0x00000027",
+          "kind": 0,
+          "number": 39,
+          "what": "stage 40: place 14, day",
+          "sources": [
+            "places/p14_day.png"
+          ],
+          "offset": 344180,
+          "length": 7965,
+          "crc32": "E33B0D97"
+        },
+        {
+          "key": "0x00000028",
+          "kind": 0,
+          "number": 40,
+          "what": "stage 41: place 14, sunset",
+          "sources": [
+            "places/p14_sunset.png"
+          ],
+          "offset": 352145,
+          "length": 8116,
+          "crc32": "C015D6B4"
+        },
+        {
+          "key": "0x00000029",
+          "kind": 0,
+          "number": 41,
+          "what": "stage 42: place 14, night",
+          "sources": [
+            "places/p14_night.png"
+          ],
+          "offset": 360261,
+          "length": 8624,
+          "crc32": "0A44C0DA"
+        },
+        {
+          "key": "0x0000002A",
+          "kind": 0,
+          "number": 42,
+          "what": "stage 43: place 15, day",
+          "sources": [
+            "places/p15_day.png"
+          ],
+          "offset": 368885,
+          "length": 10943,
+          "crc32": "6C88B0A9"
+        },
+        {
+          "key": "0x0000002B",
+          "kind": 0,
+          "number": 43,
+          "what": "stage 44: place 15, sunset",
+          "sources": [
+            "places/p15_sunset.png"
+          ],
+          "offset": 379828,
+          "length": 9775,
+          "crc32": "58D3F6A1"
+        },
+        {
+          "key": "0x0000002C",
+          "kind": 0,
+          "number": 44,
+          "what": "stage 45: place 15, night",
+          "sources": [
+            "places/p15_night.png"
+          ],
+          "offset": 389603,
+          "length": 10464,
+          "crc32": "75595F90"
+        },
+        {
+          "key": "0x0000002D",
+          "kind": 0,
+          "number": 45,
+          "what": "stage 46: place 16, day",
+          "sources": [
+            "places/p16_day.png"
+          ],
+          "offset": 400067,
+          "length": 6816,
+          "crc32": "7F6C3F40"
+        },
+        {
+          "key": "0x0000002E",
+          "kind": 0,
+          "number": 46,
+          "what": "stage 47: place 16, sunset",
+          "sources": [
+            "places/p16_sunset.png"
+          ],
+          "offset": 406883,
+          "length": 7156,
+          "crc32": "90EF3F09"
+        },
+        {
+          "key": "0x0000002F",
+          "kind": 0,
+          "number": 47,
+          "what": "stage 48: place 16, night",
+          "sources": [
+            "places/p16_night.png"
+          ],
+          "offset": 414039,
+          "length": 8925,
+          "crc32": "D4121F27"
+        },
+        {
+          "key": "0x00000030",
+          "kind": 0,
+          "number": 48,
+          "what": "stage 49: place 17, day",
+          "sources": [
+            "places/p17_day.png"
+          ],
+          "offset": 422964,
+          "length": 7327,
+          "crc32": "3716C44E"
+        },
+        {
+          "key": "0x00000031",
+          "kind": 0,
+          "number": 49,
+          "what": "stage 50: place 17, sunset",
+          "sources": [
+            "places/p17_sunset.png"
+          ],
+          "offset": 430291,
+          "length": 7256,
+          "crc32": "3E2A149D"
+        },
+        {
+          "key": "0x00000032",
+          "kind": 0,
+          "number": 50,
+          "what": "stage 51: place 17, night",
+          "sources": [
+            "places/p17_night.png"
+          ],
+          "offset": 437547,
+          "length": 7483,
+          "crc32": "0B4BA486"
+        },
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "frame and panel, letters, digits, faces",
+          "sources": [
+            "panel.png, fonts.png, icons.png"
+          ],
+          "offset": 445030,
+          "length": 3898,
+          "crc32": "C7121E01"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "bars and ladders, day",
+          "sources": [
+            "blocks.json"
+          ],
+          "offset": 448928,
+          "length": 1046,
+          "crc32": "45C19AE6"
+        },
+        {
+          "key": "0x00020001",
+          "kind": 2,
+          "number": 1,
+          "what": "bars and ladders, sunset",
+          "sources": [
+            "blocks.json"
+          ],
+          "offset": 449974,
+          "length": 1046,
+          "crc32": "A4410035"
+        },
+        {
+          "key": "0x00020002",
+          "kind": 2,
+          "number": 2,
+          "what": "bars and ladders, night",
+          "sources": [
+            "blocks.json"
+          ],
+          "offset": 451020,
+          "length": 1046,
+          "crc32": "68E8580B"
+        },
+        {
+          "key": "0x00030000",
+          "kind": 3,
+          "number": 0,
+          "what": "the figures: patterns and colours",
+          "sources": [
+            "figures.json"
+          ],
+          "offset": 452066,
+          "length": 3902,
+          "crc32": "BD66AD5B"
+        },
+        {
+          "key": "0x00040000",
+          "kind": 4,
+          "number": 0,
+          "what": "the title",
+          "sources": [
+            "pages/girl.png, mouths.png"
+          ],
+          "offset": 455968,
+          "length": 8965,
+          "crc32": "49D850CE"
+        },
+        {
+          "key": "0x00040001",
+          "kind": 4,
+          "number": 1,
+          "what": "the map",
+          "sources": [
+            "pages/map.png"
+          ],
+          "offset": 464933,
+          "length": 17794,
+          "crc32": "A1682A1B"
+        },
+        {
+          "key": "0x00040002",
+          "kind": 4,
+          "number": 2,
+          "what": "bonus page, player 1",
+          "sources": [
+            "pages/bonus.png"
+          ],
+          "offset": 482727,
+          "length": 10306,
+          "crc32": "5FA3792E"
+        },
+        {
+          "key": "0x00040003",
+          "kind": 4,
+          "number": 3,
+          "what": "bonus page, player 2",
+          "sources": [
+            "pages/bonus_p2.png"
+          ],
+          "offset": 493033,
+          "length": 10647,
+          "crc32": "26788DBA"
+        },
+        {
+          "key": "0x00040004",
+          "kind": 4,
+          "number": 4,
+          "what": "bonus page, both players",
+          "sources": [
+            "pages/bonus_both.png"
+          ],
+          "offset": 503680,
+          "length": 11181,
+          "crc32": "B1D53295"
+        },
+        {
+          "key": "0x00040005",
+          "kind": 4,
+          "number": 5,
+          "what": "the ending",
+          "sources": [
+            "pages/ending.png, jeep.png, copyright.png"
+          ],
+          "offset": 514861,
+          "length": 6908,
+          "crc32": "C7E30104"
+        },
+        {
+          "key": "0x00040006",
+          "kind": 4,
+          "number": 6,
+          "what": "the opening picture",
+          "sources": [
+            "pages/opening.png"
+          ],
+          "offset": 521769,
+          "length": 12437,
+          "crc32": "82EDAA83"
+        }
+      ],
+      "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python nexclash.py auto <game>.z80 writes <game>.nxb beside the builds"
+    }
+  ]
+}
