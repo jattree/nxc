@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.29"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.30"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -2512,6 +2512,20 @@ note_trainer:
         adc     hl,bc
         ld      (ix+5),l
         ld      (ix+6),h
+        ret
+
+; MENU_FIX_KEY (menu.asm): Z for the line of a pack's toggle, its pack not there or not right, which
+; reads N/A whatever the main line says. Keeps HL, BC.
+mp_pack_there:
+        ld      de,(mp_nb_rec)
+        ld      a,d
+        or      e
+        jr      z,.yes
+        push    hl
+        sbc     hl,de                       ; (carry clear from the or)
+        pop     hl
+        ret
+.yes:   inc     a
         ret
 
 ; A SET2 block, the file at its data: stream index, kind, choice, base, a name of 1 to
@@ -5778,8 +5792,7 @@ load_pokes:
         jr      z,.next
         ld      a,(poke_count)              ; room?
         ld      e,a
-        ld      a,(ix+2)
-        add     a,e
+        add     a,(ix+2)
         ld      hl,msg_too_many
         jp      c,fail_hl
         cp      POKES_HELD + 1
@@ -5797,13 +5810,13 @@ load_pokes:
         ld      de,3
         add     hl,de
         call    seek_patch
+        ld      l,(ix+2)                    ; 4 bytes each
+        ld      h,0
+        add     hl,hl
+        add     hl,hl
+        ld      b,h
+        ld      c,l
         pop     hl
-        ld      c,(ix+2)
-        ld      b,0
-        sla     c
-        rl      b
-        sla     c
-        rl      b
         call    read_patch
 .next:  pop     bc
         inc     c
@@ -5813,7 +5826,8 @@ load_pokes:
         ret     z
         ld      b,a
         ld      hl,POKES
-.check: ld      a,(hl)
+.check: ld      c,(hl)
+        ld      a,c
         cp      112
         jp      nc,bad_patch
         inc     hl
@@ -5821,25 +5835,22 @@ load_pokes:
         ld      a,(hl)                      ; offset below 16384
         cp      $40
         jp      nc,bad_patch
-        dec     hl
-        dec     hl
+        inc     hl
+        inc     hl
         push    bc
         push    hl
         ld      a,(poke_mode)
         or      a
-        ld      a,(hl)
+        ld      a,c
         jr      nz,.game
         call    header_has
         jp      z,bad_patch
         jr      .fine
 .game:  call    part_has
-        jp      nc,bad_patch
+        ld      hl,msg_poke_fix             ; only the rebuilt game has that bank
+        jp      nc,fail_hl
 .fine:  pop     hl
         pop     bc
-        inc     hl
-        inc     hl
-        inc     hl
-        inc     hl
         djnz    .check
         ret
 
@@ -5852,26 +5863,21 @@ apply_pokes:
         ld      hl,POKES
 .p:     ld      a,(cur_bank)
         cp      (hl)
-        jr      nz,.no
         inc     hl
         ld      e,(hl)
         inc     hl
-        ld      a,(hl)
+        ld      d,(hl)
+        inc     hl
+        jr      nz,.no
+        ld      a,d
         add     a,high WORK
         ld      d,a
-        inc     hl
         ld      c,(hl)                      ; the table keeps the byte it replaces, for the cache
         ld      a,(de)                      ; (so a second call puts them back)
         ld      (hl),a
         ld      a,c
         ld      (de),a
-        inc     hl
-        djnz    .p
-        ret
 .no:    inc     hl
-        inc     hl
-        inc     hl
-        inc     hl
         djnz    .p
         ret
 
@@ -5884,12 +5890,13 @@ three:          dd 3
 four:           dd 4
 check_at:       dd 22
 file_header:    dd FILE_HEADER
-msg_ram:        db "Not enough free RAM: needs 48", 'K' | $80
+msg_ram:        db "Needs 48K free RA", 'M' | $80
 msg_ram_set:    db "Needs 72K free RA", 'M' | $80
 msg_ram_two:    db "Needs 96K free RA", 'M' | $80
 msg_write:      db "Cannot write to /tm", 'p' | $80
 msg_bad_result: db "Rebuild failed: patch damage", 'd' | $80
 msg_too_many:   db "Too many trainers o", 'n' | $80
+msg_poke_fix:   db "Cheat needs fix O", 'N' | $80
 nex_magic:      db "Next"
 
 ; ============================================== the game's own part, at the end
@@ -8263,7 +8270,7 @@ mp_main:
 .fix:   ld      a,(no_main)                 ; INF1's main_line=none: no main line
         or      a
         jr      nz,.nofix
-        ld      a,1                         ; the main line: on, as the menu starts
+        ld      a,1                         ; the main line: off, as every line starts: ENTER plays the original
         call    mp_head
         ld      hl,fix_label
         ld      a,(hl)
@@ -8781,17 +8788,13 @@ mp_lines:
         add     a,(hl)
         ret
 
-; A line's head at DE: kind A, its state (1 for the main line), 0 sets.
+; A line's head at DE: kind A, its state, off, 0 sets.
 mp_head:
         ld      (de),a
         inc     de
-        cp      1
-        ld      a,1
-        jr      z,.s
         xor     a
-.s:     ld      (de),a
+        ld      (de),a
         inc     de
-        xor     a
         ld      (de),a
         inc     de
         ret
@@ -9338,15 +9341,9 @@ mp_stock_key: db "stock_graphics=",0
 mp_stock_name: db "Original graphics"
 mp_stock_len equ $-mp_stock_name
 mp_kind_allowed:
-        ld      de,(mp_nb_rec)              ; the line of a pack's toggle, its pack not there or not right:
-        ld      a,d                         ; N/A, as with the main line off
-        or      e
-        jr      z,.st
-        push    hl
-        sbc     hl,de                       ; (carry clear from the or)
-        pop     hl
+        call    mp_pack_there
         ret     z
-.st:    ld      a,(mp_stock_rank)
+        ld      a,(mp_stock_rank)
         or      a
         jp      z,md_fix_on
         ld      de,(mp_lang_record)
@@ -9459,6 +9456,7 @@ mp_loader:      db LOADER_DATE,0
         define  MENU_LOADER mp_loader
         define  MENU_NEEDS
         define  MENU_STOCK_PROFILE
+        define  MENU_FIX_KEY mp_pack_there
         define  MENU_IDLE mp_idle
         define  MENU_PAD mp_draw
         define  MENU_LANG

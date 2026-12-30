@@ -142,7 +142,10 @@ class Machine:
                  fail_write: int | None = None, fail_create: bool = False, cwd: str = "/",
                  total_pages: int | None = 224, folders: tuple[str, ...] = (),
                  system_dirs: tuple[str, ...] = ("/tmp",), pad: int = 0xFF, last_pad: int = 0xFF,
-                 joy_modes: int = 0x81) -> None:
+                 joy_modes: int = 0x81, fix_on: bool = True) -> None:
+        # fix_on: the menu opens with its main line on, as after a first press of its key: what most tests are about, the
+        # rebuilt game. False is how a menu really opens, everything off (test_nexclash_starts_off.py).
+        self.fix_on = fix_on
         self.symbols = symbols
         self.files = {name.lower(): bytes(data) for name, data in files.items()}
         self.files.setdefault(ROM_FILE, bytes(FAKE_ROM))
@@ -793,6 +796,8 @@ class Machine:
     def on_menu(self, chosen: bool) -> None:
         """At each drawing of the menu, the screen before it; when it is done, the last."""
         if self.menu_draws == 0 and not chosen:
+            if self.fix_on:
+                self.main_line_on()
             self.screens.append("\n".join(self.screen))
             self.screen = [""]
         elif self.menu_draws:
@@ -802,6 +807,28 @@ class Machine:
             self.just_menu = True
         else:
             self.menu_draws += 1
+
+    def main_line_on(self) -> None:
+        """The main line's state in the description set to on, before the menu is drawn for the first time."""
+        mem = self.m.memory; at = self.symbols["MV_DESC"]
+        at = mem[at] | mem[at + 1] << 8
+        flags, lines = mem[at], mem[at + 2]
+        at += 3
+
+        def past(at: int, strings: int) -> int:
+            for _ in range(strings):
+                while mem[at]:
+                    at += 1
+                at += 1
+            return at
+
+        at = past(at, 5 if flags & 2 else 4)
+        for _ in range(lines):
+            kind, sets = mem[at], mem[at + 2]
+            if kind == 1:
+                self.m.set_memory_block(at + 1, b"\x01")
+                return
+            at = past(at + 3, 2 + sets + (kind == 2 and bool(flags & 8)))
 
     def step(self) -> None:
         m = self.m

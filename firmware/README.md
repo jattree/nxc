@@ -373,7 +373,7 @@ and BACK, C or BREAK there ends it with no report and `%x` 3, which NXCHAND.BAS'
 **The hand-off** (`../sdcard/nextzxos/NXCHAND.BAS`, `../tools/nxc.py`'s `handoff_bas`): merged into the snapshot
 loader (`c:/nextzxos/snapload.bas`, lines 10 to 3120) by the Browser's NXC line and by the NXC Games item, which then
 GO TO 0 after the loader. Line 0: `IF %x=1 THEN CLS:.nexload nexclash.nex`, the loader's `.nex`; `%x` 2, the `.z80`,
-goes on to the snapshot loader's lines. Line 1: `IF %x=3 THEN GO TO 9000`, the loader's menu left when NXC Games
+goes on to lines 2 to 7 and then the snapshot loader's lines. Line 1: `IF %x=3 THEN GO TO 9000`, the loader's menu left when NXC Games
 started it. Line 9000: `%x=0`; 9001: `.nxc back`, then for a game chosen there `MERGE "c:/tmp/nxcgame.bas"` (its d$
 and p$), `CD d$`, `.$ nxcload p$`, `CD "c:/tmp"` and `GO TO 0`, as the item does; 9002: none chosen (BREAK, or the
 pad's C or Main menu), `GO TO 9999` ends the program, and NextZXOS shows its main menu again (seen in OverSpec,
@@ -381,6 +381,15 @@ NextZXOS 26.11). So cancelling the patch menu lands back in the list, on the sam
 from the item as every card has it (unchanged): only the loader and this file are new, and they go out together, as a
 hand-off that only knows `%x` 1 would take the loader's 3 as a `.z80` and load a stale one. `%x=0` has a line of its
 own, as a dot command after it on the same line was not run. From the Browser the loader's cancel stays `Cancelled`.
+
+**No page before the original game (from 26.12.30).** The snapshot loader shows its page of options, "To begin loading,
+press ENTER", for a snapshot that has none saved. With every line of the menu off, that page stood between ENTER and the
+game. Lines 2 to 7 of `NXCHAND.BAS` ask NextZXOS's `.metadata` for the game's saved options as the loader does, and only
+if there are none save the loader's own defaults, `l0001E0000`: 3 MHz, the hardware as the page has it, the joysticks
+left as they are. Options a player has saved for a game are kept. `.metadata` needs NextZXOS 2.09; where it is missing or
+fails, `ON ERROR` goes on to the loader, which does as it always did. Tried in OverSpec (NextZXOS 26.11), from the Browser:
+three games on a card without options start straight from ENTER; a game with 7 MHz saved for it starts at 7 MHz; without
+`.metadata` on the card, a stand-in for an older loader is reached. Not on a Next yet.
 
 **The pad** (`launch.asm`, `launch_box.asm`, `launch_box0.asm`, `pad_art.asm`). Port $1F, as the loader reads it
 (`scan_pad`, `pad_code`: bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A, 7 START; none for $FF or two opposite
@@ -791,7 +800,7 @@ nothing until it is let go, and a stuck one never acts.
   as they were saved.
 - FIRE on a line does what its number key does, rules and the "Also" rows included; on `PLAY` what ENTER does, on `BACK`
   what BREAK does. Left and right step a line of more than two values (colour sets, languages) back and on, where its key
-  would change it (the main line on; from off only with room for one more); on any other line they do what fire does, and
+  would change it (from off, the main line comes on with it, and only with room for one more); on any other line they do what fire does, and
   on `PLAY` and `BACK` nothing. START plays, C goes back, and A shows the marked line's help as its key does, changing
   nothing (no help: nothing).
 - The marker, `PLAY` and `BACK` show from the first press, or from the start when NextREG $7F held $50 as the command
@@ -807,6 +816,16 @@ nothing until it is let go, and a stuck one never acts.
   Games and `INSTALL.NEX` do. In I/O mode (111, its pins another device's) it is left alone and never read: no joystick
   in the menu, and no joystick's view for NXC Games' $50.
 - At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
+
+**Every line starts off (from 26.12.30).** `mp_head` writes state 0 for every line, the main line too, so ENTER alone
+writes the player's own game. A set's or a toggle's line needs the rebuilt game, so its key turns the main line on with
+it (`md_fix_with` in `menu.asm`), and the main line off turns every set and toggle off (`md_rules.fail`). A line of
+`colours_on` or `toggle_on_N` reads `[OFF]` while the main line is off, and turning the main line on is all it needs.
+`[N/A]` is left for a pack that is missing or damaged (`mp_pack_there`) and a set with too little memory. All of it is
+behind `MENU_FIX_KEY`, defined by the command alone: the stubs of a `.nex` that carries its menu, whose main line is
+fixed on, keep their bytes. A trainer whose bank only the rebuilt game has stops with `Cheat needs fix ON`
+(`load_pokes`). `tests/test_nexclash_starts_off.py`; every other loader test opens its menu with the main line on
+(`fix_on` in `tests/nexclash_harness.py`).
 
 **No main line (from 26.12.16).** A patch whose `INF1` says `main_line=none` (spec, "main_line") has no main line:
 the pack check's part, read in for every patch, reads the key before the lines are counted (`nb_names`, `mp_main_line`, `no_main`), leaves the line out, and every line
@@ -840,8 +859,8 @@ for three to decode sets in when the patch has any.
 **Assumed, and tested only in JNext running the card's own NextZXOS v2.09:** that all of the above behaves the same on
 a Next, including the Browser's 8.3 matching, the merge at line 0, `cd` before `.nexload`, and the Enter that chose being
 cleared from `FLAGS` (bit 5, or `PAUSE` and the snapshot loader see it). The snapshot loader keeps per-file options under
-`/tmp/NEXCLASH.Z80`, so options set for one game apply to the next one started this way. Its "To begin loading, press
-ENTER" page shows the first time, as it does for any snapshot.
+`/tmp/NEXCLASH.Z80`. Its "To begin loading, press ENTER" page shows for every snapshot with no options saved: in OverSpec
+(NextZXOS 26.11) again for a second game started this way, so from 26.12.30 the hand-off saves the defaults (above).
 
 ## Testing on the Tang
 
@@ -853,8 +872,8 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 3. Cobra starts: any key, any key, hold 1, then P and O to move. Sprites stay clean over the backdrop.
 4. Space and Enter with the clash fix off reach the snapshot loader. Number keys toggle the trainers; with Infinite lives
    on, the lives stay at three.
-   With a patch with sets, a set's key steps through them, the `.nex` has the chosen ones, and with the fix off each line reads
-   `[N/A]`.
+   With a patch with sets, a set's key steps through them and turns the fix on, the `.nex` has the chosen ones, and with the fix
+   off each line reads `[OFF]`.
 5. Press Break at the menu: it stops with "Cancelled". Rename the game: it is still found. Put another file of the same length in its place: it refuses and names the file.
 6. After a refusal, `.MEM` (or the menu's free RAM figure) shows the same as before: the pages are freed.
 
