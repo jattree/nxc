@@ -86,10 +86,10 @@ class StartsOff(T.Base):
         self.assertEqual([value(m.screens[-2], l[1]) for l in nxc.menu_lines(self.patch)], ["[ ON]"] + ["[OFF]"] * 4)
         self.original(m, failed, message, chosen=[1])
 
-    def test_a_third_set_is_still_refused(self) -> None:
+    def test_all_of_them(self) -> None:
         m, failed, message = self.go(["3", "4", "5", "enter"])
-        self.assertEqual([value(m.screens[-2], x) for x in ("Enhanced colours", "Smooth", "Quiet")], ["[ ON]", "[ ON]", "[OFF]"])
-        self.assertEqual(bytes(m.written[NEX]), nxc.apply(self.patch, game=self.tap, colours="Painted", toggles=["Smooth"]))
+        self.assertEqual([value(m.screens[-2], x) for x in ("Enhanced colours", "Smooth", "Quiet")], ["[ ON]", "[ ON]", "[ ON]"])
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply(self.patch, game=self.tap, colours="Painted", toggles=["Smooth", "Quiet"]))
 
     def test_the_lines_that_read_the_other_way_round(self) -> None:
         for field, name, label, line, args in (("toggle_on_1", "Music", "Music", "4", dict(toggles=["Smooth"])),

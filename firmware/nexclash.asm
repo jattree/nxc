@@ -3519,7 +3519,7 @@ pre_enter_body:
         ret
 
 ; SCR1's one piece, a ULA screen of at most 6912 bytes, decoded to the display: build_screen=nex.
-; Carry: it is up, with Patching on its last line.
+; Carry: it is up.
 pre_screen:
         call    walk_begin
 .find:  call    walk_next
@@ -3575,13 +3575,11 @@ pre_screen:
         ex      de,hl                       ; what the stream left: zeros, as the piece's trailing ones
 .zero:  ld      a,h
         cp      $5b
-        jr      nc,.say
+        ccf
+        ret     c
         ld      (hl),0
         inc     hl
         jr      .zero
-.say:   call    scr_say
-        scf
-        ret
 .no:    or      a
         ret
 pre_fail:                                   ; a stream that does not fit the screen: not shown
@@ -3857,7 +3855,6 @@ original_with_trainers:
 nexclash_chosen:
         ld      ix,big_scr_first
         call    big_call
-        call    z,scr_bank.say
         call    work_begin
         call    unlock
         call    decode_nex_header
@@ -3976,8 +3973,12 @@ menu_nex:
         jp      z80_part_at
 file_mnx_at:    dd FILE_MNX_AT
 
-; Each bank made adds a dot to the build screen (big_scr_first, scr_say).
+; Each bank made adds a dot to the build screen (big_scr_first, scr_say): only without the patching
+; look, whose Fogjaw says it all on the border. The picture stays as the game's own then.
 scr_bank:
+        ld      a,(look_page)
+        or      a
+        ret     nz
         ld      a,(scr_show)
         or      a
         ret     z
@@ -8125,7 +8126,7 @@ mp_main:
         xor     a
         ld      (de),a
         inc     de
-        ld      a,KINDS
+        ld      a,255                       ; no limit on how many are on: until 26.12.30 it was two without an OPR1
         ld      (de),a
         inc     de
         call    mp_lines
@@ -8607,8 +8608,6 @@ mp_chosen:
 mp_rules:
         ld      hl,MP_DESC
         set     2,(hl)
-        inc     hl
-        ld      (hl),255
         ld      hl,opr_rec
         ld      bc,8
         push    de
@@ -9497,7 +9496,8 @@ menu_busy:
 .say:   ld      b,23
         jp      puts_max
 s_patching:     db "Patching...            ",0
-; build_screen: Patching and a dot for each bank so far, on the last line of the game's screen.
+; build_screen without the patching look: Patching and a dot for each bank so far, on the last line
+; of the game's screen.
 scr_say:
         ld      a,23
         ld      c,0
@@ -10087,8 +10087,8 @@ check_screen:
 
 ; INF1's build_screen: a screen the player's own game file holds as it is, 6912 bytes at the
 ; offset given, such as a tape's SCREEN$ block. It is read straight to the display at ENTER,
-; before the game is checked; Z when it is, for Patching on its last line, with a dot for each
-; bank made (scr_bank). BASIC's CLS before .nexload then clears to black. (Here for room.)
+; before the game is checked. Without the patching look, Patching comes on its last line, with a dot
+; for each bank made (scr_bank). BASIC's CLS before .nexload then clears to black. (Here for room.)
 big_scr_first:
         ld      a,(scr_show)                ; 1 only: 2 (nex) is put up at the end of the menu
         dec     a

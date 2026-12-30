@@ -1157,7 +1157,9 @@ class Sets(Case):
 """)], unordered, keys=["3", "enter"])
         self.assertIn(NEX, m.opened, "a loader with no check of order passed")
         # The CRC of a combination taken from the first set alone would be wrong for two.
-        m, failed, message = self.control([("""        ld      hl,want
+        m, failed, message = self.control([("""        ld      ix,big_term                 ; with a SET3 chosen, its table's term
+        call    big_call
+        ld      hl,want
         ld      de,tmp5
 """, """        ld      a,(cur_kind)
         or      a
@@ -1397,9 +1399,7 @@ class LoadingScreen(Case):
         self.assertFalse(failed, message)
         self.assertEqual(bytes(m.written[NEX]), nex)
         self.assertEqual(hits, [], "the game was read again after the menu")
-        last = {0x10E0 + c + 256 * k for c in range(32) for k in range(8)} | set(range(0x1AE0, 0x1B00))
-        differ = {i for i in range(6912) if at["unlock"][i] != screen[i]}
-        self.assertTrue(differ and differ <= last, "the screen, but for Patching on its last line")
+        self.assertEqual(at["unlock"], bytes(screen[:6912]), "the screen as it is, no Patching on it")
         self.assertEqual([p for p in m.clean() if "page 10" not in p], [])
 
     def test_build_screen_nex_only_for_a_ula_screen_alone(self) -> None:

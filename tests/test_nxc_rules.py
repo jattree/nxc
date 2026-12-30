@@ -1,5 +1,5 @@
-"""OPR1, which options go together, through tools/nxc.py on the made-up tape game: a patch without it is unchanged and its
-menu still holds two at once; with it, any options the rules allow are on together; excludes, needs and implies, in apply,
+"""OPR1, which options go together, through tools/nxc.py on the made-up tape game: a patch without it is unchanged and any
+of its options are on together (two at most until 26.12.30); with it, any the rules allow; excludes, needs and implies, in apply,
 in the menu's own steps (menu_settle) and in the description; the writer's checks, among them the flag that keeps a
 reader without OPR1 from a combination it could not refuse; and the damage a reader refuses. Needs the zx0 compressor
 (NXC_ZX0_DIR)."""
@@ -46,9 +46,8 @@ class Rules(unittest.TestCase):
         self.assertIsNone(nxc.rules_of(self.plain))
         self.assertEqual(nxc.set_rules(self.plain, self.tap, None), self.plain)
         desc = nxc.menu_description(self.plain)[0]
-        self.assertEqual(desc[:2], bytes((nxc.DESC_FIXED, nxc.MENU_HOLD)))
-        with self.assertRaises(nxc.Wrong):
-            nxc.menu_presets(self.plain, colours="Colour", toggles=["Smooth scrolling", "Cursor keys"])
+        self.assertEqual(desc[:2], bytes((nxc.DESC_FIXED, nxc.NO_CAP)))
+        self.assertEqual(sum(nxc.menu_presets(self.plain, colours="Colour", toggles=["Smooth scrolling", "Cursor keys"]).values()), 3)
         self.assertIn(nxc.stub_binary()[:-nxc.STUB_PARAMS], nxc.apply_menu(self.plain, self.tap))
         self.assertNotIn(nxc.stub_binary(rules=True)[:-nxc.STUB_PARAMS], nxc.apply_menu(self.plain, self.tap))
 
@@ -186,8 +185,7 @@ class Rules(unittest.TestCase):
         nonce, bl = nxc.blocks(self.linked)
         f = nxc.seal(self.linked[:nxc.CHECK_AT], [[b"OPR2" if t == nxc.RULES_TAG else t, d] for t, d in bl], st)
         self.assertIsNone(nxc.rules_of(f))
-        with self.assertRaises(nxc.Wrong):                      # read as a patch without rules: two at once
-            nxc.menu_presets(f, colours="Colour", toggles=["Smooth scrolling", "Cursor keys"])
+        nxc.menu_presets(f, colours="Colour", toggles=["Smooth scrolling", "Cursor keys"])      # read as a patch without rules
 
     def test_the_command_line(self):
         import os, subprocess, sys, tempfile

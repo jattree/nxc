@@ -296,7 +296,9 @@ class PackLoader(T.Base):
                 tail = [] if keys and keys[-1] == "space" else ["enter"]
                 new = self.go(dict(card), keys + tail, arg='"patch.nxc"')
                 old = self.go(dict(card), keys + tail, arg='"patch.nxc"', binary=binary, symbols=symbols)
-                self.assertEqual(bytes(new.written[NEX]), bytes(old.written[NEX]))
+                got, was = bytes(new.written[NEX]), bytes(old.written[NEX])
+                # SPACE's .nex carries the menu, and with it the limit that went in 26.12.31; ENTER's has no menu.
+                self.assertEqual(got, T.no_limit(was, got) if keys and keys[-1] == "space" else was)
 
     def test_the_loader_before_offers_the_toggle_and_writes_no_path(self) -> None:
         binary, symbols = assemble_old(BEFORE)
