@@ -227,6 +227,29 @@ class PlayMenu(unittest.TestCase):
         for more in (dict(off=0xA100), dict(way_at=0x5B80, off=0x5B86), dict(way_at=0x5B80, off=0x8010), dict(way_at=0x5B80, off=0xFFFD), dict(way_at=0x5B80, off=0x3000)):
             with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
 
+    def test_a_way_in_moved(self) -> None:
+        make = lambda f, **more: nxc.apply(f, game=self.game, **more)
+        for patch in (self.patch, self.norom):
+            for had in (dict(way_at=0x5B80), dict(way_at=0x5B80, off=0xA100)):
+                one, report = P.move_way(self.menu(patch, **had), self.game, 0xA180); self.assertIn("0xA180", report); want = self.menu(patch, way_at=0xA180)
+                for more in ({}, dict(colours="Enhanced"), dict(chosen=[1, 3])) if patch is self.patch else ({}, dict(chosen=[2])):
+                    with self.subTest(had, more=more): self.assertEqual(make(one, **more), make(want, **more))
+                self.assertEqual(P.places(make(one)), P.places(make(want)))
+                three, _ = P.move_way(one, self.game, 0x5C00, 0xA110, 0xA200); new = make(three); at = offsets(new); old = make(patch); a = offsets(old)
+                parts = {(5, 0x1C00): 16, (2, 0x2110): 6, (2, 0x2200): 5}
+                changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[at[k] + i]}; own = {(b, o + i) for (b, o), n in parts.items() for i in range(n)} | {(2, 0x1000 + i) for i in range(3)}
+                self.assertTrue(changed <= own); self.assertEqual({q for q in P.places(new) if q[0] != 47}, own)
+                self.assertEqual((new[at[2] + 0x2110:][:6], new[at[2] + 0x2200:][:5]), (bytes.fromhex("ed9150fffbc9"), bytes.fromhex("ed9150ffc9")))
+                self.assertEqual(make(P.move_way(three, self.game, 0xA180)[0]), make(want))
+                two, _ = P.move_way(three, self.game, 0xA180, 0xA1A0); self.assertEqual(make(two), make(self.menu(patch, way_at=0xA180, off=0xA1A0))); self.assertEqual(make(P.move_way(two, self.game, 0x5C00, 0xA110, 0xA200)[0]), new)
+        low = P.move_way(self.menu(way_at=0x5B80, low=0x1A), self.game, 0xA180)[0]; self.assertEqual(make(low), make(self.menu(way_at=0xA180, low=0x1A)))
+        got = self.menu(way_at=0x5B80)
+        for bad in ((0x5B90,), (0x8010,), (0x9000,), (0xBFF0,), (0x3000,), (0xFFF0,), (0xA180, 0xA186), (0xA180, 0xA200, 0xA300, 0xA400), (0xA180, 0xA188, 0xA200), (0xA180, 0xA200, 0xA205), (0x5B80, 0xA200, 0xA300)):
+            with self.subTest([hex(z) for z in bad]), self.assertRaises(nxc.Wrong): P.move_way(got, self.game, *bad)
+        put = (2, 0x2200, bytes(10), bytes((3, 0, 0, 0xC1)) + bytes.fromhex("3a0060c3805b"))
+        for patch in (self.patch, self.menu(), P.add(self.patch, self.game, 0xC100, bytes.fromhex("3a0060"), put=put, way_at=0x5B80)[0], self.menu(hook=0xA123, was=WAS, late=(2, 0x0800, bytes(3), 0x8803), way_at=0x5B80)):
+            with self.assertRaises(nxc.Wrong): P.move_way(patch, self.game, 0xA180)
+
     def test_a_start_that_goes_on_inside_the_hook(self) -> None:
         built = nxc.apply(self.patch, game=self.game); built = built[:139] + b"\1" + built[140:]; at = offsets(built)[1] + 0x3000
         self.assertEqual(built[at:at + 3], bytes(3))

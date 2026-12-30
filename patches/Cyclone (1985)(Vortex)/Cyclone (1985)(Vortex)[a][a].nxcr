@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cyclone-1985-vortex-a-a",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "cyclone",
     "title": "Cyclone"
@@ -276,7 +276,7 @@
         "target-17"
       ],
       "mask": [],
-      "banks_sha256": "c9e77a11824ebb41b21e8249f41e0b1fc146b8f54536d97d496cc6a726ab8297",
+      "banks_sha256": "1214806e80f681aac2315630d474f094a0e56d3953f24ca33a96fdd1c01c78b3",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -482,8 +482,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c7a055d29b29a38208203d33b06d7bdea44ace0650589d36c7fd81f977c2c904",
-    "patch_version": "1.7",
+    "patch_sha256": "0ab98b88e2996ec805dfa41aef51bafeeb2011251b937233026742c6a15312bd",
+    "patch_version": "1.8",
     "sets": [],
     "trainers": [
       {
@@ -531,13 +531,13 @@
       "publisher": "Vortex, 1985",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "build": "cyclone_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
-      "nex_md5": "4269beea79133aff35dfd8e39b943cd0",
+      "nex_md5": "d1e11c6e59e862971581596fff1ca3ec",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 played by the owner in JNext 2026-11-07: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.4 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: plays at the original's pace (1.1 ran about 16 percent slow); the helicopter and aircraft no longer lag a frame behind the scenery | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the added white outline is gone: the helicopter and aircraft keep their black ink and the white areas inside it, with nothing added outside; the loading picture shows while the patch applies | 1.5: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 15 more known dumps",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: plays at the original's pace (1.1 ran about 16 percent slow); the helicopter and aircraft no longer lag a frame behind the scenery | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the added white outline is gone: the helicopter and aircraft keep their black ink and the white areas inside it, with nothing added outside; the loading picture shows while the patch applies | 1.5: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 15 more known dumps | 1.8: the G+H menu no longer uses memory the game needs.",
       "notes": "Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the original's pace: three measured runs came to +0.2%, +0.1% and -1.0% against the original (1.1: +16.6%), in JNext, 2026-11-07. Known issues: the pace evens out over a few game updates rather than update by update: in one run the slowest 20-update stretch was 7.6% behind and the quickest third 2.3% ahead. Missing: no Enhanced colour set; on this release's file the replay check did not reach the cyclone, crates, landing or game over (the engine's own recordings with aircraft, a crash and game over replay identically). Hold G and H together in play for the cheats."
     },
     "patch_proof": {

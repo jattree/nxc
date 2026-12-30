@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rainbow Islands
   Publisher   Ocean, 1990
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -97,6 +97,7 @@
               the python tool only)
               1.5: G and H held together in play open the cheats.
               1.6: accepts 6 more known dumps
+              1.7: the G+H menu no longer uses memory the game needs.
 
   Note        Dean Woodyatt's build with a sky palette fix: the dim-blue
               squares round objects against the bright sky are brightened on

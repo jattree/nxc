@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ikari Warriors
   Publisher   Elite Systems, 1988
-  Version     1.9
+  Version     1.10
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -83,6 +83,7 @@
               the python tool only)
               1.8: G and H held together in play open the cheats.
               1.9: accepts 4 more known dumps
+              1.10: the G+H menu no longer uses memory the game needs.
 
   Note        Figures keep the original silhouettes, with no added outline.
               The supported 48K snapshot has no AY music. The game reads a few

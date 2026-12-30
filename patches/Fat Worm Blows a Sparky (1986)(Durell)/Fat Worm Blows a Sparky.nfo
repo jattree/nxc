@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fat Worm Blows a Sparky
   Publisher   Durell, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -46,6 +46,8 @@
   and pad, and adds the options and cheats.
 
   Pace        original (+0.15% measured in OverSpec against a 48K)
+
+  Changes     1.1: the G+H menu no longer uses memory the game needs.
 
   Note        New features: Enhanced speed: the same speed in every scene;
               Enhanced scrolling: pictures between the steps; A new key

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robocop-1988-ocean-128k",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "robocop",
     "title": "RoboCop"
@@ -188,7 +188,7 @@
         "target-10"
       ],
       "mask": [],
-      "banks_sha256": "508ef1d9b497e3391393abd69a86905460335a99de02c1c9c536da50f85f7a33",
+      "banks_sha256": "bac47a3035ab10aecca7042bdef488f88ab39fa4712a36dfaef527c8c0b5d56c",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -218,7 +218,7 @@
         "target-10"
       ],
       "mask": [],
-      "banks_sha256": "2d688cc79a574e6a24217fee73dfe8751a60a18fe75f47b299df4085154dcd7c",
+      "banks_sha256": "3d95a662218da3912cdd9018260728a7ed36484d4e9d63e2500791ffc4f3fd76",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -301,8 +301,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e4028ee04c301274b704d631f5e333c55abd25e8cbc3e469c77025135f05ccef",
-    "patch_version": "1.3",
+    "patch_sha256": "e103da53598550b77133f2cd946cc595d5146ed5ce75fc486f40630b8e6a250b",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -368,11 +368,11 @@
       "publisher": "Ocean, 1988",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "robocop_sprites_base",
-      "nex_md5": "e45e9263e4946079a1d11b04fb66abdf",
+      "nex_md5": "65d989ff286fdd3036607dc9d1f5e5c2",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 7 more known dumps",
+      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 7 more known dumps | 1.4: the G+H menu no longer uses memory the game needs.",
       "cheats_source": "Six come from the archive's POKEs (No Enemies, the first Infinite Time and Number of lives were left out: they do nothing or hang the game; Unlimited bullets carries its real guard byte, which the archive lacks); No damage from shots and Start at level 3 are new, found in the game's code. Each was checked in play with the fix on and off.",
       "tested": "1.0: NexClash differential verification on the archive recording (38,881 frames: all five levels, both hostage scenes, the photofit and the ending text): 0 failures at every hooked site, and every sprite pixel in the painting's colours against the game's own figures; pace in JNext from the title +1.48% and 0.00% to +0.07% at seven scenes. The menu on the Next's own menu program, every combination of its two lines with and without a cheat: the painted build, the game with its hooks left out, or the player's own file, each with only the chosen cheats. OverSpec from this menu. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: good.",
       "notes": "Keys: on the title press 0 for the controls menu: 1 keyboard, 2 Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's approved painting, or the original game, each with any cheats. Enhanced colours starts off on every loader's menu (a colour set always does), so turn it on for the painting; with it off the patch builds the game with its hooks left out. The game's play area has one ink and one paper colour per level, so the original has no clash between figures and scenery. The patch carries colours only: each figure's shape comes from the game itself. A dying enemy partly off the left or right edge shows its own outline with static, where the original draws it from the wrong bytes or not at all. Hold G and H together in play for the cheats.",

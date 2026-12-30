@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Space Harrier
   Publisher   Elite Systems, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -62,6 +62,7 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 1 more known dumps
+              1.6: the G+H menu no longer uses memory the game needs.
 
   Note        Figures as hardware sprites over the original scenery. Hold G
               and H together in play for the cheats.
