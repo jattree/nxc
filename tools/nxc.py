@@ -573,15 +573,30 @@ class TapeSnapshot:
         self.extra = sorted(set(self.banks) - set(machine_banks(self.is128)))
         if zlib.crc32(start_snapshot(self.header, self.banks)) != self.crc: raise Wrong('the game rebuilt from the tape fails its checksum')
 
+def block_maps(value):
+    """The maps of one block of a {block field: maps}: the value is one map's steps, or a list of several maps, for a
+    loader that changes its decoding inside a block."""
+    return [value] if value and not hasattr(value[0][0], '__len__') else list(value)
+
+def tape_maps_of(texts):
+    """{block field: maps} from --tape-map arguments; a block given twice has both maps."""
+    out = {}
+    for text in texts:
+        k, steps = parse_tape_map(text); out.setdefault(k, []).append(steps)
+    return {k: v[0] if len(v) == 1 else v for k, v in out.items()}
+
 def tape_views(tape, kind, maps=None):
     """[(block field, steps or None, bytes)]: each data block of a tape, or of each file of a set, as stored, and a block a
-    map names also through that map. maps: {block field: steps}; a map naming a block the tape does not have is Wrong."""
+    map names also through that map, or each of its maps. maps: {block field: steps, or a list of steps (block_maps)}; a map
+    naming a block the tape does not have is Wrong."""
     files = files_of(tape, kind); views = []; maps = dict(maps or {}); found = set()
     for fi, (x, xk) in enumerate(files):
         for kb, (at, n) in enumerate(tape_blocks(x, xk)[:TAPE_BLOCKS_MAX]):
             k = fi << FILE_SHIFT | kb; data = x[at:at + n]
             views.append((k, None, data))
-            if k in maps: views.append((k, check_steps(maps[k]), map_bytes(maps[k], data))); found.add(k)
+            if k in maps:
+                for m in block_maps(maps[k]): views.append((k, check_steps(m), map_bytes(m, data)))
+                found.add(k)
     if set(maps) - found: raise Wrong('a tape map names a data block the tape does not have')
     return views
 
@@ -616,7 +631,8 @@ def find_tape_maps(tape, kind, start, extra=None, least=256):
     """{block field: steps} for each data block of a tape, or of a set's files, whose bytes become at least least bytes of the
     start state (a .z80) or of an extra bank ({bank: bytes}) through one byte map of a form fit_steps tries, as a loader that decodes
     every byte alone the same way leaves them: what to give make or add-target as tape maps. A byte map keeps which bytes
-    are equal, so each block is lined up with the start by that pattern first, then the map is fitted to the bytes."""
+    are equal, so each block is lined up with the start by that pattern first, then the map is fitted to the bytes. A loader
+    may change its map inside a block (Speedlock does): such a block has a list of them, in the order they are met."""
     snap = snapshot_of(start, KIND_Z80)
     wants = [bytes(snap.banks[b]) for b in machine_banks(snap.is128)] + [bytes(v) for v in (extra or {}).values()]
     want = b''.join(wants); W = 32
@@ -628,18 +644,20 @@ def find_tape_maps(tape, kind, start, extra=None, least=256):
         if len(set(w)) >= 12: places.setdefault(shape(w), p)
     out = {}
     for k, steps, data in tape_views(tape, kind):
-        if len(data) < least: continue
-        for o in range(0, len(data) - W + 1, max(W, len(data) // 64)):
-            w = data[o:o + W]
-            if len(set(w)) < 12 or shape(w) not in places: continue
-            p = places[shape(w)]; pairs = {}; n = 0
+        o = 0; maps = []; step = max(W, len(data) // 64)
+        while len(data) >= least and o < len(data) - W + 1:
+            w = data[o:o + W]; p = places.get(shape(w)) if len(set(w)) >= 12 else None
+            if p is None: o += step; continue
+            pairs = {}; n = 0
             while o + n < len(data) and p + n < len(want):
                 e, q = data[o + n], want[p + n]
                 if pairs.setdefault(e, q) != q: break
                 n += 1
-            if n < least or all(e == q for e, q in pairs.items()): continue
-            found = fit_steps(pairs)
-            if found: out[k] = found; break
+            found = fit_steps(pairs) if n >= least and any(e != q for e, q in pairs.items()) else None
+            if found is None: o += step; continue
+            if not any(map_bytes(m, bytes(range(256))) == map_bytes(found, bytes(range(256))) for m in maps): maps.append(found)
+            o += n
+        if maps: out[k] = maps[0] if len(maps) == 1 else maps
     return out
 
 def fit_steps(pairs):
@@ -3160,7 +3178,7 @@ def run(argv):
         ap.add_argument('--start', help='for a tape: the .z80 of the state the build starts from, taken from that tape')
         ap.add_argument('--tape-bank', action='append', default=[], metavar='N', help='for a tape: a bank the .nex lists beyond the game\'s own that holds blocks of the tape, such as a multiload\'s; repeatable, or N,N')
         ap.add_argument('--residual-max', type=int, help='for a tape: the most bytes of the start state not on the tape that the patch may carry (%d)' % RESIDUAL_MAX)
-        ap.add_argument('--tape-map', action='append', default=[], metavar='BLOCK=STEPS', help='for a tape: a data block its loader decodes byte by byte, and how, such as 5=xor:C1,add:11,xor:92 (FILE:BLOCK in a set, from 0); repeatable; tape-maps finds them')
+        ap.add_argument('--tape-map', action='append', default=[], metavar='BLOCK=STEPS', help='for a tape: a data block its loader decodes byte by byte, and how, such as 5=xor:C1,add:11,xor:92 (FILE:BLOCK in a set, from 0); repeatable, also for one block; tape-maps finds them')
         ap.add_argument('--file', help='the name a player has the game under; its own name by default')
         ap.add_argument('--reject', action='append', default=[], metavar='DUMP=MESSAGE', help='a dump known not to work, and why, up to %d characters, which a reader shows instead of its plain refusal; repeatable' % REJECT_TEXT_MAX)
         ap.add_argument('--zxdb', help='its ZXDB entry'); ap.add_argument('--title'); ap.add_argument('--publisher', help='for the menu, such as "Ocean, 1986"')
@@ -3218,7 +3236,7 @@ def run(argv):
         tog.update({n: (p_, True) for n, p_ in named(a.toggle_logic).items()})
         f, made = make([a.game] + a.also if a.also else a.game, a.nex, target, info, rom=a.rom, proof=proof, colours=named(a.colours), languages=named(a.language), highest_bank=a.highest_bank, toggles=tog,
                        rules=rules_from(a), start=a.start, tape_banks=tape_banks, residual_max=a.residual_max, tape_summary=summary,
-                       tape_maps=dict(parse_tape_map(x) for x in a.tape_map) or None, rejects=reject_args(a.reject),
+                       tape_maps=tape_maps_of(a.tape_map) or None, rejects=reject_args(a.reject),
                        set_top={k: int(v, 0) for k, v in (x.split('=', 1) for x in a.set_highest_bank)})
         if summary:
             print('tape: %d data blocks; %d copies take %d bytes of the start state from it; %d bytes in %d sites are not on it; table %d bytes'
@@ -3260,7 +3278,7 @@ def run(argv):
         a = ap.parse_args(argv[1:])
         with open(a.start, 'rb') as g: first = g.read()
         found = find_tape_maps(game_arg(a.tape, a.also), kind_of_name(a.tape), first)
-        for k, steps in sorted(found.items()):
+        for k, steps in ((k, m) for k, v in sorted(found.items()) for m in block_maps(v)):
             print('--tape-map %s%d=%s' % ('%d:' % (k >> FILE_SHIFT) if a.also else '', k & BLOCK_MASK, steps_text(steps)))
         if not found: print('no block of the tape becomes the start state through a byte map')
         return
@@ -3280,7 +3298,7 @@ def run(argv):
         fields = dict(file=a.file or os.path.basename(a.new), zxdb_entry=a.zxdb, title=a.title, source=a.source)
         if a.also: fields['file'] = [fields['file']] + [os.path.basename(x) for x in a.also]
         f = add_target(read_file(a.patch), game_arg(a.known, a.known_also), game_arg(a.new, a.also), kind_of_name(a.new), fields, a.residual_max,
-                       dict(parse_tape_map(x) for x in a.tape_map) or None, a.pc_only)
+                       tape_maps_of(a.tape_map) or None, a.pc_only)
         with open(a.output, 'wb') as g: g.write(f)
         print('accepts', len(targets(f)), 'dumps; wrote', a.output, len(f), 'bytes')
         return

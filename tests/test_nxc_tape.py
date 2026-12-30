@@ -745,6 +745,38 @@ class ByteMaps(unittest.TestCase):
             self.assertEqual(nxc.map_bytes(steps, data), nxc.map_bytes(STEPS[k], data))
         self.assertEqual(nxc.find_tape_maps(G.tap(G.data_blocks()), nxc.KIND_TAP, self.z80), {})
 
+    def test_a_block_whose_loader_changes_its_map_inside(self) -> None:
+        first, second, turn = STEPS[2], ((X, 0x21), (ROL, 1)), 2500
+        plain = G.data_blocks()
+        whole = [G.encoded(plain, {2: m}, nxc.map_byte)[2] for m in (first, second)]
+        blocks = list(plain)
+        blocks[2] = whole[0][:turn] + whole[1][turn:]
+        tap, z80 = G.tap(blocks), G.start_z80(G.start_banks(plain))
+        found = nxc.find_tape_maps(tap, nxc.KIND_TAP, z80)
+        self.assertEqual(set(found), {2})
+        self.assertEqual([nxc.map_bytes(m, bytes(range(256))) for m in found[2]], [nxc.map_bytes(m, bytes(range(256))) for m in (first, second)])
+        table, both = nxc.make_tape_table(tap, nxc.KIND_TAP, z80, maps=found)
+        _, one = nxc.make_tape_table(tap, nxc.KIND_TAP, z80, maps={2: first})
+        _, as_plain = nxc.make_tape_table(G.tap(plain), nxc.KIND_TAP, z80)
+        self.assertGreater(one["residual"], both["residual"])
+        self.assertLessEqual(both["residual"], as_plain["residual"])
+        parts = nxc.parse_tape_table(table, nxc.tape_blocks(tap, nxc.KIND_TAP))
+        self.assertEqual({parts["copies"][c][0] for c in parts["maps"]}, {2})
+        self.assertEqual(set(parts["maps"].values()), set(found[2]))
+        self.assertEqual(nxc.tape_maps_of(["2=" + nxc.steps_text(m) for m in found[2]]), found)      # as the command line takes them
+        self.assertEqual(nxc.tape_maps_of(["2=xor:5A,add:11,xor:92", "3=rol:3"]), {2: first, 3: ((ROL, 3),)})
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            tmp = Path(d)
+            nex, _ = G.build(G.start_banks(plain), plain, nxc.ORDER)
+            for name, data in (("g.tap", tap), ("s.z80", z80), ("o.nex", nex)):
+                (tmp / name).write_bytes(data)
+            r = Writer.run_tool(self, "tape-maps", str(tmp / "g.tap"), "--start", str(tmp / "s.z80"))
+            maps = r.stdout.split()
+            self.assertEqual(maps.count("--tape-map"), 2, r.stdout + r.stderr)
+            r = Writer.run_tool(self, "make", str(tmp / "o.nex"), str(tmp / "g.tap"), "--start", str(tmp / "s.z80"), "--tape-bank", "20", *maps, "-o", str(tmp / "out.nxc"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(nxc.apply((tmp / "out.nxc").read_bytes(), game=tap), nex)
+
     def test_every_rule_of_the_map_list(self) -> None:
         maps = sorted(self.parts["maps"].items())
         c0, s0 = maps[0]
