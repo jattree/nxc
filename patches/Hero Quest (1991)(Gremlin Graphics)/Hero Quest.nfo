@@ -1,0 +1,66 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Hero Quest
+  Publisher   Gremlin Graphics, 1991
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        hero_quest.z80
+  MD5         b31c36acaa76795d2f610acd8a6f918e
+
+  File        Hero Quest (1991)(Gremlin Graphics)(128K).tzx
+  MD5         57dbb101bcd33ed18241cda2ff7023ac
+
+  File        Hero Quest (1991)(Gremlin Graphics Software Ltd).tap
+  MD5         0560abbd923460842e3b9296ac8d9037
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        New features: Solid figures in one colour each; Thin figure
+              outlines (option: No figure outlines); saves go to the SD card
+              (SIGMAR-1.TAP and so on). Pictures: made from your own copy of
+              the game when it starts. Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite moves
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gremlin Graphics, 1991, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-30 (NexClash record hero_quest)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
