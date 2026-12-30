@@ -87,8 +87,8 @@ class Toggles(unittest.TestCase):
             build({"A": ([(0x2010, 1)], False)}, trainers=[("Lives", [(2, 0x2010, 0xAB)])])
         with self.assertRaisesRegex(ValueError, "toggle_1"):
             build({"Fix": ([(0x2100, 1)], True)})
-        with self.assertRaisesRegex(ValueError, "at most 4"):
-            build({n: ([(0x2100 + i, 1)], False) for i, n in enumerate("ABCDE")})
+        with self.assertRaisesRegex(ValueError, "at most 5"):
+            build({n: ([(0x2100 + i, 1)], False) for i, n in enumerate("ABCDEF")})
         with self.assertRaisesRegex(ValueError, "one name"):
             build({"A": ([(0x2100, 1)], False), "a": ([(0x2101, 1)], False)})
 

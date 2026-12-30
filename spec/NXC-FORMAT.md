@@ -199,8 +199,8 @@ Keys: `publisher` (for the menu, such as `Ocean, 1986`; a loader may show the fi
 **`main_line`**, optional: `none` for a patch whose menu has no main line, because the rebuilt NexClash game is the only
 one it offers: a game with no colour to clash, whose own release is no reason to run the patch, and for some not even a
 game a Next can run as it is. With it the menu shows no main line and nothing turns the clash fix off: ENTER always
-starts the rebuilt game, with the choices made. Trainers keep the room they have with the line, so every reader shows
-the same lines; the keys of the lines after it move up by one. Any other value is refused by a writer, and a reader
+starts the rebuilt game, with the choices made. From 26.12.31 the line's place among the ten goes to one more
+trainer, if the patch has one; a reader before that keeps it empty. The keys of the lines after it move up by one. Any other value is refused by a writer, and a reader
 takes a value other than `none`, or the key cut off at 252 bytes, as absent: the line, as before, so an older reader
 shows the menu it always did. A writer puts it after `fix_label` among the menu's names (since 26.12.08).
 
@@ -493,11 +493,11 @@ A **toggle** is a set of its own kind, on its own menu line, for a bug fix or an
 
 **Together.** Without `OPR1`, any toggles may be on together, and with one colour set, one language and any trainers. So a writer refuses a patch where any two toggles, or a toggle and any set of another kind, or a toggle and any trainer's POKE, could write the same byte, even the same value; and a reader that finds such an overlap among what is chosen, comparing the chunks' bitmaps as for two sets and each chosen POKE against them, refuses the patch as damaged before it makes any file, or deletes the file it has started, as for two sets. Several toggles combine in the CRC as several sets do: one term each. With `OPR1`, the same holds for every pair its rules let be on together, and only for those: two options the rules keep apart may change the same bytes.
 
-**Limits.** A patch has at most 4 toggles of the sprite build. A reader that finds a fifth offers the first 4 and ignores the rest, as a writer never makes one.
+**Limits.** A patch has at most 5 toggles of the sprite build (4 until 26.12.30). A reader that finds more than it offers offers the first ones and ignores the rest: one before 26.12.31 shows the first 4 of five, and the game plays without the fifth. So a writer puts the one a player misses least last, and lets no `OPR1` rule name it, as such a reader refuses that patch as damaged.
 
 **Compatibility.** A reader that does not know kinds 3 and 4 checks the block's shape and index as for any `SET2`, offers no line, and the game plays without it. So toggles raise no level and set no flag in `OPT1`. Patches and vectors made before toggles are unchanged byte for byte.
 
-**Memory, and a reader's limit.** A chosen toggle is held as a chosen set is: one chunk at a time, in the same pages. A reader may hold fewer chosen sets and toggles at once than a patch offers, and states its limit N: its menu then lets no more than N be on, and a key that would turn on one more does nothing. **For a patch without `OPR1` every reader's N is 2**, the dot command's and a `.nex`'s menu alike, so that such a patch has the menu, and the `.nex`, it always had. A reader that keeps to `OPR1` holds every option at once, a colour set, a language and four toggles: `firmware/nexclash.asm` does, in the same three pages. A writer warns when a patch without `OPR1` offers more than 2 that can be on together.
+**Memory, and a reader's limit.** A chosen toggle is held as a chosen set is: one chunk at a time, in the same pages. A reader may hold fewer chosen sets and toggles at once than a patch offers, and states its limit N: its menu then lets no more than N be on, and a key that would turn on one more does nothing. **For a patch without `OPR1` every reader's N is 2**, the dot command's and a `.nex`'s menu alike, so that such a patch has the menu, and the `.nex`, it always had. A reader that keeps to `OPR1` holds every option at once, a colour set, a language and five toggles: `firmware/nexclash.asm` does, in the same three pages. A writer warns when a patch without `OPR1` offers more than 2 that can be on together.
 
 ### OPR1: which options go together
 
@@ -510,7 +510,7 @@ Optional, at most once, in the clear, covered by the check value. **With it a me
 
 An **option** is a set the menu offers: a colour set or a language (kinds 1 and 2), or a toggle (kinds 3 and 4), named by its kind and choice ID, which stay the same when a patch is remade, with the sprite build as its base. **Types:** 1, *excludes*: A and B are never on together. 2, *needs*: A is on only with B on. Bit 7 set on either, *menu only*: a reader without `OPR1` may make the combination, and it plays (so the writer checks it too); a reader with `OPR1` keeps to it all the same. A *needs* with bit 7 is written *implies*: A turns B on by itself when it runs, so A alone still plays, and the menu shows B on with it. Two sets of one kind are kept apart by their line already, and never named in one rule.
 
-**A reader refuses as damage:** a block not exactly 1 + 5n bytes, n above 32, a second `OPR1`, a type other than 1, 2, 0x81 or 0x82, a rule naming an option the menu does not offer (no such set, another base, a fifth toggle), one option twice, or two sets of one kind; and `OPT1`'s bit 2 without an `OPR1`. A reader that does not know `OPR1` skips it, as any tag, and so does a reader that knows only `OPR1` and finds `OPR2`: it is then a patch without rules, with the limit of two.
+**A reader refuses as damage:** a block not exactly 1 + 5n bytes, n above 32, a second `OPR1`, a type other than 1, 2, 0x81 or 0x82, a rule naming an option the menu does not offer (no such set, another base, a toggle after the last it offers), one option twice, or two sets of one kind; and `OPT1`'s bit 2 without an `OPR1`. A reader that does not know `OPR1` skips it, as any tag, and so does a reader that knows only `OPR1` and finds `OPR2`: it is then a patch without rules, with the limit of two.
 
 **A reader keeps to the rules** in what it builds as well as on its menu: `tools/nxc.py` refuses a combination that breaks a rule without bit 7, and its menu `.nex` refuses to start in one that breaks any.
 

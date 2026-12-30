@@ -50,7 +50,7 @@ TRAINER_NAME_MAX = 25; TRAINER_POKES_MAX = 255; TRAINERS_SHOWN = 8; POKES_HELD =
 SET_NAME_MAX = 25; SETS_MAX = 256
 SET_TAG = b'SET2'; SET_STREAM = b'SEB'; SET_CRC_INDEX = 255   # a set's streams: tag SEB and its index; index its bank, or 255 for its CRC
 BITMAP = BANK // 8; SET_CHUNK_MAX = BITMAP + BANK; SET_CHUNK_HEAD = 3   # a bank's chunk: a bit for each byte, then the bytes whose bits are set
-KIND_COLOURS = 1; KIND_LANGUAGE = 2; KIND_TOGGLE = 3; KIND_TOGGLE_LOGIC = 4; TOGGLES_MAX = 4
+KIND_COLOURS = 1; KIND_LANGUAGE = 2; KIND_TOGGLE = 3; KIND_TOGGLE_LOGIC = 4; TOGGLES_MAX = 5; TOGGLES_OLD = 4   # as many as a loader before 26.12.31 offers
 KIND_NAMES_SET = {KIND_COLOURS: 'colours', KIND_LANGUAGE: 'language', KIND_TOGGLE: 'toggle', KIND_TOGGLE_LOGIC: 'toggle'}
 TOGGLE_KINDS = (KIND_TOGGLE, KIND_TOGGLE_LOGIC)
 BASE_SPRITE = 1; BASE_PLAIN = 2                    # the sprite build; the plain game, reserved
@@ -1735,6 +1735,9 @@ def set_rules(f, game, rules, check_all=True):
         if t & ~RULE_MENU_ONLY not in (RULE_EXCLUDES, RULE_NEEDS) or t & ~(RULE_MENU_ONLY | 3): raise Wrong('a rule is excludes, needs or implies')
         if a == b: raise Wrong('a rule names %s twice' % option_name(plain, a))
         if (t, a, b) in made: raise Wrong('a rule is given twice')
+        fifth = [e for e in sets(plain) if e['kind'] in TOGGLE_KINDS and e['base'] == BASE_SPRITE][TOGGLES_OLD:]
+        if any((e['kind'], e['choice']) in (a, b) for e in fifth):
+            raise Wrong('a rule cannot name the toggle after the fourth: a loader before 26.12.31 refuses the patch as damaged. Put one without a rule last')
         made.append((t, a, b))
     if len(made) > RULES_MAX: raise Wrong('a patch has at most %d rules' % RULES_MAX)
     at = max(i for i, (t, _) in enumerate(out) if t in (b'INF1', b'TRN1', SET_TAG, HELP_TAG, b'TGT1')) + 1
@@ -2334,9 +2337,9 @@ def menu_lines(f, ram_top=None, on_labels=True):
              for k in (KIND_COLOURS, KIND_LANGUAGE)]
     kinds = [x for x in kinds if x[2]]
     tg = [e for e in sets(f) if e['kind'] in TOGGLE_KINDS and e['base'] == BASE_SPRITE][:TOGGLES_MAX]
-    room = min(TRAINERS_SHOWN, MENU_LINES - 1 - len(kinds) - len(tg))
+    room = min(TRAINERS_SHOWN, MENU_LINES - has_main_line(f) - len(kinds) - len(tg))
     out = [(0, t[1], 'trainer_%d' % (n + 1), t[2]) for n, t in enumerate(trainers(f)[:room])]
-    if has_main_line(f): out.append((1, fix_label(f), 'fix', None))   # room keeps its place: every reader shows the same trainers
+    if has_main_line(f): out.append((1, fix_label(f), 'fix', None))
     out += [(2, label, key, es) for key, label, es in kinds]
     out += [(3, (on_labels and toggle_on(f, e)) or e['name'].decode('ascii', 'replace'), 'toggle_%d' % (n + 1), e) for n, e in enumerate(tg)]
     return out
