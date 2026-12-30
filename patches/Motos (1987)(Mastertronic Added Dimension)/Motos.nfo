@@ -1,0 +1,77 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Motos
+  Publisher   Mastertronic Added Dimension, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Motos (1987)(Mastertronic Added Dimension)(128K).z80
+  MD5         8663478921f900c93ed0ea762d5525ec
+
+  File        Motos (1987)(Mastertronic Added Dimension).tap
+  MD5         b00cce73cdc5635dd58e015062f0b6d2
+
+  File        Motos (1987)(Mastertronic Added Dimension)(48K-128K).tzx
+  MD5         74e4818396d613013778fc7558aeed2f
+
+  File        Motos (1987)(Dro Soft)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         17c3e51b2443f96609e18266935f1997
+
+  File        Motos (1987)(Mastertronic Added Dimension)(128K)[h Ua9Fdr].tap
+  MD5         e938fcea1399b66cf60c470f87f2493e
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.15% measured)
+
+  Note        New features: Solid figures in one colour each; White edge round
+              figures over black space; Figure outlines (option); NXC option:
+              no slowdown in busy scenes, which gets harder. Pictures: made
+              from your own copy of the game when it starts. Carries 1772
+              bytes made from the game. Options on the menu, all off by
+              default: Figure outlines: A 1-pixel outline round each figure;
+              Busy-screen slowdown fix: Busy scenes run without the slowdown
+              of the original.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite jumps
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Mastertronic Added Dimension, 1987, by its original authors. All
+              rights to the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-30 (NexClash record motos)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 255 released patches against 1,999 supported original file sets. It reconstructed 7,213 target and view combinations. The 4,311 asset entries include 2,292 with verified edit footprints. The other 2,019 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 259 released patches against 2,011 supported original file sets. It reconstructed 7,259 target and view combinations. The 4,570 asset entries include 2,292 with verified edit footprints. The other 2,278 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-83 games have mapped gameplay art, a title, a menu, a palette or audio. The other 172 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+86 games have mapped gameplay art, a title, a menu, a palette or audio. The other 173 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -102,6 +102,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Double Dragon (1988)(Mastertronic Plus) | 3 | 4 | 4 | 0 | — | Yes | Yes |
 | Draconus (1988)(Zeppelin Games) | 11 | 3 | 132 | 0 | palettes, sprites | — | — |
 | Dragon Ninja (1988)(Imagine Software)[128K] | 11 | 8 | 3 | 0 | music, palettes | Yes | — |
+| Dragonia (1988)(Astros Productions) | 2 | 3 | 1 | 0 | sprites | — | — |
 | Dragontorc (1985)(Hewson Consultants) | 6 | 3 | 0 | 0 | — | — | — |
 | Druid (1986)(Firebird) | 4 | 4 | 0 | 0 | — | — | — |
 | Dun Darach (1985)(Gargoyle Games) | 14 | 7 | 0 | 0 | — | — | — |
@@ -146,6 +147,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Heartbroken (1989)(Atlantis Software) | 8 | 10 | 3 | 0 | — | Yes | Yes |
 | Heartland (1986)(Odin Computer Graphics) | 6 | 2 | 2 | 0 | — | Yes | Yes |
 | Herbert's Dummy Run (1985)(Mikro-Gen) | 5 | 6 | 2 | 0 | — | Yes | Yes |
+| Hero Quest (1991)(Gremlin Graphics) | 3 | 3 | 58 | 0 | palettes, sprites | — | — |
 | Highway Encounter (1985)(Vortex) | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Hobgoblin (1991)(Atlantis) | 4 | 3 | 1 | 0 | sprites | — | — |
 | Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K) | 5 | 7 | 1 | 0 | sprites | — | — |
@@ -194,6 +196,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair) | 6 | 4 | 2 | 0 | — | Yes | Yes |
 | Monty is Innocent (1985)(Gremlin Graphics Software) | 8 | 5 | 2 | 0 | — | Yes | Yes |
 | Monty on the Run (1985)(Gremlin Graphics Software) | 11 | 6 | 2 | 0 | — | Yes | Yes |
+| Motos (1987)(Mastertronic Added Dimension) | 5 | 5 | 200 | 0 | sprites | — | — |
 | Ms. Pac-Man (1984)(Atarisoft)(128K) | 3 | 2 | 0 | 0 | — | — | — |
 | Navy Moves (1988)(Dinamic Software)(Part 1) | 7 | 7 | 0 | 0 | — | — | — |
 | Navy SEALs (1991)(Ocean)(128K) | 11 | 4 | 0 | 0 | — | — | — |
@@ -204,6 +207,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Nightshade (1985)(Ultimate Play The Game) | 3 | 5 | 2 | 0 | — | Yes | Yes |
 | Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | 4 | 6 | 5 | 5 | palettes, sprites | Yes | Yes |
 | North Star (1988)(Gremlin Graphics Software) | 11 | 5 | 2 | 0 | — | Yes | Yes |
+| Nosferatu the Vampyre (1986)(Piranha) | 2 | 3 | 0 | 0 | — | — | — |
 | Oddi The Viking (2010)(Digital Brains) | 4 | 4 | 1 | 0 | palettes | — | — |
 | Official Father Christmas Game, The (1989)(Alternative) | 8 | 4 | 2 | 0 | — | Yes | Yes |
 | Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | 3 | 3 | 2 | 0 | — | Yes | Yes |

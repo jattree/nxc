@@ -1,0 +1,235 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dragonia",
+  "revision": 1,
+  "game": {
+    "id": "dragonia",
+    "title": "Dragonia"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Astros Productions, 1988",
+      "files": [
+        {
+          "name": "Dragonia (1988)(Astros Productions)(128K).tzx",
+          "kind": "tzx",
+          "size": 133232,
+          "sha256": "2a1a46b120f69df75299020516b7c1f54adbaa357667b7280b110a5f9c8038ad"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Astros Productions, 1988",
+      "files": [
+        {
+          "name": "dragonia.z80",
+          "kind": "z80",
+          "size": 107011,
+          "sha256": "ece82e4caf102802c16f0dc02c39eabc3f4765a62fe8ece12f06f1c13fdf9d42"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "65d288ee8ada4c4a4ddeb05fed499eadd67df6ed3b770dd522e6967718b3c0bf",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ea9e65b0a68e6ba39848588d2ffe1cf159902f2284eb519afc15a39812a7f1d6",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "712a8187c1e1eb2c36e1a3fee04c30a5a1a72e4acd77c733f76d520772801e9a",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 6 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#002400",
+          "#00246d",
+          "#0024b6",
+          "#0024ff",
+          "#004800",
+          "#00486d",
+          "#0048b6",
+          "#0048ff",
+          "#006d00",
+          "#006d6d",
+          "#006db6",
+          "#006dff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 6912,
+          "length": 768
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immune from guards"
+      },
+      {
+        "number": 2,
+        "name": "Immune from evil's magic"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "3e9b6b489392ae0250bbe451ba276c1a0f18207b97ef7f93bda436f69f52076b",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Astros Productions, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "dragonia_sprites",
+      "nex_md5": "1646c38c9ac6b45e19ebdbe166d3d211",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Figures keep their own shape with no colour clash; Thin outline round figures (option to switch off). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "304b9bca17aab84736f4fd9c71bbf21c2c42835e74108cf1e5475152b83133a9",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-30 (NexClash record dragonia)",
+      "replay_when": "2026-12-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-30"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "61da3ab87f593167691eb198890c8c8a3511f94ee6e75d2653e2a4fec23bece1"
+}
