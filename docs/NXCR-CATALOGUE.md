@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 263 released patches against 2,029 supported original file sets. It reconstructed 7,329 target and view combinations. The 4,594 asset entries include 2,292 with verified edit footprints. The other 2,302 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 265 released patches against 2,036 supported original file sets. It reconstructed 7,350 target and view combinations. The 4,665 asset entries include 2,292 with verified edit footprints. The other 2,373 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-87 games have mapped gameplay art, a title, a menu, a palette or audio. The other 176 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+89 games have mapped gameplay art, a title, a menu, a palette or audio. The other 176 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -172,12 +172,14 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Jet Set Willy (1984)(Software Projects) | 16 | 7 | 2 | 0 | — | Yes | Yes |
 | Jet Set Willy II (1985)(Software Projects) | 14 | 6 | 0 | 0 | — | — | — |
 | Jilly's Farm Volume 1 - SokoBAArn! (2017)(Bob's Stuff) | 1 | 3 | 1 | 0 | — | Yes | — |
+| Karnov (1988)(Electric Dreams) | 6 | 3 | 69 | 0 | sprites | — | — |
 | Knight Lore (1984)(Ultimate Play The Game) | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 6 | 5 | 2 | 0 | — | Yes | Yes |
 | Kokotoni Wilf (1984)(Elite Systems)(48K) | 11 | 4 | 0 | 0 | — | — | — |
 | Kosmos (1989)(Atlantis Software) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | La Abadia del Crimen (1988)(Opera Soft)(es) | 4 | 27 | 176 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
 | Laser Squad (1988)(Target Games) | 7 | 4 | 1 | 0 | sprites | — | — |
+| Lemmings (1991)(Psygnosis) | 1 | 3 | 2 | 0 | palettes, sprites | — | — |
 | Light Force (1986)(Faster Than Light) | 16 | 10 | 105 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 2 | 4 | 3 | 0 | playfields | Yes | Yes |
 | Lunar Jetman (1983)(Ultimate Play The Game) | 7 | 3 | 2 | 0 | — | Yes | Yes |
