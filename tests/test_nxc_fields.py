@@ -42,6 +42,16 @@ class Setter(unittest.TestCase):
         removed = nxc.set_field(f, GAME, "notes", "")
         self.assertNotIn("notes", nxc.text_fields(removed, b"INF1"))
 
+    def test_the_nfo_names_the_colourist(self) -> None:
+        f = nxc.set_field(PATCH, GAME, "enhanced", "Painted all over.")
+        def look(patch: bytes) -> str:
+            return " ".join(make_nfo.nfo(patch, "X").split())
+        self.assertIn("Painted all over. A painted set, colourist not named.", look(f))
+        f = nxc.set_field(f, GAME, "colours_by", "Bob")
+        self.assertIn("Painted all over. Colours by Bob.", look(f))
+        self.assertNotIn("not named", look(f))
+        self.assertIn("Painted all over. Source: colours by Bob.", look(nxc.set_field(f, GAME, "credit", nxc.CREDIT + "; colours by Bob")))
+
     def test_menu_keys_go_among_the_menu_lines(self) -> None:
         f = nxc.set_field(PATCH, GAME, "version", "1.0")
         f = nxc.set_field(f, GAME, "colours_by", "Bob")

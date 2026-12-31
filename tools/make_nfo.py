@@ -169,10 +169,12 @@ def nfo(d, base):
         else:
             para('Colours', head + ', '.join(need) + ', chosen on the menu, off by default.', o)
         src = (inf.get('credit', '').split('; ', 1) + [''])[1]
+        by = inf.get('colours_by', '')
+        whose = ' Source: %s.' % src if src else ' Colours by %s.' % by if by else ' A painted set, colourist not named.'
         for e, name in zip(colours, names):
             look = inf.get('enhanced_%d' % e['choice'], '')
             if look:
-                para('Enhanced' if len(colours) == 1 and not on else name[:11], look + (' Source: ' + src + '.' if src else ' A painted set, colourist not named.'), o)
+                para('Enhanced' if len(colours) == 1 and not on else name[:11], look + whose, o)
     pace = pace_line(prf)
     if pace:
         o.append('')
