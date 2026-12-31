@@ -219,6 +219,10 @@ upd_main:
         call    stage_dir
         ld      a,UP_FETCH
         ld      (upd_phase),a
+        ld      hl,0                        ; (its bytes shown, from none)
+        ld      (upd_text),hl
+        ld      (upd_got),hl
+        ld      (upd_got + 2),hl
         xor     a                           ; each object
         ld      hl,s_objs
         ld      de,obj_line
@@ -1822,7 +1826,8 @@ lines:  ld      (ln_call),de
         ld      bc,CK_IOB_SIZE
         rst     $08
         db      F_READ
-        jr      c,.end
+        ld      a,E_CARD                    ; (not read is not its end)
+        jp      c,ck_fail
         ld      a,b
         or      c
         jr      z,.end
@@ -1830,37 +1835,27 @@ lines:  ld      (ln_call),de
         ld      a,(ln_hash)
         or      a
         call    nz,hash_piece
-        ld      hl,IOB
-.byte:  ld      a,(hl)
-        inc     hl
-        push    hl
-        cp      10
-        jr      z,.line
-        ld      c,a
-        ld      hl,(ck_len)
-        ld      de,CK_LINE_MAX
-        or      a
-        sbc     hl,de
-        jr      nc,.over
-        add     hl,de
-        ld      de,LINEB
-        add     hl,de
-        ld      (hl),c
-        ld      hl,(ck_len)
-        inc     hl
-        ld      (ck_len),hl
-        jr      .on
-.over:  ld      a,1
-        ld      (ck_over),a
-        jr      .on
-.line:  call    ln_emit
-.on:    pop     hl
         ld      bc,(ln_left)
-        dec     bc
-        ld      (ln_left),bc
+        ld      hl,IOB
+.span:  ld      d,h                         ; from here to an LF, or to the piece's end
+        ld      e,l
+        ld      a,10
+        cpir
+        push    bc
+        push    hl
+        push    af
+        jr      nz,.len
+        dec     hl
+.len:   or      a
+        sbc     hl,de
+        call    .take
+        pop     af
+        call    z,ln_emit
+        pop     hl
+        pop     bc
         ld      a,b
         or      c
-        jr      nz,.byte
+        jr      nz,.span
         jr      .chunk
 .end:   ld      hl,(ck_len)                 ; a last line with no LF
         ld      a,h
@@ -1873,6 +1868,34 @@ lines:  ld      (ln_call),de
         xor     a
         ld      (ck_fh),a
         ret                                 ; (NC)
+.take:  push    de                          ; HL bytes at DE after what the line has, to its longest
+        ex      de,hl
+        ld      hl,CK_LINE_MAX
+        ld      bc,(ck_len)
+        or      a
+        sbc     hl,bc
+        sbc     hl,de                       ; (NC before: it is never longer)
+        jr      nc,.fits
+        add     hl,de                       ; the room there is, and no more
+        ex      de,hl
+        ld      a,1
+        ld      (ck_over),a
+.fits:  ld      hl,LINEB
+        add     hl,bc
+        push    hl
+        ld      h,b
+        ld      l,c
+        add     hl,de
+        ld      (ck_len),hl
+        ld      b,d
+        ld      c,e
+        pop     de
+        pop     hl
+        ld      a,b
+        or      c
+        ret     z
+        ldir
+        ret
 
 ; The line in LINEB to its caller, its CR at the end dropped; LINEB empty after.
 ln_emit:

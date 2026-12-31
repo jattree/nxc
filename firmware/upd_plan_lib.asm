@@ -14,6 +14,8 @@ T_FOLDER        equ 2                       ; a folder of c:/nxc, or one a new f
 T_CLIP          equ 3                       ; a clip the list has
 T_GONE          equ 4                       ; a clip of the record the list has not
 T_MARK          equ 5                       ; a folder's name as NEWS.TXT has it once
+T_SUM           equ 6                       ; a folder of c:/nxc: +8 its files' sizes, +12 their CRCs, the list's less the
+                                            ; record's (q_sum): both 0, nothing to do in it
 T_OBJ           equ 6                       ; an object of the plan (PLAN2's need), by its hash's first 4 bytes;
                                             ; +8 where the whole of it is
 
@@ -38,6 +40,7 @@ DB_UNDER        equ 1                       ; its name starts with _
 DB_CHG          equ 2                       ; a file of it written
 DB_NEW          equ 3
 DB_UPD          equ 4
+DB_OPEN         equ 5                       ; a file of it that the record does not decide: looked in again
 
 LB_MAX          equ 336                     ; a line kept: a file list's is at most 327
 IOB_SIZE        equ 512
@@ -58,6 +61,8 @@ fx_dig:         ds      96                  ; and hashes
 pt_n:           dw      0                   ; entries in the table
 s1_n:           dw      0                   ; of them the scan's
 sh_del:         db      0                   ; a file to delete
+sh_rows:        dw      0                   ; the list's lines
+sh_dup:         db      0                   ; a folder's name twice: no folder passed over
 sh_end:
 SH_SIZE         equ     sh_end - sh_start
 
@@ -103,6 +108,26 @@ tick:   push    af
 .stop:  ld      a,E_CANCEL
         jr      pl_end
 
+; HL: a text, for U's page: what is done now, none of it yet (upd_of: of how many). Then one more of it.
+say:    ld      (upd_text),hl
+        ld      hl,0
+        ld      (upd_at),hl
+        ret
+say_more:
+        push    hl
+        push    de
+        ld      hl,(upd_at)
+        ld      de,(upd_of)                 ; (never more than those)
+        or      a
+        sbc     hl,de
+        add     hl,de
+        jr      nc,.all
+        inc     hl
+        ld      (upd_at),hl
+.all:   pop     de
+        pop     hl
+        ret
+
 ; Page 10 at 0x4000, for NextZXOS. Keeps all.
 d_off:  push    af
         ld      a,BASIC_MMU2
@@ -137,6 +162,20 @@ hash_folder:
         jr      nz,.c
         djnz    .c
         xor     a
+        ret
+
+; hk_a: a folder's hash. Z if the list and the record say the same of it (T_SUM, all 0): it is not looked into.
+q_same: ld      a,T_SUM
+        call    pt_find
+        ret     nz
+        ld      de,8
+        add     hl,de
+        xor     a
+        ld      b,8
+.z:     or      (hl)
+        inc     hl
+        djnz    .z
+        or      a
         ret
 
 ; HL: a text. A: how many '/' it has (255 at most).
@@ -358,30 +397,23 @@ lines:  ld      (ln_call),de
         jr      z,.end
         ld      (ln_cnt),bc
         ld      hl,IOB
-.byte:  ld      a,(hl)
-        inc     hl
-        push    hl
+.span:  ld      d,h                         ; from here to an LF, or to the piece's end
+        ld      e,l
+        ld      a,10
+        cpir
         push    bc
-        cp      10
-        jr      z,.lf
-        ld      e,a
-        ld      hl,(lb_len)
-        ld      bc,LB_MAX
-        or      a
-        sbc     hl,bc
-        jr      nc,.over
-        add     hl,bc
-        ld      bc,LB
-        add     hl,bc
-        ld      (hl),e
-        ld      hl,(lb_len)
-        inc     hl
-        ld      (lb_len),hl
-        jr      .on
-.over:  ld      a,1
-        ld      (lb_over),a
-        jr      .on
-.lf:    ld      de,IOB                      ; the next line's place: the piece's, and how far in
+        push    hl
+        push    af
+        jr      nz,.len
+        dec     hl
+.len:   or      a
+        sbc     hl,de
+        call    .take
+        pop     af
+        jr      nz,.none                    ; (no LF: BC is 0)
+        pop     hl
+        push    hl
+        ld      de,IOB                      ; the next line's place: the piece's, and how far in
         or      a
         sbc     hl,de
         ld      de,(ln_base)
@@ -396,12 +428,11 @@ lines:  ld      (ln_call),de
         ld      de,ln_at
         ld      bc,4
         ldir
-.on:    pop     bc
-        pop     hl
-        dec     bc
+.none:  pop     hl
+        pop     bc
         ld      a,b
         or      c
-        jr      nz,.byte
+        jr      nz,.span
         ld      hl,(ln_base)                ; the piece's length counted
         ld      de,(ln_cnt)
         add     hl,de
@@ -418,6 +449,34 @@ lines:  ld      (ln_call),de
         ld      hl,h_in
         call    hclose
         or      a
+        ret
+.take:  push    de                          ; HL bytes at DE after what the line has, to its longest
+        ex      de,hl
+        ld      hl,LB_MAX
+        ld      bc,(lb_len)
+        or      a
+        sbc     hl,bc
+        sbc     hl,de                       ; (NC before: it is never longer)
+        jr      nc,.fits
+        add     hl,de                       ; the room there is, and no more
+        ex      de,hl
+        ld      a,1
+        ld      (lb_over),a
+.fits:  ld      hl,LB
+        add     hl,bc
+        push    hl
+        ld      h,b
+        ld      l,c
+        add     hl,de
+        ld      (lb_len),hl
+        ld      b,d
+        ld      c,e
+        pop     de
+        pop     hl
+        ld      a,b
+        or      c
+        ret     z
+        ldir
         ret
 
 ln_emit:
@@ -643,8 +702,10 @@ walk:   ld      hl,s_nxc_full
         jr      nz,.g
         inc     a
 .g:     ld      (wk_games),a
+        call    say_more
         ld      hl,(wk_folder)
         call    .go
+        jp      c,.entry                    ; (nothing in it to look at)
         ld      de,NAMEBUF + 6              ; c:/nxc/FOLDER
         ld      a,'/'
         ld      (de),a
@@ -655,7 +716,16 @@ walk:   ld      hl,s_nxc_full
         call    dir_open
         ld      hl,0
         ld      (wk_n),hl
-        jr      c,.counted
+        jr      nc,.opened
+        ld      hl,wk_hash                  ; not opened: none of ours, as an empty one; one the list or the record has: the
+        ld      de,hk_a                     ; card cannot be read
+        ld      bc,6
+        ldir
+        ld      a,T_SUM
+        call    pt_find
+        jp      z,card_fail
+        jr      .counted
+.opened:
         ld      (h_dir2),a
 .in:    ld      a,(h_dir2)
         call    dir_next

@@ -150,6 +150,10 @@ ap_apply:
 .opened:
         ld      (ap_h_plan),a
         call    ap_check
+        ld      hl,(ap_i)                   ; (for U's page)
+        ld      (upd_of),hl
+        ld      hl,t_ap_steps
+        ld      (upd_text),hl
         ld      hl,s_ap_done                ; the steps taken already
         call    ap_name_full
         call    ap_stat
@@ -176,6 +180,7 @@ ap_apply:
         ld      hl,(ap_i)                   ; its number, from 1: taken if DONE.TXT counts fewer
         inc     hl
         ld      (ap_i),hl
+        ld      (upd_at),hl
         ld      de,(ap_done)
         or      a
         sbc     hl,de

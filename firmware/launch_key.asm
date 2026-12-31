@@ -989,6 +989,7 @@ zx0_from:
         push    hl
         ld      hl,(zx_limit)
         add     hl,de
+        jp      c,pic_zx_fail               ; (DE at the end already: 0 now, and any BC would pass)
         add     hl,bc
         jr      nc,.fits
         ld      a,h                         ; exactly to its end is all right
