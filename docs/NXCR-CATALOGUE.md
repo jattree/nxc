@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 298 released patches against 2,216 supported original file sets. It reconstructed 8,737 target and view combinations. The 6,889 asset entries include 2,292 with verified edit footprints. The other 4,597 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 299 released patches against 2,219 supported original file sets. It reconstructed 8,752 target and view combinations. The 6,994 asset entries include 2,292 with verified edit footprints. The other 4,702 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-108 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+109 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -305,6 +305,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |
 | Three Weeks in Paradise (1985)(Mikro-Gen)(48K) | 12 | 9 | 0 | 0 | — | — | — |
 | Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | 6 | 4 | 2 | 0 | — | Yes | Yes |
+| Throne of Fire (1987)(Melbourne House) | 3 | 5 | 105 | 0 | sprites | — | — |
 | Through the Trap Door (1987)(Piranha) | 14 | 8 | 0 | 0 | — | — | — |
 | Thrust (1986)(Firebird) | 9 | 13 | 0 | 0 | — | — | — |
 | Thunderbirds (1989)(Grandslam)(128K) | 6 | 2 | 0 | 0 | — | — | — |

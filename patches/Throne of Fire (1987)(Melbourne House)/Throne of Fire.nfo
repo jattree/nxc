@@ -1,0 +1,65 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Throne of Fire
+  Publisher   Melbourne House, 1987
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Throne Of Fire (1987)(Melbourne House)[a].z80
+  MD5         64726416590ed231fd6d9bd89a58ade9
+
+  File        Throne of Fire (1987)(Erbe)(ES)(en)[re-release].tzx
+  MD5         cd12392f1cca9c1d0f68e6ba2e89c88e
+
+  File        Throne of Fire (1987)(IBSA)(ES)(en)[re-release].tzx
+  MD5         96184377dd9ececf2fa484ccb8360f85
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        New features: Each prince's men in his own colour; Weapons in
+              hand in white; Figure outlines can be switched off; Option:
+              bright side colours. Pictures: made from your own copy of the
+              game when it starts. Options on the menu, all off by default: No
+              figure outlines: The figures without the thin line round them;
+              Bright side colours: Karag, Alorn and Cordrin and their men in
+              bright colours.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Melbourne House, 1987, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2027-01-01 (NexClash record throne_of_fire)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
