@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 281 released patches against 2,118 supported original file sets. It reconstructed 7,616 target and view combinations. The 6,071 asset entries include 2,292 with verified edit footprints. The other 3,779 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 286 released patches against 2,135 supported original file sets. It reconstructed 7,775 target and view combinations. The 6,069 asset entries include 2,292 with verified edit footprints. The other 3,777 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-99 games have mapped gameplay art, a title, a menu, a palette or audio. The other 182 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+98 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -61,7 +61,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Battlecar Marauder (1988)(Hewson Consultants)(128K) | 10 | 6 | 144 | 25 | sprites | — | — |
 | Batty (1987)(Hit-Pak) | 4 | 6 | 62 | 0 | sprites | — | — |
 | Beyond the Ice Palace (1988)(Elite Systems)(128K) | 8 | 2 | 2 | 0 | — | Yes | Yes |
-| Bomb Jack (1986)(Elite Systems) | 5 | 5 | 4 | 0 | sprites | Yes | Yes |
+| Bomb Jack (1986)(Elite Systems) | 5 | 11 | 2 | 0 | — | Yes | Yes |
 | Booty (1984)(Firebird) | 11 | 9 | 2 | 0 | — | Yes | Yes |
 | Bounder (1986)(Gremlin Graphics) | 7 | 5 | 1 | 0 | palettes | — | — |
 | Bounty Bob Strikes Back (1985)(US Gold) | 6 | 3 | 23 | 0 | sprites | — | — |
@@ -128,6 +128,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Firelord (1986)(Hewson Consultants) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 2 | 2 | 2 | 0 | — | Yes | Yes |
 | Frank N Stein Re-booted (2011)(Colin Stewart) | 2 | 5 | 852 | 852 | sprites | — | — |
+| Frankie Goes to Hollywood (1985)(Ocean)[aka Frankie - The Computer Game] | 4 | 3 | 0 | 0 | — | — | — |
 | Fred (1983)(Indescomp)(es) | 13 | 13 | 37 | 0 | fonts, sprites, text, title | Yes | — |
 | Freddy Hardest (1987)(Dinamic Software) | 19 | 2 | 0 | 0 | — | — | — |
 | Galaxians (1982)(Artic Computing) | 12 | 6 | 0 | 0 | — | — | — |
@@ -228,10 +229,12 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Outcast (1987)(CRL Group) | 6 | 5 | 60 | 0 | palettes, sprites | — | — |
 | Pac-Mania (1988)(Grandslam)(128K) | 9 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Pang (1990)(Ocean)(128K) | 2 | 16 | 0 | 0 | — | — | — |
 | Paperboy (1986)(Elite Systems) | 12 | 9 | 38 | 38 | sprites | — | — |
 | Pentagram (1986)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Phantomas (1986)(Dinamic)(ES) | 9 | 5 | 0 | 0 | — | — | — |
 | Pinball Wizard (1983)(CP)(16K) | 8 | 6 | 1 | 0 | sprites | — | — |
+| Pippo (1986)(Mastertronic) | 1 | 9 | 0 | 0 | — | — | — |
 | Platoon (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Pogo (1984)(Ocean Software) | 10 | 13 | 0 | 0 | — | — | — |
 | Power Drift (1989)(Activision) | 6 | 3 | 86 | 0 | sprites | — | — |
@@ -241,10 +244,11 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
 | R-Type (1988)(Electric Dreams Software) | 7 | 12 | 2 | 0 | — | Yes | Yes |
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 4 | 2 | 0 | — | Yes | Yes |
+| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 5 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 14 | 5 | 2 | 0 | — | Yes | Yes |
 | Rampage (1987)(Activision) | 11 | 7 | 165 | 0 | palettes, sprites | — | — |
 | Ranarama (1987)(Hewson Consultants) | 2 | 3 | 1 | 0 | palettes | — | — |
+| Rastan Saga (1988)(Imagine) | 6 | 4 | 0 | 0 | — | — | — |
 | Rebelstar - 1 Player (1986)(Firebird) | 8 | 5 | 1 | 0 | sprites | — | — |
 | Renegade (1987)(Imagine)(128K) | 2 | 5 | 2 | 0 | — | Yes | Yes |
 | Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | 9 | 3 | 6 | 0 | playfields | Yes | Yes |
@@ -265,6 +269,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 15 | 3 | 2 | 0 | — | Yes | Yes |
 | Sentinel, The (1987)(Firebird) | 5 | 5 | 0 | 0 | — | — | — |
 | Seymour at the Movies (1991)(Codemasters)[128K] | 1 | 8 | 1 | 0 | — | Yes | — |
+| Shadow Warriors (1990)(Ocean)(128K) | 4 | 9 | 0 | 0 | — | — | — |
 | Silkworm (1989)(Virgin Games)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Sir Fred (1986)(Made in Spain) | 15 | 6 | 0 | 0 | — | — | — |

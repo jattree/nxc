@@ -1,13 +1,13 @@
      _   _ __  __  ____
     | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
-    |  \| | \  / | |       colour clash removed with hardware sprites
+    |  \| | \  / | |       colour clash removed on Next hardware
     | |\  | /  \ | |___    (built with NexClash)
     |_| \_|/_/\_\ \____|
 
 -- GAME ----------------------------------------------------------------------
   Title       Bomb Jack
   Publisher   Elite, 1986
-  Version     1.4
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -15,12 +15,15 @@
 
   File        Bomb Jack (1986)(Elite Systems).z80
   MD5         08e760e82721540898b57b8a1f277659
+  Source      TOSEC, ZXDB
 
   File        Bomb Jack (1986)(Elite Systems).tap
   MD5         28d4d80ac0cf1a5408befe064acdeb30
+  Source      TOSEC, ZXDB
 
   File        Bomb Jack (1988)(MCM)(ES)(en)[re-release].tzx
   MD5         f123783ab299d07e6ea460f31021c0e6
+  Source      TOSEC, ZXDB
 
   File        Bomb Jack (1986)(Elite Systems)(128K).z80
   MD5         4a9b1aa72770239651c4f7097746a6af
@@ -34,16 +37,23 @@
   that exact dump, under that name or any other: anything else is refused,
   with a message naming the file it wants.
 
+  The menu's Painted scenery line also needs Bomb Jack (1986)(Elite
+  Systems).nxb, the patch's picture pack, in the same folder. Without it, or
+  with a pack for another build, that line reads N/A and the game keeps its
+  own scenery.
+
 -- WHAT IT DOES --------------------------------------------------------------
-  Moving figures become Next hardware sprites, so they keep their own colours
-  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+  Moving figures are drawn on the Next's own graphics layers, so they keep their
+  own colours and no longer take on the scenery's (colour clash). Game logic is
+  unchanged.
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Figures in full colour: Jack blue and red with a white face,
-              white mummies, grey birds with red, red bombs with a yellow
-              glint, orange to yellow platforms. Only sprite colours change. A
-              painted set, colourist not named.
+  Enhanced    Jack, the enemies, the balls, coins, bombs and platforms in full
+              colour. Only sprite colours change. Source: Painted from the
+              arcade.
+
+  Pace        original
 
   Changes     1.1: Enhanced colours as a menu choice.
               1.1: the loading picture shows while the patch applies
@@ -51,14 +61,30 @@
               the python tool only)
               1.3: G and H held together in play open the cheats.
               1.4: accepts 2 more known dumps
+              1.5: Painted scenery, from the .nxb beside the patch; Enhanced
+              colours has the painted figures.
+              1.6: New line Atari ST music (key 7). The opening picture is
+              painted too: the .nxb is a new one. With Painted scenery the
+              plain menu no longer shows for a moment before the painted one.
+              1.7: All lines of the menu can be on together; 1.6 refused a
+              third one.
 
-  Note        Jack, the enemies, the balls, coins and stars are hardware
-              sprites, and the bombs and platforms are drawn over their ULA
-              copies, so a figure no longer takes the colours of the
-              background it crosses. The scenery and the scores stay as the
-              game draws them. Sinclair's whole ROM under the game, so it
-              starts from its BASIC line on NextZXOS. Proven on sixteen
-              recordings. Hold G and H together in play for the cheats.
+  Note        Every line of the menu starts off: the game is then the
+              original, its colours and its clash. Lines 5, 6 and 7 switch the
+              clash fix (4) on; 4 off switches them off. Painted scenery (6),
+              painted from the arcade: the opening picture, five places,
+              platforms, figures, panel, menu, high scores, name entry, bonus
+              and GAME OVER on Layer 2; the game goes on drawing its own
+              picture underneath. Atari ST music (7), tunes by Janko Mrsic
+              Flogel: the game has no music; its effects stay on with the
+              tunes. Which tune plays where is our own choice, not the ST
+              game's: pyramids 2, temple 3, castle 4, city by day 5, city at
+              night 7; menu, high scores, names and bonus 1; GAME OVER 6. The
+              opening picture is silent. With the line off nothing changes. A
+              level starts about 1/25 of a second later with 6 or 7, 1/12 with
+              both. 8K pages used: 26, 27, 48 to 89 for the painting, 28 and
+              29 for the music; 1 MB is enough. Hold G and H together in play
+              for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -72,28 +98,38 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); Painted from the arcade
   Original    Elite, 1986, by its original authors. All rights to the game
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      NexClash differential verification against sixteen recordings;
-              simulated boot on Sinclair's ROM and on a foreign ROM; run from
-              its menu in OverSpec; Tang FPGA board: loads and plays. Played
-              by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.
+  Tested      NexClash: each of sixteen recordings (52,185 frames) and further
+              scenes beside the original, frame by frame, with the clash fix,
+              with Painted scenery, and with that and the music together;
+              every note sent to the sound chip against the ST's; simulated
+              boot. OverSpec, from the Next's Browser: with every line off the
+              memory and the picture of the untouched game, dot for dot; every
+              line alone and together, the twelve layouts, one and two
+              players, GAME OVER, the names, the high scores, the cheats, no
+              pack, 1 MB and 2 MB. The recordings were made by a program, not
+              by a person. A test copy of 1.7 was played on a ZX Spectrum Next
+              (KS3), 2026-12-30: good; since then only the speed chosen with
+              F8 is given back.
 
-  Replay      IDENTICAL on sixteen recordings (52,185 frames): every plot,
-              erase, bomb, tile and score hook against the original, with 18
-              broken builds detected. Enhanced differs from the default in the
-              sprite patterns only (bank 11).
+  Replay      Sixteen recordings, 52,185 frames: memory and registers are the
+              original's at every frame's end, but for values the game does
+              not read again, with the clash fix, with Painted scenery, and
+              with that and Atari ST music together. Painted scenery: every
+              dot against a second drawing made from the paintings and the
+              original's own steps, apart from the patch. Music: the right
+              tune at every place, the effects as without it. Every one of the
+              broken builds made for the test was found
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good (earlier: Tang Nano 20K FPGA build of the Next:
-              loads with DivMMC automap on and plays)
+  Emulator    OverSpec
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------
