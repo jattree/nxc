@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "chase-h-q",
     "title": "Chase H.Q."
@@ -11,19 +11,11 @@
     "family": {
       "status": "unknown"
     },
-    "components": {
-      "nexclash-renderer": {
-        "status": "verified",
-        "id": "nexclash.chase-hq",
-        "name": "chase_hq",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
-      }
-    }
+    "components": {}
   },
   "targets": {
     "target-0": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(128K).z80",
@@ -31,11 +23,11 @@
           "size": 114767,
           "sha256": "7879d29936ed84354ebf14d4e590f5eb0d2489462e33073af7bf9ae861cb21d8"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-1": {
       "release": "Erbe, 1990",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Toda Maquina II, A - Chase H.Q. (1990)(Erbe)(48K-128K)(ES)(en)(Side A).tzx",
@@ -43,11 +35,11 @@
           "size": 117249,
           "sha256": "99ff13d7dd0d890ae7849a5c3d13fb3e3a59fe580de943a56e93afbc49c2bdf4"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-2": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Arcadia - Chase H.Q. (1989)(Ocean)(48K-128K).tzx",
@@ -55,11 +47,11 @@
           "size": 162739,
           "sha256": "f48d50f3932a153e15b39a5462e1f9b1329455f658691a8199154be0a7f7099e"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-3": {
       "release": "Hit Squad, The, 1991",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "ARCADE COLLECTION 35 - Chase H.Q. (1991)(Hit Squad, The)(48K-128K)(Side A).tzx",
@@ -67,11 +59,11 @@
           "size": 117159,
           "sha256": "300036c4de4742fcd39e361b56a0b9d8358c4684f66b28fe1cc3acb69f99acd3"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-4": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K).tzx",
@@ -79,11 +71,11 @@
           "size": 121292,
           "sha256": "3a81908a299f3d9e7b6ac9126b501c2067343dae7a13fbf2b7dbd1bd2be9c511"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-5": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[t][a].tzx",
@@ -91,11 +83,11 @@
           "size": 117517,
           "sha256": "9356c92923fb6354faa8ad4fe7161f89d727063db838d5bcb9c82ec61b791620"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-6": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[a].tzx",
@@ -103,11 +95,11 @@
           "size": 120871,
           "sha256": "5d00975e2306b532b0a21347eb049c9b51e95add5aa4785eb0f09e0575fbd996"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-7": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[t].tzx",
@@ -115,11 +107,11 @@
           "size": 117550,
           "sha256": "34e53733a74fcf0d1810ddaac2fef37e938455996a1f48f4beab199f9f132d56"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-8": {
       "release": "Erbe, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
@@ -127,11 +119,11 @@
           "size": 117157,
           "sha256": "102d94e6a8e02068d4edeff700c019c1720ac39846d47919d09ac038658eeceb"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-9": {
       "release": "IBSA, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(IBSA)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
@@ -139,11 +131,11 @@
           "size": 117249,
           "sha256": "f204e69bbb24464bad5bdab4eae0bcb7600e3abd027354cdcfb0129a764b9fc7"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-10": {
       "release": "Ocean, 1991",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A).tzx",
@@ -151,11 +143,11 @@
           "size": 162895,
           "sha256": "753320497ee4d52a8b7a6fdbb124a0f12209ab26ef42378230e16cfe1a58fbf3"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-11": {
       "release": "Ocean, 1991",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A)[a].tzx",
@@ -163,11 +155,11 @@
           "size": 162739,
           "sha256": "5109c0f16b8bb8709f7b273b44f63f4f38737a8024e4cf10c7a47b1d57e77bd3"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-12": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[a].tzx",
@@ -175,11 +167,11 @@
           "size": 121170,
           "sha256": "5befa3b1690ade84ee0c4fea9c1a2273db5ee363df8a2db3f113ac15d2c513cd"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-13": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K).tap",
@@ -187,11 +179,11 @@
           "size": 116051,
           "sha256": "ffd8811fbeb579a2bf5c2c5a3ab26e2d50924241a40cb3b14f09be56acf7d6ca"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-14": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side A).tzx",
@@ -205,11 +197,11 @@
           "size": 74312,
           "sha256": "bc03913c9c61b674c594626566440e8b173b4b0d44b0437b5cb237d460c76e31"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-15": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[m].tap",
@@ -217,11 +209,11 @@
           "size": 114544,
           "sha256": "2e0616a6dc985fc924b676d3c8bcd9a744a0f60b531f3d6682c039f624a9689c"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-16": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[Paul Owens Protection System].tzx",
@@ -229,11 +221,11 @@
           "size": 121153,
           "sha256": "d6a3a94957f031e2ead3b96fc64bf2b468feb8256b91c607ad89a373200259b6"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-17": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Chase H.Q. (1989)(Ocean)(128K)[a2].z80",
@@ -241,11 +233,11 @@
           "size": 114559,
           "sha256": "f16af1bb41d5c48489a7195bc6be6165b661d2be2f67a1388a520906c4a76176"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-18": {
       "release": "Ocean, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "chasehqnew.z80",
@@ -253,7 +245,8 @@
           "size": 113374,
           "sha256": "e483b4fc9c8a45c6398dd0a773e02fec832fecefa31969f6bba1ab7ee6b3b6ce"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     }
   },
   "views": {
@@ -282,7 +275,6 @@
       "mask": [],
       "banks_sha256": "19d67fed1c1e70532364546eab5744926f971bf663e2681cd156432cf06d599b",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
@@ -311,10 +303,10 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "2e02c0b98c1620ba540700222f256acb76a0519e2e2acc9f63768f8bc8866416",
+      "banks_sha256": "57db71a7e63c4e71d605ae5f4137b28d5401d60fc604345871b8b6dc897c433e",
       "coverage": {
-        "options": "unmapped",
         "trainers": "partial",
+        "options": "unmapped",
         "loading-screens": "partial"
       }
     },
@@ -323,8 +315,8 @@
       "sets": [
         {
           "stream": 0,
-          "kind": "colours",
-          "name": "Speed"
+          "kind": "toggle",
+          "name": "Painted scenery"
         }
       ],
       "targets": [
@@ -349,19 +341,19 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "fb4dda3c38360da76ae7732286bc8318cdd58d2776a8453dd7578ef5115e1b6f",
+      "banks_sha256": "19d99f2992afae1211008a661352b3706848c0c9ef4e672715702eaabe5d9d67",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "options": "unmapped"
       }
     },
-    "set-1": {
+    "set-2": {
       "base": "enhanced",
       "sets": [
         {
-          "stream": 1,
-          "kind": "colours",
-          "name": "Orig. pace"
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
         }
       ],
       "targets": [
@@ -386,13 +378,987 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "66ab781202a36cafa34308515de81e99d3aff0dd90209f1c19f09f6e953dbdb6",
+      "banks_sha256": "ac828a82e03a21f3e8550f1b652fbbcaac7b054b4e27bb9bf5346dd62df0b131",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
       }
     },
-    "plain-target-17": {
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c667d3a3edab890ebcfe6e5aab2907351e6433c101a736022e5c5ac476794556",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "116e593ece3fc72221f44434c2535a44142b8bc5e2b88242c606c71d85f85fc7",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c63afa9837ef6f5c954b90ba2b9a7570eed593373e039761ebd1adc13117ceb2",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "f3ac19e51b66e32075059afd324feba940548527b82334de0f7b7bbcba90a31e",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "b3846eeefdc3b847f0fa161efb934a952ba95b87d1fe562dcff0ddce69bd8e33",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c795de567380674f6c739631e450516672cdaaacaf2c491040d91b35b24806a9",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "54dc0bb2d8d598ea44fa946cecbc0ed50f45b94e9d3ad5b1754a49183255e948",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "ff4b6dbeaab238da129a8392ea3ac9af72581ce52ac3a75766a7a3b769899742",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "fee235d1ffbcee4d570a380957f2efe1d905ec0fae73c6a77f0165ebe299fd64",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "1569154fe4e770ee74c954dcd188eb82508fce72c017f8c101f93d4f32da8e63",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "f1d5ffb6d1a9d477ca206b73ff8a0b07a62147f842a235613c5806c80ca084ad",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c806b373192541eb9fdf3ade4ae0d33e375c1b3234e85e895268b07b18c202da",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "b956a1ca673afc1fc95ceff48e277e40ef2fa2be3232a6854ade93b3452ad68b",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "53735d5dd76963fedb3e7c6f2d81f3ace1cb8d0dc8e4a1724cedd2ad05c5b3a1",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c64b4dc83d795936c36122433cbd0c6da0cd5a018a5d8001b5eba64a3ad0751f",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "8a0eed5f03de0fe01c76c07da9a14204628afedfa9e8c767b6ec7efd8d363965",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "5a331c5540af8378e9d01c1636ca2f84b27f028c7576e75ba00993ceed28854c",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "2cf8cec46fc11a6a10e9b244607a95ee258063a04741de25c3e6ff50eab64105",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "ca14570d8f144ef1e1a2bd014bbd4f205ffc131d438a35b8457c0a5b4f9df2d6",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "1a7387155f82a43a9d42eb5b1f76ad06527f29380b1655cd173d52ba94454bc2",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Enhanced speed"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Arcade speech"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "806d36edb7315f87ad487afeeae72c6f26cf5bdf75e8373eed628f50bb37614b",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "plain-17": {
       "base": "plain",
       "sets": [],
       "targets": [
@@ -401,11 +1367,10 @@
       "mask": [],
       "banks_sha256": "1f0c034f357993cd8a7adf4571d156c835eb4621870b7593ca75e333902470ec",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
-    "plain-target-18": {
+    "plain-18": {
       "base": "plain",
       "sets": [],
       "targets": [
@@ -414,9 +1379,178 @@
       "mask": [],
       "banks_sha256": "c2c4b0d03dd75d168e2c454cc68586b1ac764cf59bacf96b508754beb4c4f1ef",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Road, sky, cars, signs, panel and every page painted as in the arcade version, from the .nxb. The game goes on drawing its own picture underneath.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-1": {
+      "label": "Enhanced movement",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Up to 50 views of the road a second between the game's own updates, at the pace of the original.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-2": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "The tunes of the Atari ST version by Ben Daglish, on the title, the pages and in the race.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-2-3",
+        "set-2-4",
+        "set-0-1-2",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-2-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-3": {
+      "label": "Enhanced speed",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle",
+        "name": "Enhanced speed"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "The race runs a fifth faster than the original, more in busy places.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-3",
+        "set-0-3",
+        "set-2-3",
+        "set-3-4",
+        "set-0-1-3",
+        "set-0-2-3",
+        "set-0-3-4",
+        "set-2-3-4",
+        "set-0-1-2-3",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-4": {
+      "label": "Arcade speech",
+      "binding": {
+        "stream": 4,
+        "kind": "toggle",
+        "name": "Arcade speech"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "The voices of the arcade version, from the .nxb.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-4",
+        "set-0-4",
+        "set-2-4",
+        "set-3-4",
+        "set-0-1-4",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-2-3-4",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-2-3",
+        "set-0-1-2-3-4",
+        "set-0-1-2-4",
+        "set-0-1-3",
+        "set-0-1-3-4",
+        "set-0-1-4",
+        "set-0-2",
+        "set-0-2-3",
+        "set-0-2-3-4",
+        "set-0-2-4",
+        "set-0-3",
+        "set-0-3-4",
+        "set-0-4",
+        "set-2",
+        "set-2-3",
+        "set-2-3-4",
+        "set-2-4",
+        "set-3",
+        "set-3-4",
+        "set-4"
+      ]
     }
   },
   "assets": {
@@ -465,75 +1599,32 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {
-    "stream-0": {
-      "label": "Speed",
-      "binding": {
-        "stream": 0,
-        "kind": "colours",
-        "name": "Speed"
-      },
-      "views": [
-        "set-0"
-      ],
-      "effect": "display",
-      "description": "Colours on the original Spectrum drawings: a rebuilt grey Porsche with nine steering views and black passengers; coloured traffic, roadside objects, fire, barricades, effects and capture faces on all five stages; a metal dashboard with red and blue sirens; five coloured radio faces and a navy message pane; mountain and city skylines; colour kept in the attract demo and game over. Layer 2 and Next sprites; figures are not converted to hardware sprites. Needs a 2MB Next. On the menu: Speed, drawn at the Speed pace; Orig. pace, at the original pace.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    },
-    "stream-1": {
-      "label": "Orig. pace",
-      "binding": {
-        "stream": 1,
-        "kind": "colours",
-        "name": "Orig. pace"
-      },
-      "views": [
-        "set-1"
-      ],
-      "effect": "display",
-      "description": "The same colours following the original's time update by update, within about 3% over whole runs; stretches of 20 updates can reach +13% in the heaviest scenes. Needs a 2MB Next.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    },
-    "menu-in-play": {
-      "label": "Cheat menu in play (G+H)",
-      "binding": "base",
-      "effect": "other",
-      "categories": [
-        "menus"
-      ],
-      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
-      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
-      "views": [
-        "base",
-        "set-0",
-        "set-1"
-      ]
-    }
-  },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
-    },
-    {
-      "who": "Jon Attree",
-      "role": "Colours"
-    }
-  ],
-  "checks": [],
   "catalogue": {
-    "patch_sha256": "e6e882e4816fdb41156dd5538ba008bcea31fb5567cda38a32234f1f622db955",
-    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
-        "kind": "colours",
-        "name": "Speed"
+        "kind": "toggle",
+        "name": "Painted scenery"
       },
       {
         "stream": 1,
-        "kind": "colours",
-        "name": "Orig. pace"
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle",
+        "name": "Enhanced speed"
+      },
+      {
+        "stream": 4,
+        "kind": "toggle",
+        "name": "Arcade speech"
       }
     ],
     "trainers": [
@@ -554,7 +1645,11 @@
         "name": "Infinite turbos"
       }
     ],
-    "option_rules": [],
+    "option_rules": [
+      "Enhanced movement implies Painted scenery"
+    ],
+    "patch_version": "2.1",
+    "patch_sha256": "ff403190bb5425a45644c0288a8eab1ef1eead120addc5faa42809f1c9dc1315",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -570,82 +1665,428 @@
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
-    "patch_proof_sha256": "d4a5835638d4db48a992181ee67ceadbc9a4464eaacb3e444bdef10351bb49fd",
     "patch_info": {
       "publisher": "Ocean, 1989",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "fix_label": "Speed",
+      "main_line": "none",
+      "version": "2.1",
       "build_screen": "nex",
-      "version": "1.8",
-      "title": "Chase H.Q.",
+      "nxb": "chase-h-q-1989 chase-h-q.play.1 1 8:7680",
       "build": "chase_hq",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "nex_md5": "1d7c0fd18a88bd31d47dc75247e83350",
-      "nexclash": "private Chase H.Q. speed engine with an Enhanced colour set, on NexClash refactor ecabb132",
-      "enhanced_1": "Colours on the original Spectrum drawings: a rebuilt grey Porsche with nine steering views and black passengers; coloured traffic, roadside objects, fire, barricades, effects and capture faces on all five stages; a metal dashboard with red and blue sirens; five coloured radio faces and a navy message pane; mountain and city skylines; colour kept in the attract demo and game over. Layer 2 and Next sprites; figures are not converted to hardware sprites. Needs a 2MB Next. On the menu: Speed, drawn at the Speed pace; Orig. pace, at the original pace.",
-      "enhanced_2": "The same colours following the original's time update by update, within about 3% over whole runs; stretches of 20 updates can reach +13% in the heaviest scenes. Needs a 2MB Next.",
-      "changes": "1.0: speed pass: road, scenery and screen copy drawn at 28 MHz, capped at the original quiet-scene pace | 1.1: Enhanced colours on the menu, off by default, for a 2MB Next, at the Speed pace or the original pace; Speed now uses the Enhanced engine with its colours off and still fits a 1MB Next; fixes a crash at the tunnel mouth in Enhanced colours when a wall row has no width | 1.2: Orig. pace follows the original's time on each update, not one fixed time: quiet scenes were 3 to 5% slow and stretches up to 15%; measured figures in the notes replace the old table. Speed and Enhanced Speed are unchanged. | 1.3: two interrupt-safe reads of the CPU speed in Enhanced's sound and pace checks; play unchanged | 1.4: Starts with the Next's DivMMC automap switched off | 1.5: Enhanced colours, at both paces, hide all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.7: G and H held together in play open the cheats. | 1.8: accepts 6 more known dumps",
-      "notes": "Keys: ENTER options, 5 redefine (tested: SPACE gear, Q accelerate, A brake, O left, P right, X quit, H pause, T turbo), 4 keyboard, SPACE to start. Modes: Speed alone keeps the original artwork and is faster on purpose; Enhanced colours [Speed] adds the colours at the Speed pace; Enhanced colours [Orig. pace] follows the original's time update by update; Speed off is your own game. Known issues: time per update against the original, JNext, stage 1, same input: Speed whole -8 to -19%; Enhanced Speed -6 to -14%; Orig. pace whole -3.0 to +0.3%, quiet -3.1 to +1.2%, busy -5.0 to -0.3%, but 20-update stretches reach +13.4%: where the colours' drawing alone takes the original's time it cannot be paid back. The original's synchronous sound effects still stall play for up to about 0.8 s; the Enhanced road motion is approximate and frames can tear. Enhanced needs a 2MB Next. Missing: no full five-stage playthrough or ending checked; joystick not checked. Hold G and H together in play for the cheats.",
-      "cheats_source": "The archive's POKEs for this release. 1Hit to capture and Infinite turbos are written to their source copies in bank 3, which the game copies into place at its intro.",
-      "tested": "1.5: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; Played by the owner in JNext 2026-11-06 (Speed, Enhanced at both paces): approved. Automated JNext checks and the real loader on disposable card copies; 1.2 Orig. pace through the real loader in JNext; 1.2 published at his request; 1.3 through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good (the patch takes a long time to apply on the Next)."
+      "nex_md5": "29eea26b0d09cbd7fe42216ec72cd54e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Atari ST music: Ben Daglish; Arcade speech and the look of Painted scenery: the arcade version by Taito",
+      "changes": "1.0: road, scenery and screen copy drawn at 28 MHz | 1.1: Enhanced colours, off by default, at the Speed pace or the original pace; a crash at the tunnel mouth fixed | 1.2: Orig. pace follows the time of each update | 1.3: two interrupt-safe reads | 1.4: starts with the DivMMC automap off | 1.5: Enhanced colours hide all sprites at the start | 1.7: G and H held together in play open the cheats | 1.8: accepts 6 more known dumps | 2.1: made anew. With every line off it is now the untouched original at its own pace; the lines Speed and Enhanced colours are gone. New lines: Painted scenery (road, sky, cars, signs, panel and every page, from the .nxb), Enhanced movement (up to 50 views a second instead of about 9), Atari ST music, Enhanced speed (a fifth faster) and Arcade speech; all of them can be on together. The painted title shows a bar while the .nxb is read; ENTER pressed then counts. A pad works beside the keys",
+      "notes": "Every line of the menu starts off: ENTER alone is the original, its colours, clash and pace, with a pad beside the keys. Painted scenery, as in the arcade version: road, sky, cars, signs, panel and every page. It needs the .nxb and 2 MB; without them the original is shown. Enhanced movement: up to 50 views of the road a second instead of about 9, at the pace of the original; it switches Painted scenery on. Enhanced speed: the whole race runs a fifth faster than the original, in busy places more, and TIME runs down faster with it. Atari ST music: tunes by Ben Daglish; which plays where is our choice; engine and siren are quieter than the tune. Arcade speech: the arcade version's voices, with Painted scenery on; it needs 2 MB and loader 26.12.31 or later. The voices at the arrest, at a used credit and at a stage's end are placed by their words. With 1 MB: the music, Enhanced speed, the cheats and the pad. Pad: first button gear, the others turbo, Start pauses. Hold G and H together in play for the cheats.",
+      "tested": "In the emulator OverSpec, 2026-12-31: a recorded game through all five stages (9,440 updates) played beside the original with every line off, with Painted scenery alone, with lines 5, 6, 7 and 9, and with 5 to 9: the game's memory equal at all 159 looks of each. 14,220 single frames from 158 places: no view goes back, panel and road always there. All five lines switched on in the menu in two orders; each cheat and the pad in the race. ENTER alone: the original's title, memory and registers but for the pad and the G+H menu. No, a damaged and a cut .nxb, and 1 MB: the original's pictures. Loaders 26.12.29 to 26.12.31, cores 3.02.05 and 3.03.03. 19 of 19 known dumps give the same game. Two test copies of the painted engine were played on a ZX Spectrum Next (KS3), 2026-12-31: good. This version itself has not run on a real Next",
+      "cheats_source": "The archive's POKEs for this release; 1Hit to capture and Infinite turbos are written to their source copies in bank 3."
     },
+    "patch_proof_sha256": "f2e3efc068049bee10505c3f760dbc161123848b2ec832527202d304e25395a9",
     "patch_proof": {
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (the patch takes a long time to apply on the Next)",
-      "pace": "SLOWDOWN REMOVED",
-      "pace_measured": "Speed, whole, smallest: -8.0%; Speed, whole, largest: -18.8%; Enhanced Speed, whole, smallest: -6.4%; Enhanced Speed, whole, largest: -14.1%; Orig. pace, whole, smallest: +0.3%; Orig. pace, whole, largest: -3.0%; Orig. pace, quiet third, smallest: +1.2%; Orig. pace, quiet third, largest: -3.1%; Orig. pace, slowest stretch: +13.4%",
-      "pace_where": "JNext 1.1.104 headless; probe 0x8444, 90 game addresses equal at every update against the plain build; stage 1, 4 runs of 800 updates and, with the archive POKEs, 2 of 3000",
-      "pace_when": "2026-11-08",
-      "replay": "1.3 (2026-11-08): two LD A,I reads made double reads (24 bytes of the hidden-ROM page, all three modes); stage 1, 4 runs of 800 updates in each mode: 90 game addresses equal at every update, pace within 0.04 points of 1.2. 1.2 (2026-11-08): Orig. pace only, Speed and Enhanced Speed keep their published bytes. 90 game addresses equal at every update in 6 runs; six tunnel routes and stage 2, 4, 5, capture and time-out checkpoints, state against the original's logs: 0 differences, endings and gaps as 1.1. R not compared at the hooks: the game has no LD A,R. Native lockstep in JNext against the original, not RZX. Enhanced at each pace: 4 driving scenes x 3 input trials; Orig. pace also 6 autopilot tunnel routes; Speed: 4 driving scenes x 1 trial: the 57 player-state bytes identical at every update, every AY and beeper write identical by update, port and value. Briefing and attract demo, every mode: registers including R, 384 game bytes and sound identical at every loop end.",
-      "replay_when": "2026-11-08",
-      "emulator": "1.3 (2026-11-08): real .NEXCLASH on a private copy of the NextZXOS 26.11 card: default, Enhanced [Speed], Enhanced [Orig. pace] equal to nxc.py, driving reached, frames viewed. 1.2 (2026-11-08): JNext 1.1.104 headless on a private copy of the NextZXOS 26.11 card, real .NEXCLASH: default, Enhanced [Speed], Enhanced [Orig. pace]: /tmp/NEXCLASH.NEX equal to nxc.py, menu and driving reached, frames viewed; 15-minute soak of Orig. pace, no freeze; no person played it. JNext 1.1.104 headless; real-loader results are recorded in the run report.",
-      "emulator_when": "2026-11-08",
-      "coverage": "Stages 1-5 from fixtures, tunnel routes, briefing, attract demo, time-out game over and return to menu. Not covered: a full unassisted playthrough, the final ending, joystick options.",
-      "coverage_when": "2026-11-06",
-      "display_model": "Speed: original ULA pictures (completed screens compared with the original). Enhanced: Layer 2 playfield and sprite dashboard over the original game, judged by eye from native captures.",
-      "hardware_when": "2026-11-26"
-    },
-    "nexclash_builds": {
-      "base": {
-        "record": "chase_hq",
-        "output": "plain",
-        "engine": "chase_hq",
-        "nex_sha256": "13949ef956d9770236fa26a730cfa0407d0228e4d2dcda566025e6c39da40285"
-      },
-      "set-0": {
-        "record": "chase_hq",
-        "output": "speed",
-        "engine": "chase_hq",
-        "nex_sha256": "9ab5eb2f4c66489ac91003e3a27d10530879afdc1fff9b04e31980f7dff4b4c7"
-      },
-      "set-1": {
-        "record": "chase_hq",
-        "output": "orig_pace",
-        "engine": "chase_hq",
-        "nex_sha256": "9b891a231bbaf07d3beda97cd33bdf162a687178fa55e4644d67483171b92560"
-      }
-    },
-    "authoring_references": {
-      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
-      "records": [
-        {
-          "record": "chase_hq",
-          "evidence": [
-            "matched-output",
-            "shared-original"
-          ],
-          "inputs": [
-            {
-              "name": "chase_hq_art.bin",
-              "sha256": "dc23df6eb7915b8b91ee3bc08d133e8d630d2eee3d06f3add09dda5b44b3a1da",
-              "role": "The Enhanced art pages of the published builds (banks 9, 11, 15, 29-43, 46-109): Jon Attree's painting compiled over the game's own graphics in the pilot run; game-derived, local only, staged beside the snapshot; not a recording (games/chase_hq.md \"Inputs\")."
-            }
-          ]
-        }
-      ]
+      "display_model": "The default keeps the original picture; with Painted scenery, road, sky and panel on Layer 2 and all things in sprites",
+      "pace": "ORIGINAL",
+      "replay": "A recorded game of five stages, 9,440 updates, beside the original: the game's memory equal at all 159 looks, with no line, line 5, lines 5 6 7 9 and lines 5 to 9",
+      "replay_when": "2026-12-31",
+      "pace_measured": "five stages, every line off: +0.1%; five stages, lines 5 6 7 9 on: +0.5%",
+      "pace_where": "the emulator OverSpec: the time between the game's key readings over the same recorded game, 20,573 intervals of play, against the unpatched game as the snapshot loader of the Next starts it. Enhanced speed: 18% less time over the whole game",
+      "pace_when": "2026-12-31"
     }
-  }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    },
+    {
+      "who": "Taito",
+      "role": "Arcade voices and the look of the arcade version"
+    },
+    {
+      "who": "Ben Daglish",
+      "role": "Music of the Atari ST version"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Chase H.Q. (1989)(Ocean)(128K).nxb",
+      "size": 665546,
+      "sha256": "652d03d758497a920d0361ea1337071f6a2a2f86d1e25708150c637d796453f5",
+      "format": "NXBP 1.0",
+      "game_id": "chase-h-q-1989",
+      "fits": "chase-h-q.play.1",
+      "codec": "nxc.chase-hq-painted-zx0@2",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "the number of parts",
+          "sources": [
+            "things.json"
+          ],
+          "offset": 896,
+          "length": 8,
+          "crc32": "60592179"
+        },
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "pages 22 to 31",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 904,
+          "length": 2301,
+          "crc32": "02AA123D"
+        },
+        {
+          "key": "0x00010001",
+          "kind": 1,
+          "number": 1,
+          "what": "pages 38 to 42",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 3205,
+          "length": 5387,
+          "crc32": "2167B224"
+        },
+        {
+          "key": "0x00010002",
+          "kind": 1,
+          "number": 2,
+          "what": "pages 154 to 159",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 8592,
+          "length": 31201,
+          "crc32": "39CF35F1"
+        },
+        {
+          "key": "0x00010003",
+          "kind": 1,
+          "number": 3,
+          "what": "pages 32 to 35",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 39793,
+          "length": 18294,
+          "crc32": "EE1464AE"
+        },
+        {
+          "key": "0x00010004",
+          "kind": 1,
+          "number": 4,
+          "what": "pages 48 to 57",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 58087,
+          "length": 10527,
+          "crc32": "A91C8D53"
+        },
+        {
+          "key": "0x00010005",
+          "kind": 1,
+          "number": 5,
+          "what": "pages 58 to 67",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 68614,
+          "length": 2091,
+          "crc32": "53985D93"
+        },
+        {
+          "key": "0x00010006",
+          "kind": 1,
+          "number": 6,
+          "what": "pages 68 to 77",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 70705,
+          "length": 13942,
+          "crc32": "95FD9CEE"
+        },
+        {
+          "key": "0x00010007",
+          "kind": 1,
+          "number": 7,
+          "what": "pages 78 to 87",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 84647,
+          "length": 18086,
+          "crc32": "616B25AE"
+        },
+        {
+          "key": "0x00010008",
+          "kind": 1,
+          "number": 8,
+          "what": "pages 88 to 97",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 102733,
+          "length": 23248,
+          "crc32": "69BA13E1"
+        },
+        {
+          "key": "0x00010009",
+          "kind": 1,
+          "number": 9,
+          "what": "pages 98 to 107",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 125981,
+          "length": 20656,
+          "crc32": "A2314CAC"
+        },
+        {
+          "key": "0x0001000A",
+          "kind": 1,
+          "number": 10,
+          "what": "pages 108 to 117",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 146637,
+          "length": 30444,
+          "crc32": "364543A4"
+        },
+        {
+          "key": "0x0001000B",
+          "kind": 1,
+          "number": 11,
+          "what": "pages 118 to 127",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 177081,
+          "length": 32841,
+          "crc32": "37B714AD"
+        },
+        {
+          "key": "0x0001000C",
+          "kind": 1,
+          "number": 12,
+          "what": "pages 128 to 137",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 209922,
+          "length": 32214,
+          "crc32": "E01984EA"
+        },
+        {
+          "key": "0x0001000D",
+          "kind": 1,
+          "number": 13,
+          "what": "pages 138 to 139",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 242136,
+          "length": 5918,
+          "crc32": "39F462EC"
+        },
+        {
+          "key": "0x0001000E",
+          "kind": 1,
+          "number": 14,
+          "what": "pages 140 to 146",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 248054,
+          "length": 15751,
+          "crc32": "3E29E937"
+        },
+        {
+          "key": "0x0001000F",
+          "kind": 1,
+          "number": 15,
+          "what": "pages 147 to 149",
+          "sources": [
+            "things.json",
+            "player.png",
+            "panel.png",
+            "skies",
+            "title.png"
+          ],
+          "offset": 263805,
+          "length": 8415,
+          "crc32": "E025D2E9"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "pages 172 to 178",
+          "sources": [
+            "speech"
+          ],
+          "offset": 272220,
+          "length": 57360,
+          "crc32": "EE53386D"
+        },
+        {
+          "key": "0x00020001",
+          "kind": 2,
+          "number": 1,
+          "what": "pages 179 to 185",
+          "sources": [
+            "speech"
+          ],
+          "offset": 329580,
+          "length": 57360,
+          "crc32": "7453E585"
+        },
+        {
+          "key": "0x00020002",
+          "kind": 2,
+          "number": 2,
+          "what": "pages 186 to 192",
+          "sources": [
+            "speech"
+          ],
+          "offset": 386940,
+          "length": 57360,
+          "crc32": "D88D596D"
+        },
+        {
+          "key": "0x00020003",
+          "kind": 2,
+          "number": 3,
+          "what": "pages 193 to 199",
+          "sources": [
+            "speech"
+          ],
+          "offset": 444300,
+          "length": 57360,
+          "crc32": "4FCF3AF9"
+        },
+        {
+          "key": "0x00020004",
+          "kind": 2,
+          "number": 4,
+          "what": "pages 200 to 206",
+          "sources": [
+            "speech"
+          ],
+          "offset": 501660,
+          "length": 57360,
+          "crc32": "23141155"
+        },
+        {
+          "key": "0x00020005",
+          "kind": 2,
+          "number": 5,
+          "what": "pages 207 to 213",
+          "sources": [
+            "speech"
+          ],
+          "offset": 559020,
+          "length": 57360,
+          "crc32": "C52396CA"
+        },
+        {
+          "key": "0x00020006",
+          "kind": 2,
+          "number": 6,
+          "what": "pages 214 to 219",
+          "sources": [
+            "speech"
+          ],
+          "offset": 616380,
+          "length": 49166,
+          "crc32": "34F89F5C"
+        }
+      ],
+      "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python -m nexclash.chase_hq_painted <game>.z80 <folder>"
+    }
+  ]
 }

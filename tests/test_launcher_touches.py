@@ -424,6 +424,8 @@ class TestCard(TL.Base):
             "Alien 8 (1985)(Ultimate Play The Game).nxc",
             "Head over Heels (no main line, eight cheats beside two options)": PATCHES /
             "Head over Heels (1987)(Ocean)(128K)" / "Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth].nxc",
+            "Chase H.Q. (no main line, five options beside four cheats)": PATCHES / "Chase H.Q. (1989)(Ocean)(128K)" /
+            "Chase H.Q. (1989)(Ocean)(128K).nxc",
         }
         for name, path in cases.items():
             for ready in (False, True):

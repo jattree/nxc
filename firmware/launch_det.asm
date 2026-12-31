@@ -23,7 +23,7 @@ DET_STAGE_MAX   equ 560
 TEXT_READ       equ 252                     ; the menu's part of INF1 (spec, "Text blocks")
 HELP_READ       equ 1024
 TRN_KEEP        equ 8                       ; the most the menu shows
-TOG_KEEP        equ 4
+TOG_KEEP        equ 5
 NAME_ROOM       equ 26
 RECENT_MAX      equ 10
 RD_SIZE         equ 255                     ; FAVS.TXT and RECENT.TXT read a piece at a time (its length a byte)

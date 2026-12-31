@@ -1,6 +1,6 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 296 released patches against 2,196 supported original file sets. It reconstructed 8,278 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 296 released patches against 2,196 supported original file sets. It reconstructed 8,677 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
 106 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
@@ -77,7 +77,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Castle Master (1990)(Incentive) | 6 | 9 | 6 | 0 | — | Yes | Yes |
 | Cauldron (1985)(Palace) | 10 | 6 | 2 | 0 | — | Yes | Yes |
 | Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 13 | 14 | 8 | 0 | — | Yes | Yes |
-| Chase H.Q. (1989)(Ocean)(128K) | 19 | 6 | 2 | 0 | — | Yes | Yes |
+| Chase H.Q. (1989)(Ocean)(128K) | 19 | 27 | 2 | 0 | — | Yes | Yes |
 | Chuckie Egg (1983)(A'n'F) | 14 | 7 | 6 | 1 | fonts, sprites | Yes | Yes |
 | Chuckie Egg 2 (1985)(A'n'F) | 8 | 3 | 153 | 0 | palettes, sprites | — | — |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
