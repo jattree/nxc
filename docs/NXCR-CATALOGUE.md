@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 291 released patches against 2,172 supported original file sets. It reconstructed 7,922 target and view combinations. The 6,518 asset entries include 2,292 with verified edit footprints. The other 4,226 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 292 released patches against 2,174 supported original file sets. It reconstructed 7,956 target and view combinations. The 6,575 asset entries include 2,292 with verified edit footprints. The other 4,283 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-103 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+104 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -47,6 +47,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 6 | 5 | 2 | 0 | — | Yes | Yes |
 | Arkanoid (1987)(Imagine) | 11 | 3 | 2 | 0 | — | Yes | Yes |
+| Arkanoid - Revenge of Doh (1988)(Imagine) | 2 | 18 | 57 | 0 | palettes, sprites | — | — |
 | Army Moves (1987)(Imagine)(128K)[re-release] | 5 | 4 | 160 | 160 | palettes, sprites, tiles | Yes | Yes |
 | Atic Atac (1983)(Ultimate Play The Game) | 7 | 11 | 2 | 0 | — | Yes | Yes |
 | Atom Ant (1990)(Hi-Tec)(48K-128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
