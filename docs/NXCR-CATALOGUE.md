@@ -1,6 +1,6 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 288 released patches against 2,159 supported original file sets. It reconstructed 7,847 target and view combinations. The 6,354 asset entries include 2,292 with verified edit footprints. The other 4,062 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 288 released patches against 2,160 supported original file sets. It reconstructed 7,874 target and view combinations. The 6,354 asset entries include 2,292 with verified edit footprints. The other 4,062 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
 100 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
@@ -53,7 +53,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | 10 | 2 | 2 | 0 | — | Yes | Yes |
 | Avenger (1986)(Gremlin Graphics)(128K) | 17 | 12 | 0 | 0 | — | — | — |
 | B.C. Bill (1984)(Imagine Software) | 7 | 5 | 0 | 0 | — | — | — |
-| Barbarian - The Ultimate Warrior (1987)(Palace) | 4 | 2 | 0 | 0 | — | — | — |
+| Barbarian - The Ultimate Warrior (1987)(Palace) | 5 | 7 | 0 | 0 | — | — | — |
 | Barbarian II - The Dungeon of Drax (1988)(Palace) | 5 | 4 | 0 | 0 | — | — | — |
 | Batman (1986)(Ocean)[48-128K] | 17 | 16 | 9 | 0 | — | Yes | Yes |
 | Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean) | 4 | 5 | 52 | 45 | sprites | — | — |
