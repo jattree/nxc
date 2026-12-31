@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 283 released patches against 2,116 supported original file sets. It reconstructed 7,704 target and view combinations. The 5,497 asset entries include 2,292 with verified edit footprints. The other 3,205 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 285 released patches against 2,128 supported original file sets. It reconstructed 7,761 target and view combinations. The 6,069 asset entries include 2,292 with verified edit footprints. The other 3,777 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-96 games have mapped gameplay art, a title, a menu, a palette or audio. The other 187 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+98 games have mapped gameplay art, a title, a menu, a palette or audio. The other 187 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -183,6 +183,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Kosmos (1989)(Atlantis Software) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | La Abadia del Crimen (1988)(Opera Soft)(es) | 4 | 27 | 176 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
 | Laser Squad (1988)(Target Games) | 7 | 4 | 1 | 0 | sprites | — | — |
+| Last Ninja 2 (1988)(System 3) | 1 | 2 | 407 | 0 | sprites | — | — |
 | Legend of Avalon, The (1984)(Hewson Consultants) | 7 | 8 | 214 | 0 | palettes, sprites | — | — |
 | Lemmings (1991)(Psygnosis) | 1 | 3 | 2 | 0 | palettes, sprites | — | — |
 | Light Force (1986)(Faster Than Light) | 16 | 10 | 105 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
@@ -245,6 +246,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 5 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 14 | 5 | 2 | 0 | — | Yes | Yes |
+| Rampage (1987)(Activision) | 11 | 7 | 165 | 0 | palettes, sprites | — | — |
 | Ranarama (1987)(Hewson Consultants) | 2 | 3 | 1 | 0 | palettes | — | — |
 | Rastan Saga (1988)(Imagine) | 6 | 4 | 0 | 0 | — | — | — |
 | Rebelstar - 1 Player (1986)(Firebird) | 8 | 5 | 1 | 0 | sprites | — | — |
