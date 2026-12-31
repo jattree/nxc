@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 297 released patches against 2,205 supported original file sets. It reconstructed 8,704 target and view combinations. The 6,707 asset entries include 2,292 with verified edit footprints. The other 4,415 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 298 released patches against 2,216 supported original file sets. It reconstructed 8,737 target and view combinations. The 6,889 asset entries include 2,292 with verified edit footprints. The other 4,597 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-107 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+108 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -268,6 +268,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | RoboCop 2 (1990)(Ocean) | 10 | 4 | 0 | 0 | — | — | — |
 | Rocky Horror Show, The (1985)(CRL Group) | 4 | 5 | 0 | 0 | — | — | — |
 | Rod-Land (1991)(Storm) | 7 | 6 | 317 | 244 | palettes, sprites | — | — |
+| Roller Coaster (1986)(Elite Systems) | 11 | 6 | 182 | 0 | sprites | — | — |
 | Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Saboteur II (1987)(Durell) | 9 | 3 | 57 | 0 | sprites | — | — |
 | Saboteur! (1985)(Durell) | 15 | 3 | 109 | 0 | palettes, sprites | — | — |

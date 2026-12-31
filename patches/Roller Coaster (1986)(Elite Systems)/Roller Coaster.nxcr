@@ -1,0 +1,7763 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.roller-coaster",
+  "revision": 1,
+  "game": {
+    "id": "roller-coaster",
+    "title": "Roller Coaster"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1989)(Encore).tzx",
+          "kind": "tzx",
+          "size": 48027,
+          "sha256": "0d5a718caf01b877045c9cf0708e856f84c7ad351430cb7ec850b998902e360c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems).tap",
+          "kind": "tap",
+          "size": 49343,
+          "sha256": "d898abde230a89edfe57af970ff2beb03cace59819eb0403a87141f17ce82ec7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1989)(Encore)[h Drj].tap",
+          "kind": "tap",
+          "size": 44803,
+          "sha256": "df022173ad32afd10d381d5327a7524d51c45176cb2d567d60befa7d3959537b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems)[cr JanSoft].tzx",
+          "kind": "tzx",
+          "size": 46661,
+          "sha256": "5b1119a5417f8579a58077cbb92f5008f83e4d1279110a8d1146ed98eeca4014"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems)[Sinclair User Covertape][password AMAAAA].tzx",
+          "kind": "tzx",
+          "size": 46191,
+          "sha256": "5eba7999f1fbf6fb4afa165cdbb9d7845923553b6025a05a1ba4e67c81516acc"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems)[Sinclair User Covertape][password WINDOW].tzx",
+          "kind": "tzx",
+          "size": 46172,
+          "sha256": "6cd96ae79f752efd4ae714c529b842ddb68469ef8df2aa7014efa94630bc7c1c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems)[a][Sinclair User Covertape][password WINDOW].tzx",
+          "kind": "tzx",
+          "size": 46189,
+          "sha256": "ee53a345a7fbd49deb343ad58751364295a2f7dfc777f5d6499c8145b9eb1b7b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1985)(Elite Systems).z80",
+          "kind": "z80",
+          "size": 42523,
+          "sha256": "9febce389a427bdc37118c7b97984a54b9634967f0bff7a58d6a0027a408e380"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems).z80",
+          "kind": "z80",
+          "size": 42360,
+          "sha256": "f7d3d3ee132e6a027a42a8cf8e930d783cfc5abffdb8813bdcc2c75d3bad96c2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-10": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems)[a3].z80",
+          "kind": "z80",
+          "size": 42372,
+          "sha256": "e9f5b8e4a3c043dec6a3f35f92104005c2c1da521d2e6899aa3995694ff38df8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems)[a].z80",
+          "kind": "z80",
+          "size": 42375,
+          "sha256": "4cf50473c71a27de0c49bb58686f36cb4c0349cc8d47e9756b52450965e03821"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "82ec2d8662576ba0ed146abfb4c7b572ded7318df1bf4c29084306cf564d4ef8",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f39c466c3e6a2ea97253bf3bd9ec2f0913adff4d7c0d475e8ef1d40051346bc9",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f89adf32ee24a44a2595f328ebfd5772d56cecd66e0e695cea796f42b096664e",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "plain-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "0d8c9d98cca854625a825ccbca69b780fc2b2e7abeb51593ccaa0c47e7eef7d8",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "b1c5d22f280d83d0b506a575127f5137aa30384f40ea399cc2e0a40b1c4589fb",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "1c58acb656d2d0374366a5b0fc25d94066e36e26240bed50a8120bd95d23afae",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "moving-line-07d0-1x40",
+        "moving-line-07d0-26x3",
+        "moving-line-07d0-28x3",
+        "moving-line-0818-28x3",
+        "moving-line-08f0-28x3",
+        "moving-line-3a98-2x3",
+        "moving-line-3a98-2x4",
+        "moving-line-3a98-3x4",
+        "moving-line-3a98-10x2",
+        "moving-line-3a98-11x3",
+        "moving-line-3a98-20x4",
+        "moving-line-3a98-30x4",
+        "player-7d00-1x16",
+        "player-7d10-1x16",
+        "player-7d20-1x16",
+        "player-7d30-1x16",
+        "player-7d40-1x16",
+        "player-7d50-1x16",
+        "player-7d60-1x16",
+        "player-7d70-1x16",
+        "dipper-car-81d0-1x5",
+        "dipper-car-bc4c-1x5",
+        "dipper-car-bc51-1x5",
+        "dipper-car-bc56-1x5",
+        "dipper-car-bc5b-1x5",
+        "dipper-car-bc60-1x5",
+        "dipper-car-bc65-1x5",
+        "dipper-car-bc6a-1x5",
+        "dipper-car-bc6f-1x5",
+        "moving-line-81d8-10x1",
+        "moving-line-81e8-11x1",
+        "rider-cart-b798-2x16",
+        "rider-cart-b7b8-2x16",
+        "rider-cart-b7d8-2x16",
+        "rider-cart-b7f8-2x16",
+        "rider-cart-b818-2x16",
+        "rider-cart-b838-2x16",
+        "rider-cart-b858-2x16",
+        "rider-cart-b878-2x16",
+        "rider-cart-b8d8-2x16",
+        "rider-cart-b8f8-2x16",
+        "rider-cart-b918-2x16",
+        "rider-cart-b938-2x16",
+        "rider-cart-b958-2x16",
+        "rider-cart-b978-2x16",
+        "rider-cart-b998-2x16",
+        "rider-cart-b9b8-2x16",
+        "rider-cart-f679-2x16",
+        "rider-cart-f699-2x16",
+        "rider-cart-f6b9-2x16",
+        "rider-cart-f6d9-2x16",
+        "rider-cart-f6f9-2x16",
+        "rider-cart-f719-2x16",
+        "rider-cart-f739-2x16",
+        "rider-cart-f759-2x16",
+        "rider-cart-f779-2x16",
+        "rider-cart-f799-2x16",
+        "rider-cart-f7b9-2x16",
+        "rider-cart-f7d9-2x16",
+        "rider-cart-f7f9-2x16",
+        "rider-cart-f819-2x16",
+        "rider-cart-f839-2x16",
+        "rider-cart-f859-2x16",
+        "cable-car-b898-2x24",
+        "flying-carpet-bb7c-8x23",
+        "hand-bd80-1x16",
+        "hand-bd90-1x16",
+        "hand-bda0-1x16",
+        "hand-bdb0-1x16",
+        "ski-jump-ring-bf78-2x16",
+        "ski-jump-ring-bf98-2x16",
+        "boat-c078-3x24",
+        "boat-c0c0-3x24",
+        "dodgem-c238-2x7",
+        "dodgem-c248-2x7",
+        "dodgem-c258-2x7",
+        "dodgem-c268-2x7",
+        "dodgem-c278-2x7",
+        "dodgem-c288-2x7",
+        "dodgem-c298-2x7",
+        "dodgem-c2a8-2x7",
+        "carousel-d304-3x24",
+        "carousel-d34c-3x24",
+        "dodgem-car-d394-2x8",
+        "dodgem-car-d3a4-2x8",
+        "lift-d3b4-2x24",
+        "tall-lift-d3b8-2x20",
+        "whale-d4b4-3x16",
+        "whale-d4e4-3x16",
+        "whale-d514-3x16",
+        "whale-d544-3x16",
+        "fish-d574-1x24",
+        "fish-d58c-1x24",
+        "balloon-d5a4-2x24",
+        "big-wheel-d5d4-3x10",
+        "big-wheel-d5fe-3x10",
+        "big-wheel-d61c-3x10",
+        "big-wheel-d646-3x10",
+        "big-wheel-d5d4-3x16",
+        "big-wheel-d61c-3x16",
+        "big-wheel-d5d4-3x24",
+        "big-wheel-d61c-3x24",
+        "big-wheel-d5f8-3x12",
+        "big-wheel-d640-3x12",
+        "waltzer-car-d664-2x11",
+        "waltzer-car-d67a-2x11",
+        "waltzer-car-d690-2x11",
+        "waltzer-car-d6a6-2x11",
+        "waltzer-car-d6bc-2x11",
+        "waltzer-car-d6d2-2x11",
+        "waltzer-car-d6e8-2x11",
+        "waltzer-car-d6fe-2x11",
+        "dodgem-with-pole-d754-2x24",
+        "dodgem-with-pole-d784-2x24",
+        "small-saucer-d7b4-2x7",
+        "small-saucer-d7b4-2x8",
+        "small-saucer-d7c4-2x8",
+        "skull-d7d4-2x16",
+        "skull-d7f4-2x16",
+        "turtle-d814-3x8",
+        "turtle-d82c-3x8",
+        "turtle-d844-3x8",
+        "turtle-d85c-3x8",
+        "spinning-ball-d8e4-1x7",
+        "spinning-ball-d8eb-1x7",
+        "spinning-ball-d8f2-1x7",
+        "spinning-ball-d8f9-1x7",
+        "turning-post-d900-1x16",
+        "turning-post-d910-1x16",
+        "turning-post-d920-1x16",
+        "turning-post-d930-1x16",
+        "saucer-d988-2x8",
+        "saucer-d998-2x8",
+        "saucer-d9a8-2x8",
+        "saucer-d9b8-2x8",
+        "saucer-d9c8-2x8",
+        "saucer-d9d8-2x8",
+        "saucer-d9e8-2x8",
+        "saucer-d9f8-2x8",
+        "tent-roof-da08-8x16",
+        "mine-wagon-dcc0-2x8",
+        "mine-wagon-dcc4-2x6",
+        "miner-with-wagon-dcd8-3x16",
+        "miner-with-wagon-dd08-3x16",
+        "miner-with-wagon-dd38-3x16",
+        "miner-with-wagon-dd68-3x16",
+        "miner-de60-2x16",
+        "miner-de80-2x16",
+        "small-wheel-df70-2x16",
+        "small-wheel-df90-2x16",
+        "small-wheel-df80-2x8",
+        "small-wheel-dfa0-2x8",
+        "small-wheel-df82-2x7",
+        "small-wheel-dfa2-2x7",
+        "bat-dfb0-3x7",
+        "bat-dfc5-3x7",
+        "moving-line-dff0-14x1",
+        "ball-e068-2x16",
+        "ball-e088-2x16",
+        "moving-steps-e0a8-3x16",
+        "moving-steps-e0d8-3x16",
+        "swing-e108-8x8",
+        "pig-e148-3x12",
+        "pig-e16c-3x12",
+        "pig-e190-3x12",
+        "pig-e1b4-3x12",
+        "gondola-f879-2x8",
+        "gondola-f889-2x8",
+        "gondola-f899-2x8",
+        "gondola-f8a9-2x8",
+        "gondola-f8b9-2x8",
+        "gondola-f8c9-2x8",
+        "gondola-f8d9-2x8",
+        "gondola-f8e9-2x8",
+        "gondola-f8f9-2x8",
+        "gondola-f909-2x8",
+        "gondola-f919-2x8",
+        "gondola-f929-2x8",
+        "gondola-f939-2x8",
+        "gondola-f949-2x8",
+        "gondola-f959-2x8",
+        "gondola-f969-2x8"
+      ]
+    }
+  },
+  "assets": {
+    "moving-line-07d0-1x40": {
+      "label": "Moving_line picture 07D0-1x40",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 384
+        }
+      ],
+      "file": "moving-line-07d0-1x40.png",
+      "view": "base"
+    },
+    "moving-line-07d0-26x3": {
+      "label": "Moving_line picture 07D0-26x3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 14,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 384,
+          "length": 1792
+        }
+      ],
+      "file": "moving-line-07d0-26x3.png",
+      "view": "base"
+    },
+    "moving-line-07d0-28x3": {
+      "label": "Moving_line picture 07D0-28x3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 15,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 2176,
+          "length": 1920
+        }
+      ],
+      "file": "moving-line-07d0-28x3.png",
+      "view": "base"
+    },
+    "moving-line-0818-28x3": {
+      "label": "Moving_line picture 0818-28x3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 15,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4096,
+          "length": 1920
+        }
+      ],
+      "file": "moving-line-0818-28x3.png",
+      "view": "base"
+    },
+    "moving-line-08f0-28x3": {
+      "label": "Moving_line picture 08F0-28x3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 15,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 6016,
+          "length": 1920
+        }
+      ],
+      "file": "moving-line-08f0-28x3.png",
+      "view": "base"
+    },
+    "moving-line-3a98-2x3": {
+      "label": "Moving_line picture 3A98-2x3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7936,
+          "length": 256
+        }
+      ],
+      "file": "moving-line-3a98-2x3.png",
+      "view": "base"
+    },
+    "moving-line-3a98-2x4": {
+      "label": "Moving_line picture 3A98-2x4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8192,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "file": "moving-line-3a98-2x4.png",
+      "view": "base"
+    },
+    "moving-line-3a98-3x4": {
+      "label": "Moving_line picture 3A98-3x4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8320,
+          "length": 256
+        }
+      ],
+      "file": "moving-line-3a98-3x4.png",
+      "view": "base"
+    },
+    "moving-line-3a98-10x2": {
+      "label": "Moving_line picture 3A98-10x2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8576,
+          "length": 640
+        }
+      ],
+      "file": "moving-line-3a98-10x2.png",
+      "view": "base"
+    },
+    "moving-line-3a98-11x3": {
+      "label": "Moving_line picture 3A98-11x3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 6,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 9216,
+          "length": 768
+        }
+      ],
+      "file": "moving-line-3a98-11x3.png",
+      "view": "base"
+    },
+    "moving-line-3a98-20x4": {
+      "label": "Moving_line picture 3A98-20x4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 11,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 9984,
+          "length": 1408
+        }
+      ],
+      "file": "moving-line-3a98-20x4.png",
+      "view": "base"
+    },
+    "moving-line-3a98-30x4": {
+      "label": "Moving_line picture 3A98-30x4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 11392,
+          "length": 2048
+        }
+      ],
+      "file": "moving-line-3a98-30x4.png",
+      "view": "base"
+    },
+    "player-7d00-1x16": {
+      "label": "Player picture 7D00-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13440,
+          "length": 256
+        }
+      ],
+      "file": "player-7d00-1x16.png",
+      "view": "base"
+    },
+    "player-7d10-1x16": {
+      "label": "Player picture 7D10-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13696,
+          "length": 256
+        }
+      ],
+      "file": "player-7d10-1x16.png",
+      "view": "base"
+    },
+    "player-7d20-1x16": {
+      "label": "Player picture 7D20-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13440,
+          "length": 256
+        }
+      ],
+      "file": "player-7d20-1x16.png",
+      "view": "base"
+    },
+    "player-7d30-1x16": {
+      "label": "Player picture 7D30-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13696,
+          "length": 256
+        }
+      ],
+      "file": "player-7d30-1x16.png",
+      "view": "base"
+    },
+    "player-7d40-1x16": {
+      "label": "Player picture 7D40-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13568,
+          "length": 128
+        }
+      ],
+      "file": "player-7d40-1x16.png",
+      "view": "base"
+    },
+    "player-7d50-1x16": {
+      "label": "Player picture 7D50-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13824,
+          "length": 128
+        }
+      ],
+      "file": "player-7d50-1x16.png",
+      "view": "base"
+    },
+    "player-7d60-1x16": {
+      "label": "Player picture 7D60-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13568,
+          "length": 128
+        }
+      ],
+      "file": "player-7d60-1x16.png",
+      "view": "base"
+    },
+    "player-7d70-1x16": {
+      "label": "Player picture 7D70-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13824,
+          "length": 128
+        }
+      ],
+      "file": "player-7d70-1x16.png",
+      "view": "base"
+    },
+    "dipper-car-81d0-1x5": {
+      "label": "Dipper_car picture 81D0-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14208,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-81d0-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc4c-1x5": {
+      "label": "Dipper_car picture BC4C-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc4c-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc51-1x5": {
+      "label": "Dipper_car picture BC51-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14464,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc51-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc56-1x5": {
+      "label": "Dipper_car picture BC56-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14592,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc56-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc5b-1x5": {
+      "label": "Dipper_car picture BC5B-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14720,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc5b-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc60-1x5": {
+      "label": "Dipper_car picture BC60-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14720,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc60-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc65-1x5": {
+      "label": "Dipper_car picture BC65-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14848,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc65-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc6a-1x5": {
+      "label": "Dipper_car picture BC6A-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 14976,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc6a-1x5.png",
+      "view": "base"
+    },
+    "dipper-car-bc6f-1x5": {
+      "label": "Dipper_car picture BC6F-1x5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 15104,
+          "length": 128
+        }
+      ],
+      "file": "dipper-car-bc6f-1x5.png",
+      "view": "base"
+    },
+    "moving-line-81d8-10x1": {
+      "label": "Moving_line picture 81D8-10x1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 6,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 15232,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15232,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15232,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15232,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15232,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 2048,
+          "length": 128
+        }
+      ],
+      "file": "moving-line-81d8-10x1.png",
+      "view": "base"
+    },
+    "moving-line-81e8-11x1": {
+      "label": "Moving_line picture 81E8-11x1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 6,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 15360,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15360,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15360,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15360,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15360,
+          "length": 256
+        }
+      ],
+      "file": "moving-line-81e8-11x1.png",
+      "view": "base"
+    },
+    "rider-cart-b798-2x16": {
+      "label": "Rider_cart picture B798-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b798-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b7b8-2x16": {
+      "label": "Rider_cart picture B7B8-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 15872,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-b7b8-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b7d8-2x16": {
+      "label": "Rider_cart picture B7D8-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 16256,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b7d8-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b7f8-2x16": {
+      "label": "Rider_cart picture B7F8-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 256,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b7f8-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b818-2x16": {
+      "label": "Rider_cart picture B818-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 512,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b818-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b838-2x16": {
+      "label": "Rider_cart picture B838-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 768,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-b838-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b858-2x16": {
+      "label": "Rider_cart picture B858-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1152,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-b858-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b878-2x16": {
+      "label": "Rider_cart picture B878-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1536,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 384,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-b878-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b8d8-2x16": {
+      "label": "Rider_cart picture B8D8-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1664,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b8d8-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b8f8-2x16": {
+      "label": "Rider_cart picture B8F8-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1920,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-b8f8-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b918-2x16": {
+      "label": "Rider_cart picture B918-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 2304,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-b918-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b938-2x16": {
+      "label": "Rider_cart picture B938-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 2688,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b938-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b958-2x16": {
+      "label": "Rider_cart picture B958-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 2944,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-b958-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b978-2x16": {
+      "label": "Rider_cart picture B978-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 3200,
+          "length": 256
+        },
+        {
+          "bank": 15,
+          "offset": 2176,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-b978-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b998-2x16": {
+      "label": "Rider_cart picture B998-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 3456,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-b998-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-b9b8-2x16": {
+      "label": "Rider_cart picture B9B8-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 2816,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-b9b8-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f679-2x16": {
+      "label": "Rider_cart picture F679-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 3968,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15744,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-f679-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f699-2x16": {
+      "label": "Rider_cart picture F699-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4096,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-f699-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f6b9-2x16": {
+      "label": "Rider_cart picture F6B9-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4480,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-f6b9-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f6d9-2x16": {
+      "label": "Rider_cart picture F6D9-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4864,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-f6d9-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f6f9-2x16": {
+      "label": "Rider_cart picture F6F9-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5120,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15744,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-f6f9-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f719-2x16": {
+      "label": "Rider_cart picture F719-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4480,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-f719-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f739-2x16": {
+      "label": "Rider_cart picture F739-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 4096,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-f739-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f759-2x16": {
+      "label": "Rider_cart picture F759-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5248,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 4992,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-f759-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f779-2x16": {
+      "label": "Rider_cart picture F779-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5376,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-f779-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f799-2x16": {
+      "label": "Rider_cart picture F799-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5632,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 13568,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-f799-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f7b9-2x16": {
+      "label": "Rider_cart picture F7B9-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5888,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-f7b9-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f7d9-2x16": {
+      "label": "Rider_cart picture F7D9-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6272,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-f7d9-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f7f9-2x16": {
+      "label": "Rider_cart picture F7F9-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6528,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 5504,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-f7f9-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f819-2x16": {
+      "label": "Rider_cart picture F819-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5888,
+          "length": 384
+        }
+      ],
+      "file": "rider-cart-f819-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f839-2x16": {
+      "label": "Rider_cart picture F839-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 5632,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 13568,
+          "length": 128
+        }
+      ],
+      "file": "rider-cart-f839-2x16.png",
+      "view": "base"
+    },
+    "rider-cart-f859-2x16": {
+      "label": "Rider_cart picture F859-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6272,
+          "length": 256
+        }
+      ],
+      "file": "rider-cart-f859-2x16.png",
+      "view": "base"
+    },
+    "cable-car-b898-2x24": {
+      "label": "Cable_car picture B898-2x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6656,
+          "length": 256
+        }
+      ],
+      "file": "cable-car-b898-2x24.png",
+      "view": "base"
+    },
+    "flying-carpet-bb7c-8x23": {
+      "label": "Flying_carpet picture BB7C-8x23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6912,
+          "length": 1280
+        }
+      ],
+      "file": "flying-carpet-bb7c-8x23.png",
+      "view": "base"
+    },
+    "hand-bd80-1x16": {
+      "label": "Hand picture BD80-1x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8192,
+          "length": 128
+        }
+      ],
+      "file": "hand-bd80-1x16.png",
+      "view": "base"
+    },
+    "hand-bd90-1x16": {
+      "label": "Hand picture BD90-1x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8320,
+          "length": 128
+        }
+      ],
+      "file": "hand-bd90-1x16.png",
+      "view": "base"
+    },
+    "hand-bda0-1x16": {
+      "label": "Hand picture BDA0-1x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8448,
+          "length": 128
+        }
+      ],
+      "file": "hand-bda0-1x16.png",
+      "view": "base"
+    },
+    "hand-bdb0-1x16": {
+      "label": "Hand picture BDB0-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8576,
+          "length": 256
+        }
+      ],
+      "file": "hand-bdb0-1x16.png",
+      "view": "base"
+    },
+    "ski-jump-ring-bf78-2x16": {
+      "label": "Ski_jump_ring picture BF78-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8832,
+          "length": 384
+        }
+      ],
+      "file": "ski-jump-ring-bf78-2x16.png",
+      "view": "base"
+    },
+    "ski-jump-ring-bf98-2x16": {
+      "label": "Ski_jump_ring picture BF98-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 9216,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 8960,
+          "length": 256
+        }
+      ],
+      "file": "ski-jump-ring-bf98-2x16.png",
+      "view": "base"
+    },
+    "boat-c078-3x24": {
+      "label": "Boat picture C078-3x24 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 9344,
+          "length": 512
+        }
+      ],
+      "file": "boat-c078-3x24.png",
+      "view": "base"
+    },
+    "boat-c0c0-3x24": {
+      "label": "Boat picture C0C0-3x24 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 9856,
+          "length": 512
+        }
+      ],
+      "file": "boat-c0c0-3x24.png",
+      "view": "base"
+    },
+    "dodgem-c238-2x7": {
+      "label": "Dodgem picture C238-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 10368,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c238-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c248-2x7": {
+      "label": "Dodgem picture C248-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 10496,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c248-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c258-2x7": {
+      "label": "Dodgem picture C258-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 10624,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c258-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c268-2x7": {
+      "label": "Dodgem picture C268-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 10752,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c268-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c278-2x7": {
+      "label": "Dodgem picture C278-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 10880,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c278-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c288-2x7": {
+      "label": "Dodgem picture C288-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11008,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c288-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c298-2x7": {
+      "label": "Dodgem picture C298-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11136,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c298-2x7.png",
+      "view": "base"
+    },
+    "dodgem-c2a8-2x7": {
+      "label": "Dodgem picture C2A8-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11264,
+          "length": 128
+        }
+      ],
+      "file": "dodgem-c2a8-2x7.png",
+      "view": "base"
+    },
+    "carousel-d304-3x24": {
+      "label": "Carousel picture D304-3x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11392,
+          "length": 512
+        }
+      ],
+      "file": "carousel-d304-3x24.png",
+      "view": "base"
+    },
+    "carousel-d34c-3x24": {
+      "label": "Carousel picture D34C-3x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 11904,
+          "length": 512
+        }
+      ],
+      "file": "carousel-d34c-3x24.png",
+      "view": "base"
+    },
+    "dodgem-car-d394-2x8": {
+      "label": "Dodgem_car picture D394-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12416,
+          "length": 256
+        }
+      ],
+      "file": "dodgem-car-d394-2x8.png",
+      "view": "base"
+    },
+    "dodgem-car-d3a4-2x8": {
+      "label": "Dodgem_car picture D3A4-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12672,
+          "length": 256
+        }
+      ],
+      "file": "dodgem-car-d3a4-2x8.png",
+      "view": "base"
+    },
+    "lift-d3b4-2x24": {
+      "label": "Lift picture D3B4-2x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12928,
+          "length": 512
+        }
+      ],
+      "file": "lift-d3b4-2x24.png",
+      "view": "base"
+    },
+    "tall-lift-d3b8-2x20": {
+      "label": "Tall_lift picture D3B8-2x20",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 13440,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 13056,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 13568,
+          "length": 256
+        }
+      ],
+      "file": "tall-lift-d3b8-2x20.png",
+      "view": "base"
+    },
+    "whale-d4b4-3x16": {
+      "label": "Whale picture D4B4-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 13824,
+          "length": 256
+        }
+      ],
+      "file": "whale-d4b4-3x16.png",
+      "view": "base"
+    },
+    "whale-d4e4-3x16": {
+      "label": "Whale picture D4E4-3x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 14080,
+          "length": 384
+        }
+      ],
+      "file": "whale-d4e4-3x16.png",
+      "view": "base"
+    },
+    "whale-d514-3x16": {
+      "label": "Whale picture D514-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 14464,
+          "length": 256
+        }
+      ],
+      "file": "whale-d514-3x16.png",
+      "view": "base"
+    },
+    "whale-d544-3x16": {
+      "label": "Whale picture D544-3x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 14720,
+          "length": 384
+        }
+      ],
+      "file": "whale-d544-3x16.png",
+      "view": "base"
+    },
+    "fish-d574-1x24": {
+      "label": "Fish picture D574-1x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 15104,
+          "length": 256
+        }
+      ],
+      "file": "fish-d574-1x24.png",
+      "view": "base"
+    },
+    "fish-d58c-1x24": {
+      "label": "Fish picture D58C-1x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 15360,
+          "length": 256
+        }
+      ],
+      "file": "fish-d58c-1x24.png",
+      "view": "base"
+    },
+    "balloon-d5a4-2x24": {
+      "label": "Balloon picture D5A4-2x24 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "balloon-d5a4-2x24.png",
+      "view": "base"
+    },
+    "big-wheel-d5d4-3x10": {
+      "label": "Big_wheel picture D5D4-3x10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 15872,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d5d4-3x10.png",
+      "view": "base"
+    },
+    "big-wheel-d5fe-3x10": {
+      "label": "Big_wheel picture D5FE-3x10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 16128,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d5fe-3x10.png",
+      "view": "base"
+    },
+    "big-wheel-d61c-3x10": {
+      "label": "Big_wheel picture D61C-3x10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 0,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d61c-3x10.png",
+      "view": "base"
+    },
+    "big-wheel-d646-3x10": {
+      "label": "Big_wheel picture D646-3x10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 256,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d646-3x10.png",
+      "view": "base"
+    },
+    "big-wheel-d5d4-3x16": {
+      "label": "Big_wheel picture D5D4-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "file": "big-wheel-d5d4-3x16.png",
+      "view": "base"
+    },
+    "big-wheel-d61c-3x16": {
+      "label": "Big_wheel picture D61C-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "file": "big-wheel-d61c-3x16.png",
+      "view": "base"
+    },
+    "big-wheel-d5d4-3x24": {
+      "label": "Big_wheel picture D5D4-3x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1536,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 640,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1664,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d5d4-3x24.png",
+      "view": "base"
+    },
+    "big-wheel-d61c-3x24": {
+      "label": "Big_wheel picture D61C-3x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1920,
+          "length": 512
+        }
+      ],
+      "file": "big-wheel-d61c-3x24.png",
+      "view": "base"
+    },
+    "big-wheel-d5f8-3x12": {
+      "label": "Big_wheel picture D5F8-3x12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 2432,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d5f8-3x12.png",
+      "view": "base"
+    },
+    "big-wheel-d640-3x12": {
+      "label": "Big_wheel picture D640-3x12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 2688,
+          "length": 256
+        }
+      ],
+      "file": "big-wheel-d640-3x12.png",
+      "view": "base"
+    },
+    "waltzer-car-d664-2x11": {
+      "label": "Waltzer_car picture D664-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 2944,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 3072,
+          "length": 128
+        }
+      ],
+      "file": "waltzer-car-d664-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d67a-2x11": {
+      "label": "Waltzer_car picture D67A-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3072,
+          "length": 256
+        }
+      ],
+      "file": "waltzer-car-d67a-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d690-2x11": {
+      "label": "Waltzer_car picture D690-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3328,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "waltzer-car-d690-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d6a6-2x11": {
+      "label": "Waltzer_car picture D6A6-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3456,
+          "length": 256
+        }
+      ],
+      "file": "waltzer-car-d6a6-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d6bc-2x11": {
+      "label": "Waltzer_car picture D6BC-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3712,
+          "length": 256
+        }
+      ],
+      "file": "waltzer-car-d6bc-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d6d2-2x11": {
+      "label": "Waltzer_car picture D6D2-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3968,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 128
+        }
+      ],
+      "file": "waltzer-car-d6d2-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d6e8-2x11": {
+      "label": "Waltzer_car picture D6E8-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "file": "waltzer-car-d6e8-2x11.png",
+      "view": "base"
+    },
+    "waltzer-car-d6fe-2x11": {
+      "label": "Waltzer_car picture D6FE-2x11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4352,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 4224,
+          "length": 128
+        }
+      ],
+      "file": "waltzer-car-d6fe-2x11.png",
+      "view": "base"
+    },
+    "dodgem-with-pole-d754-2x24": {
+      "label": "Dodgem_with_pole picture D754-2x24 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4480,
+          "length": 384
+        }
+      ],
+      "file": "dodgem-with-pole-d754-2x24.png",
+      "view": "base"
+    },
+    "dodgem-with-pole-d784-2x24": {
+      "label": "Dodgem_with_pole picture D784-2x24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4864,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 6016,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 4992,
+          "length": 256
+        }
+      ],
+      "file": "dodgem-with-pole-d784-2x24.png",
+      "view": "base"
+    },
+    "small-saucer-d7b4-2x7": {
+      "label": "Small_saucer picture D7B4-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5248,
+          "length": 256
+        }
+      ],
+      "file": "small-saucer-d7b4-2x7.png",
+      "view": "base"
+    },
+    "small-saucer-d7b4-2x8": {
+      "label": "Small_saucer picture D7B4-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5504,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 5376,
+          "length": 128
+        }
+      ],
+      "file": "small-saucer-d7b4-2x8.png",
+      "view": "base"
+    },
+    "small-saucer-d7c4-2x8": {
+      "label": "Small_saucer picture D7C4-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5632,
+          "length": 128
+        }
+      ],
+      "file": "small-saucer-d7c4-2x8.png",
+      "view": "base"
+    },
+    "skull-d7d4-2x16": {
+      "label": "Skull picture D7D4-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5760,
+          "length": 384
+        }
+      ],
+      "file": "skull-d7d4-2x16.png",
+      "view": "base"
+    },
+    "skull-d7f4-2x16": {
+      "label": "Skull picture D7F4-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6144,
+          "length": 128
+        }
+      ],
+      "file": "skull-d7f4-2x16.png",
+      "view": "base"
+    },
+    "turtle-d814-3x8": {
+      "label": "Turtle picture D814-3x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6272,
+          "length": 256
+        }
+      ],
+      "file": "turtle-d814-3x8.png",
+      "view": "base"
+    },
+    "turtle-d82c-3x8": {
+      "label": "Turtle picture D82C-3x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6528,
+          "length": 256
+        }
+      ],
+      "file": "turtle-d82c-3x8.png",
+      "view": "base"
+    },
+    "turtle-d844-3x8": {
+      "label": "Turtle picture D844-3x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6784,
+          "length": 256
+        }
+      ],
+      "file": "turtle-d844-3x8.png",
+      "view": "base"
+    },
+    "turtle-d85c-3x8": {
+      "label": "Turtle picture D85C-3x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7040,
+          "length": 256
+        }
+      ],
+      "file": "turtle-d85c-3x8.png",
+      "view": "base"
+    },
+    "spinning-ball-d8e4-1x7": {
+      "label": "Spinning_ball picture D8E4-1x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7296,
+          "length": 128
+        }
+      ],
+      "file": "spinning-ball-d8e4-1x7.png",
+      "view": "base"
+    },
+    "spinning-ball-d8eb-1x7": {
+      "label": "Spinning_ball picture D8EB-1x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7424,
+          "length": 128
+        }
+      ],
+      "file": "spinning-ball-d8eb-1x7.png",
+      "view": "base"
+    },
+    "spinning-ball-d8f2-1x7": {
+      "label": "Spinning_ball picture D8F2-1x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7552,
+          "length": 128
+        }
+      ],
+      "file": "spinning-ball-d8f2-1x7.png",
+      "view": "base"
+    },
+    "spinning-ball-d8f9-1x7": {
+      "label": "Spinning_ball picture D8F9-1x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7680,
+          "length": 128
+        }
+      ],
+      "file": "spinning-ball-d8f9-1x7.png",
+      "view": "base"
+    },
+    "turning-post-d900-1x16": {
+      "label": "Turning_post picture D900-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7808,
+          "length": 256
+        }
+      ],
+      "file": "turning-post-d900-1x16.png",
+      "view": "base"
+    },
+    "turning-post-d910-1x16": {
+      "label": "Turning_post picture D910-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "turning-post-d910-1x16.png",
+      "view": "base"
+    },
+    "turning-post-d920-1x16": {
+      "label": "Turning_post picture D920-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "turning-post-d920-1x16.png",
+      "view": "base"
+    },
+    "turning-post-d930-1x16": {
+      "label": "Turning_post picture D930-1x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8320,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "turning-post-d930-1x16.png",
+      "view": "base"
+    },
+    "saucer-d988-2x8": {
+      "label": "Saucer picture D988-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8448,
+          "length": 256
+        }
+      ],
+      "file": "saucer-d988-2x8.png",
+      "view": "base"
+    },
+    "saucer-d998-2x8": {
+      "label": "Saucer picture D998-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8704,
+          "length": 256
+        }
+      ],
+      "file": "saucer-d998-2x8.png",
+      "view": "base"
+    },
+    "saucer-d9a8-2x8": {
+      "label": "Saucer picture D9A8-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8960,
+          "length": 256
+        }
+      ],
+      "file": "saucer-d9a8-2x8.png",
+      "view": "base"
+    },
+    "saucer-d9b8-2x8": {
+      "label": "Saucer picture D9B8-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9216,
+          "length": 256
+        }
+      ],
+      "file": "saucer-d9b8-2x8.png",
+      "view": "base"
+    },
+    "saucer-d9c8-2x8": {
+      "label": "Saucer picture D9C8-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9472,
+          "length": 256
+        }
+      ],
+      "file": "saucer-d9c8-2x8.png",
+      "view": "base"
+    },
+    "saucer-d9d8-2x8": {
+      "label": "Saucer picture D9D8-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9728,
+          "length": 256
+        }
+      ],
+      "file": "saucer-d9d8-2x8.png",
+      "view": "base"
+    },
+    "saucer-d9e8-2x8": {
+      "label": "Saucer picture D9E8-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9984,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 128
+        }
+      ],
+      "file": "saucer-d9e8-2x8.png",
+      "view": "base"
+    },
+    "saucer-d9f8-2x8": {
+      "label": "Saucer picture D9F8-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 10112,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 128
+        }
+      ],
+      "file": "saucer-d9f8-2x8.png",
+      "view": "base"
+    },
+    "tent-roof-da08-8x16": {
+      "label": "Tent_roof picture DA08-8x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 10240,
+          "length": 1280
+        }
+      ],
+      "file": "tent-roof-da08-8x16.png",
+      "view": "base"
+    },
+    "mine-wagon-dcc0-2x8": {
+      "label": "Mine_wagon picture DCC0-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 11520,
+          "length": 256
+        }
+      ],
+      "file": "mine-wagon-dcc0-2x8.png",
+      "view": "base"
+    },
+    "mine-wagon-dcc4-2x6": {
+      "label": "Mine_wagon picture DCC4-2x6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 11776,
+          "length": 256
+        }
+      ],
+      "file": "mine-wagon-dcc4-2x6.png",
+      "view": "base"
+    },
+    "miner-with-wagon-dcd8-3x16": {
+      "label": "Miner_with_wagon picture DCD8-3x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 12032,
+          "length": 512
+        }
+      ],
+      "file": "miner-with-wagon-dcd8-3x16.png",
+      "view": "base"
+    },
+    "miner-with-wagon-dd08-3x16": {
+      "label": "Miner_with_wagon picture DD08-3x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 12032,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 12544,
+          "length": 384
+        }
+      ],
+      "file": "miner-with-wagon-dd08-3x16.png",
+      "view": "base"
+    },
+    "miner-with-wagon-dd38-3x16": {
+      "label": "Miner_with_wagon picture DD38-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 12928,
+          "length": 512
+        }
+      ],
+      "file": "miner-with-wagon-dd38-3x16.png",
+      "view": "base"
+    },
+    "miner-with-wagon-dd68-3x16": {
+      "label": "Miner_with_wagon picture DD68-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13440,
+          "length": 512
+        }
+      ],
+      "file": "miner-with-wagon-dd68-3x16.png",
+      "view": "base"
+    },
+    "miner-de60-2x16": {
+      "label": "Miner picture DE60-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13952,
+          "length": 384
+        }
+      ],
+      "file": "miner-de60-2x16.png",
+      "view": "base"
+    },
+    "miner-de80-2x16": {
+      "label": "Miner picture DE80-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 14336,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 14208,
+          "length": 128
+        }
+      ],
+      "file": "miner-de80-2x16.png",
+      "view": "base"
+    },
+    "small-wheel-df70-2x16": {
+      "label": "Small_wheel picture DF70-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 14592,
+          "length": 384
+        }
+      ],
+      "file": "small-wheel-df70-2x16.png",
+      "view": "base"
+    },
+    "small-wheel-df90-2x16": {
+      "label": "Small_wheel picture DF90-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 14976,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 14720,
+          "length": 256
+        }
+      ],
+      "file": "small-wheel-df90-2x16.png",
+      "view": "base"
+    },
+    "small-wheel-df80-2x8": {
+      "label": "Small_wheel picture DF80-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15104,
+          "length": 256
+        }
+      ],
+      "file": "small-wheel-df80-2x8.png",
+      "view": "base"
+    },
+    "small-wheel-dfa0-2x8": {
+      "label": "Small_wheel picture DFA0-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15360,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 15232,
+          "length": 128
+        }
+      ],
+      "file": "small-wheel-dfa0-2x8.png",
+      "view": "base"
+    },
+    "small-wheel-df82-2x7": {
+      "label": "Small_wheel picture DF82-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15488,
+          "length": 256
+        }
+      ],
+      "file": "small-wheel-df82-2x7.png",
+      "view": "base"
+    },
+    "small-wheel-dfa2-2x7": {
+      "label": "Small_wheel picture DFA2-2x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15744,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 128
+        }
+      ],
+      "file": "small-wheel-dfa2-2x7.png",
+      "view": "base"
+    },
+    "bat-dfb0-3x7": {
+      "label": "Bat picture DFB0-3x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15872,
+          "length": 256
+        }
+      ],
+      "file": "bat-dfb0-3x7.png",
+      "view": "base"
+    },
+    "bat-dfc5-3x7": {
+      "label": "Bat picture DFC5-3x7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 16128,
+          "length": 256
+        }
+      ],
+      "file": "bat-dfc5-3x7.png",
+      "view": "base"
+    },
+    "moving-line-dff0-14x1": {
+      "label": "Moving_line picture DFF0-14x1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 8,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 0,
+          "length": 896
+        },
+        {
+          "bank": 14,
+          "offset": 3968,
+          "length": 128
+        }
+      ],
+      "file": "moving-line-dff0-14x1.png",
+      "view": "base"
+    },
+    "ball-e068-2x16": {
+      "label": "Ball picture E068-2x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 14720,
+          "length": 256
+        }
+      ],
+      "file": "ball-e068-2x16.png",
+      "view": "base"
+    },
+    "ball-e088-2x16": {
+      "label": "Ball picture E088-2x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1024,
+          "length": 128
+        }
+      ],
+      "file": "ball-e088-2x16.png",
+      "view": "base"
+    },
+    "moving-steps-e0a8-3x16": {
+      "label": "Moving_steps picture E0A8-3x16",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1152,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 11392,
+          "length": 128
+        }
+      ],
+      "file": "moving-steps-e0a8-3x16.png",
+      "view": "base"
+    },
+    "moving-steps-e0d8-3x16": {
+      "label": "Moving_steps picture E0D8-3x16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 1408,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 11392,
+          "length": 128
+        }
+      ],
+      "file": "moving-steps-e0d8-3x16.png",
+      "view": "base"
+    },
+    "swing-e108-8x8": {
+      "label": "Swing picture E108-8x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1792,
+          "length": 640
+        }
+      ],
+      "file": "swing-e108-8x8.png",
+      "view": "base"
+    },
+    "pig-e148-3x12": {
+      "label": "Pig picture E148-3x12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 2432,
+          "length": 256
+        }
+      ],
+      "file": "pig-e148-3x12.png",
+      "view": "base"
+    },
+    "pig-e16c-3x12": {
+      "label": "Pig picture E16C-3x12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 2688,
+          "length": 256
+        }
+      ],
+      "file": "pig-e16c-3x12.png",
+      "view": "base"
+    },
+    "pig-e190-3x12": {
+      "label": "Pig picture E190-3x12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 2944,
+          "length": 256
+        }
+      ],
+      "file": "pig-e190-3x12.png",
+      "view": "base"
+    },
+    "pig-e1b4-3x12": {
+      "label": "Pig picture E1B4-3x12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3200,
+          "length": 256
+        }
+      ],
+      "file": "pig-e1b4-3x12.png",
+      "view": "base"
+    },
+    "gondola-f879-2x8": {
+      "label": "Gondola picture F879-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f879-2x8.png",
+      "view": "base"
+    },
+    "gondola-f889-2x8": {
+      "label": "Gondola picture F889-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3584,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f889-2x8.png",
+      "view": "base"
+    },
+    "gondola-f899-2x8": {
+      "label": "Gondola picture F899-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f899-2x8.png",
+      "view": "base"
+    },
+    "gondola-f8a9-2x8": {
+      "label": "Gondola picture F8A9-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f8a9-2x8.png",
+      "view": "base"
+    },
+    "gondola-f8b9-2x8": {
+      "label": "Gondola picture F8B9-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3968,
+          "length": 256
+        }
+      ],
+      "file": "gondola-f8b9-2x8.png",
+      "view": "base"
+    },
+    "gondola-f8c9-2x8": {
+      "label": "Gondola picture F8C9-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4224,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 4096,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f8c9-2x8.png",
+      "view": "base"
+    },
+    "gondola-f8d9-2x8": {
+      "label": "Gondola picture F8D9-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4352,
+          "length": 256
+        }
+      ],
+      "file": "gondola-f8d9-2x8.png",
+      "view": "base"
+    },
+    "gondola-f8e9-2x8": {
+      "label": "Gondola picture F8E9-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4608,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 4096,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f8e9-2x8.png",
+      "view": "base"
+    },
+    "gondola-f8f9-2x8": {
+      "label": "Gondola picture F8F9-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4736,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8576,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f8f9-2x8.png",
+      "view": "base"
+    },
+    "gondola-f909-2x8": {
+      "label": "Gondola picture F909-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4864,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8832,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f909-2x8.png",
+      "view": "base"
+    },
+    "gondola-f919-2x8": {
+      "label": "Gondola picture F919-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4992,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9088,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f919-2x8.png",
+      "view": "base"
+    },
+    "gondola-f929-2x8": {
+      "label": "Gondola picture F929-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5120,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9344,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f929-2x8.png",
+      "view": "base"
+    },
+    "gondola-f939-2x8": {
+      "label": "Gondola picture F939-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5248,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f939-2x8.png",
+      "view": "base"
+    },
+    "gondola-f949-2x8": {
+      "label": "Gondola picture F949-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5376,
+          "length": 256
+        }
+      ],
+      "file": "gondola-f949-2x8.png",
+      "view": "base"
+    },
+    "gondola-f959-2x8": {
+      "label": "Gondola picture F959-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5632,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 4480,
+          "length": 128
+        }
+      ],
+      "file": "gondola-f959-2x8.png",
+      "view": "base"
+    },
+    "gondola-f969-2x8": {
+      "label": "Gondola picture F969-2x8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5760,
+          "length": 256
+        }
+      ],
+      "file": "gondola-f969-2x8.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "38c21eef1dd5d53f302fba5a045b0c43368878b7c94824e267b0780d873490cc",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Elite Systems, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "roller_coaster_sprites",
+      "nex_md5": "2cb0b77451fd17bb608dfc0703b47698",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "New features: Solid figures over the scenery, no colour clash; Figure outlines (option: none). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "145d21a832d5e9a6964400d5c1b81d62f1358a7147e6498838c0848996533371",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2027-01-01 (NexClash record roller_coaster)",
+      "replay_when": "2027-01-01"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "df2738cc86b664a1a7ab2a368eee777d862ac8e1c832f372a53a44710a950340"
+}
