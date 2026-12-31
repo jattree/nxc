@@ -272,7 +272,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.5",
-    "patch_sha256": "35ae95763560e6cf79eba87a316f6b98a6e601aeddb5ddf111d7179ee10c5d07",
+    "patch_sha256": "3b9ca6ba653c51e6e15f109c6c401251c1d060532147c478beb38cbca32c8921",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -302,7 +302,8 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: All twelve parts in memory, no tape prompts; Enhanced colours: figures in the arcade's, by round; Enhanced colours: the title's hero, GAME OVER too; A pad works from the title on, its second button jumps; Painted scenery: view, panel, figures, from a pack; Painted scenery: title, menu and end pages too; Painted scenery: enemies walk in four steps. Everything optional is off at the start: the game looks as the original does. Painted scenery: a painted view over a backdrop that moves at half speed, painted figures, panel, title, menu and end pages. New in 1.5: the lion walks in four steps and the arms of six more enemies swing as they walk; what they do and what hits them is the original's. It needs the .nxb beside the patch. A Next with 2 MB gets finer pictures. Each part starts up to 3 seconds later. The pace is the original's. A pad: button 1 starts and strikes, button 2 jumps. SPACE ends the game, as in the original; hold G and H together in play for the cheats.",
       "tested": "NexClash: every picture of twelve recorded parts, the whole game to its end, compared with the original; the twelve parts and their colours; the parts compared with what the tape loads; simulated boot; the painted scenery against its pictures, dot by dot, at 1,115 places of the recordings, with 1 MB and with 2 MB, and the painted pages outside play with their fades. OverSpec. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
-      "cheats_source": "Infinite energy and Infinite lives: after the published POKEs for Rastan, as collected in the .pok files Rastan (1988)(Imagine Software) and Rastan - 48k (39895,0 and 40269,5), each a little changed: the energy bar stays full, and the last life never ends the game, as 40269,5 now and then did. New here, both harder: Hits cost double, One life only."
+      "cheats_source": "Infinite energy and Infinite lives: after the published POKEs for Rastan, as collected in the .pok files Rastan (1988)(Imagine Software) and Rastan - 48k (39895,0 and 40269,5), each a little changed: the energy bar stays full, and the last life never ends the game, as 40269,5 now and then did. New here, both harder: Hits cost double, One life only.",
+      "enhanced_1": "Figures, weapons and shots in colours of their own, the arcade's by round, and the title's hero. Only figures change."
     },
     "patch_proof_sha256": "38373576226f0b4e1e335a8c717a7d94a295138c180362209f339139c2aa0f22",
     "patch_proof": {

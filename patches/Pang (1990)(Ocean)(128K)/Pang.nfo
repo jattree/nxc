@@ -37,6 +37,10 @@
 
   Colours     Default (the game's own) plus: Yellow, Magenta, chosen on the
               menu, off by default.
+  Yellow      Bright yellow balls, black inside. Only the balls change. A
+              painted set, colourist not named.
+  Magenta     Bright magenta balls with a white shine. Only the balls change.
+              A painted set, colourist not named.
 
   Changes     1.3: New line Atari ST music (key 9). Two lines became one:
               Balls yellow and Balls magenta are now Ball colour (key 6),

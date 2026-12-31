@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 281 released patches against 2,101 supported original file sets. It reconstructed 7,667 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 282 released patches against 2,102 supported original file sets. It reconstructed 7,676 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 186 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 187 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -233,6 +233,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Pentagram (1986)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Phantomas (1986)(Dinamic)(ES) | 9 | 5 | 0 | 0 | — | — | — |
 | Pinball Wizard (1983)(CP)(16K) | 8 | 6 | 1 | 0 | sprites | — | — |
+| Pippo (1986)(Mastertronic) | 1 | 9 | 0 | 0 | — | — | — |
 | Platoon (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Pogo (1984)(Ocean Software) | 10 | 13 | 0 | 0 | — | — | — |
 | Power Drift (1989)(Activision) | 6 | 3 | 86 | 0 | sprites | — | — |
