@@ -1,0 +1,381 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.elevator-action",
+  "revision": 1,
+  "game": {
+    "id": "elevator-action",
+    "title": "Elevator Action"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (corrected 48k version).TAP",
+          "kind": "tap",
+          "size": 30815,
+          "sha256": "bef6620999823d9500615e560d19a859805820e3ccd8e0da6851c9e261db70b1"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (corrected 128k version).TAP",
+          "kind": "tap",
+          "size": 48481,
+          "sha256": "cb1908e3dd0e36b34f24b44d4a9486c1f2d49e0326f46c1c2374f32baeeedb2a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K).tap",
+          "kind": "tap",
+          "size": 30815,
+          "sha256": "5025196fe749bc4d5a374c704bf73033ccebbd079b67e303c9fd69c402d3beed"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 49031,
+          "sha256": "8f2097555dd5eb72e34025db3d1a44785a4f47a6b62668549754513225aec031"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K)[a].tap",
+          "kind": "tap",
+          "size": 48481,
+          "sha256": "9718bed3e80b97bf583943f1806abf8392500db36235bea142aebedee6ab1658"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 49031,
+          "sha256": "d0ae81f24aa0929987b01d2c51ff610b2eb188637091527fd1d7506dc2425b47"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-7": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K)[h].tzx",
+          "kind": "tzx",
+          "size": 49395,
+          "sha256": "23fb5534d89365d47e2b9f29ee5d35d2e3a9a201ab09d33fdce6ecc1469000d9"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-8": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K)[a2].tap",
+          "kind": "tap",
+          "size": 49364,
+          "sha256": "d31b96ac738e7bd6b482c4541e944d8e98e50bd9bb5c03efabda0c6f0bcd9deb"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-9": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 49015,
+          "sha256": "aa7cbc7da2a305bf31fc518b9fe0abd4d97cb697a02d34c3ad3be4c396e95ed8"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-10": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Bug-Byte)(48K-128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49031,
+          "sha256": "b77cab10d84434e325494def90d6ddbc5883cb830a9a37048e86b1bc11125682"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-11": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "Elevator Action (1987)(Quicksilva)(48K-128K)[h Bill Gilbert].tap",
+          "kind": "tap",
+          "size": 41180,
+          "sha256": "9d7319cfac32f220d87cf2a8519e4d1b6fc059e358fff930ce415cf4d46c33e6"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Quicksilva, 1987",
+      "files": [
+        {
+          "name": "elevator_action.z80",
+          "kind": "z80",
+          "size": 32255,
+          "sha256": "1bd7a32a79ac9422ddc1668b07389aa7f8637d9258f9081a68ca9582d4b84013"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f1e4da4bbafde5dcf1120999cc0bf658e89ae76e5d6ce300961b0379c256c01f",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bd6aef39a802b409f1a9189d320700a056306600e06a2b2e8f43d4b5a034f0c2",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "96b9b589f6be68b211dc0f6f2830efd6845e75c31333c8c54966c14e0217368a",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 45 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#0000ff",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 5760
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.2",
+    "patch_sha256": "f1263a7d56fec47af2d448dfbabef4f1adcf5fc82f0d952474b533d7b23bb1c8",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Quicksilva, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.2",
+      "mark": "bronze",
+      "build": "elevator_action_sprites",
+      "nex_md5": "94a752d0bffb90a641e7b54911f2c35f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26; this version has not been yet."
+    },
+    "patch_proof_sha256": "564db1b0d80413a43116b299b744bbb5f691cfb651b794b78185defc62eb3dea",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-31 (NexClash record elevator_action)",
+      "replay_when": "2026-12-31",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.01%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "a7771e7848a099ad60f782b99dcce0427669b86ebaaea46b6427256532a57813"
+}
