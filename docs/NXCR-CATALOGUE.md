@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 266 released patches against 2,041 supported original file sets. It reconstructed 7,375 target and view combinations. The 4,665 asset entries include 2,292 with verified edit footprints. The other 2,373 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 274 released patches against 2,075 supported original file sets. It reconstructed 7,491 target and view combinations. The 5,198 asset entries include 2,292 with verified edit footprints. The other 2,906 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-89 games have mapped gameplay art, a title, a menu, a palette or audio. The other 177 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 179 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -42,6 +42,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Alter Ego (2011)(RetroSouls)(RU) | 4 | 10 | 33 | 33 | sprites | — | — |
 | Altered Beast (1988)(Activision)[128K] | 12 | 5 | 2 | 0 | — | Yes | Yes |
 | Amaurote (1987)(Mastertronic Added Dimension) | 5 | 3 | 24 | 0 | sprites | — | — |
+| Anarchy (1987)(Rack-It) | 5 | 9 | 1 | 0 | palettes | — | — |
 | Ant Attack (1983)(Quicksilva) | 10 | 3 | 0 | 0 | — | — | — |
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 6 | 5 | 2 | 0 | — | Yes | Yes |
@@ -58,6 +59,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean) | 4 | 5 | 52 | 45 | sprites | — | — |
 | Batman - The Movie (1989)(Ocean)(128K) | 14 | 5 | 0 | 0 | — | — | — |
 | Battlecar Marauder (1988)(Hewson Consultants)(128K) | 10 | 6 | 144 | 25 | sprites | — | — |
+| Batty (1987)(Hit-Pak) | 4 | 6 | 62 | 0 | sprites | — | — |
 | Beyond the Ice Palace (1988)(Elite Systems)(128K) | 8 | 2 | 2 | 0 | — | Yes | Yes |
 | Bomb Jack (1986)(Elite Systems) | 5 | 5 | 4 | 0 | sprites | Yes | Yes |
 | Booty (1984)(Firebird) | 11 | 9 | 2 | 0 | — | Yes | Yes |
@@ -134,6 +136,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 9 | 3 | 2 | 0 | — | Yes | Yes |
 | Gauntlet (1986)(US Gold) | 6 | 4 | 4 | 4 | palettes | — | Yes |
 | Ghosts 'n Goblins (1986)(Elite Systems) | 3 | 5 | 2 | 0 | — | Yes | Yes |
+| Ghouls 'n' Ghosts (1989)(U.S. Gold) | 2 | 3 | 0 | 0 | — | — | — |
 | Great Escape, The (1986)(Ocean) | 11 | 4 | 5 | 0 | sprites | Yes | Yes |
 | Green Beret (1986)(Imagine) | 12 | 9 | 5 | 5 | palettes | Yes | Yes |
 | Gryzor (1987)(Ocean)(48K-128K) | 7 | 4 | 2 | 0 | — | Yes | Yes |
@@ -179,6 +182,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Kosmos (1989)(Atlantis Software) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | La Abadia del Crimen (1988)(Opera Soft)(es) | 4 | 27 | 176 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
 | Laser Squad (1988)(Target Games) | 7 | 4 | 1 | 0 | sprites | — | — |
+| Legend of Avalon, The (1984)(Hewson Consultants) | 7 | 8 | 214 | 0 | palettes, sprites | — | — |
 | Lemmings (1991)(Psygnosis) | 1 | 3 | 2 | 0 | palettes, sprites | — | — |
 | Light Force (1986)(Faster Than Light) | 16 | 10 | 105 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 2 | 4 | 3 | 0 | playfields | Yes | Yes |
@@ -220,6 +224,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Olli & Lissa II - Halloween (1987)(Silverbird Software) | 10 | 8 | 2 | 0 | — | Yes | Yes |
 | Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | 7 | 5 | 2 | 0 | — | Yes | Yes |
 | Operation Wolf (1988)(Ocean) | 23 | 13 | 0 | 0 | — | — | — |
+| Outcast (1987)(CRL Group) | 6 | 5 | 60 | 0 | palettes, sprites | — | — |
 | Pac-Mania (1988)(Grandslam)(128K) | 9 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Paperboy (1986)(Elite Systems) | 12 | 9 | 38 | 38 | sprites | — | — |
@@ -235,6 +240,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 4 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 14 | 5 | 2 | 0 | — | Yes | Yes |
+| Ranarama (1987)(Hewson Consultants) | 2 | 3 | 1 | 0 | palettes | — | — |
 | Rebelstar - 1 Player (1986)(Firebird) | 8 | 5 | 1 | 0 | sprites | — | — |
 | Renegade (1987)(Imagine)(128K) | 2 | 5 | 2 | 0 | — | Yes | Yes |
 | Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | 9 | 3 | 6 | 0 | playfields | Yes | Yes |
@@ -268,9 +274,11 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Starquake (1985)(Bubble Bus) | 16 | 8 | 2 | 0 | — | Yes | Yes |
 | Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | 6 | 4 | 2 | 0 | — | Yes | Yes |
 | Stormlord (1989)(Hewson Consultants) | 6 | 5 | 3 | 0 | — | Yes | Yes |
+| Strike Force Cobra (1986)(Piranha) | 3 | 7 | 0 | 0 | — | — | — |
 | Super Tank Simulator (1989)(Codemasters) | 3 | 34 | 5 | 3 | palettes, sprites | Yes | — |
 | Switchblade (1991)(Gremlin Graphics) | 6 | 2 | 1 | 0 | palettes | — | — |
 | Target - Renegade (1988)(Imagine)(128K) | 9 | 3 | 2 | 0 | — | Yes | Yes |
+| Technician Ted (1984)(Hewson Consultants) | 5 | 7 | 195 | 0 | palettes, sprites | — | — |
 | Terra Cresta (1986)(Imagine)(128K) | 5 | 3 | 0 | 0 | — | — | — |
 | Terramex (1987)(Grandslam Entertainments)(128K) | 10 | 8 | 0 | 0 | — | — | — |
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |

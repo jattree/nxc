@@ -1,0 +1,180 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.ranarama",
+  "revision": 1,
+  "game": {
+    "id": "ranarama",
+    "title": "Ranarama"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Rana Rama (1987)(Hewson Consultants).z80",
+          "kind": "z80",
+          "size": 38541,
+          "sha256": "d4d13d1bc702fd6e1712067618f0e6f9ed40192abc1ed797251502e83704eda7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "ranarama.z80",
+          "kind": "z80",
+          "size": 38571,
+          "sha256": "c68d4f34a15d57c39c8cedaccc577f9178a53a4d11847d6c35e8072b1c98e6a4"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "76dedfba88ff046bafc83e7fd9fbbd33a551008c2fc44d991599eb6e721a9867",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6561d44e4ff1e52be94afe592eef36c10263d37e0224ef98f172b615afde6005",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial"
+      }
+    },
+    "plain-0": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7f6ca93dae2111e7a46c7bbb63a57641dc04705398430cec5bdb450cad309f93",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 1,
+        "colours": 15
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4138,
+          "length": 15
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "3254647f3de0ab20a6aa76706265e2444f05458adc6a1da5bf3839d0e891db90",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "silver",
+      "build": "ranarama_sprites",
+      "nex_md5": "ddeef6e2d21f006f800d857df2a2b23b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next."
+    },
+    "patch_proof_sha256": "8e535891610a64b72be37db522954574caa439ba39f0b70925e8de5d1dd8f4d6",
+    "patch_proof": {
+      "replay": "matched the original on a person's play from the title through several rooms and the rune screens, 2026-12-20; this build passed the check on the recording 2026-12-25",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "b72877d3929afe7e55f8125e36ce0a436c8a90d79c05c3b366903602270097e0"
+}
