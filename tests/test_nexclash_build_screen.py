@@ -1,6 +1,7 @@
 """INF1's build_screen (spec, "INF1"): at ENTER with the main line on, the loader (firmware/nexclash.asm, on
 nexclash_harness.py) reads 6,912 bytes of the game file, from the offset given, straight to the display, before the game
-is checked, with Patching on the last line and a dot for each bank made. Without the key nothing changes. Only the
+is checked. While Fogjaw goes round the border (test_patching_look.py) the picture is left as it is; with no page to spare
+for him, Patching comes on the last line with a dot for each bank made. Without the key nothing changes. Only the
 synthetic vectors are used: their files hold no screen, so what shows is whatever lies at the offset."""
 from __future__ import annotations
 
@@ -39,8 +40,8 @@ def text_cells(n: int) -> set[int]:
 
 @T.needs_tools
 class BuildScreen(T.Base):
-    def go(self, patch: bytes, game: bytes = GAME, keys=("enter",)):
-        m = self.machine({"patch.nxc": patch, NAME: game}, keys=keys)
+    def go(self, patch: bytes, game: bytes = GAME, keys=("enter",), **machine):
+        m = self.machine({"patch.nxc": patch, NAME: game}, keys=keys, **machine)
         shots = {}
         m.callbacks["unlock"] = lambda: shots.setdefault("unlock", bytes(m.m.memory[0x4000:0x5B00]))
         m.set_phases(T.PHASES + ["unlock"])
@@ -65,9 +66,23 @@ class BuildScreen(T.Base):
         self.assertFalse(failed, message)
         self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(PATCH, game=GAME))
         want = GAME[OFFSET:OFFSET + SCREEN]
-        self.assertTrue(rows(at_unlock)[LAST_LINE].startswith("Patching"))
-        self.assertNotEqual(rows(at_unlock)[LAST_LINE][8], ".")
-        self.assertLessEqual({i for i in range(SCREEN) if at_unlock[i] != want[i]}, text_cells(8))
+        self.assertEqual(at_unlock, want)
+        self.assertEqual(bytes(m.m.memory[0x4000:0x5B00]), want)    # nor a word on it later: Fogjaw is on the border
+        self.assertEqual((m.m.memory[0x5C8D], m.m.memory[0x5C48]), (7, 7))
+        self.assertEqual(m.clean(), SYSVARS)
+
+    def test_with_no_page_for_fogjaw_the_last_line_says_it(self) -> None:
+        f = nxc.set_field(PATCH, GAME, "build_screen", str(OFFSET))
+        for free in range(16, 4, -1):               # the fewest pages the build still goes with
+            m, failed, message, at_unlock = self.go(f, free_pages=free)
+            if failed:
+                break
+            last = m, at_unlock
+        self.assertIn("RAM", message)
+        m, at_unlock = last
+        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(PATCH, game=GAME))
+        want = GAME[OFFSET:OFFSET + SCREEN]
+        self.assertEqual(at_unlock, want)
         final = bytes(m.m.memory[0x4000:0x5B00])
         line = rows(final)[LAST_LINE]
         self.assertEqual(line, "Patching" + "." * 24)   # the 24 dots spread over the banks, the last at the edge

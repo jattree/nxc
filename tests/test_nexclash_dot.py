@@ -103,6 +103,14 @@ def row(key: str, label: str, value: str) -> str:
     return (key + " " + label)[:32 - len(value)].ljust(32 - len(value)) + value
 
 
+def no_limit(before: bytes, now: bytes) -> bytes:
+    """A .nex that carries its menu as a version before 26.12.31 made it, with that menu's limit of two choices taken out:
+    its one byte goes from 2 to none (255). Nothing else may differ; `now` only says where the byte is."""
+    at = [i for i, (a, b) in enumerate(zip(before, now)) if a != b]
+    assert len(before) == len(now) and len(at) == 1 and before[at[0]] == nxc.OLD_HOLD, (len(before), len(now), at[:8])
+    return before[:at[0]] + bytes((nxc.NO_CAP,)) + before[at[0] + 1:]
+
+
 def text_of(patch: bytes, tag: bytes) -> dict[str, str]:
     for t, d in nxc.blocks(patch)[1]:
         if t == tag:

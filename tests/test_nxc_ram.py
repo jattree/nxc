@@ -158,7 +158,8 @@ class BigOption(unittest.TestCase):
         self.assertEqual(old.apply(self.patch, game=self.tap), self.nex)
         self.assertEqual(old.colour_sets(self.patch), [])
         self.assertEqual([l[1] for l in old.menu_lines(self.patch)], [l[1] for l in nxc.menu_lines(self.patch, 47)])
-        self.assertEqual(old.apply_menu(self.patch, self.tap), nxc.apply_menu(self.patch, self.tap, ram_top=47))
+        now = nxc.apply_menu(self.patch, self.tap, ram_top=47)
+        self.assertEqual(T.no_limit(old.apply_menu(self.patch, self.tap), now), now)
         with self.assertRaises(old.Wrong):
             old.apply(self.patch, game=self.tap, colours="Enhanced")
 
