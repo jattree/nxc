@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       R-Type
   Publisher   Electric Dreams, 1988
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -91,6 +91,7 @@
               1.2: Music, AY effects, no music and Kempston mouse options from
               Goodboy & Tiboh's R-Type GT mod (2019).
               1.3: G and H held together in play open the cheats.
+              1.4: the G+H menu no longer uses memory the game needs.
 
   Note        Layer 2 scenery with half-pixel hardware scroll, figures as
               filled hardware sprites that glide; the original code runs as

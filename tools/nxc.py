@@ -1270,7 +1270,7 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
     bl.insert(0, [b'OPT1', bytes((wanted, flags, highest_bank))])
     f = seal(MAGIC + bytes((1, 0)) + nonce, bl, st)
     if apply(f, game=game) != out: raise Wrong('the patch does not rebuild the build it was made from')
-    if tape is not None and tape_banks:      # the clash fix off's plain .nex: Wrong if it cannot be made, its tail's place too
+    if tape is not None and tape_banks and info.get('main_line') != 'none':      # the clash fix off's plain .nex: Wrong if it cannot be made, its tail's place too; main_line=none: no loader ever makes one
         opened = check_key(f, game); snap = game_snapshot(opened, game)
         if snap.is128: plain_nex(snap.header, snap.banks, (), dict(opened[1])[b'OPT1'][2])
     for stream_index, kind, choice, name, painted, added in big_pending:

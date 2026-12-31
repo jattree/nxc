@@ -211,6 +211,31 @@ class Rebuild(unittest.TestCase):
                 self.assertEqual(nxc.original_with_pokes(patch, tape, chosen), bytes(want))
         self.assertEqual(nxc.original_with_pokes(patch, tap, []), nxc.start_snapshot(head, banks))
 
+    def test_a_start_with_no_place_for_the_tail_needs_no_main_line(self) -> None:
+        """A 128K start with SP at 0xFFF9 and 0x5B00 in use, and a bank above 7: refused, but for a patch with no main
+        line, whose menu never offers the plain game; what it rebuilds is the build, as for any other."""
+        blocks = G.data_blocks()
+        start = {b: bytearray(d) for b, d in G.start_banks(blocks, True).items()}
+        start[5][0x1B00:0x1B00 + nxc.PLAIN_TAIL_LEN] = bytes(range(1, nxc.PLAIN_TAIL_LEN + 1))
+        start = {b: bytes(d) for b, d in start.items()}
+        z80 = bytearray(G.start_z80(start))
+        z80[8:10] = struct.pack("<H", 0xFFF9)
+        nex, _ = G.build(start, blocks, nxc.ORDER, 20)
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            tmp = Path(d)
+            (tmp / "game.tap").write_bytes(G.tap(blocks))
+            (tmp / "start.z80").write_bytes(z80)
+            (tmp / "o.nex").write_bytes(nex)
+
+            def make(**info):
+                return nxc.make(str(tmp / "game.tap"), str(tmp / "o.nex"), dict(title="Tape Game", file="game.tap"), dict(build="t", publisher="T, 2026", **info),
+                                start=str(tmp / "start.z80"), tape_banks=[20])[0]
+            with self.assertRaisesRegex(nxc.Wrong, "no place for the plain .nex's start-up tail"):
+                make()
+            patch = make(main_line="none")
+        self.assertFalse(nxc.has_main_line(patch))
+        self.assertEqual(nxc.apply(patch, game=G.tap(blocks)), nex)
+
     def test_a_trainer_poke_in_an_extra_bank(self) -> None:
         patch, nex, tap, tzx, z80, banks = made(tzx_too=False, trainers=[nxc.trn1("Level", [(20, 0x3F05, 0x42), (2, 0x2011, 0x07)])])
         extra = nxc.game_snapshot(nxc.check_key(patch, tap), tap).banks[20]

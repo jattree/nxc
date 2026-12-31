@@ -21,6 +21,9 @@ REGS = dict(af=0x1245, bc=0x5678, de=0x9ABC, hl=0xDEF0, ix=0x1111, iy=0x2222, al
 START = {0x06: 0xBB, 0x07: 0x00, 0x14: 0x00, 0x15: 0x03, 0x26: 5, 0x27: 9, 0x40: 7, 0x43: 0x21, 0x62: 0xC0, 0x68: 0x08, 0x69: 0x80, 0x6B: 0x81, 0x8C: 0x80}
 
 
+OWN, EIGHT = "in its own place", "in eight bytes"
+
+
 class PlayMachine(N.NexMachine):
     KEYS = {**N.NexMachine.KEYS, "g": (0xFD, 4), "h": (0xBF, 4), "break": (0xFE, 0)}
 
@@ -93,7 +96,7 @@ class PlayMachine(N.NexMachine):
         code = bytes(self.page(2 * bank)) + bytes(self.page(2 * bank + 1)) + bytes(2)
         for a in range(0x2000):
             if code[a] == 0xED and code[a + 1] in Z80N: m.set_breakpoint(a)
-        for a in (*range(0x5B80, 0x5B80 + 27), 0xA100, *range(0x5C00, 0x5C10), 0xA110, 0xA200): m.set_breakpoint(a)
+        for a in (*range(0x5B80, 0x5B80 + 27), 0xA100, *range(0x5C00, 0x5C10), 0xA110, 0xA200, *range(hook, hook + 8), m.sp - 14): m.set_breakpoint(a)
         m.set_breakpoint(to); m.pc = hook
         for _ in range(4_000_000):
             m.ticks_to_stop = 5_000_000; m.run(); pc = m.pc
@@ -129,14 +132,17 @@ class PlayMenuRun(unittest.TestCase):
         cls.kinds = {name: T.nxc.apply(fix.menu(patch, **more), game=fix.game) for name, patch, more in
                      (("in the ROM copy", fix.patch, {}), ("in memory", fix.patch, dict(way_at=0x5B80)), ("no ROM copy", fix.norom, dict(way_at=0x5B80)))}
         cls.kinds["in three places"] = T.nxc.apply(T.P.move_way(fix.menu(fix.patch, way_at=0x5B80), fix.game, 0x5C00, 0xA110, 0xA200)[0], game=fix.game)
+        own = [T.nxc.apply(T.P.move_way(fix.menu(fix.patch, way_at=0x5B80), fix.game, code=T.WAS + T.MORE, ints=on)[0], game=fix.game) for on in (True, False)]
+        cls.kinds[OWN], cls.own_off = own
+        cls.kinds[EIGHT], cls.eight_off = [T.nxc.apply(T.P.move_way(fix.menu(fix.patch, way_at=0x5B80), fix.game, 0x5C00, ints=on)[0], game=fix.game) for on in (True, False)]
 
     def run_one(self, kind, keys, iff, there=()):
-        nex = self.kinds[kind]; offs = T.offsets(nex)
+        nex = {OWN: self.own_off, EIGHT: self.eight_off}[kind] if kind in (OWN, EIGHT) and not iff else self.kinds[kind]; offs = T.offsets(nex)
         rom = bytearray(nex[offs[12]:][:0x4000] if kind != "no ROM copy" else N.ROM)
         with mock.patch.object(N, "ROM", rom):
             m = PlayMachine(nex, iff, keys); m.m.sp = 0xBF00
             for b, o, v in there: m.poke(b, o, v)
-            return m.go(47, T.HOOK, T.HOOK + len(T.WAS))
+            return m.go(47, T.HOOK, T.HOOK + len(T.WAS + (T.MORE if kind == OWN else b"")))
 
     def test_not_opened_it_is_the_instructions_it_replaces(self):
         for kind in self.kinds:
@@ -144,10 +150,11 @@ class PlayMenuRun(unittest.TestCase):
                 with self.subTest(kind, iff=iff):
                     m = self.run_one(kind, (), iff); got = m.all()
                     want = {**REGS, "hl": 0x5C00, "sp": 0xBEFC, "pc": T.HOOK + len(T.WAS), "iff1": int(iff), "iff2": int(iff)}
+                    if kind == OWN: want.update(pc=T.HOOK + len(T.WAS + T.MORE), de=REGS["de"] + 1, bc=REGS["bc"] - 1, ix=REGS["ix"] + 1)
                     self.assertEqual({k: int(v) for k, v in got["regs"].items()}, want)
                     self.assertEqual(bytes(m.m.memory[0xBEFC:0xBF00]), b"\xf0\xde\x45\x12")
                     game = bytes(self.kinds[kind][T.offsets(self.kinds[kind])[2]:][:0x4000])
-                    self.assertLessEqual({0x8000 + i for i, (a, b) in enumerate(zip(game, got["banks"][2])) if a != b}, set(range(0xBEFA, 0xBF00)))  # the stack alone
+                    self.assertLessEqual({0x8000 + i for i, (a, b) in enumerate(zip(game, got["banks"][2])) if a != b}, set(range(0xBEF2 if kind in (OWN, EIGHT) else 0xBEFA, 0xBF00)))  # the stack alone
                     self.assertEqual(got["picture"], [])           # nothing written where Layer 2 may be mapped
                     self.assertEqual((got["mmu"], got["nextregs"], got["selected"], got["l2"]), ({0: 255, 1: 255, 2: 10, 3: 11, 4: 4, 5: 5, 6: got["mmu"][6], 7: got["mmu"][7]}, START, 0x4B, 3))
 
