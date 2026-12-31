@@ -415,11 +415,11 @@ def menu_names(blocks, inf_menu):
         out.append((name, 'colours_on' if on else 'colours'))
     if offered(2):
         out.append(('Language', 'language'))
-    toggles = [e for e in sets2 if e[0] in (3, 4) and e[1] == 1][:4]
+    toggles = [e for e in sets2 if e[0] in (3, 4) and e[1] == 1][:5]
     out += [(printable(e[2][:NAME_MAX]), 'toggle_%d' % (n + 1)) for n, e in enumerate(toggles)]
     trainers = [printable(d[2:2 + d[1]][:NAME_MAX]) for t, d in blocks if t == b'TRN1' and len(d) >= 3]
-    room = min(8, 10 - len(out))                                 # the main line's room kept, as nxc.py menu_lines
-    return (out if main else out[1:]), trainers[:room]
+    out = out if main else out[1:]
+    return out, trainers[:min(8, 10 - len(out))]                 # as nxc.py menu_lines
 
 
 def detail_lines(data, game, ready):

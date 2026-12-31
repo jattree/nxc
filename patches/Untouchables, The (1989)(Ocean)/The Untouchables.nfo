@@ -1,0 +1,109 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       The Untouchables
+  Publisher   Ocean, 1989
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        the_untouchables.tzx
+  MD5         08404d73cded49c50a0fc7fd3b1a8bbc
+
+  File        Untouchables, The (1989)(Ocean Software Ltd).tap
+  MD5         7abab66f0ada48262fc63681f22d9347
+
+  File        Untouchables, The (1989)(Ocean)(48K-128K)(Side A).tzx
+  MD5         eb19380ceee3d01a5563d16162a2c11c
+
+  File        MOVIE COLLECTION 21 - The Untouchables (1991)(Hit Squad,
+              The)(48K-128K).tzx
+  MD5         f97765c3c0b13010bcd1f5cee908542c
+
+  File        Untouchables, The (1989)(Ocean)(48K-128K)[a].tzx
+  MD5         541e5ac7f2f23b4b3c30bb6a0c54c2ae
+
+  File        Untouchables, The (1989)(Ocean)(48K-128K)[a2].tzx
+  MD5         a904f20590913a0cb9ced9a54180cf17
+
+  File        Untouchables, The (1989)(Ocean)(48K-128K)[tr bs Josko Soft].tzx
+  MD5         2b29ad379297c31b23fe41b9b6c4502c
+
+  File        MOVIE COLLECTION 21 - The Untouchables (1991)(Hit Squad,
+              The)(48K-128K)[a].tzx
+  MD5         af92a550ede407239f3e754a6d03c5a5
+
+  File        Untouchables, The (1989)(Ocean)(48K-128K)(Side A)[Paul Owens
+              Protection System].tzx
+  MD5         7aed7cb0aa7a9be5a4c953eec1fc0dd1
+
+  File        Intocables, Los (1989)(Erbe)(48K-128K)(ES)(en)[aka Untouchables,
+              The][re-release].tap
+  MD5         5c067494ed26aa69bc9f22646be74718
+
+  File        Intocables, Los (1989)(Erbe)(48K-128K)(ES)(en)[aka Untouchables,
+              The][re-release].tzx
+  MD5         4ef3c64278ef5c4a774f6fc452cbaf1e
+
+  File        Intocables, Los (1989)(Erbe)(48K-128K)(ES)(en)[a][aka
+              Untouchables, The][re-release].tzx
+  MD5         9aff63e97410fd4658090d2515c728fe
+
+  File        Intocables, Los (1989)(Erbe)(48K-128K)(ES)(en)[a2][aka
+              Untouchables, The][re-release].tzx
+  MD5         93742ec8e8e3a2b698ec452080f55855
+
+  File        Intocables, Los (1989)(Musical 1)(48K-128K)(ES)(en)(Side A)[aka
+              Untouchables, The][re-release].tzx
+  MD5         63a357e1c2c7d61c62d9fbcbd3824288
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        New features: Figures in their own colours in all five parts;
+              Parts 4 and 5 start with no wait for the tape; Light ring round
+              figures (option to switch off). Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite ammo
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1989, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-31 (NexClash record the_untouchables)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

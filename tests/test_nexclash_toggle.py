@@ -76,15 +76,17 @@ class ToggleLoader(T.Base):
                 self.assertEqual(bytes(m.written[NEX]), self.want(*changes))
                 self.assertEqual(bytes(m.written[NEX]), nxc.apply(self.patch, game=self.tap, **apply_args))
 
-    def test_a_third_choice_cannot_be_made(self) -> None:
-        m, failed, message = self.go(["3", "4", "5", "enter"])
-        self.assertFalse(failed, message)
-        self.assertIn(T.row("5", "Fix the lift", "[OFF]"), m.screens[-2])
-        self.assertEqual(bytes(m.written[NEX]), self.want(PAINT, SMOOTH))
-        m, failed, message = self.go(["4", "5", "3", "enter"])                     # a set as the third is refused too
-        self.assertIn(T.row("3", "Enhanced colours", "[OFF]"), m.screens[-2])
-        self.assertEqual(bytes(m.written[NEX]), self.want(SMOOTH, LIFT))
-        m, failed, message = self.go(["4", "5", "4", "3", "enter"])                # one off, and there is room again
+    def test_a_third_choice(self) -> None:
+        """No limit on how many are on, without an OPR1 too: until 26.12.30 the third key did nothing."""
+        for keys in (["3", "4", "5"], ["4", "5", "3"]):
+            with self.subTest(keys):
+                m, failed, message = self.go([*keys, "enter"])
+                self.assertFalse(failed, message)
+                for line in (T.row("3", "Enhanced colours", "[ ON]"), T.row("4", "Smooth scrolling", "[ ON]"), T.row("5", "Fix the lift", "[ ON]")):
+                    self.assertIn(line, m.screens[-2])
+                self.assertEqual(bytes(m.written[NEX]), self.want(PAINT, SMOOTH, LIFT))
+                self.assertEqual(bytes(m.written[NEX]), nxc.apply(self.patch, game=self.tap, colours="Painted", toggles=["Smooth scrolling", "Fix the lift"]))
+        m, failed, message = self.go(["4", "5", "4", "3", "enter"])                # one off again
         self.assertEqual(bytes(m.written[NEX]), self.want(LIFT, PAINT))
 
     def test_the_fix_off_turns_it_off(self) -> None:
@@ -105,15 +107,11 @@ class ToggleLoader(T.Base):
         self.assertEqual(bytes(m.written[NEX]), self.nex)
 
     def test_controls(self) -> None:
-        # The menu not counting choices, for a patch without OPR1: the third is taken, as a menu with the limit never would.
-        binary, symbols = H.assemble([("""        pop     hl
-        ret     z
-        ret     c
-""", """        pop     hl
-""")])
+        # The limit of two back: the third key does nothing.
+        binary, symbols = H.assemble([("""        ld      a,255                       ; no limit""", """        ld      a,2                         ; no limit""")])
         m = self.machine({"patch.nxc": self.patch, "game.tap": self.tap}, keys=["3", "4", "5", "enter"], binary=binary, symbols=symbols)
         failed, message = m.run('"patch.nxc"')
-        self.assertTrue(failed or bytes(m.written.get(NEX, b"")) != self.want(PAINT, SMOOTH), "a loader taking a third choice passed")
+        self.assertTrue(failed or bytes(m.written.get(NEX, b"")) != self.want(PAINT, SMOOTH, LIFT), "a loader refusing a third choice passed")
         # A toggle's slot left with the colours' kind: the wrong block found, or none.
         binary, symbols = H.assemble([("""        ld      hl,slot_kinds+KINDS
         add     hl,bc

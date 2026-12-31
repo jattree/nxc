@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 282 released patches against 2,102 supported original file sets. It reconstructed 7,676 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 283 released patches against 2,116 supported original file sets. It reconstructed 7,704 target and view combinations. The 5,497 asset entries include 2,292 with verified edit footprints. The other 3,205 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 187 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+96 games have mapped gameplay art, a title, a menu, a palette or audio. The other 187 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -302,6 +302,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | 3 | 8 | 15 | 0 | music | — | Yes |
 | Under Ground (1988)(System 4)(ES) | 8 | 6 | 1 | 0 | sprites | — | — |
 | Underwurlde (1984)(Ultimate Play The Game) | 6 | 3 | 2 | 0 | — | Yes | Yes |
+| Untouchables, The (1989)(Ocean) | 14 | 2 | 215 | 0 | palettes, sprites | — | — |
 | Uridium (1985)(Hewson Consultants) | 11 | 6 | 2 | 0 | — | Yes | Yes |
 | Uridium Plus (1987)(Andrew Braybrook - Dominic Robinson) | 3 | 3 | 1 | 0 | sprites | — | — |
 | Venturama (1992)(Your Sinclair) | 6 | 9 | 1 | 0 | sprites | — | — |

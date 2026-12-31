@@ -644,7 +644,8 @@ class PackedCache(unittest.TestCase):
 
     def key_crc(self, card):
         key = next(v for k, v in card.items() if k.startswith(self.CACHE) and k.endswith(".key"))
-        return key[4 + 55 + 4:4 + 55 + 8]
+        at = 4 + self.symbols["KEY_SIZE"] + 4                 # "NXK2", the key, the .nex's length, then its CRC
+        return key[at:at + 4]
 
     def test_its_crc_is_worked_out_in_a_later_menu(self) -> None:
         # Kept with its CRC not known (0); a menu with the time to read it: its CRC into the .KEY, and the build used.

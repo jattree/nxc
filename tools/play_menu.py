@@ -199,7 +199,7 @@ def description(f, base, leave=(), moved=(), live=()):
     helps = nxc.help_texts(f)
     title = next((t['title'] for t in nxc.targets(f) if t.get('title')), b'') or b''
     ver = nxc.inf1_value(f, 'version') or b''
-    d = bytearray((nxc.DESC_FIXED | (nxc.DESC_VERSION if ver else 0), nxc.MENU_HOLD, len(got)))
+    d = bytearray((nxc.DESC_FIXED | (nxc.DESC_VERSION if ver else 0), nxc.OLD_HOLD, len(got)))
     for v, n in ((title.upper(), nxc.MENU_TITLE), (nxc.inf1_value(f, 'publisher') or b'', nxc.MENU_ROW), (b'', 0),
                  (nxc.inf1_value(f, 'patch_by') or b'', nxc.CREDIT_NAME)):
         d += nxc.menu_text(v, n) + b'\0'

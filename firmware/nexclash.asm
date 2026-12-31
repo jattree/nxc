@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.30"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.31"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -129,7 +129,7 @@ KINDS           equ 2                       ; colours, language
 SLOTS           equ KINDS + TOGGLES_MAX     ; what can be chosen at once: a set of each kind, each toggle
 RULES_MAX       equ 32                      ; OPR1's rules, 5 bytes each after their count
 KIND_TOGGLE     equ 3                       ; a toggle: 3 display only, 4 changes the logic
-TOGGLES_MAX     equ 4
+TOGGLES_MAX     equ 5                       ; 4 until 26.12.30; six leave a tape's third part no room (vars)
 SET_FIXED       equ 5                       ; stream index, kind, choice, base, name's length
 SET_CRC_INDEX   equ 255                     ; the stream of a set's CRC; a chunk's is its bank
 BIG_TABLE_INDEX equ 253                     ; and of a SET3's table of CRCs, with each SET2
@@ -250,7 +250,7 @@ name:   ld      hl,cur_fi
 vname   equ     var_at
 var_at  =       var_at + vsize
         endm
-vars            equ $3A1C
+vars            equ $3A17
 var_at          =   vars
         VAR     patch_path, PATH_SIZE
 game_b          equ patch_path              ; once open, its extension becomes .z80
@@ -340,9 +340,6 @@ game_kind       equ target_kinds
         VAR     cur_kind, 1
         VAR     ram_bank, 1                 ; OPT1's highest 16K bank
         VAR     page_goal, 1
-        VAR     next_base, 2
-        VAR     a_off, 2
-        VAR     b_off, 2
         VAR     cur_n, 1
         VAR     cur_stream, 1
         VAR     look_page, 1                ; the patching look's page (lk_*); 0: none
@@ -1456,7 +1453,8 @@ walk_first:
         jp      c,bad_patch
 .level_ok:
         call    big_line
-        ld      b,9                         ; ten lines have keys: the fix, each kind, each toggle,
+        ld      b,10                        ; ten lines have keys: each kind, each toggle, the fix if there
+                                            ; is one (known only in the menu: nb_menu takes a trainer back),
         ld      a,(set_counts)              ; and trainers in what is left
         or      a
         jr      z,.k1
@@ -3521,7 +3519,7 @@ pre_enter_body:
         ret
 
 ; SCR1's one piece, a ULA screen of at most 6912 bytes, decoded to the display: build_screen=nex.
-; Carry: it is up, with Patching on its last line.
+; Carry: it is up.
 pre_screen:
         call    walk_begin
 .find:  call    walk_next
@@ -3577,13 +3575,11 @@ pre_screen:
         ex      de,hl                       ; what the stream left: zeros, as the piece's trailing ones
 .zero:  ld      a,h
         cp      $5b
-        jr      nc,.say
+        ccf
+        ret     c
         ld      (hl),0
         inc     hl
         jr      .zero
-.say:   call    scr_say
-        scf
-        ret
 .no:    or      a
         ret
 pre_fail:                                   ; a stream that does not fit the screen: not shown
@@ -3859,7 +3855,6 @@ original_with_trainers:
 nexclash_chosen:
         ld      ix,big_scr_first
         call    big_call
-        call    z,scr_bank.say
         call    work_begin
         call    unlock
         call    decode_nex_header
@@ -3978,8 +3973,12 @@ menu_nex:
         jp      z80_part_at
 file_mnx_at:    dd FILE_MNX_AT
 
-; Each bank made adds a dot to the build screen (big_scr_first, scr_say).
+; Each bank made adds a dot to the build screen (big_scr_first, scr_say): only without the patching
+; look, whose Fogjaw says it all on the border. The picture stays as the game's own then.
 scr_bank:
+        ld      a,(look_page)
+        or      a
+        ret     nz
         ld      a,(scr_show)
         or      a
         ret     z
@@ -6486,7 +6485,7 @@ tap_count       equ run_n                   ; its copies (run_n, run_v: two byte
 unresolved      equ scr_left                ; copies not yet given a place in the file
 blk_index       equ scr_left + 2            ; the data block being walked
 last_ord        equ cur_n                   ; the place in .nex order of the bank before
-last_end        equ a_off                   ; and where the entry before ended
+last_end        equ open_path               ; and where the entry before ended (no file is opened in the walk)
 tape_banks      equ nonce                   ; a bit for each bank the table writes, once unlocked
 tap_maps        equ nonce + 14              ; where its byte maps start; 0: it has none
 map_steps       equ smallbuf + 32           ; a copy's steps, then 0
@@ -8127,7 +8126,7 @@ mp_main:
         xor     a
         ld      (de),a
         inc     de
-        ld      a,KINDS
+        ld      a,255                       ; no limit on how many are on: until 26.12.30 it was two without an OPR1
         ld      (de),a
         inc     de
         call    mp_lines
@@ -8609,8 +8608,6 @@ mp_chosen:
 mp_rules:
         ld      hl,MP_DESC
         set     2,(hl)
-        inc     hl
-        ld      (hl),255
         ld      hl,opr_rec
         ld      bc,8
         push    de
@@ -9434,6 +9431,12 @@ nb_menu:
         ld      bc,nb_size
         call    load_part
         call    nb_names                    ; INF1's main_line and toggle_on_N, for any patch
+        call    mp_lines                    ; with a main line, one trainer fewer if that makes eleven lines
+        cp      MENU_LINES_MAX + 1
+        jr      c,.fits
+        ld      hl,trainer_count
+        dec     (hl)
+.fits:
         ld      a,(pre_step)
         cp      PS_OFF
         ret     z
@@ -9493,7 +9496,8 @@ menu_busy:
 .say:   ld      b,23
         jp      puts_max
 s_patching:     db "Patching...            ",0
-; build_screen: Patching and a dot for each bank so far, on the last line of the game's screen.
+; build_screen without the patching look: Patching and a dot for each bank so far, on the last line
+; of the game's screen.
 scr_say:
         ld      a,23
         ld      c,0
@@ -10083,8 +10087,8 @@ check_screen:
 
 ; INF1's build_screen: a screen the player's own game file holds as it is, 6912 bytes at the
 ; offset given, such as a tape's SCREEN$ block. It is read straight to the display at ENTER,
-; before the game is checked; Z when it is, for Patching on its last line, with a dot for each
-; bank made (scr_bank). BASIC's CLS before .nexload then clears to black. (Here for room.)
+; before the game is checked. Without the patching look, Patching comes on its last line, with a dot
+; for each bank made (scr_bank). BASIC's CLS before .nexload then clears to black. (Here for room.)
 big_scr_first:
         ld      a,(scr_show)                ; 1 only: 2 (nex) is put up at the end of the menu
         dec     a
@@ -10866,10 +10870,10 @@ mnx_head        equ mnx_end_code + 45       ; 3
 mnx_count       equ mnx_end_code + 48
 mnx_end         equ mnx_end_code + 49       ; 4
 mnx_ptrs        equ mnx_end_code + 53       ; 30
-mnx_tg          equ mnx_end_code + 83       ; 10
-mnx_stub_len    equ mnx_end_code + 93       ; 2
-mnx_stub_at     equ mnx_end_code + 95       ; 2
-mnx_vars_end    equ mnx_end_code + 97
+mnx_tg          equ mnx_end_code + 83       ; 2 + 2 * TOGGLES_MAX, as mp_tg
+mnx_stub_len    equ mnx_tg + 2 + 2 * TOGGLES_MAX ; 2
+mnx_stub_at     equ mnx_stub_len + 2        ; 2
+mnx_vars_end    equ mnx_stub_at + 2
 ; It may run on over the paths, which nothing needs once the banks are written; not the trainers'.
         assert  mnx_vars_end <= trainer_table, "the menu .nex's writer runs into the trainers' table"
         display "menu .nex part: ", /d, mnx_size, ", with its variables: ", /d, mnx_vars_end - z80_part_at, " of ", /d, trainer_table - z80_part_at

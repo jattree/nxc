@@ -50,7 +50,7 @@ TRAINER_NAME_MAX = 25; TRAINER_POKES_MAX = 255; TRAINERS_SHOWN = 8; POKES_HELD =
 SET_NAME_MAX = 25; SETS_MAX = 256
 SET_TAG = b'SET2'; SET_STREAM = b'SEB'; SET_CRC_INDEX = 255   # a set's streams: tag SEB and its index; index its bank, or 255 for its CRC
 BITMAP = BANK // 8; SET_CHUNK_MAX = BITMAP + BANK; SET_CHUNK_HEAD = 3   # a bank's chunk: a bit for each byte, then the bytes whose bits are set
-KIND_COLOURS = 1; KIND_LANGUAGE = 2; KIND_TOGGLE = 3; KIND_TOGGLE_LOGIC = 4; TOGGLES_MAX = 4
+KIND_COLOURS = 1; KIND_LANGUAGE = 2; KIND_TOGGLE = 3; KIND_TOGGLE_LOGIC = 4; TOGGLES_MAX = 5; TOGGLES_OLD = 4   # as many as a loader before 26.12.31 offers
 KIND_NAMES_SET = {KIND_COLOURS: 'colours', KIND_LANGUAGE: 'language', KIND_TOGGLE: 'toggle', KIND_TOGGLE_LOGIC: 'toggle'}
 TOGGLE_KINDS = (KIND_TOGGLE, KIND_TOGGLE_LOGIC)
 BASE_SPRITE = 1; BASE_PLAIN = 2                    # the sprite build; the plain game, reserved
@@ -64,7 +64,7 @@ VERSION_MAX = 8; DESC_FIXED = 1; DESC_VERSION = 2; DESC_RULES = 4; DESC_LANG = 8
 LANGUAGE_NAME_MAX = 12   # INF1's game_language_name: the Language line's value with no language set chosen, as a set's name is cut
 RULES_TAG = b'OPR1'; RULES_MAX = 32; RULE_SIZE = 5; RULE_EXCLUDES = 1; RULE_NEEDS = 2; RULE_MENU_ONLY = 0x80   # OPR1: which options go together
 RULE_WORDS = {RULE_EXCLUDES: 'excludes', RULE_NEEDS: 'needs', RULE_NEEDS | RULE_MENU_ONLY: 'implies', RULE_EXCLUDES | RULE_MENU_ONLY: 'excludes (menu only)'}
-NO_CAP = 255; OLD_HOLD = 2; STATES_MAX = 65536   # the description's N with OPR1; what a reader without OPR1 holds at once; the most menu states a writer goes through
+NO_CAP = 255; OLD_HOLD = 2; STATES_MAX = 65536   # the description's N with OPR1; what a loader before 26.12.31 lets be on at once in a patch without OPR1; the most menu states a writer goes through
 CREDIT = "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
 PROOF_KEYS = ('replay', 'replay_when', 'emulator', 'emulator_when', 'hardware', 'hardware_when', 'coverage', 'coverage_when',
               'display_samples', 'display_exact', 'display_misses', 'display_approved', 'display_model', 'display_when',
@@ -1735,6 +1735,9 @@ def set_rules(f, game, rules, check_all=True):
         if t & ~RULE_MENU_ONLY not in (RULE_EXCLUDES, RULE_NEEDS) or t & ~(RULE_MENU_ONLY | 3): raise Wrong('a rule is excludes, needs or implies')
         if a == b: raise Wrong('a rule names %s twice' % option_name(plain, a))
         if (t, a, b) in made: raise Wrong('a rule is given twice')
+        fifth = [e for e in sets(plain) if e['kind'] in TOGGLE_KINDS and e['base'] == BASE_SPRITE][TOGGLES_OLD:]
+        if any((e['kind'], e['choice']) in (a, b) for e in fifth):
+            raise Wrong('a rule cannot name the toggle after the fourth: a loader before 26.12.31 refuses the patch as damaged. Put one without a rule last')
         made.append((t, a, b))
     if len(made) > RULES_MAX: raise Wrong('a patch has at most %d rules' % RULES_MAX)
     at = max(i for i, (t, _) in enumerate(out) if t in (b'INF1', b'TRN1', SET_TAG, HELP_TAG, b'TGT1')) + 1
@@ -2232,7 +2235,7 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
 # ---------------------------------------------------------------- the menu, and a .nex that carries it
 
 MENU_TITLE = 54   # two bar rows of 27
-HELP_TAG = b'HLP1'; HELP_MAX = 64; HELP_READ = 1024; MENU_ROW = 32; MENU_LINES = 10; MENU_HOLD = 2   # help: two rows of 32
+HELP_TAG = b'HLP1'; HELP_MAX = 64; HELP_READ = 1024; MENU_ROW = 32; MENU_LINES = 10   # help: two rows of 32
 STUB = os.path.join(HERE, '..', 'firmware', 'nxcstub.bin')   # assembled from firmware/nxcstub.asm, with firmware/menu.asm
 STUB_RULES = os.path.join(HERE, '..', 'firmware', 'nxcstub2.bin')   # the same, with MENU_RULES: for a patch with OPR1
 STUB_LANG = os.path.join(HERE, '..', 'firmware', 'nxcstub3.bin')   # with MENU_RULES and MENU_LANG: for a description with DESC_LANG
@@ -2334,9 +2337,9 @@ def menu_lines(f, ram_top=None, on_labels=True):
              for k in (KIND_COLOURS, KIND_LANGUAGE)]
     kinds = [x for x in kinds if x[2]]
     tg = [e for e in sets(f) if e['kind'] in TOGGLE_KINDS and e['base'] == BASE_SPRITE][:TOGGLES_MAX]
-    room = min(TRAINERS_SHOWN, MENU_LINES - 1 - len(kinds) - len(tg))
+    room = min(TRAINERS_SHOWN, MENU_LINES - has_main_line(f) - len(kinds) - len(tg))
     out = [(0, t[1], 'trainer_%d' % (n + 1), t[2]) for n, t in enumerate(trainers(f)[:room])]
-    if has_main_line(f): out.append((1, fix_label(f), 'fix', None))   # room keeps its place: every reader shows the same trainers
+    if has_main_line(f): out.append((1, fix_label(f), 'fix', None))
     out += [(2, label, key, es) for key, label, es in kinds]
     out += [(3, (on_labels and toggle_on(f, e)) or e['name'].decode('ascii', 'replace'), 'toggle_%d' % (n + 1), e) for n, e in enumerate(tg)]
     return out
@@ -2388,9 +2391,7 @@ def menu_presets(f, chosen=None, colours=None, language=None, toggles=(), ram_to
     for key, want in (('colours', colours), ('language', language)):
         if want is not None and not any(l[0] == 2 and l[2] == key for l in lines): raise Wrong('this patch has no %s set called %s' % (key, want))
     rules = rules_of(f)
-    if rules is None:
-        if sum(1 for i, v in out.items() if lines[i][0] >= 2 and v) > MENU_HOLD: raise Wrong('at most %d sets and toggles can be on at once' % MENU_HOLD)
-    else:
+    if rules is not None:
         opts = {v: o for o, v in rule_options(f, ram_top).items()}
         broken = broken_rules(rules, {opts[(i, v)] for i, v in out.items() if lines[i][0] >= 2 and v})
         if broken: raise Wrong('the menu cannot start like that: %s' % rule_text(f, broken[0]))
@@ -2410,7 +2411,7 @@ def menu_description(f, st=None, presets=None, ram_top=None, pack_why=None):
     own = game_language_name(f) if any(k == 2 and key == 'language' for k, _, key, _ in lines) else ''
     inv = colours_on(f) if any(k == 2 and key == 'colours' for k, _, key, _ in lines) else ''   # its line [ ON] with no set
     d = bytearray((DESC_FIXED | (DESC_VERSION if ver else 0) | (DESC_RULES if rules is not None else 0) | (DESC_LANG if own or inv else 0),
-                   MENU_HOLD if rules is None else NO_CAP, len(lines)))
+                   NO_CAP, len(lines)))
     for v, n in ((title.upper() if isinstance(title, bytes) else title.encode().upper(), MENU_TITLE), (pub, MENU_ROW), (colours, CREDIT_NAME), (inf1_value(f, 'patch_by') or b'', CREDIT_NAME)):
         d += menu_text(v, n) + b'\0'
     if ver: d += menu_text(ver, VERSION_MAX) + b'\0'       # only with its flag, so a patch without one has the description it had
@@ -3242,7 +3243,7 @@ def run(argv):
         print('rebuilds it exactly, MD5', info['nex_md5']); print(memory_text(dict(blocks(f)[1])[b'OPT1'][2]))
         together = bool(colour_sets(f)) + bool(languages(f)) + len(toggles_of(f))
         if together > OLD_HOLD and rules_of(f) is None:
-            print('note: %d choices can be on together, but without OPR1 a menu lets no more than %d be on at once: --no-cap, or rules, lift that' % (together, OLD_HOLD))
+            print('note: %d choices can be on together, but without OPR1 a loader before 26.12.31 lets no more than %d be on at once: --no-cap, or rules, lift that' % (together, OLD_HOLD))
         print_rules(f)
         for one in made["sets"]:
             print('set %s: %d bytes decoded in %d banks, %d at most at once, %d stored' % (one['name'], one['decoded'], one['banks'], one['largest'], one['stored']))
