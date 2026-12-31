@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 278 released patches against 2,099 supported original file sets. It reconstructed 7,545 target and view combinations. The 5,499 asset entries include 2,292 with verified edit footprints. The other 3,207 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 279 released patches against 2,100 supported original file sets. It reconstructed 7,547 target and view combinations. The 5,906 asset entries include 2,292 with verified edit footprints. The other 3,614 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-97 games have mapped gameplay art, a title, a menu, a palette or audio. The other 181 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+98 games have mapped gameplay art, a title, a menu, a palette or audio. The other 181 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -182,6 +182,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Kosmos (1989)(Atlantis Software) | 9 | 5 | 2 | 0 | — | Yes | Yes |
 | La Abadia del Crimen (1988)(Opera Soft)(es) | 4 | 27 | 176 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
 | Laser Squad (1988)(Target Games) | 7 | 4 | 1 | 0 | sprites | — | — |
+| Last Ninja 2 (1988)(System 3) | 1 | 2 | 407 | 0 | sprites | — | — |
 | Legend of Avalon, The (1984)(Hewson Consultants) | 7 | 8 | 214 | 0 | palettes, sprites | — | — |
 | Lemmings (1991)(Psygnosis) | 1 | 3 | 2 | 0 | palettes, sprites | — | — |
 | Light Force (1986)(Faster Than Light) | 16 | 10 | 105 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
