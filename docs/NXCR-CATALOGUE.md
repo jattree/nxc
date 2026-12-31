@@ -1,6 +1,6 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 296 released patches against 2,196 supported original file sets. It reconstructed 8,258 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 296 released patches against 2,196 supported original file sets. It reconstructed 8,278 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
 106 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
@@ -154,7 +154,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Halls of the Things (1983)(Crystal Computing) | 5 | 3 | 30 | 0 | sprites | — | — |
 | Hard Drivin' (1989)(Domark)(128K) | 8 | 7 | 2 | 0 | — | Yes | Yes |
 | Harrier Attack! (1983)(Durell) | 7 | 5 | 24 | 0 | sprites | — | — |
-| Head over Heels (1987)(Ocean)(128K) | 10 | 5 | 2 | 0 | — | Yes | Yes |
+| Head over Heels (1987)(Ocean)(128K) | 10 | 7 | 2 | 0 | — | Yes | Yes |
 | Heartbroken (1989)(Atlantis Software) | 8 | 10 | 3 | 0 | — | Yes | Yes |
 | Heartland (1986)(Odin Computer Graphics) | 6 | 2 | 2 | 0 | — | Yes | Yes |
 | Herbert's Dummy Run (1985)(Mikro-Gen) | 5 | 6 | 2 | 0 | — | Yes | Yes |
