@@ -422,6 +422,8 @@ class TestCard(TL.Base):
             "Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].nxc",
             "Alien 8 (eight cheats)": PATCHES / "Alien 8 (1985)(Ultimate Play The Game)" /
             "Alien 8 (1985)(Ultimate Play The Game).nxc",
+            "Head over Heels (no main line, eight cheats beside two options)": PATCHES /
+            "Head over Heels (1987)(Ocean)(128K)" / "Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth].nxc",
         }
         for name, path in cases.items():
             for ready in (False, True):

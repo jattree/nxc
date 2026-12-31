@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.head-over-heels-1987-ocean-128k-aka-foot-and-mouth",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "head-over-heels",
     "title": "Head Over Heels"
@@ -11,19 +11,11 @@
     "family": {
       "status": "unknown"
     },
-    "components": {
-      "nexclash-renderer": {
-        "status": "verified",
-        "id": "nexclash.head-over-heels",
-        "name": "head_over_heels",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
-      }
-    }
+    "components": {}
   },
   "targets": {
     "target-0": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth].z80",
@@ -31,11 +23,11 @@
           "size": 46256,
           "sha256": "af288dfc21e9704b75bd7586c44ec4d7150a9cc4609c0a0892e5db6eeef9d142"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-1": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(48K-128K)[aka Foot and Mouth].tap",
@@ -43,11 +35,11 @@
           "size": 49966,
           "sha256": "462ba6d357fe9cebc213aa52dce8f31844f01ef9623a13ea698a0041b436891d"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-2": {
       "release": "Hit Squad, The, 1990",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "ARCADE COLLECTION 12 - Head over Heels (1990)(Hit Squad, The)(48K-128K)[SpeedLock 2].tzx",
@@ -55,11 +47,11 @@
           "size": 51739,
           "sha256": "45981bdb6656befdf774d2e2db79cb2d6b158fc11dda0b917856ae1cbd669ad0"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-3": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(48K-128K)[aka Foot and Mouth].tzx",
@@ -67,11 +59,11 @@
           "size": 51739,
           "sha256": "346d826994421e44c8f46ed20b93db1246683ae5e25fc288224a8734aa56a96c"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-4": {
       "release": "Erbe, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
@@ -79,11 +71,11 @@
           "size": 49324,
           "sha256": "61a901f02379d6caf1ac97f3f9d2a35504416d4ce69d8c21e2251891041e9330"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-5": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(48K-128K)[a][aka Foot and Mouth].tap",
@@ -91,7 +83,8 @@
           "size": 47517,
           "sha256": "cf740ccf6ca5834f18b7a0e8d5a4e7e6923d8a0b3eba53e2c1ce6dacc8deda27"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-6": {
       "release": "Ocean, 1987",
@@ -107,7 +100,6 @@
     },
     "target-7": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(48K-128K)[SpeedLock 2][aka Foot and Mouth].tzx",
@@ -115,11 +107,11 @@
           "size": 50595,
           "sha256": "65b300a2c501c7d1a8c4e41889950cc384ca1455a74f307bac074d5aab8a7c74"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-8": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(128K)[a][aka Foot and Mouth].z80",
@@ -127,11 +119,11 @@
           "size": 46067,
           "sha256": "f8fc005dc28964b6294ba9466b55f32776b8709139bb9373177dd4307181544e"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     },
     "target-9": {
       "release": "Ocean, 1987",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth](2).z80",
@@ -139,7 +131,8 @@
           "size": 50597,
           "sha256": "cc3d3e80e971f6d3392d07a80dd384d067b564894a3f625568a3bfa2cd034e01"
         }
-      ]
+      ],
+      "machine": "spectrum-128k"
     }
   },
   "views": {
@@ -159,7 +152,6 @@
       "mask": [],
       "banks_sha256": "a814e1ccd1173ca64032ae53b05a99b80d0c2c8747c6b9e8001d97e1e4a4bf3a",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
@@ -179,11 +171,40 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "ce68e7d227e9de6d965fb7a506387bb82209e59b4a13e2e8a9e54c82b28243ab",
+      "banks_sha256": "01a748f9fff91befcb88b70d41e1ac338b977ca6f8584db541569782373601ed",
       "coverage": {
-        "options": "unmapped",
         "trainers": "partial",
+        "options": "unmapped",
         "loading-screens": "partial"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "ec40ac1832a3fc2edc491eb6e32c2e3b8936e7b22f0f373d3398edd21dab7594",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
       }
     },
     "set-0": {
@@ -208,13 +229,49 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "7942d5e0964591ebf3cc10f1e87f5ecbb81f563364f65aaed8012f403c3e97e4",
+      "banks_sha256": "98f917222fcd38bdeba53db81b22af0eaa6a411c0247c171e90da64ef9f81764",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
       }
     },
-    "plain-target-8": {
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "cc6b32faa5ddb285c1378581a7105702e7adb2afc397d7cf3b017401f02c4321",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "plain-8": {
       "base": "plain",
       "sets": [],
       "targets": [
@@ -223,11 +280,10 @@
       "mask": [],
       "banks_sha256": "07e41349d473777d7304ff08dc53abc8fe693c16456f5e2769d79d8e9f5fa0d9",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
-    "plain-target-9": {
+    "plain-9": {
       "base": "plain",
       "sets": [],
       "targets": [
@@ -236,9 +292,62 @@
       "mask": [],
       "banks_sha256": "de635646b0a84668635aed211acbc08ebe85dc8ac9e52207e35a979cc71e1b45",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
+    }
+  },
+  "features": {
+    "stream-1": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Enhanced",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {
@@ -278,51 +387,13 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {
-    "stream-0": {
-      "label": "Enhanced",
-      "binding": {
-        "stream": 0,
-        "kind": "colours",
-        "name": "Enhanced"
-      },
-      "views": [
-        "set-0"
-      ],
-      "effect": "display",
-      "description": "Anthony Lycett's colours: Head and Heels in their own colours, red and blue brick walls, chequered floors, gold doors and coloured panel icons; the game's printed text keeps its original look.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    },
-    "menu-in-play": {
-      "label": "Cheat menu in play (G+H)",
-      "binding": "base",
-      "effect": "other",
-      "categories": [
-        "menus"
-      ],
-      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
-      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
-      "views": [
-        "base",
-        "set-0"
-      ]
-    }
-  },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
-    },
-    {
-      "who": "Anthony Lycett",
-      "role": "Colours"
-    }
-  ],
-  "checks": [],
   "catalogue": {
-    "patch_sha256": "12b55c80c1a084d09bd58b132fdb52b59d1d6a2ea69ca0e1fb5c2e4fa81c4303",
-    "patch_version": "1.4",
     "sets": [
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
       {
         "stream": 0,
         "kind": "colours",
@@ -364,6 +435,8 @@
       }
     ],
     "option_rules": [],
+    "patch_version": "2.0",
+    "patch_sha256": "5e7c7bfed81248e6502ecbd66cc52e60f91e81a7ca1f6519545cd42583eae26f",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -371,7 +444,6 @@
       "tiles",
       "maps",
       "playfields",
-      "palettes",
       "hud",
       "inventory",
       "title",
@@ -379,77 +451,58 @@
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
-    "patch_proof_sha256": "34577e149dc630b723adf4d8e3addbb14c71a99ef5fd4385cd4f41297212a233",
     "patch_info": {
       "publisher": "Ocean, 1987",
       "patch_by": "Jon Attree",
-      "colours_by": "Anthony Lycett",
-      "fix_label": "Next presentation",
+      "colours_by": "Jon Attree",
+      "main_line": "none",
+      "version": "2.0",
       "build_screen": "nex",
-      "version": "1.4",
-      "title": "Head Over Heels",
-      "build": "head_over_heels_v10",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Anthony Lycett (Spec256)",
-      "nex_md5": "f884085b50e5a8ea513daa169c6b1bcc",
-      "notes": "Keys: the game's own menu sets keys or joystick; Head and Heels swap, join and use items as in the original. The 128K release with its AY music and the original loading screen. Default keeps the original monochrome look: the play area has no colour clash to remove. Enhanced paints the figures, rooms, doors, floors and panel icons in Anthony Lycett's Spec256 colours; off by default. Fits a 1MB Next. Known issues: channel C sound effects can start on a different interrupt phase than the original after faster drawing; music channels A and B match. In JNext pace is within 0.02 percent in quiet scenes and up to 0.41 percent faster in busy ones, slowest 20-update stretch +0.02 percent. Missing: natural play to the end and every room. Hold G and H together in play for the cheats.",
-      "changes": "1.0: Optional Enhanced colours follow the original masked drawing for rooms, figures, doors, floor tiles and static HUD art. Dynamic text retains its original appearance. Original drawing writes and game logic retained. Shared interrupt reads, caller-speed restoration, R preservation and original-pace guard; full hidden ROM for NextZXOS v2.10 (26.11). Fits a 1MB Next. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 8 more known dumps",
-      "tested": "Run by script through the real loader on NextZXOS 26.11 card copies (default, Enhanced, Enhanced with all cheats), 2026-11-08; recorded-input checks of registers with R, game memory and pixels, deliberate faults and interrupt injection. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "cheats_source": "Archive Head Over Heels POK. Use the verified alternate infinite-lives address 42195; first lives entry still decrements. Starter equipment/ammo translated to new-game templates 41602/41609 because archive runtime addresses are reset. Overlapping starter variants consolidated into all items and 99 shots.",
-      "trainers_played": "Eight fixed-value options, all off by default; individual original-function behaviour and exact packaged bytes checked. Native packaged tests supplied separately.",
-      "enhanced_1": "Anthony Lycett's colours: Head and Heels in their own colours, red and blue brick walls, chequered floors, gold doors and coloured panel icons; the game's printed text keeps its original look."
+      "build": "head_over_heels",
+      "nex_md5": "483de23f5d060c08a5330722d542c5bc",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "The game starts as the original, in one colour a room. Enhanced colours, off at the start, follow the Amiga version (Ocean, 1989): its eight sets of colours, one for each room as there, and two for the pages. The drawings stay the Spectrum's; where the Amiga's picture is another one, its nearest colours are used. Parts of figures that are black on the Spectrum have the Amiga's colours where the figure hides what is behind it. The icon of an item is grey until you have it; Head or Heels is in colour while you play that one. Keys and joystick are chosen in the game's own menu. Hold G and H together in play for the cheats. Atari ST music: the ST version's two tunes by Keith Tinman, for the theme and the start of a game; they stand still while H is held. Known, with Enhanced colours: a sound effect can start a moment earlier or later than in the original, and a new page or room can take up to 3 frames longer.",
+      "tested": "NexClash: three recordings of play, a walk, a death and a game over, 15,400 frames, compared with the original drawing by drawing. All 301 rooms: each has the set of colours the Amiga version gives it, and no dot has a colour that is not in the list. In 24 rooms, the 16 busiest among them, the speed with Enhanced colours is within 2 % of the original's, standing still, in an emulator. The finished patch was started from the Next's Browser in an emulator with loaders 26.12.29, 26.12.30 and 26.12.31, with everything on and with everything off: with everything off the pages and the first room are the original's dot for dot. Not played through to the end, and version 2.0 has not been played on a ZX Spectrum Next yet.",
+      "cheats_source": "Archive Head Over Heels POK. Infinite lives uses address 42195, as the archive's first address still takes a life. Items and shots are set where a new game takes them from, as the archive's addresses are filled again at the start.",
+      "changes": "1.0: Enhanced colours for rooms, figures, doors, floors and panel. Fits a 1MB Next. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dump | 1.3: G and H held together in play open the cheats. | 1.4: accepts 8 more known dumps | 2.0: Enhanced colours are new: those of the Amiga version (Ocean, 1989), with its own set of colours for each room, on figures, panel and pages too. Busy rooms keep the original's speed; with Enhanced colours they were slower before. Choosing keys works as it should with Enhanced colours. New line Atari ST music. The line Next presentation is gone: it changed nothing in play.",
+      "enhanced_1": "Head, Heels, objects, doors, walls, floors, panel and pages in the colours of the Amiga version (Ocean, 1989), which change from room to room."
     },
+    "patch_proof_sha256": "8ca727537f7385704605d1564611ceec5f7345ce2f8bccc8e8bd7b77e7c72223",
     "patch_proof": {
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "replay": "Three recordings, 15,400 frames: with Enhanced colours the game's memory, its registers and every dot of its drawings are checked against a second, separate drawing model; five faults put in on purpose are all found. With Atari ST music the game's sound driver runs beside the original's for the same 15,400 frames and through every tune: the same memory and registers, the ST's notes frame by frame, all other sounds as before; six faults put in on purpose are all found",
+      "replay_when": "2026-12-31",
+      "display_model": "The play area has no colour clash: with every line off the game keeps the original's one colour a room. With Enhanced colours a dot that is lit on the Spectrum has a colour; a dark one has one only inside its figure's own mask and where the list says so. The list and the colours were read from the Amiga version's own drawings and palettes",
       "pace": "ORIGINAL",
-      "pace_measured": "Six trials of 200 actual player updates at A597, two scenes and three seeds. Quiet -0.0111 to +0.0056 percent; busy -0.4144 to +0.0037 percent; worst 20-update window +0.0158 percent. All 201 tracked player states agree per trial. Existing four-IRQ wait retained; original pure rendering accelerated with a shared real-time minimum floor.",
-      "replay": "head_over_heels_walk.rzx; head_over_heels_death.rzx; head_over_heels_game_over.rzx. Death/game-over use declared initial collision/lives setup, no runtime intervention.",
-      "emulator": "JNext 1.1.104; NextZXOS v2.10 (26.11). Full 128K RAM, registers/R and hidden ROM checked at boot, including NEXLOAD workspace overwrite. Disposable-card real-loader evidence supplied separately.",
-      "display_model": "The play area has no colour clash: the default keeps the original monochrome picture. Enhanced draws companion pixels with the original's masked AND/OR order, shifts, mirrors and dirty rectangles, colours mapped onto the exact 128K release; no game code replaced.",
-      "replay_when": "2026-11-08",
-      "pace_when": "2026-11-08",
-      "emulator_when": "2026-11-08",
-      "hardware_when": "2026-11-27"
-    },
-    "nexclash_builds": {
-      "base": {
-        "record": "head_over_heels",
-        "output": "plain",
-        "engine": "head_over_heels",
-        "nex_sha256": "5b03a66b1fb3353485c531892935add11247488bf5d846cb75c543cd580fcb2f"
-      },
-      "set-0": {
-        "record": "head_over_heels",
-        "output": "enhanced",
-        "engine": "head_over_heels",
-        "nex_sha256": "17d173ae88d18c60607f642840ad85e196c1eceefa8f83f83aae621819f4ff57"
-      }
-    },
-    "authoring_references": {
-      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
-      "records": [
-        {
-          "record": "head_over_heels",
-          "evidence": [
-            "matched-output",
-            "shared-original"
-          ],
-          "inputs": [
-            {
-              "name": "colours.bin",
-              "sha256": "31075fc28687e62df43059ab55dab4842e83c88c516aa2b6d23a26a42798ba2e",
-              "role": "Private derived drawing/loading data, not a recording; excluded from source contribution"
-            },
-            {
-              "name": "palette.bin",
-              "sha256": "aafc9e4f341627c3f482a743b45158b322a3ea49342a69bcf3e92e63358a5630",
-              "role": "Private derived drawing/loading data, not a recording; excluded from source contribution"
-            }
-          ]
-        }
-      ]
+      "pace_measured": "Enhanced colours, 24 rooms with the 16 busiest among them, 60 updates each, standing still, on average: +0.4%; the slowest of the 24: +1.9%; the quickest of the 24: -0.6%",
+      "pace_where": "JNext",
+      "pace_when": "2026-12-31",
+      "emulator": "OverSpec with NextZXOS 26.11: started from the Browser with loaders 26.12.29, 26.12.30 and 26.12.31, everything on and everything off, title, first room, G and H in play; the second sound chip's log is the ST version's tune frame by frame",
+      "emulator_when": "2026-12-31"
     }
-  }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours after the Amiga version (Ocean, 1989)"
+    },
+    {
+      "who": "Keith Tinman",
+      "role": "Music of the Atari ST version"
+    }
+  ]
 }

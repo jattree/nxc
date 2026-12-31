@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 291 released patches against 2,172 supported original file sets. It reconstructed 7,922 target and view combinations. The 6,518 asset entries include 2,292 with verified edit footprints. The other 4,226 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 296 released patches against 2,196 supported original file sets. It reconstructed 8,677 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-103 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+106 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -47,6 +47,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 6 | 5 | 2 | 0 | — | Yes | Yes |
 | Arkanoid (1987)(Imagine) | 11 | 3 | 2 | 0 | — | Yes | Yes |
+| Arkanoid - Revenge of Doh (1988)(Imagine) | 2 | 18 | 57 | 0 | palettes, sprites | — | — |
 | Army Moves (1987)(Imagine)(128K)[re-release] | 5 | 4 | 160 | 160 | palettes, sprites, tiles | Yes | Yes |
 | Atic Atac (1983)(Ultimate Play The Game) | 7 | 11 | 2 | 0 | — | Yes | Yes |
 | Atom Ant (1990)(Hi-Tec)(48K-128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
@@ -76,10 +77,11 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Castle Master (1990)(Incentive) | 6 | 9 | 6 | 0 | — | Yes | Yes |
 | Cauldron (1985)(Palace) | 10 | 6 | 2 | 0 | — | Yes | Yes |
 | Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 13 | 14 | 8 | 0 | — | Yes | Yes |
-| Chase H.Q. (1989)(Ocean)(128K) | 19 | 6 | 2 | 0 | — | Yes | Yes |
+| Chase H.Q. (1989)(Ocean)(128K) | 19 | 27 | 2 | 0 | — | Yes | Yes |
 | Chuckie Egg (1983)(A'n'F) | 14 | 7 | 6 | 1 | fonts, sprites | Yes | Yes |
 | Chuckie Egg 2 (1985)(A'n'F) | 8 | 3 | 153 | 0 | palettes, sprites | — | — |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
+| City Connection (1988)(Lemos, Manuel) | 3 | 5 | 2 | 0 | palettes, sprites | — | — |
 | Cobra (1986)(Ocean) | 13 | 8 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
 | Comando Quatro (1989)(Zigurat)(ES) | 8 | 6 | 2 | 0 | — | Yes | Yes |
 | Comando Tracer (1989)(Dinamic Software)(es) | 15 | 6 | 2 | 0 | — | Yes | Yes |
@@ -118,6 +120,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Elite (1985)(Firebird) | 4 | 2 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
+| Enduro Racer (1987)(Activision) | 9 | 25 | 0 | 0 | — | — | — |
 | Enigma Force (1985)(Beyond) | 7 | 18 | 0 | 0 | — | — | — |
 | Espada Sagrada, La (1990)(Topo Soft) | 7 | 2 | 0 | 0 | — | — | — |
 | Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies) | 4 | 2 | 0 | 0 | — | — | — |
@@ -151,7 +154,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Halls of the Things (1983)(Crystal Computing) | 5 | 3 | 30 | 0 | sprites | — | — |
 | Hard Drivin' (1989)(Domark)(128K) | 8 | 7 | 2 | 0 | — | Yes | Yes |
 | Harrier Attack! (1983)(Durell) | 7 | 5 | 24 | 0 | sprites | — | — |
-| Head over Heels (1987)(Ocean)(128K) | 10 | 5 | 2 | 0 | — | Yes | Yes |
+| Head over Heels (1987)(Ocean)(128K) | 10 | 7 | 2 | 0 | — | Yes | Yes |
 | Heartbroken (1989)(Atlantis Software) | 8 | 10 | 3 | 0 | — | Yes | Yes |
 | Heartland (1986)(Odin Computer Graphics) | 6 | 2 | 2 | 0 | — | Yes | Yes |
 | Herbert's Dummy Run (1985)(Mikro-Gen) | 5 | 6 | 2 | 0 | — | Yes | Yes |
@@ -169,6 +172,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Impossamole (1990)(Gremlin Graphics Software) | 11 | 8 | 8 | 0 | — | Yes | Yes |
 | Incredible Shrinking Fireman, The (1986)(Mastertronic) | 11 | 7 | 2 | 0 | — | Yes | Yes |
 | Inferno (1993)(Proxima Software) | 4 | 8 | 1 | 0 | — | Yes | — |
+| Inside Outing (1988)(The Edge) | 3 | 5 | 0 | 0 | — | — | — |
 | International Karate (1985)(System 3) | 9 | 3 | 0 | 0 | — | — | — |
 | Into the Eagle's Nest (1987)(Pandora)(128K) | 1 | 3 | 3 | 0 | sprites | Yes | Yes |
 | Jack the Nipper (1986)(Gremlin Graphics Software) | 9 | 6 | 2 | 0 | — | Yes | Yes |
@@ -247,7 +251,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
 | R-Type (1988)(Electric Dreams Software) | 7 | 12 | 2 | 0 | — | Yes | Yes |
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 5 | 2 | 0 | — | Yes | Yes |
+| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 7 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 14 | 5 | 2 | 0 | — | Yes | Yes |
 | Rampage (1987)(Activision) | 11 | 7 | 165 | 0 | palettes, sprites | — | — |
 | Ranarama (1987)(Hewson Consultants) | 2 | 3 | 1 | 0 | palettes | — | — |
@@ -293,6 +297,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Switchblade (1991)(Gremlin Graphics) | 6 | 2 | 1 | 0 | palettes | — | — |
 | Target - Renegade (1988)(Imagine)(128K) | 9 | 3 | 2 | 0 | — | Yes | Yes |
 | Technician Ted (1984)(Hewson Consultants) | 5 | 7 | 195 | 0 | palettes, sprites | — | — |
+| Teenage Mutant Hero Turtles (1990)(Image Works) | 7 | 4 | 73 | 0 | palettes, sprites | — | — |
 | Terra Cresta (1986)(Imagine)(128K) | 5 | 3 | 0 | 0 | — | — | — |
 | Terramex (1987)(Grandslam Entertainments)(128K) | 10 | 8 | 0 | 0 | — | — | — |
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |

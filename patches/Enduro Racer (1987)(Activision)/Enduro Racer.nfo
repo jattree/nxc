@@ -1,0 +1,149 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       the original game on Next hardware
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Enduro Racer
+  Publisher   Activision, 1987
+  Version     1.6
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Enduro Racer (1987)(Activision)(48K-128K).tzx
+  MD5         38001ddd8c6b922383d25689b37cc7a5
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer (1987)(Activision)(48K-128K).tap
+  MD5         810cac806859bec783aa32e7f3f607f1
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer (1987)(Activision)(48K-128K)[a].tzx
+  MD5         2f46de3dcc61a4622b4192fc8b9007f3
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer (1987)(Activision)(48K-128K)[SpeedLock 2].tzx
+  MD5         8d034cc4ab094a697643e1457e073556
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer (1987)(Activision)(48K-128K)[SpeedLock 7].tzx
+  MD5         a6ceea180956cf51e8d86b13f2b31f6d
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer (1987)(Activision)(48K-128K)[t].tzx
+  MD5         325caaef6d74e013da088029fb470fb2
+  Source      TOSEC, ZXDB
+
+  File        ARCADE COLLECTION 01 - Enduro Racer (1989)(Hit Squad,
+              The)(48K-128K)[re-release].tzx
+  MD5         6426ce010cbcc4f038340707e5a53cbc
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer (1987)(Proein Soft Line)(48K-128K)(ES)(en)[re-
+              release].tzx
+  MD5         f57573135403e89c4e4884f485400a97
+  Source      TOSEC, ZXDB
+
+  File        Enduro Racer - 1628.tap
+  MD5         8452eac49dcbb72fe9f870fde3867662
+  Source      TOSEC, ZXDB
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+  The menu's Painted scenery line also needs Enduro Racer.nxb, the patch's
+  picture pack, in the same folder. Without it, or with a pack for another
+  build, that line reads N/A and the game keeps its own scenery.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  The game's play area has no colour clash, so none is removed: the default
+  keeps the original look. The patch adds the menu, its cheats and the Next
+  start-up. Game logic is unchanged. Enhanced colours, an option on the menu,
+  are below.
+
+  Colours     Default (the game's own) plus: Enhanced colours, chosen on the
+              menu, off by default.
+  Enhanced    Your bike in red, the other riders in magenta, the vehicles in
+              bright blue, over the game's unchanged scenery; without it all
+              are black, as in the original. For a painted game choose Painted
+              scenery. Colours by Jon Attree.
+
+  Pace        original (-0.11% measured)
+
+  Note        New features: A pad works from the title on, whichever controls
+              are chosen; Enhanced colours: riders stand out from the
+              mountains; Enhanced colours: nearer trees and rocks cover the
+              riders. Every line of the menu starts off: that is the original
+              in its one colour. Painted scenery paints the whole game as in
+              the arcade; it needs the .nxb file beside the patch. If PAINTED
+              SCENERY NOT LOADED and a number show, please tell us the number.
+              Enhanced movement, with Painted scenery, shows 23 to 24 pictures
+              a second, not 6: all come 1/50 s later, the keys, the speed and
+              the crashes are the original's. It wants core 3.03, else it does
+              nothing; with 2 MB things grow in finer steps. At a touch the
+              picture stops a moment, as in the original. Atari ST music plays
+              David Whittaker's three tunes, the engine quietly behind.
+              Enhanced colours gives riders, vehicles and your bike their own.
+              AY sound is a 128K's; the game runs a little faster. H or a
+              pad's Start pauses, R ends the game; hold G and H together in
+              play for the cheats.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time
+   2  Nothing slows you down
+   3  Harder: faster clock
+   4  Harder: less lap time
+
+  Infinite time and Nothing slows you down: the published POKEs for Enduro
+  Racer, as collected in the Super Collection 2011 .pok files (43649,58; and
+  41457,58 43033,58 43622,58 43177,0 42971,1 43151,1). New here, both harder:
+  the clock counts every 8 pictures, not 10; a lap adds 40 to the time, not
+  50.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Activision, 1987, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash: a recorded game over all five stages, every picture
+              compared with the original. With Painted scenery every picture
+              of it, and of the pages before and behind the race, against a
+              second drawing made apart from the patch. With Atari ST music
+              the sound chips at every interrupt of the race and the pages
+              looked at, and the game's own sound. With Enhanced movement runs
+              from places all over that game: every picture, also the ones in
+              between, against a second drawing made from the original's steps
+              alone, with keys changing at any moment; the game's memory,
+              registers and sound chip after every step. Simulated boot.
+              OverSpec, from the Browser, with every line on, with none, and
+              without the .nxb file. Version 1.5 was played on a ZX Spectrum
+              Next (KS3), 2026-12-30: good. 1.6 differs from it only in how
+              the panel's digits are drawn with Enhanced movement, and has not
+              been played on a Next yet.
+
+  Replay      A recorded game over all five stages: every picture as the
+              original has it, dot for dot; with Enhanced colours all but the
+              figures (NexClash record enduro_racer); with Painted scenery
+              every dot by its own model, the game's memory and registers the
+              original's after every update; the pages outside the race with
+              keys, beside the original; with Atari ST music what the AY chips
+              get in every interrupt of runs from about 45 places of that
+              game; with Enhanced movement runs of five updates from every
+              13th one, the steps worked out ahead beside the original, keys
+              and pad changing, and the time of every update
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

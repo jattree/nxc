@@ -1,0 +1,82 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Teenage Mutant Hero Turtles
+  Publisher   Image Works, 1990
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        teenage_mutant_hero_turtles.z80
+  MD5         aafc44b077d72ce5d124bdfb4b06224f
+
+  File        Turtles1_cz.tap
+  MD5         6320af12f539e2e541af4b631a30c305
+
+  File        Teenage Mutant Hero Turtles (1990)(Image
+              Works)(48K-128K)[passworded].tap
+  MD5         41cbe69beed46d9a41034eba90c1d0cb
+
+  File        Teenage Mutant Hero Turtles (1990)(Image
+              Works)(48K-128K)[passworded].tzx
+  MD5         85ce0181f447a7028b2fa5c13a314b6f
+
+  File        Tortugas Ninja (1990)(MCM)(48K-128K)(ES)(en)[aka Teenage Mutant
+              Hero Turtles][re-release].tap
+  MD5         f55d16b75c972ff07729baebfb87def8
+
+  File        Tortugas Ninja (1990)(MCM)(48K-128K)(ES)(en)[aka Teenage Mutant
+              Hero Turtles][passworded][re-release].tzx
+  MD5         b385cba87cb5f34f2dd6c38118b5af53
+
+  File        Teenage Mutant Hero Turtles (1990)(Image Works)(128K).z80
+  MD5         c18ef22780190f7a78c491e7b574866c
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        New features: Figures keep their own colours, no colour clash;
+              Figures are solid, with an outline. Pictures: made from your own
+              copy of the game when it starts. Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Image Works, 1990, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-31 (NexClash record
+              teenage_mutant_hero_turtles)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
