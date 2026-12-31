@@ -1,0 +1,75 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Outcast
+  Publisher   CRL Group, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        outcast.z80
+  MD5         a94e65829e9553be6667a25ff104558b
+
+  File        Outcast (1987)(CRL Group).tzx
+  MD5         7c6dc7eb35e3cc70c1e463e45dcebe75
+
+  File        Outcast (1987)(CRL Group)[a].tap
+  MD5         8625f5d148cc3c73f8df00295052080a
+
+  File        Outcast (1987)(CRL Group)[a].tzx
+  MD5         9c3f1edc04c85436b1e87654b9347f5e
+
+  File        Outcast (1987)(CRL Group).z80
+  MD5         197b915dc8050048da57319f488b9844
+
+  File        Outcast (1987)(CRL Group) [2].z80
+  MD5         09e8c231be273d0cbcb9f5fbaf260940
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.40% measured)
+
+  Note        New features: You and enemies keep their colour rising and
+              sinking; No smeared second arrow or old figure image; No old
+              picture for a frame while you turn; End-of-game text is never
+              covered by a bird. Pictures: made from your own copy of the game
+              when it starts. Options on the menu, all off by default: No
+              figure outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    CRL Group, 1987, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-31 (NexClash record outcast)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
