@@ -236,6 +236,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Platoon (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Pogo (1984)(Ocean Software) | 10 | 13 | 0 | 0 | — | — | — |
 | Power Drift (1989)(Activision) | 6 | 3 | 86 | 0 | sprites | — | — |
+| Preliminary Monty (2009)(Zhiglov, Andrew) | 2 | 2 | 0 | 0 | — | — | — |
 | Pssst (1983)(Ultimate Play The Game)[16K] | 10 | 8 | 3 | 0 | — | Yes | Yes |
 | Pyjamarama (1984)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
