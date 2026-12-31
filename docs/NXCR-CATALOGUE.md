@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 290 released patches against 2,170 supported original file sets. It reconstructed 7,908 target and view combinations. The 6,517 asset entries include 2,292 with verified edit footprints. The other 4,225 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 291 released patches against 2,172 supported original file sets. It reconstructed 7,922 target and view combinations. The 6,518 asset entries include 2,292 with verified edit footprints. The other 4,226 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-102 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+103 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -243,6 +243,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Preliminary Monty (2009)(Zhiglov, Andrew) | 2 | 2 | 0 | 0 | — | — | — |
 | Pssst (1983)(Ultimate Play The Game)[16K] | 10 | 8 | 3 | 0 | — | Yes | Yes |
 | Pyjamarama (1984)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Quadrax (1994)(Ultrasoft) | 2 | 8 | 1 | 0 | palettes | — | — |
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
 | R-Type (1988)(Electric Dreams Software) | 7 | 12 | 2 | 0 | — | Yes | Yes |
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
