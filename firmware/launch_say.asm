@@ -134,10 +134,10 @@ t_pl_other:     db      "Looking at other files: ", 0
 t_pl_older:     db      "Fetching the older versions: ", 0
 t_pl_plan:      db      "Making the plan: ", 0
 t_ap_steps:     db      "Step ", 0
+t_turn:         db      "|", 0, "/", 0, "-", 0, 92, 0      ; upd_progress's sign, two bytes each
 t_n_of:         db      " of ", 0
 t_fetching:     db      "Fetching the update...", 0
 t_putting:      db      "Putting it in place...", 0
-t_fetched:      db      "Fetched ", 0
 t_k_of:         db      " K of ", 0
 t_k_about:      db      " K, about ", 0
 t_min:          db      " min", 0

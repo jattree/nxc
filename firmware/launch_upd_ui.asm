@@ -586,8 +586,8 @@ upd_heading:
 t_phases:       dw      t_checking, t_working_out, t_fetching, t_putting
 up_shown:       db      0
 
-; What a step says it is at, "TEXT N of M" (upd_text, upd_at, upd_of: PLAN, PLAN2 and APPLY); while it is fetched "Fetched
-; N K of M K", once the plan has said how much (upd_staged). At CHECK_Y + 12.
+; What a step says it is at, "TEXT N of M" (upd_text, upd_at, upd_of: PLAN, PLAN2 and APPLY); while it is fetched
+; "N K of M K, about T min", once the plan has said how much (upd_staged); and a sign that turns. At CHECK_Y + 12.
 upd_progress:
         ld      hl,(upd_text)
         ld      a,h
@@ -611,10 +611,8 @@ upd_progress:
         or      (hl)
         inc     hl
         or      (hl)
-        ret     z
         ld      de,SBUF
-        ld      hl,t_fetched
-        call    copy_text
+        jr      z,.draw                     ; (nothing to say yet)
         ld      hl,upd_done                 ; the objects whole, and of the one coming
         ld      bc,upd_got
         call    k_of_sum
@@ -644,9 +642,27 @@ upd_progress:
         call    dec_text
         ld      hl,t_min
         call    copy_text
-.draw:  ld      a,CHECK_Y + 12
-        ld      de,8 << 8 | L_BLACK
-        call    rect_wide
+.draw:  ld      hl,SBUF + UP_SIGN           ; written over the line before, never cleared first: spaces to its end, and
+        or      a                           ; there a sign that turns, for as long as the task comes back
+        sbc     hl,de
+        jr      c,.sign
+        jr      z,.sign
+        ld      b,l
+        ld      a,' '
+.pad:   ld      (de),a
+        inc     de
+        djnz    .pad
+.sign:  ld      hl,up_turn
+        ld      a,(hl)
+        add     a,2
+        and     6
+        ld      (hl),a
+        ld      e,a
+        ld      d,0
+        ld      hl,t_turn
+        add     hl,de
+        ld      de,SBUF + UP_SIGN           ; (what is longer is cut here)
+        call    copy_text
         ld      hl,SBUF
         ld      de,CHECK_X
         ld      a,CHECK_Y + 12
@@ -693,6 +709,8 @@ k_of_sum:
         ret
 
 up_t:           dw      0
+up_turn:        db      0
+UP_SIGN         equ     (304 - CHECK_X) / 8 - 1     ; the line's last place, under the end of the header's
 upd_updated:    db      0
 s_zero32:       dd      0
 up_n:           dw      0

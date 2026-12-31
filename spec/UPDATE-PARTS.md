@@ -352,6 +352,7 @@ page and the shared area; a new part goes at the end.
 - U: its own screen, `task_start UJ_UPDATE` (check, plan, room, fetch, commit, apply), the progress, the end line.
   The progress line is `upd_text` (a text of part 11, 0 for none), `upd_at` ` of ` `upd_of`, which PLAN, PLAN2 and APPLY
   keep up as they go; while the objects are fetched it is their bytes (`upd_done` + `upd_got` of `upd_staged`).
+  At the line's end a sign turns twice a second for as long as the task comes back (`task_yield`).
 - `.nxc check`: `UJ_CHECK` in the foreground, its line. `.nxc update`: `UJ_UPDATE` in the foreground, no list (and
   what the tests run).
 - Leaving the list (ENTER on a game, BREAK, SPACE) with the task running: `task_stop` first.
