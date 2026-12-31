@@ -1,0 +1,197 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.magnetron",
+  "revision": 1,
+  "game": {
+    "id": "magnetron",
+    "title": "Magnetron"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Firebird, 1988",
+      "files": [
+        {
+          "name": "Magnetron (1988)(Firebird).tzx",
+          "kind": "tzx",
+          "size": 50744,
+          "sha256": "21de66b97e89bdcda2a9cdd17b3e765f3d0615536b064a5492b4453721bc57db"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Firebird, 1988",
+      "files": [
+        {
+          "name": "Magnetron (1988)(Firebird)[a].tzx",
+          "kind": "tzx",
+          "size": 51038,
+          "sha256": "5fadbde9f6250abf766289efd8893aca87befda8e54dad9f1bff09e36e2c060d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Firebird, 1988",
+      "files": [
+        {
+          "name": "Magnetron (1988)(MCM)(ES)(en)[BleepLoad][re-release].tzx",
+          "kind": "tzx",
+          "size": 50936,
+          "sha256": "4485ea28613c2778755fbd3fea566456d7f6cd7cf27114ad3f82beab250f378a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Firebird, 1988",
+      "files": [
+        {
+          "name": "magnetron.z80",
+          "kind": "z80",
+          "size": 40213,
+          "sha256": "adac14ec01e25d6d6b77425b19a00f57dac79b9b981bd109e1078fbd76df3a1d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bff00afcca98092cc9afc7a5f5ae53d936a72c6e4249142eb10b36ec3b294cd8",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0a82458affae6b56ff5145b1729639f1652d0dbc2e580777592291bb5f77714d",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "79ba84367413c3893fd73e227578259b54ef3fda124bd4e304d0e9c20bc87163",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "bdb7796fbb77ece8488aa43c9a59a19c3b14c2254044ccdd2c95178316b5fc82",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Firebird, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "magnetron_sprites",
+      "nex_md5": "81346798fb957bba4c55049d1e5b87f1",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: The player, droids and shots in colours of their own; Black outline round the figures (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "243716b66bb3f4c26e1850b5cc7db5adaa26ce90d46affcf305557e1d2ba5dd2",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-28 (NexClash record magnetron)",
+      "replay_when": "2026-12-28",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.08%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "cdc3de9d6b87cfff7a90c7cacf22fc9912ebae0b1144dd802ee4e48af64ec9ed"
+}
