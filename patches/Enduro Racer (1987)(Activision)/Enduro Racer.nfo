@@ -118,8 +118,12 @@
               movement the pictures in between against a second drawing made
               from the original's steps alone, with keys changing at any
               moment, the game's memory, registers and sound chip after every
-              step; simulated boot. OverSpec, from the Browser. Played on a ZX
-              Spectrum Next (KS3), 2026-12-30: good.
+              step; simulated boot. OverSpec, from the Browser. The comparison
+              of the whole game is that of 1.4: no wrong picture or memory,
+              but with Enhanced movement and Atari ST music together a frame
+              was lost now and then. 1.5 cures that and was compared in
+              shorter parts. Played on a ZX Spectrum Next (KS3), 2026-12-30:
+              good.
 
   Replay      A recorded game over all five stages: every picture as the
               original has it, dot for dot; with Enhanced colours all but the
