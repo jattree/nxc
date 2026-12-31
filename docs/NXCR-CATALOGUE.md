@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 292 released patches against 2,174 supported original file sets. It reconstructed 7,956 target and view combinations. The 6,575 asset entries include 2,292 with verified edit footprints. The other 4,283 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 293 released patches against 2,183 supported original file sets. It reconstructed 8,213 target and view combinations. The 6,575 asset entries include 2,292 with verified edit footprints. The other 4,283 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-104 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+104 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -119,6 +119,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Elite (1985)(Firebird) | 4 | 2 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
+| Enduro Racer (1987)(Activision) | 9 | 25 | 0 | 0 | — | — | — |
 | Enigma Force (1985)(Beyond) | 7 | 18 | 0 | 0 | — | — | — |
 | Espada Sagrada, La (1990)(Topo Soft) | 7 | 2 | 0 | 0 | — | — | — |
 | Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies) | 4 | 2 | 0 | 0 | — | — | — |
@@ -248,7 +249,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
 | R-Type (1988)(Electric Dreams Software) | 7 | 12 | 2 | 0 | — | Yes | Yes |
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 5 | 2 | 0 | — | Yes | Yes |
+| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 16 | 7 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 14 | 5 | 2 | 0 | — | Yes | Yes |
 | Rampage (1987)(Activision) | 11 | 7 | 165 | 0 | palettes, sprites | — | — |
 | Ranarama (1987)(Hewson Consultants) | 2 | 3 | 1 | 0 | palettes | — | — |
