@@ -1,0 +1,132 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.preliminary-monty",
+  "revision": 1,
+  "game": {
+    "id": "preliminary-monty",
+    "title": "Preliminary Monty"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Andrew Zhiglov, 2009",
+      "files": [
+        {
+          "name": "Preliminary Monty (2009)(Zhiglov, Andrew)(128K)(RU)(en).tap",
+          "kind": "tap",
+          "size": 53778,
+          "sha256": "09ac3456c4ab742b3f375e2ee2b136f9a565d99d7e1b7a7018ae6ef33bfe744b"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Andrew Zhiglov, 2009",
+      "files": [
+        {
+          "name": "preliminary_monty.z80",
+          "kind": "z80",
+          "size": 47015,
+          "sha256": "c12341f476928671b54160edb11273425f031bd440ca593819ad8dc78ffb8938"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1b0547949c6166d75aac406792968f6c0301e6a7a1a92f6cfd603a850d46975d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cc4ad9ce937950f96ad3c71487534df0ff838c5597a20c85930f5672f5e4cb6f",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity to chain"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "2b45c9f7a03f1062ae480d36d0eb02c4782f870fd6ac298109f4b7671f2e7f98",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Andrew Zhiglov, 2009",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "bronze",
+      "build": "preliminary_monty_sprites",
+      "nex_md5": "1e12ae9db3d141e3a7d17943b1301884",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Carries 2048 bytes made from the game.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version."
+    },
+    "patch_proof_sha256": "728addfa737ccbb23de8b69b250be4d3d9e86baaba0626021cea5544c0ae0810",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record preliminary_monty)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "cfdb2947177af38136839fd68e00a18d56f311c30af3f80498d350fb39c1f963"
+}
