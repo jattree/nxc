@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 287 released patches against 2,147 supported original file sets. It reconstructed 7,811 target and view combinations. The 6,353 asset entries include 2,292 with verified edit footprints. The other 4,061 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 288 released patches against 2,159 supported original file sets. It reconstructed 7,847 target and view combinations. The 6,354 asset entries include 2,292 with verified edit footprints. The other 4,062 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-99 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+100 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -113,6 +113,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dustin (1987)(Dinamic)(ES) | 18 | 5 | 1 | 0 | palettes | — | — |
 | Dynamite Dan (1985)(Mirrorsoft) | 13 | 10 | 6 | 0 | sprites | Yes | Yes |
 | Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | 13 | 13 | 6 | 0 | — | Yes | Yes |
+| Elevator Action (1987)(Quicksilva) | 12 | 3 | 1 | 0 | sprites | — | — |
 | Elite (1985)(Firebird) | 4 | 2 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
