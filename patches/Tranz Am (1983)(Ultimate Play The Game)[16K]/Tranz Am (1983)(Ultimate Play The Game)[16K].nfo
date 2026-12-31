@@ -7,14 +7,14 @@
 -- GAME ----------------------------------------------------------------------
   Title       Tranz Am
   Publisher   Ultimate Play The Game, 1983
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
   (one of these files):
 
-  File        Tranz Am (1983)(Ultimate Play The Game)[16K].tzx
-  MD5         3fab81f68c6b23fc831df567d43384df
+  File        Tranz Am (1983)(Ultimate Play The Game)(16K)[a2].z80
+  MD5         8dc717670aa7fc8817e83e8f63a22f72
 
   File        Tranz Am (1983)(Ultimate Play The Game)[16K].tap
   MD5         6e8f34425daf27e2c58b948dbe4dd0db
@@ -22,20 +22,20 @@
   File        Tranz Am (1983)(Ultimate Play The Game)[a][16K].tzx
   MD5         0aa34cabd24c556cabe436a23f7f7e1a
 
-  File        Tranz Am (1983)(Ultimate Play The Game)(16K)[a2].z80
-  MD5         8dc717670aa7fc8817e83e8f63a22f72
-
   File        Tranz Am (1983)(Ultimate Play The Game).tap
   MD5         68375a09b5b953d525c7406b894e1a45
+
+  File        Tranz Am (1983)(Ultimate Play The Game)[16K].tzx
+  MD5         3fab81f68c6b23fc831df567d43384df
 
   File        Tranz Am (1983)(Ultimate Play The Game).z80
   MD5         f43dba9e77f317d6430d611552e04d40
 
-  File        Tranz Am (1983)(Ultimate Play The Game).sna
-  MD5         2ba9d71e831ec3b96d8b361e5e506cf1
-
   File        Tranz Am (1983)(Ultimate Play The Game)(16K)[a].z80
   MD5         762ef97612a1eb4b774dceee86810270
+
+  File        Tranz Am (1983)(Ultimate Play The Game).sna
+  MD5         2ba9d71e831ec3b96d8b361e5e506cf1
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -63,6 +63,8 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 3 more known dumps
+              1.6: the figures are drawn into sprites from your own copy when
+              the game starts: the patch holds none of the game's pictures
 
   Note        The cars and the roadside items are hardware sprites in their
               own colours, laid on the pixels the game still draws, so the car
@@ -93,17 +95,16 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification against two machine-played
-              recordings and unit cases over every graphic, both builds;
-              simulated boot; run from its menu in OverSpec. Not on real
-              hardware.
+              recordings and unit cases over every graphic, every build; seen
+              in play in JNext and OverSpec beside the version before. Not on
+              real hardware.
 
-  Replay      two machine-played recordings (40164 frames, 14 games), both
-              builds: every register with R and all memory at every hook,
-              26818 figures and 2796472 sprite pixels identical; 3264 unit
-              cases over all 34 types
+  Replay      two machine-played recordings, every build: every register with
+              R and all memory at every hook identical; unit cases over every
+              graphic
 
-  Emulator    OverSpec: from the patch menu with a trainer and Enhanced on,
-              the loading screen, the game's menu and play
+  Emulator    JNext: the loading picture, the game's menu, play, Enhanced and
+              the cheat menu in play; OverSpec: play
 
   Nothing here claims a result on real hardware unless the line above says so.
 

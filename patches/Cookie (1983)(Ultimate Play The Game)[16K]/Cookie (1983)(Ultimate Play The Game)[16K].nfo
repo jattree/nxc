@@ -7,11 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cookie
   Publisher   Ultimate Play The Game, 1983
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
   (one of these files):
+
+  File        Cookie (1983)(Ultimate Play The Game)(16K)[a2].z80
+  MD5         be8173da315689ba0aa6e9e1643a0f23
+
+  File        Cookie (1983)(Ultimate Play The Game).tap
+  MD5         5bad4c52627f099559d1a3c69dd8024f
+
+  File        Cookie (1983)(Ultimate Play The Game)[a2][16K].tzx
+  MD5         94820fdd67953c8ed58cd4f305593682
 
   File        Cookie (1983)(Ultimate Play The Game)[16K].tzx
   MD5         e1d47dd7e12da98a9388390a625ebd9b
@@ -22,38 +31,29 @@
   File        Cookie (1983)(Ultimate Play The Game)[a][16K].tzx
   MD5         ecba38f57b8237d967983a1955fb5826
 
-  File        Cookie (1983)(Ultimate Play The Game)[a2][16K].tzx
-  MD5         94820fdd67953c8ed58cd4f305593682
-
-  File        Cookie (1983)(Ultimate Play The Game)(16K)[a2].z80
-  MD5         be8173da315689ba0aa6e9e1643a0f23
-
-  File        Cookie (1983)(Ultimate Play The Game).tap
-  MD5         5bad4c52627f099559d1a3c69dd8024f
-
   File        Chef, Lo (1985)(Xor Soft)(16K)(HR)(it)[aka Cookie].tap
   MD5         b9d65e06a52dc50d284f74f453f76dcf
 
   File        Chef, Lo (1985)(Xor Soft)(16K)(HR)(it)[aka Cookie].tzx
   MD5         e11eabe70b5cf9456c74a27bab583b0f
 
-  File        Cookie (1983)(Ultimate Play The Game)(16K) [2].z80
-  MD5         ed24cd737fc02129126ec993e8ac0f92
-
-  File        Cookie (1983)(Ultimate Play The Game)(16K).sna
-  MD5         8188bcd7132d6e7c907368fbcb112095
-
   File        Cookie (1983)(Ultimate Play The Game)(16K).z80
   MD5         aacb4de0c1345fffa573868d82b80262
+
+  File        Cookie (1983)(Ultimate Play The Game)(16K) [2].z80
+  MD5         ed24cd737fc02129126ec993e8ac0f92
 
   File        Cookie (1983)(Ultimate Play The Game)(16K)[a3].z80
   MD5         e08b3dbc49d17d44492ae877c72adda8
 
+  File        Cookie (1983)(Ultimate Play The Game)(16K)[a4].z80
+  MD5         5cb948a734a1740b726fa54f03730f12
+
   File        Chef, Lo (1985)(Xor Soft)(16K)(HR)(it)[aka Cookie].z80
   MD5         427bc019f998899b3e0be89094b2faf6
 
-  File        Cookie (1983)(Ultimate Play The Game)(16K)[a4].z80
-  MD5         5cb948a734a1740b726fa54f03730f12
+  File        Cookie (1983)(Ultimate Play The Game)(16K).sna
+  MD5         8188bcd7132d6e7c907368fbcb112095
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -85,6 +85,8 @@
               the python tool only)
               1.3: G and H held together in play open the cheats.
               1.4: accepts 8 more known dumps
+              1.5: the figures are drawn into sprites from your own copy when
+              the game starts: the patch holds none of the game's pictures
 
   Note        Charlie, his flour bombs, the ingredients and the nasties are
               hardware sprites in their own colours, laid on the pixels the
@@ -112,21 +114,21 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification against two machine-played
-              recordings and unit cases over every graphic, both builds;
-              simulated boot; run from its menu in OverSpec. Played by the
-              owner on a ZX Spectrum Next (KS3), 2026-11-26: good.
+              recordings and unit cases over every graphic, every build; seen
+              in play in JNext and OverSpec beside the version before. An
+              earlier version was played by the owner on a ZX Spectrum Next
+              (KS3), 2026-11-26: good. This one has not been on real hardware
+              yet.
 
-  Replay      two machine-played recordings (40426 frames, 12 games), both
-              builds: every register with R and all memory at every hook,
-              106799 figures and 12817707 sprite pixels identical, on Enhanced
-              every pixel's colour as the painted map; 1632 unit cases over
-              all 34 graphics
+  Replay      two machine-played recordings, every build: every register with
+              R and all memory at every hook identical; unit cases over every
+              graphic
 
-  Emulator    OverSpec: from the patch menu with a trainer and Enhanced on,
-              the loading screen, the game's menu and play
+  Emulator    JNext: the loading picture, the game's menu, play, Enhanced and
+              the cheat menu in play; OverSpec: play
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    An earlier version: ZX Spectrum Next (Kickstarter 3),
+              System/Next 26.11a: played by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

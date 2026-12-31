@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pssst-1983-ultimate-play-the-game-16k",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "pssst",
     "title": "Pssst"
@@ -16,48 +16,12 @@
         "status": "verified",
         "id": "nexclash.pssst",
         "name": "pssst",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record; the base view also lists bank 4, empty, so that Enhanced has the same layout."
       }
     }
   },
   "targets": {
     "target-0": {
-      "release": "Ultimate Play The Game, 1983",
-      "machine": "spectrum-48k",
-      "files": [
-        {
-          "name": "Pssst (1983)(Ultimate Play The Game)[16K].tzx",
-          "kind": "tzx",
-          "size": 16003,
-          "sha256": "2a0e461107685990a4dc71395515331701a0afb84a7023308234fcf2c6768ffd"
-        }
-      ]
-    },
-    "target-1": {
-      "release": "Ultimate Play The Game, 1983",
-      "machine": "spectrum-48k",
-      "files": [
-        {
-          "name": "Pssst (1983)(Ultimate Play The Game)[16K].tap",
-          "kind": "tap",
-          "size": 15927,
-          "sha256": "0472c39a42d9ebc7b2f082d50087889f986af5a62e792676d68c5f0d83ca88c6"
-        }
-      ]
-    },
-    "target-2": {
-      "release": "Ultimate Play The Game, 1983",
-      "machine": "spectrum-48k",
-      "files": [
-        {
-          "name": "Pssst (1983)(Ultimate Play The Game)[a][16K].tzx",
-          "kind": "tzx",
-          "size": 15973,
-          "sha256": "99af4da5a3ad9722a5bbe34513a04ebcfd4900f8a4c4f8bbd786e8e8e529fcc7"
-        }
-      ]
-    },
-    "target-3": {
       "release": "Ultimate Play The Game, 1983",
       "machine": "spectrum-48k",
       "files": [
@@ -69,7 +33,7 @@
         }
       ]
     },
-    "target-4": {
+    "target-1": {
       "release": "Ultimate Play The Game, 1983",
       "machine": "spectrum-48k",
       "files": [
@@ -78,6 +42,42 @@
           "kind": "tap",
           "size": 15929,
           "sha256": "0efe1c997559e072cdf6b99ba62601b1b35f4c93c070bc0200ca24271a8398c6"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)[16K].tzx",
+          "kind": "tzx",
+          "size": 16003,
+          "sha256": "2a0e461107685990a4dc71395515331701a0afb84a7023308234fcf2c6768ffd"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)[a][16K].tzx",
+          "kind": "tzx",
+          "size": 15973,
+          "sha256": "99af4da5a3ad9722a5bbe34513a04ebcfd4900f8a4c4f8bbd786e8e8e529fcc7"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)[16K].tap",
+          "kind": "tap",
+          "size": 15927,
+          "sha256": "0472c39a42d9ebc7b2f082d50087889f986af5a62e792676d68c5f0d83ca88c6"
         }
       ]
     },
@@ -110,10 +110,10 @@
       "machine": "spectrum-48k",
       "files": [
         {
-          "name": "Pssst (1983)(Ultimate Play The Game)(16K).sna",
-          "kind": "sna",
-          "size": 49179,
-          "sha256": "41d9a850e4ebae45751bb8b78794bd86ca5c777bda7cd321e993733bb1840403"
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K) [2].z80",
+          "kind": "z80",
+          "size": 11150,
+          "sha256": "84dc041aa1ed1327fb7f3098ab334771e2ecaa45863488e5d812e02c9db11fd0"
         }
       ]
     },
@@ -122,10 +122,10 @@
       "machine": "spectrum-48k",
       "files": [
         {
-          "name": "Pssst (1983)(Ultimate Play The Game)(16K) [2].z80",
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K)[a2].z80",
           "kind": "z80",
-          "size": 11150,
-          "sha256": "84dc041aa1ed1327fb7f3098ab334771e2ecaa45863488e5d812e02c9db11fd0"
+          "size": 11112,
+          "sha256": "e4f1241804068866b1cd5f5b748d6c1cee0d5b269f20f7ebae7484337eaa9bbf"
         }
       ]
     },
@@ -134,10 +134,10 @@
       "machine": "spectrum-48k",
       "files": [
         {
-          "name": "Pssst (1983)(Ultimate Play The Game)(16K)[a2].z80",
-          "kind": "z80",
-          "size": 11112,
-          "sha256": "e4f1241804068866b1cd5f5b748d6c1cee0d5b269f20f7ebae7484337eaa9bbf"
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "41d9a850e4ebae45751bb8b78794bd86ca5c777bda7cd321e993733bb1840403"
         }
       ]
     }
@@ -178,7 +178,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
+      "banks_sha256": "fdc8a9de53ed6a26e2b8a39cc5e69dac93fe8b9671bc9f91205efcbc39a9d09a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -207,7 +207,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "6bf24d853f8180a16e2b83ac03a9f0a4c57f57367442aa3394db949553587502",
+      "banks_sha256": "9fc2591ebc541c431f822ade7a4a1472a64b839a7dfb02db459afeb1101db406",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -217,30 +217,43 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0",
-        "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
+      "banks_sha256": "fdc8a9de53ed6a26e2b8a39cc5e69dac93fe8b9671bc9f91205efcbc39a9d09a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
       }
     },
-    "base-loading-screen-target-4": {
+    "base-loading-screen-target-1": {
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-4"
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
+      "banks_sha256": "fdc8a9de53ed6a26e2b8a39cc5e69dac93fe8b9671bc9f91205efcbc39a9d09a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "3beb8bc6f2470eb6483195e2ec8ef0d79316ef725b63cd297396b5003b4c5d4f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     },
     "plain-target-7": {
@@ -250,7 +263,7 @@
         "target-7"
       ],
       "mask": [],
-      "banks_sha256": "3beb8bc6f2470eb6483195e2ec8ef0d79316ef725b63cd297396b5003b4c5d4f",
+      "banks_sha256": "467324355aabb027a34307457d2d67ad881c38eb434f6fd778a7f7268701a753",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -261,19 +274,6 @@
       "sets": [],
       "targets": [
         "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "467324355aabb027a34307457d2d67ad881c38eb434f6fd778a7f7268701a753",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped"
-      }
-    },
-    "plain-target-9": {
-      "base": "plain",
-      "sets": [],
-      "targets": [
-        "target-9"
       ],
       "mask": [],
       "banks_sha256": "59685a4d431e6b83a2dd1d0ce274de52bde1cb0056721382a6c2596013b4b5bd",
@@ -294,9 +294,9 @@
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-0": "645df15e8b076f731ee65614b0702d5dfc7a173666305b2915f16d5613f0240e",
-          "target-1": "4a88ec5a0ae52f7eb85a44266c9bd47570828d7ae0bd183d53fe01e845192d10",
-          "target-2": "8924fcbf75f4fabd67402bed57af5bbe4378a73c45e22bf9cca1b293ea5d947d"
+          "target-2": "645df15e8b076f731ee65614b0702d5dfc7a173666305b2915f16d5613f0240e",
+          "target-4": "4a88ec5a0ae52f7eb85a44266c9bd47570828d7ae0bd183d53fe01e845192d10",
+          "target-3": "8924fcbf75f4fabd67402bed57af5bbe4378a73c45e22bf9cca1b293ea5d947d"
         },
         "offset": 480
       },
@@ -313,17 +313,17 @@
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     },
-    "loading-screen-target-4": {
+    "loading-screen-target-1": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base-loading-screen-target-4",
+      "view": "base-loading-screen-target-1",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-4": "645df15e8b076f731ee65614b0702d5dfc7a173666305b2915f16d5613f0240e"
+          "target-1": "645df15e8b076f731ee65614b0702d5dfc7a173666305b2915f16d5613f0240e"
         },
         "offset": 428
       },
@@ -357,7 +357,7 @@
       "views": [
         "base",
         "base-loading-screen",
-        "base-loading-screen-target-4",
+        "base-loading-screen-target-1",
         "set-0"
       ]
     }
@@ -374,8 +374,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b32cb78d1bf0136dc8647fa71690b595e2ac8cae44ea7469ca64e7b6a613fb43",
-    "patch_version": "1.4",
+    "patch_sha256": "8132b1b34ac533ff30572f0791f1baf2e479f139c265a4ebabbff4b05506e1e4",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -412,30 +412,30 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "f18910b6bd805cd9bd8e7172bdab4231c3bb7dd8fe63366fc9c38ab4c382e62e",
+    "patch_proof_sha256": "606587d21bb177d9b560409a7afd1a52b47ca8ef065e895c996846a6f567a8d3",
     "patch_info": {
       "publisher": "Ultimate Play The Game, 1983",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
+      "version": "1.5",
       "build_screen": "480",
-      "version": "1.4",
       "build": "pssst_sprites",
-      "nex_md5": "606c6422c4d51ff001e4bb4ef163cabf",
+      "nex_md5": "5a3e99e5fb4a364a4baed87e9fc44005",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Robbie, his spray cans, the spray and the pests are hardware sprites in their own colours, laid on the pixels the game still draws, so a pest no longer colours the leaves, the stalk or Robbie as it crosses them. The flower, the leaves and the lives are drawn once and stay as the game draws them. Enhanced paints the sprites. Proven on machine-played games of the first level and on every graphic through the game's own draw routine; later levels are not proven in play. Hold G and H together in play for the cheats.",
-      "enhanced_1": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
-      "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
-      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps"
+      "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, every build; seen in play in JNext and OverSpec beside the version before. An earlier version was played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. This one has not been on real hardware yet.",
+      "enhanced_1": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps | 1.5: the figures are drawn into sprites from your own copy when the game starts: the patch holds none of the game's pictures",
+      "notes": "Robbie, his spray cans, the spray and the pests are hardware sprites in their own colours, laid on the pixels the game still draws, so a pest no longer colours the leaves, the stalk or Robbie as it crosses them. The flower, the leaves and the lives are drawn once and stay as the game draws them. Enhanced paints the sprites. Proven on machine-played games of the first level and on every graphic through the game's own draw routine; later levels are not proven in play. Hold G and H together in play for the cheats."
     },
     "patch_proof": {
-      "replay": "two machine-played recordings (40181 frames, 14 games of the first level), both builds: every register with R and all memory at every hook, 111080 figures and 13019621 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 2352 unit cases over all 49 graphics",
-      "replay_when": "2026-11-20",
-      "pace": "ORIGINAL",
-      "emulator": "OverSpec: from the patch menu with a trainer and Enhanced on, the loading screen, the game's menu and play",
-      "emulator_when": "2026-11-20",
+      "replay": "two machine-played recordings, every build: every register with R and all memory at every hook identical; unit cases over every graphic",
+      "replay_when": "2027-01-01",
+      "emulator": "JNext: the loading picture, the game's menu, play, Enhanced and the cheat menu in play; OverSpec: play",
+      "emulator_when": "2027-01-01",
       "display_model": "sprites over the original screen: each object's sprites lie on the pixels the game still draws, in the object's colour",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "hardware": "An earlier version: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
       "hardware_when": "2026-11-27"
     },
     "nexclash_builds": {
@@ -443,17 +443,17 @@
         "record": "pssst",
         "output": "sprites",
         "engine": "pssst",
-        "nex_sha256": "90965aa2de1d2d97562aed89e96582c49e1e2042d61f94eb4a53c7a626a33e59"
+        "nex_sha256": "e5dd3eb830a28d68ebc987c1dd3835bb3d00b3b136c274341d5f737c0f25032d"
       },
       "set-0": {
         "record": "pssst",
         "output": "enhanced",
         "engine": "pssst",
-        "nex_sha256": "f911a34195067a4e63637e427b50a93008fd6394649ac9f55277e6420ec3fe0b"
+        "nex_sha256": "3de9dd1e129e4dd89ab9f7e236777d5b02c0b428cde8195ea5a7cd20014f7ba4"
       }
     },
     "authoring_references": {
-      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "nexclash_revision": "746995ea886ef8acdba3297de2d0ee51276621c8",
       "records": [
         {
           "record": "pssst",
