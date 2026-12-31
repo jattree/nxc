@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 280 released patches against 2,111 supported original file sets. It reconstructed 7,602 target and view combinations. The 6,071 asset entries include 2,292 with verified edit footprints. The other 3,779 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 281 released patches against 2,118 supported original file sets. It reconstructed 7,616 target and view combinations. The 6,071 asset entries include 2,292 with verified edit footprints. The other 3,779 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-99 games have mapped gameplay art, a title, a menu, a palette or audio. The other 181 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+99 games have mapped gameplay art, a title, a menu, a palette or audio. The other 182 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -260,6 +260,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Saboteur! (1985)(Durell) | 15 | 3 | 109 | 0 | palettes, sprites | — | — |
 | Sabre Wulf (1984)(Ultimate Play The Game) | 6 | 7 | 2 | 0 | — | Yes | Yes |
+| Sacred Armour of Antiriad, The (1986)(Palace) | 7 | 2 | 0 | 0 | — | — | — |
 | Sai Combat (1986)(Mirrorsoft) | 11 | 9 | 57 | 13 | palettes, sprites | — | — |
 | Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 15 | 3 | 2 | 0 | — | Yes | Yes |
 | Sentinel, The (1987)(Firebird) | 5 | 5 | 0 | 0 | — | — | — |
