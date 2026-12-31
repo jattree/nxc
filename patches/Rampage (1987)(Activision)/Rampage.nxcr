@@ -1,0 +1,8093 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rampage",
+  "revision": 1,
+  "game": {
+    "id": "rampage",
+    "title": "Rampage"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision).tzx",
+          "kind": "tzx",
+          "size": 50614,
+          "sha256": "8ee72fe9cdb049ace5e7aeb9fc643882732bcda666308e99380914de40a10976"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[a].tap",
+          "kind": "tap",
+          "size": 45239,
+          "sha256": "f41922490050e3ae9f8f6230b03041f423a038b86f4f1dfbf4681430aecf485d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[a].tzx",
+          "kind": "tzx",
+          "size": 50515,
+          "sha256": "6799dfe85658bfd793c4c9fa43d8816536f6fab7b4e5f7778e48c4b7213f8010"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[t].tap",
+          "kind": "tap",
+          "size": 45353,
+          "sha256": "d3d3a543f44e86a3a11037cb4dc5e0f7a5990e9b13eca8cd310fbfba210ad970"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[t].tzx",
+          "kind": "tzx",
+          "size": 45381,
+          "sha256": "ed6c1173727809e66fae92d357b0bec774513c003205a9f886e5ed559d1dc22e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[a2].tzx",
+          "kind": "tzx",
+          "size": 45820,
+          "sha256": "c1a219ba3902087f5060d6d4de2b6c45508e6c91104cfac2dc6a62137c7b5500"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[a3].tzx",
+          "kind": "tzx",
+          "size": 50519,
+          "sha256": "7b9d4bbf426c824ac4a676f2e6ab2b707f2b527ab530dd3e86a1521c0040f9f6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 05 - Rampage (1989)(Hit Squad, The)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49729,
+          "sha256": "c36f73c44cbf31571d0da8432390a96e324f5d59f86b3c211ac72aca09df79f8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1988)(Activision).z80",
+          "kind": "z80",
+          "size": 34497,
+          "sha256": "7cf0850aa45fe031a903c37047c3b9a9082ba54d84028d02242cd5e391f11ec9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-10": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision)[a].z80",
+          "kind": "z80",
+          "size": 37854,
+          "sha256": "1a352c6cea57c25bdbf03be00199124fdc86915a2e9521bfbde9229a174c35ce"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Rampage (1987)(Activision).z80",
+          "kind": "z80",
+          "size": 38123,
+          "sha256": "ba50402cb4e0a106f60d64938d54464d03cf5f067210748189f1b24c0e14f539"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "21ead637ead4038460636934952814fbde041990135b6d43be809c3a81f5efc5",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8b9644c5149e628aff1345ff3355038c4dc7382297dbdd8e5773df4c4835082b",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ec3dc79bfe8d5c2d07e75568af8e8b5f25343365772cc909cab7435fc9770e76",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original Ralph leg"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "92f71dafec7a07937c5f14f23ba8edf0ecb5a763792b587ba7a39cd02ca47f08",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original Ralph leg"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fda4bc331527fe4701f52f2becbeed95fc45af6b5fc3f4f23b5934ce584db4d4",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "plain-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "62dd357ef15961c122264748cdfa2a799e14000e50e8e81b784de01eb949ad87",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "b9996e2c250d711124f6cd4e85e5d56d48849937119cffecab7e83dd945ab48a",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original Ralph leg",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original Ralph leg"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the plain square beside one of Ralph's knees stays, as in the original; the default build leaves it out",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "george-1",
+        "george-3",
+        "george-5",
+        "george-7",
+        "george-9",
+        "george-11",
+        "george-13",
+        "george-15",
+        "george-17",
+        "george-19",
+        "george-21",
+        "george-23",
+        "george-25",
+        "george-27",
+        "george-29",
+        "george-31",
+        "george-33",
+        "george-35",
+        "george-37",
+        "george-41",
+        "george-43",
+        "george-45",
+        "george-47",
+        "george-49",
+        "soldier-53",
+        "soldier-55",
+        "vehicle-59",
+        "vehicle-61",
+        "vehicle-63",
+        "lizzie-65",
+        "lizzie-67",
+        "lizzie-69",
+        "lizzie-71",
+        "lizzie-73",
+        "lizzie-75",
+        "lizzie-77",
+        "lizzie-79",
+        "lizzie-81",
+        "lizzie-83",
+        "lizzie-85",
+        "lizzie-87",
+        "lizzie-89",
+        "lizzie-91",
+        "lizzie-93",
+        "lizzie-95",
+        "lizzie-97",
+        "lizzie-99",
+        "lizzie-101",
+        "lizzie-105",
+        "lizzie-107",
+        "lizzie-109",
+        "lizzie-111",
+        "lizzie-113",
+        "effect-115",
+        "effect-117",
+        "effect-119",
+        "vehicle-121",
+        "vehicle-123",
+        "truss-127",
+        "ralph-129",
+        "ralph-131",
+        "ralph-133",
+        "ralph-135",
+        "ralph-137",
+        "ralph-139",
+        "ralph-141",
+        "ralph-143",
+        "ralph-145",
+        "ralph-147",
+        "ralph-149",
+        "ralph-151",
+        "ralph-153",
+        "ralph-155",
+        "ralph-157",
+        "ralph-159",
+        "ralph-161",
+        "ralph-163",
+        "ralph-165",
+        "ralph-169",
+        "ralph-171",
+        "ralph-173",
+        "ralph-175",
+        "ralph-177",
+        "person-192",
+        "person-194",
+        "person-196",
+        "person-198",
+        "person-200",
+        "person-202",
+        "person-204",
+        "person-206",
+        "person-208",
+        "person-210",
+        "far-heli-222",
+        "far-heli-224",
+        "far-heli-226",
+        "far-heli-228",
+        "heli-230",
+        "heli-232",
+        "heli-234",
+        "heli-236",
+        "heli-238",
+        "shot-244",
+        "shot-246",
+        "george-5-15-17",
+        "george-5-15-19",
+        "george-5-15-21",
+        "george-7-27",
+        "george-9-13-17",
+        "george-9-13-19",
+        "george-9-13-21",
+        "george-9-13-43",
+        "george-9-13-45",
+        "george-9-13-47",
+        "george-9-13-49",
+        "george-9-23",
+        "george-25-35",
+        "george-31-29",
+        "george-33-3",
+        "george-33-29",
+        "george-35-29",
+        "george-37-31",
+        "george-37-33",
+        "george-37-35",
+        "lizzie-69-79-81",
+        "lizzie-69-79-83",
+        "lizzie-69-79-85",
+        "lizzie-71-91",
+        "lizzie-73-77-81",
+        "lizzie-73-77-83",
+        "lizzie-73-77-85",
+        "lizzie-73-77-107",
+        "lizzie-73-77-109",
+        "lizzie-73-77-111",
+        "lizzie-73-77-113",
+        "lizzie-73-87",
+        "lizzie-89-99",
+        "lizzie-95-93",
+        "lizzie-97-67",
+        "lizzie-97-93",
+        "lizzie-99-93",
+        "lizzie-101-95",
+        "lizzie-101-97",
+        "lizzie-101-99",
+        "ralph-133-143-145",
+        "ralph-133-143-147",
+        "ralph-133-143-149",
+        "ralph-135-155",
+        "ralph-137-141-145",
+        "ralph-137-141-147",
+        "ralph-137-141-149",
+        "ralph-137-141-171",
+        "ralph-137-141-173",
+        "ralph-137-141-175",
+        "ralph-137-141-177",
+        "ralph-137-151",
+        "ralph-153-163",
+        "ralph-159-157",
+        "ralph-161-131",
+        "ralph-161-157",
+        "ralph-163-157",
+        "ralph-165-159",
+        "ralph-165-161",
+        "ralph-165-163",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "george-1": {
+      "label": "George picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 0,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 256,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 512,
+          "length": 384
+        }
+      ],
+      "file": "george-1.png",
+      "view": "base"
+    },
+    "george-3": {
+      "label": "George picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 896,
+          "length": 512
+        }
+      ],
+      "file": "george-3.png",
+      "view": "base"
+    },
+    "george-5": {
+      "label": "George picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1408,
+          "length": 1152
+        }
+      ],
+      "file": "george-5.png",
+      "view": "base"
+    },
+    "george-7": {
+      "label": "George picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 2560,
+          "length": 768
+        }
+      ],
+      "file": "george-7.png",
+      "view": "base"
+    },
+    "george-9": {
+      "label": "George picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3328,
+          "length": 768
+        }
+      ],
+      "file": "george-9.png",
+      "view": "base"
+    },
+    "george-11": {
+      "label": "George picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4096,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 4352,
+          "length": 640
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "george-11.png",
+      "view": "base"
+    },
+    "george-13": {
+      "label": "George picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4992,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 5248,
+          "length": 128
+        }
+      ],
+      "file": "george-13.png",
+      "view": "base"
+    },
+    "george-15": {
+      "label": "George picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4992,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 5376,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 5504,
+          "length": 128
+        }
+      ],
+      "file": "george-15.png",
+      "view": "base"
+    },
+    "george-17": {
+      "label": "George picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5632,
+          "length": 128
+        }
+      ],
+      "file": "george-17.png",
+      "view": "base"
+    },
+    "george-19": {
+      "label": "George picture 19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5760,
+          "length": 128
+        }
+      ],
+      "file": "george-19.png",
+      "view": "base"
+    },
+    "george-21": {
+      "label": "George picture 21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 5888,
+          "length": 128
+        }
+      ],
+      "file": "george-21.png",
+      "view": "base"
+    },
+    "george-23": {
+      "label": "George picture 23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6016,
+          "length": 128
+        }
+      ],
+      "file": "george-23.png",
+      "view": "base"
+    },
+    "george-25": {
+      "label": "George picture 25",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "file": "george-25.png",
+      "view": "base"
+    },
+    "george-27": {
+      "label": "George picture 27",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6400,
+          "length": 128
+        }
+      ],
+      "file": "george-27.png",
+      "view": "base"
+    },
+    "george-29": {
+      "label": "George picture 29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6528,
+          "length": 768
+        }
+      ],
+      "file": "george-29.png",
+      "view": "base"
+    },
+    "george-31": {
+      "label": "George picture 31",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7296,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 4736,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7552,
+          "length": 128
+        }
+      ],
+      "file": "george-31.png",
+      "view": "base"
+    },
+    "george-33": {
+      "label": "George picture 33",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7680,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-33.png",
+      "view": "base"
+    },
+    "george-35": {
+      "label": "George picture 35",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 128
+        }
+      ],
+      "file": "george-35.png",
+      "view": "base"
+    },
+    "george-37": {
+      "label": "George picture 37",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8320,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8448,
+          "length": 256
+        }
+      ],
+      "file": "george-37.png",
+      "view": "base"
+    },
+    "george-41": {
+      "label": "George picture 41",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4096,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8704,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8832,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9216,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "george-41.png",
+      "view": "base"
+    },
+    "george-43": {
+      "label": "George picture 43",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9344,
+          "length": 128
+        }
+      ],
+      "file": "george-43.png",
+      "view": "base"
+    },
+    "george-45": {
+      "label": "George picture 45",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9472,
+          "length": 128
+        }
+      ],
+      "file": "george-45.png",
+      "view": "base"
+    },
+    "george-47": {
+      "label": "George picture 47",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 128
+        }
+      ],
+      "file": "george-47.png",
+      "view": "base"
+    },
+    "george-49": {
+      "label": "George picture 49",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9728,
+          "length": 128
+        }
+      ],
+      "file": "george-49.png",
+      "view": "base"
+    },
+    "soldier-53": {
+      "label": "Soldier picture 53",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 256
+        }
+      ],
+      "file": "soldier-53.png",
+      "view": "base"
+    },
+    "soldier-55": {
+      "label": "Soldier picture 55",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 10112,
+          "length": 256
+        }
+      ],
+      "file": "soldier-55.png",
+      "view": "base"
+    },
+    "vehicle-59": {
+      "label": "Vehicle picture 59",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 10368,
+          "length": 512
+        }
+      ],
+      "file": "vehicle-59.png",
+      "view": "base"
+    },
+    "vehicle-61": {
+      "label": "Vehicle picture 61",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 10880,
+          "length": 512
+        }
+      ],
+      "file": "vehicle-61.png",
+      "view": "base"
+    },
+    "vehicle-63": {
+      "label": "Vehicle picture 63",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 11392,
+          "length": 512
+        }
+      ],
+      "file": "vehicle-63.png",
+      "view": "base"
+    },
+    "lizzie-65": {
+      "label": "Lizzie picture 65",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 11904,
+          "length": 768
+        }
+      ],
+      "file": "lizzie-65.png",
+      "view": "base"
+    },
+    "lizzie-67": {
+      "label": "Lizzie picture 67",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 12672,
+          "length": 512
+        }
+      ],
+      "file": "lizzie-67.png",
+      "view": "base"
+    },
+    "lizzie-69": {
+      "label": "Lizzie picture 69",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13184,
+          "length": 1152
+        }
+      ],
+      "file": "lizzie-69.png",
+      "view": "base"
+    },
+    "lizzie-71": {
+      "label": "Lizzie picture 71",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 14336,
+          "length": 768
+        }
+      ],
+      "file": "lizzie-71.png",
+      "view": "base"
+    },
+    "lizzie-73": {
+      "label": "Lizzie picture 73",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15104,
+          "length": 768
+        }
+      ],
+      "file": "lizzie-73.png",
+      "view": "base"
+    },
+    "lizzie-75": {
+      "label": "Lizzie picture 75",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15872,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 16128,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 0,
+          "length": 384
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-75.png",
+      "view": "base"
+    },
+    "lizzie-77": {
+      "label": "Lizzie picture 77",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 384,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 640,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-77.png",
+      "view": "base"
+    },
+    "lizzie-79": {
+      "label": "Lizzie picture 79",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 384,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 768,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-79.png",
+      "view": "base"
+    },
+    "lizzie-81": {
+      "label": "Lizzie picture 81",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-81.png",
+      "view": "base"
+    },
+    "lizzie-83": {
+      "label": "Lizzie picture 83",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1024,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-83.png",
+      "view": "base"
+    },
+    "lizzie-85": {
+      "label": "Lizzie picture 85",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-85.png",
+      "view": "base"
+    },
+    "lizzie-87": {
+      "label": "Lizzie picture 87",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1280,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-87.png",
+      "view": "base"
+    },
+    "lizzie-89": {
+      "label": "Lizzie picture 89",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1408,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-89.png",
+      "view": "base"
+    },
+    "lizzie-91": {
+      "label": "Lizzie picture 91",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1664,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-91.png",
+      "view": "base"
+    },
+    "lizzie-93": {
+      "label": "Lizzie picture 93",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1792,
+          "length": 768
+        }
+      ],
+      "file": "lizzie-93.png",
+      "view": "base"
+    },
+    "lizzie-95": {
+      "label": "Lizzie picture 95",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 2560,
+          "length": 384
+        },
+        {
+          "bank": 17,
+          "offset": 256,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-95.png",
+      "view": "base"
+    },
+    "lizzie-97": {
+      "label": "Lizzie picture 97",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 2944,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-97.png",
+      "view": "base"
+    },
+    "lizzie-99": {
+      "label": "Lizzie picture 99",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3200,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-99.png",
+      "view": "base"
+    },
+    "lizzie-101": {
+      "label": "Lizzie picture 101",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3584,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3712,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-101.png",
+      "view": "base"
+    },
+    "lizzie-105": {
+      "label": "Lizzie picture 105",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15872,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3968,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 4096,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-105.png",
+      "view": "base"
+    },
+    "lizzie-107": {
+      "label": "Lizzie picture 107",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4480,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-107.png",
+      "view": "base"
+    },
+    "lizzie-109": {
+      "label": "Lizzie picture 109",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4608,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-109.png",
+      "view": "base"
+    },
+    "lizzie-111": {
+      "label": "Lizzie picture 111",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4736,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-111.png",
+      "view": "base"
+    },
+    "lizzie-113": {
+      "label": "Lizzie picture 113",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4864,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-113.png",
+      "view": "base"
+    },
+    "effect-115": {
+      "label": "Effect picture 115",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4992,
+          "length": 128
+        }
+      ],
+      "file": "effect-115.png",
+      "view": "base"
+    },
+    "effect-117": {
+      "label": "Effect picture 117",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5120,
+          "length": 128
+        }
+      ],
+      "file": "effect-117.png",
+      "view": "base"
+    },
+    "effect-119": {
+      "label": "Effect picture 119",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5248,
+          "length": 512
+        }
+      ],
+      "file": "effect-119.png",
+      "view": "base"
+    },
+    "vehicle-121": {
+      "label": "Vehicle picture 121",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5760,
+          "length": 256
+        }
+      ],
+      "file": "vehicle-121.png",
+      "view": "base"
+    },
+    "vehicle-123": {
+      "label": "Vehicle picture 123",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 6016,
+          "length": 256
+        }
+      ],
+      "file": "vehicle-123.png",
+      "view": "base"
+    },
+    "truss-127": {
+      "label": "Truss picture 127",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 6272,
+          "length": 256
+        }
+      ],
+      "file": "truss-127.png",
+      "view": "base"
+    },
+    "ralph-129": {
+      "label": "Ralph picture 129",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 6528,
+          "length": 768
+        }
+      ],
+      "file": "ralph-129.png",
+      "view": "base"
+    },
+    "ralph-131": {
+      "label": "Ralph picture 131",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7296,
+          "length": 512
+        }
+      ],
+      "file": "ralph-131.png",
+      "view": "base"
+    },
+    "ralph-133": {
+      "label": "Ralph picture 133",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7808,
+          "length": 1152
+        }
+      ],
+      "file": "ralph-133.png",
+      "view": "base"
+    },
+    "ralph-135": {
+      "label": "Ralph picture 135",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 8960,
+          "length": 768
+        }
+      ],
+      "file": "ralph-135.png",
+      "view": "base"
+    },
+    "ralph-137": {
+      "label": "Ralph picture 137",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 9728,
+          "length": 768
+        }
+      ],
+      "file": "ralph-137.png",
+      "view": "base"
+    },
+    "ralph-139": {
+      "label": "Ralph picture 139",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 10496,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 10752,
+          "length": 640
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "ralph-139.png",
+      "view": "base"
+    },
+    "ralph-141": {
+      "label": "Ralph picture 141",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 11392,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 11648,
+          "length": 128
+        }
+      ],
+      "file": "ralph-141.png",
+      "view": "base"
+    },
+    "ralph-143": {
+      "label": "Ralph picture 143",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 11392,
+          "length": 256
+        }
+      ],
+      "file": "ralph-143.png",
+      "view": "base"
+    },
+    "ralph-145": {
+      "label": "Ralph picture 145",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 11776,
+          "length": 128
+        }
+      ],
+      "file": "ralph-145.png",
+      "view": "base"
+    },
+    "ralph-147": {
+      "label": "Ralph picture 147",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 11904,
+          "length": 128
+        }
+      ],
+      "file": "ralph-147.png",
+      "view": "base"
+    },
+    "ralph-149": {
+      "label": "Ralph picture 149",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12032,
+          "length": 128
+        }
+      ],
+      "file": "ralph-149.png",
+      "view": "base"
+    },
+    "ralph-151": {
+      "label": "Ralph picture 151",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12160,
+          "length": 128
+        }
+      ],
+      "file": "ralph-151.png",
+      "view": "base"
+    },
+    "ralph-153": {
+      "label": "Ralph picture 153",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12288,
+          "length": 256
+        }
+      ],
+      "file": "ralph-153.png",
+      "view": "base"
+    },
+    "ralph-155": {
+      "label": "Ralph picture 155",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12544,
+          "length": 128
+        }
+      ],
+      "file": "ralph-155.png",
+      "view": "base"
+    },
+    "ralph-157": {
+      "label": "Ralph picture 157",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12672,
+          "length": 768
+        }
+      ],
+      "file": "ralph-157.png",
+      "view": "base"
+    },
+    "ralph-159": {
+      "label": "Ralph picture 159",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 13440,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 11136,
+          "length": 256
+        }
+      ],
+      "file": "ralph-159.png",
+      "view": "base"
+    },
+    "ralph-161": {
+      "label": "Ralph picture 161",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 13696,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-161.png",
+      "view": "base"
+    },
+    "ralph-163": {
+      "label": "Ralph picture 163",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 13952,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14208,
+          "length": 128
+        }
+      ],
+      "file": "ralph-163.png",
+      "view": "base"
+    },
+    "ralph-165": {
+      "label": "Ralph picture 165",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14464,
+          "length": 256
+        }
+      ],
+      "file": "ralph-165.png",
+      "view": "base"
+    },
+    "ralph-169": {
+      "label": "Ralph picture 169",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 10496,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14720,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14848,
+          "length": 384
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 15232,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "ralph-169.png",
+      "view": "base"
+    },
+    "ralph-171": {
+      "label": "Ralph picture 171",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 15360,
+          "length": 128
+        }
+      ],
+      "file": "ralph-171.png",
+      "view": "base"
+    },
+    "ralph-173": {
+      "label": "Ralph picture 173",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 15488,
+          "length": 128
+        }
+      ],
+      "file": "ralph-173.png",
+      "view": "base"
+    },
+    "ralph-175": {
+      "label": "Ralph picture 175",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 15616,
+          "length": 128
+        }
+      ],
+      "file": "ralph-175.png",
+      "view": "base"
+    },
+    "ralph-177": {
+      "label": "Ralph picture 177",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 15744,
+          "length": 128
+        }
+      ],
+      "file": "ralph-177.png",
+      "view": "base"
+    },
+    "person-192": {
+      "label": "Person picture 192",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 15872,
+          "length": 128
+        }
+      ],
+      "file": "person-192.png",
+      "view": "base"
+    },
+    "person-194": {
+      "label": "Person picture 194",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 16000,
+          "length": 128
+        }
+      ],
+      "file": "person-194.png",
+      "view": "base"
+    },
+    "person-196": {
+      "label": "Person picture 196",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 16128,
+          "length": 128
+        }
+      ],
+      "file": "person-196.png",
+      "view": "base"
+    },
+    "person-198": {
+      "label": "Person picture 198",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 16256,
+          "length": 128
+        }
+      ],
+      "file": "person-198.png",
+      "view": "base"
+    },
+    "person-200": {
+      "label": "Person picture 200",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 128
+        }
+      ],
+      "file": "person-200.png",
+      "view": "base"
+    },
+    "person-202": {
+      "label": "Person picture 202",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 128,
+          "length": 128
+        }
+      ],
+      "file": "person-202.png",
+      "view": "base"
+    },
+    "person-204": {
+      "label": "Person picture 204",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 256,
+          "length": 128
+        }
+      ],
+      "file": "person-204.png",
+      "view": "base"
+    },
+    "person-206": {
+      "label": "Person picture 206",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 384,
+          "length": 128
+        }
+      ],
+      "file": "person-206.png",
+      "view": "base"
+    },
+    "person-208": {
+      "label": "Person picture 208",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 512,
+          "length": 128
+        }
+      ],
+      "file": "person-208.png",
+      "view": "base"
+    },
+    "person-210": {
+      "label": "Person picture 210",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 640,
+          "length": 128
+        }
+      ],
+      "file": "person-210.png",
+      "view": "base"
+    },
+    "far-heli-222": {
+      "label": "Far_heli picture 222",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 768,
+          "length": 128
+        }
+      ],
+      "file": "far-heli-222.png",
+      "view": "base"
+    },
+    "far-heli-224": {
+      "label": "Far_heli picture 224",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "far-heli-224.png",
+      "view": "base"
+    },
+    "far-heli-226": {
+      "label": "Far_heli picture 226",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1024,
+          "length": 128
+        }
+      ],
+      "file": "far-heli-226.png",
+      "view": "base"
+    },
+    "far-heli-228": {
+      "label": "Far_heli picture 228",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "far-heli-228.png",
+      "view": "base"
+    },
+    "heli-230": {
+      "label": "Heli picture 230",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1280,
+          "length": 256
+        }
+      ],
+      "file": "heli-230.png",
+      "view": "base"
+    },
+    "heli-232": {
+      "label": "Heli picture 232",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1536,
+          "length": 384
+        }
+      ],
+      "file": "heli-232.png",
+      "view": "base"
+    },
+    "heli-234": {
+      "label": "Heli picture 234",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1920,
+          "length": 512
+        }
+      ],
+      "file": "heli-234.png",
+      "view": "base"
+    },
+    "heli-236": {
+      "label": "Heli picture 236",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 2432,
+          "length": 512
+        }
+      ],
+      "file": "heli-236.png",
+      "view": "base"
+    },
+    "heli-238": {
+      "label": "Heli picture 238",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 2944,
+          "length": 512
+        }
+      ],
+      "file": "heli-238.png",
+      "view": "base"
+    },
+    "shot-244": {
+      "label": "Shot picture 244",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 3456,
+          "length": 128
+        }
+      ],
+      "file": "shot-244.png",
+      "view": "base"
+    },
+    "shot-246": {
+      "label": "Shot picture 246",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 3584,
+          "length": 128
+        }
+      ],
+      "file": "shot-246.png",
+      "view": "base"
+    },
+    "george-5-15-17": {
+      "label": "George picture 5+15+17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1408,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3712,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1792,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3968,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 2176,
+          "length": 384
+        }
+      ],
+      "file": "george-5-15-17.png",
+      "view": "base"
+    },
+    "george-5-15-19": {
+      "label": "George picture 5+15+19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1408,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 4224,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1792,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3968,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 2176,
+          "length": 384
+        }
+      ],
+      "file": "george-5-15-19.png",
+      "view": "base"
+    },
+    "george-5-15-21": {
+      "label": "George picture 5+15+21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1408,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 4352,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1792,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3968,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 2176,
+          "length": 384
+        }
+      ],
+      "file": "george-5-15-21.png",
+      "view": "base"
+    },
+    "george-7-27": {
+      "label": "George picture 7+27",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 2560,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 4480,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 3072,
+          "length": 256
+        }
+      ],
+      "file": "george-7-27.png",
+      "view": "base"
+    },
+    "george-9-13-17": {
+      "label": "George picture 9+13+17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4608,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-17.png",
+      "view": "base"
+    },
+    "george-9-13-19": {
+      "label": "George picture 9+13+19",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5120,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-19.png",
+      "view": "base"
+    },
+    "george-9-13-21": {
+      "label": "George picture 9+13+21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5376,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-21.png",
+      "view": "base"
+    },
+    "george-9-13-43": {
+      "label": "George picture 9+13+43",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5632,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-43.png",
+      "view": "base"
+    },
+    "george-9-13-45": {
+      "label": "George picture 9+13+45",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5888,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-45.png",
+      "view": "base"
+    },
+    "george-9-13-47": {
+      "label": "George picture 9+13+47",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6144,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-47.png",
+      "view": "base"
+    },
+    "george-9-13-49": {
+      "label": "George picture 9+13+49",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6144,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 6400,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-13-49.png",
+      "view": "base"
+    },
+    "george-9-23": {
+      "label": "George picture 9+23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 3328,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 6528,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 6656,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-9-23.png",
+      "view": "base"
+    },
+    "george-25-35": {
+      "label": "George picture 25+35",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6784,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 128
+        }
+      ],
+      "file": "george-25-35.png",
+      "view": "base"
+    },
+    "george-31-29": {
+      "label": "George picture 31+29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6528,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 7296,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 7168,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 4736,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7552,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "george-31-29.png",
+      "view": "base"
+    },
+    "george-33-3": {
+      "label": "George picture 33+3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 896,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 7552,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-33-3.png",
+      "view": "base"
+    },
+    "george-33-29": {
+      "label": "George picture 33+29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6528,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 7808,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 7168,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "george-33-29.png",
+      "view": "base"
+    },
+    "george-35-29": {
+      "label": "George picture 35+29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6528,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 8064,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 7168,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "george-35-29.png",
+      "view": "base"
+    },
+    "george-37-31": {
+      "label": "George picture 37+31",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8320,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 8320,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 4736,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7552,
+          "length": 128
+        }
+      ],
+      "file": "george-37-31.png",
+      "view": "base"
+    },
+    "george-37-33": {
+      "label": "George picture 37+33",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8320,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 8320,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 8832,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "file": "george-37-33.png",
+      "view": "base"
+    },
+    "george-37-35": {
+      "label": "George picture 37+35",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8320,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 8320,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 7040,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 3840,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 128
+        }
+      ],
+      "file": "george-37-35.png",
+      "view": "base"
+    },
+    "lizzie-69-79-81": {
+      "label": "Lizzie picture 69+79+81",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13184,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9088,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 13568,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9344,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 13824,
+          "length": 512
+        }
+      ],
+      "file": "lizzie-69-79-81.png",
+      "view": "base"
+    },
+    "lizzie-69-79-83": {
+      "label": "Lizzie picture 69+79+83",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13184,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9472,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9216,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 13568,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9344,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 13824,
+          "length": 512
+        }
+      ],
+      "file": "lizzie-69-79-83.png",
+      "view": "base"
+    },
+    "lizzie-69-79-85": {
+      "label": "Lizzie picture 69+79+85",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13184,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9600,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9216,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 13568,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9344,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 13824,
+          "length": 512
+        }
+      ],
+      "file": "lizzie-69-79-85.png",
+      "view": "base"
+    },
+    "lizzie-71-91": {
+      "label": "Lizzie picture 71+91",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 14336,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 14848,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-71-91.png",
+      "view": "base"
+    },
+    "lizzie-73-77-81": {
+      "label": "Lizzie picture 73+77+81",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 9984,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-81.png",
+      "view": "base"
+    },
+    "lizzie-73-77-83": {
+      "label": "Lizzie picture 73+77+83",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 10496,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-83.png",
+      "view": "base"
+    },
+    "lizzie-73-77-85": {
+      "label": "Lizzie picture 73+77+85",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 10752,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-85.png",
+      "view": "base"
+    },
+    "lizzie-73-77-107": {
+      "label": "Lizzie picture 73+77+107",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11008,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-107.png",
+      "view": "base"
+    },
+    "lizzie-73-77-109": {
+      "label": "Lizzie picture 73+77+109",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11264,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-109.png",
+      "view": "base"
+    },
+    "lizzie-73-77-111": {
+      "label": "Lizzie picture 73+77+111",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11520,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-111.png",
+      "view": "base"
+    },
+    "lizzie-73-77-113": {
+      "label": "Lizzie picture 73+77+113",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 10752,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 11776,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-77-113.png",
+      "view": "base"
+    },
+    "lizzie-73-87": {
+      "label": "Lizzie picture 73+87",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11904,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 12160,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-73-87.png",
+      "view": "base"
+    },
+    "lizzie-89-99": {
+      "label": "Lizzie picture 89+99",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 12288,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-89-99.png",
+      "view": "base"
+    },
+    "lizzie-95-93": {
+      "label": "Lizzie picture 95+93",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1792,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 12800,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 2432,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 2816,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 256,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-95-93.png",
+      "view": "base"
+    },
+    "lizzie-97-67": {
+      "label": "Lizzie picture 97+67",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 12672,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 13056,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-97-67.png",
+      "view": "base"
+    },
+    "lizzie-97-93": {
+      "label": "Lizzie picture 97+93",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1792,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 13312,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 2432,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-97-93.png",
+      "view": "base"
+    },
+    "lizzie-99-93": {
+      "label": "Lizzie picture 99+93",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1792,
+          "length": 384
+        },
+        {
+          "bank": 18,
+          "offset": 13568,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 2432,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-99-93.png",
+      "view": "base"
+    },
+    "lizzie-101-95": {
+      "label": "Lizzie picture 101+95",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3584,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 13824,
+          "length": 512
+        },
+        {
+          "bank": 17,
+          "offset": 2816,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 256,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-101-95.png",
+      "view": "base"
+    },
+    "lizzie-101-97": {
+      "label": "Lizzie picture 101+97",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3584,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 13824,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 14336,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 256
+        }
+      ],
+      "file": "lizzie-101-97.png",
+      "view": "base"
+    },
+    "lizzie-101-99": {
+      "label": "Lizzie picture 101+99",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 3584,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 13824,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 12544,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 128
+        }
+      ],
+      "file": "lizzie-101-99.png",
+      "view": "base"
+    },
+    "ralph-133-143-145": {
+      "label": "Ralph picture 133+143+145",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 14592,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 8192,
+          "length": 768
+        }
+      ],
+      "file": "ralph-133-143-145.png",
+      "view": "base"
+    },
+    "ralph-133-143-147": {
+      "label": "Ralph picture 133+143+147",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 14848,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 14720,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 8192,
+          "length": 768
+        }
+      ],
+      "file": "ralph-133-143-147.png",
+      "view": "base"
+    },
+    "ralph-133-143-149": {
+      "label": "Ralph picture 133+143+149",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 14976,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 14720,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 8192,
+          "length": 768
+        }
+      ],
+      "file": "ralph-133-143-149.png",
+      "view": "base"
+    },
+    "ralph-135-155": {
+      "label": "Ralph picture 135+155",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 8960,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15104,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 9472,
+          "length": 256
+        }
+      ],
+      "file": "ralph-135-155.png",
+      "view": "base"
+    },
+    "ralph-137-141-145": {
+      "label": "Ralph picture 137+141+145",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 15360,
+          "length": 512
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-145.png",
+      "view": "base"
+    },
+    "ralph-137-141-147": {
+      "label": "Ralph picture 137+141+147",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 15872,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-147.png",
+      "view": "base"
+    },
+    "ralph-137-141-149": {
+      "label": "Ralph picture 137+141+149",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 16128,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-149.png",
+      "view": "base"
+    },
+    "ralph-137-141-171": {
+      "label": "Ralph picture 137+141+171",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 0,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-171.png",
+      "view": "base"
+    },
+    "ralph-137-141-173": {
+      "label": "Ralph picture 137+141+173",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 256,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-173.png",
+      "view": "base"
+    },
+    "ralph-137-141-175": {
+      "label": "Ralph picture 137+141+175",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 0,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 512,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-175.png",
+      "view": "base"
+    },
+    "ralph-137-141-177": {
+      "label": "Ralph picture 137+141+177",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 640,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-141-177.png",
+      "view": "base"
+    },
+    "ralph-137-151": {
+      "label": "Ralph picture 137+151",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 896,
+          "length": 256
+        },
+        {
+          "bank": 18,
+          "offset": 15616,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-137-151.png",
+      "view": "base"
+    },
+    "ralph-153-163": {
+      "label": "Ralph picture 153+163",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 1280,
+          "length": 512
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14208,
+          "length": 128
+        }
+      ],
+      "file": "ralph-153-163.png",
+      "view": "base"
+    },
+    "ralph-159-157": {
+      "label": "Ralph picture 159+157",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12672,
+          "length": 384
+        },
+        {
+          "bank": 19,
+          "offset": 1792,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 13312,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 11136,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "ralph-159-157.png",
+      "view": "base"
+    },
+    "ralph-161-131": {
+      "label": "Ralph picture 161+131",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7296,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 2048,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-161-131.png",
+      "view": "base"
+    },
+    "ralph-161-157": {
+      "label": "Ralph picture 161+157",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12672,
+          "length": 384
+        },
+        {
+          "bank": 19,
+          "offset": 2304,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 13312,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "ralph-161-157.png",
+      "view": "base"
+    },
+    "ralph-163-157": {
+      "label": "Ralph picture 163+157",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12672,
+          "length": 384
+        },
+        {
+          "bank": 19,
+          "offset": 2560,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 13312,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14208,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        }
+      ],
+      "file": "ralph-163-157.png",
+      "view": "base"
+    },
+    "ralph-165-159": {
+      "label": "Ralph picture 165+159",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 2816,
+          "length": 512
+        },
+        {
+          "bank": 17,
+          "offset": 11136,
+          "length": 256
+        }
+      ],
+      "file": "ralph-165-159.png",
+      "view": "base"
+    },
+    "ralph-165-161": {
+      "label": "Ralph picture 165+161",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 2816,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3328,
+          "length": 384
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "ralph-165-161.png",
+      "view": "base"
+    },
+    "ralph-165-163": {
+      "label": "Ralph picture 165+163",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#b60000",
+          "#480000",
+          "#000000",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#ffffff",
+          "#b60000",
+          "#00b600",
+          "#b6b6b6",
+          "#b6b600",
+          "#ffff00",
+          "#00ffff",
+          "#ff00ff",
+          "#00b6b6"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3712,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 2816,
+          "length": 256
+        },
+        {
+          "bank": 19,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14208,
+          "length": 128
+        }
+      ],
+      "file": "ralph-165-163.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4202,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original Ralph leg"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "24e5c9b6707c87f6e922d1e1d5462f81bc36f27603721cd7937d03fb93139955",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Activision, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "Rampage (1987)(Activision)_sprites",
+      "nex_md5": "cf73be14aec6449375e80ced9b1ef59e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Each monster in its own colour on every building; Ralph's knee without the square beside it (option); Optional: no outline dots added by the build. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original Ralph leg: The plain square beside one of Ralph's knees stays.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "eb252958fefde5964cb5c656a7a247ac7b0df67f7083729fa557cbea2933d051",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-31 (NexClash record rampage)",
+      "replay_when": "2026-12-31",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +1.64%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "7e67bbd7dc46d265cfe457fff05d1b07bb0ab62b192b3b10640e74240657aa41"
+}
