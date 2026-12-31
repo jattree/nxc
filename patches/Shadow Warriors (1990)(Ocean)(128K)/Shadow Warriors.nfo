@@ -1,0 +1,123 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Shadow Warriors
+  Publisher   Ocean, 1990
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Shadow Warriors (1990)(Ocean)(128K).tzx
+  MD5         21c70ce28433a869ffa4745df2c487e4
+  Source      TOSEC, ZXDB
+
+  File        Shadow Warriors (1990)(Ocean)(128K).tap
+  MD5         e725cfbfd9d5249994c2a9a1ddfe0e0d
+  Source      TOSEC, ZXDB
+
+  File        Shadow Warriors (1990)(Ocean)(48K-128K)[a].tzx
+  MD5         64e3f9decce55c91e52b31f73cb44097
+  Source      TOSEC, ZXDB
+
+  File        ARCADE COLLECTION 45 - Shadow Warriors (1992)(Hit Squad,
+              The)(48K-128K)(Side A).tzx
+  MD5         27c1e7519027f116dfe417b401042ed2
+  Source      TOSEC, ZXDB
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+  The menu's Painted scenery line also needs Shadow Warriors.nxb, the patch's
+  picture pack, in the same folder. Without it, or with a pack for another
+  build, that line reads N/A and the game keeps its own scenery.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). The rules and the pace
+  of the game are unchanged. The patch adds the pad and the cheats.
+
+  Note        The original draws its fighters on whole character cells, so
+              black squares follow them. Here all that moves is hardware
+              sprites in the original's colours, and the scenery comes up to
+              each figure's outline. Kempston pad in play and on the title,
+              together with whichever of the game's three key sets is chosen;
+              every button is fire. No tape. Hold G and H together in play for
+              the cheats. Painted scenery: the title, the streets, everything
+              that moves, the panel and a picture behind every text, in the
+              Next's own colours, from the .nxb; its figures have outlines of
+              their own, so No figure outlines changes nothing there. Atari ST
+              music: the ST version's tunes by Matt Furniss on the Next's
+              second sound chip, with the game's own effects; in the pause (H)
+              it stands still. All option lines can be on together. The game
+              underneath is the same, in moves and pace. With every line off
+              it is the original.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Infinite energy
+   3  Immunity
+   4  Infinite credits
+   5  Harder: half energy
+   6  Harder: one life
+
+  Infinite lives, Immunity and the first byte of Infinite credits: the
+  published POKEs for Shadow Warriors in the Super Collection .pok file. Its
+  second byte, Infinite energy with a full bar and the two harder options were
+  found in the game's code for this patch.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1990, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      In OverSpec from the Next's Browser. With Painted scenery:
+              rounds 1 to 6 one after the other with their real loads, each
+              last enemy, continue in the street and at a last enemy, game
+              over, a new game, the ending, every page with its picture, pause
+              and the G+H menu; rounds 1 and 2 on a Next with 1 MB, too. Each
+              round's end was reached with a change in memory. With the clash
+              fix alone: all six rounds; in each the view changes in one
+              frame, as in the original (300 frames looked at). With No figure
+              outlines, Painted scenery and Atari ST music on together: all
+              six rounds and the same tunes. With every line off and without
+              the .nxb: the title and round 1. With Atari ST music: the same
+              way round, and the right tune on every page, in every street and
+              at every last enemy, with Painted scenery, with the clash fix
+              only and on a Next with 1 MB. NexClash: the pictures and the
+              music of a whole recorded game compared one by one. Played on a
+              ZX Spectrum Next (KS3), 2026-12-30: good.
+
+  Replay      A whole recorded game, 91,559 frames, all six rounds: every
+              picture of the play area is the scenery alone outside the
+              figures and the original's dots inside them, but for one wrong
+              entry in the game's own mirror table and one figure it draws
+              round the edge. The recording drives the original, and each hook
+              of the patch is run on the original's memory at that moment: it
+              changes nothing in that memory, and every register it leaves is
+              the original's or not used again. With Painted scenery every
+              picture of the play area is the painted street with the painted
+              figures at the original's places, and the panel and the texts
+              say what the original's say. With Atari ST music every tune is
+              the one the scene has, in time to a frame of the recording, and
+              memory, registers and the first sound chip are as without it
+
+  Emulator    OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,0 +1,118 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       the original game on Next hardware
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Rastan
+  Publisher   Imagine, 1988
+  Version     1.5
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Rastan Saga (1988)(Imagine).tzx
+  MD5         ebf9a1a98d77c37113cf9e22128f1fc7
+  Source      TOSEC, ZXDB
+
+  File        Rastan Saga (1988)(Imagine)(48K-128K)[SpeedLock 7].tzx
+  MD5         49186c7d7b9b5618a12c7fa57ba49c48
+  Source      TOSEC, ZXDB
+
+  File        Rastan Saga (1988)(Imagine)(48K-128K).tap
+  MD5         1f014896c987971705ff25c36f20b186
+  Source      TOSEC, ZXDB
+
+  File        Rastan Saga (1988)(Imagine)(128K).tzx
+  MD5         043d829901552fa1e2bfc55692ca9759
+  Source      TOSEC, ZXDB
+
+  File        ARCADE COLLECTION 17 - Rastan (1990)(Hit Squad, The)[SpeedLock
+              7].tzx
+  MD5         c821aa9277cb4dce8cffe5348d88de81
+  Source      TOSEC, ZXDB
+
+  File        Rastan (1988)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx
+  MD5         3f1ca33b56a7f37a191bff66d1ece1ef
+  Source      TOSEC, ZXDB
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+  The menu's Painted scenery line also needs Rastan Saga.nxb, the patch's
+  picture pack, in the same folder. Without it, or with a pack for another
+  build, that line reads N/A and the game keeps its own scenery.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  The game's play area has no colour clash, so none is removed: the default
+  keeps the original look. The patch adds the menu, its cheats and the Next
+  start-up. Game logic is unchanged. Enhanced colours, an option on the menu,
+  are below.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Figures, weapons and shots in colours of their own, the arcade's
+              by round, and the title's hero. Only figures change. A painted
+              set, colourist not named.
+
+  Pace        original (+0.3% measured)
+
+  Note        New features: All twelve parts in memory, no tape prompts;
+              Enhanced colours: figures in the arcade's, by round; Enhanced
+              colours: the title's hero, GAME OVER too; A pad works from the
+              title on, its second button jumps; Painted scenery: view, panel,
+              figures, from a pack; Painted scenery: title, menu and end pages
+              too; Painted scenery: enemies walk in four steps. Everything
+              optional is off at the start: the game looks as the original
+              does. Painted scenery: a painted view over a backdrop that moves
+              at half speed, painted figures, panel, title, menu and end
+              pages. New in 1.5: the lion walks in four steps and the arms of
+              six more enemies swing as they walk; what they do and what hits
+              them is the original's. It needs the .nxb beside the patch. A
+              Next with 2 MB gets finer pictures. Each part starts up to 3
+              seconds later. The pace is the original's. A pad: button 1
+              starts and strikes, button 2 jumps. SPACE ends the game, as in
+              the original; hold G and H together in play for the cheats.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite lives
+   3  Harder: hits cost double
+   4  Harder: one life only
+
+  Infinite energy and Infinite lives: after the published POKEs for Rastan, as
+  collected in the .pok files Rastan (1988)(Imagine Software) and Rastan - 48k
+  (39895,0 and 40269,5), each a little changed: the energy bar stays full, and
+  the last life never ends the game, as 40269,5 now and then did. New here,
+  both harder: Hits cost double, One life only.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Imagine, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash: every picture of twelve recorded parts, the whole game
+              to its end, compared with the original; the twelve parts and
+              their colours; the parts compared with what the tape loads;
+              simulated boot; the painted scenery against its pictures, dot by
+              dot, at 1,115 places of the recordings, with 1 MB and with 2 MB,
+              and the painted pages outside play with their fades. OverSpec.
+              Played on a ZX Spectrum Next (KS3), 2026-12-30: good.
+
+  Replay      The whole game in twelve recorded parts: every picture as the
+              original has it but the figures (NexClash record rastan)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

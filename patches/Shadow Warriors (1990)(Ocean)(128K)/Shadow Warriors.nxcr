@@ -1,0 +1,1548 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.shadow-warriors",
+  "revision": 2,
+  "game": {
+    "id": "shadow-warriors",
+    "title": "Shadow Warriors"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1990",
+      "files": [
+        {
+          "name": "Shadow Warriors (1990)(Ocean)(128K).tzx",
+          "kind": "tzx",
+          "size": 131555,
+          "sha256": "8b2f9e6afb55cd83d893ccc4d5d781d498e3327ba7a1bc068a195ee77b313875"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-1": {
+      "release": "Ocean, 1990",
+      "files": [
+        {
+          "name": "Shadow Warriors (1990)(Ocean)(128K).tap",
+          "kind": "tap",
+          "size": 130491,
+          "sha256": "180bbbd2521ec3f5e3deda73f4025e0948e50a3a6c6676e8b49881cc00ef6050"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Ocean, 1990",
+      "files": [
+        {
+          "name": "Shadow Warriors (1990)(Ocean)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 286422,
+          "sha256": "4f1af0fe21642173fa7d6a0b2bc5a66a09587906a3e07b315b507aeefda10ae7"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Ocean, 1990",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 45 - Shadow Warriors (1992)(Hit Squad, The)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 131349,
+          "sha256": "feb8f7d2a384cd96396e6528b1ab0ee13de6ef94709a0b026c3421026dde053d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "d3f844cb3c888b13fb23fbac6475650f1fd2c6ecd3bce2af129c59514fe8fa69",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "6d5d839655f2d59eeeab68ee105d65c05d8603e327faf0982ad033188bf24a60",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "dd42a91cc52050058cbcd86c59ddf44fc3c7fdeafe2f38e95c7ac5214bea9f6b",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "b0219d474bf3ba4e49bd9229675de664bdbc8938a38ab0e7894dbaa8d3aff4bc",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "42591bc52b8fb5f4d4eac43d6db2fa671561569bc12dce7bc11b2c52c83ffe34",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "35eb20f4a55e1d705254028dcf2df58f4f25d2482889a7f49c1080c056f277ee",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "8e510cd66319b6f3cd8d03d63dc0d67fdcf75d0c5a12233a952143d978b48b4f",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "b936f2e896909922ee8663c448e435bcea4353b8e31041e9d021f84a302f69ad",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "83d6ecf072df80d1d615ad4c2307b0b87909e27a7f74f8da30ceff3daaa5cc7b",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "No figure outlines",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted scenery",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-2",
+        "set-1",
+        "set-1-2",
+        "set-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Infinite credits"
+      },
+      {
+        "number": 5,
+        "name": "Harder: half energy"
+      },
+      {
+        "number": 6,
+        "name": "Harder: one life"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "588cce59f112ef1055ce91ad6017b1b3eda36f0580c5c23ffa1ae6f24caff475",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Ocean, 1990",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "nxb": "shadow-warriors-1990 shadow-warriors.streets.2 2 8:1024",
+      "build": "shadow_warriors_sprites",
+      "nex_md5": "960dea78a1753b2d77f7448aae33c147",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "The original draws its fighters on whole character cells, so black squares follow them. Here all that moves is hardware sprites in the original's colours, and the scenery comes up to each figure's outline. Kempston pad in play and on the title, together with whichever of the game's three key sets is chosen; every button is fire. No tape. Hold G and H together in play for the cheats. Painted scenery: the title, the streets, everything that moves, the panel and a picture behind every text, in the Next's own colours, from the .nxb; its figures have outlines of their own, so No figure outlines changes nothing there. Atari ST music: the ST version's tunes by Matt Furniss on the Next's second sound chip, with the game's own effects; in the pause (H) it stands still. All option lines can be on together. The game underneath is the same, in moves and pace. With every line off it is the original.",
+      "tested": "In OverSpec from the Next's Browser. With Painted scenery: rounds 1 to 6 one after the other with their real loads, each last enemy, continue in the street and at a last enemy, game over, a new game, the ending, every page with its picture, pause and the G+H menu; rounds 1 and 2 on a Next with 1 MB, too. Each round's end was reached with a change in memory. With the clash fix alone: all six rounds; in each the view changes in one frame, as in the original (300 frames looked at). With No figure outlines, Painted scenery and Atari ST music on together: all six rounds and the same tunes. With every line off and without the .nxb: the title and round 1. With Atari ST music: the same way round, and the right tune on every page, in every street and at every last enemy, with Painted scenery, with the clash fix only and on a Next with 1 MB. NexClash: the pictures and the music of a whole recorded game compared one by one. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "cheats_source": "Infinite lives, Immunity and the first byte of Infinite credits: the published POKEs for Shadow Warriors in the Super Collection .pok file. Its second byte, Infinite energy with a full bar and the two harder options were found in the game's code for this patch."
+    },
+    "patch_proof_sha256": "1667a4494f170e6a0c2fa4a8acbe69c26ed5a4f0e44d3927ee916ea73b571389",
+    "patch_proof": {
+      "replay": "A whole recorded game, 91,559 frames, all six rounds: every picture of the play area is the scenery alone outside the figures and the original's dots inside them, but for one wrong entry in the game's own mirror table and one figure it draws round the edge. The recording drives the original, and each hook of the patch is run on the original's memory at that moment: it changes nothing in that memory, and every register it leaves is the original's or not used again. With Painted scenery every picture of the play area is the painted street with the painted figures at the original's places, and the panel and the texts say what the original's say. With Atari ST music every tune is the one the scene has, in time to a frame of the recording, and memory, registers and the first sound chip are as without it",
+      "replay_when": "2026-12-30",
+      "display_model": "The scenery is whole right up to each figure; figures and scenery keep the game's own colours",
+      "logic": "The rules and the pace of the game are unchanged. The patch adds the pad and the cheats.",
+      "emulator": "OverSpec",
+      "emulator_when": "2026-12-30"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "NexClash project",
+      "role": "Engine"
+    },
+    {
+      "who": "Matt Furniss",
+      "role": "Music of the Atari ST version"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Shadow Warriors (1990)(Ocean)(128K).nxb",
+      "size": 1407078,
+      "sha256": "28d9a7ad311996b94981db6af23048c385dd63c2ebdecc3a8f72f77d20aa3815",
+      "format": "NXBP 1.0",
+      "game_id": "shadow-warriors-1990",
+      "fits": "shadow-warriors.streets.2",
+      "codec": "nxc.shadow-warriors-painted-zx0@2",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "the panel, letters and digits",
+          "sources": [
+            "panel/panel.png",
+            "panel/fonts.png",
+            "panel/icons.png"
+          ],
+          "offset": 19502,
+          "length": 7236,
+          "crc32": "C73428F0"
+        },
+        {
+          "key": "0x00030000",
+          "kind": 3,
+          "number": 0,
+          "what": "the picture behind a text: title",
+          "sources": [
+            "pages/title.png"
+          ],
+          "offset": 1309649,
+          "length": 13951,
+          "crc32": "3934C1A2"
+        },
+        {
+          "key": "0x00030001",
+          "kind": 3,
+          "number": 1,
+          "what": "the picture behind a text: ready",
+          "sources": [
+            "pages/ready.png"
+          ],
+          "offset": 1323600,
+          "length": 10975,
+          "crc32": "46AD9F23"
+        },
+        {
+          "key": "0x00030002",
+          "kind": 3,
+          "number": 2,
+          "what": "the picture behind a text: guardian",
+          "sources": [
+            "pages/guardian.png"
+          ],
+          "offset": 1334575,
+          "length": 9110,
+          "crc32": "43F7045F"
+        },
+        {
+          "key": "0x00030003",
+          "kind": 3,
+          "number": 3,
+          "what": "the picture behind a text: demon",
+          "sources": [
+            "pages/demon.png"
+          ],
+          "offset": 1343685,
+          "length": 13009,
+          "crc32": "3998E386"
+        },
+        {
+          "key": "0x00030004",
+          "kind": 3,
+          "number": 4,
+          "what": "the picture behind a text: clear",
+          "sources": [
+            "pages/clear.png"
+          ],
+          "offset": 1356694,
+          "length": 15130,
+          "crc32": "32F603E2"
+        },
+        {
+          "key": "0x00030005",
+          "kind": 3,
+          "number": 5,
+          "what": "the picture behind a text: continue",
+          "sources": [
+            "pages/continue.png"
+          ],
+          "offset": 1371824,
+          "length": 9981,
+          "crc32": "91BE70C0"
+        },
+        {
+          "key": "0x00030006",
+          "kind": 3,
+          "number": 6,
+          "what": "the picture behind a text: over",
+          "sources": [
+            "pages/over.png"
+          ],
+          "offset": 1381805,
+          "length": 12705,
+          "crc32": "2D0EA46F"
+        },
+        {
+          "key": "0x00030007",
+          "kind": 3,
+          "number": 7,
+          "what": "the picture behind a text: finished",
+          "sources": [
+            "pages/finished.png"
+          ],
+          "offset": 1394510,
+          "length": 11414,
+          "crc32": "BC49C225"
+        },
+        {
+          "key": "0x00030008",
+          "kind": 3,
+          "number": 8,
+          "what": "the colours of the pictures behind the texts",
+          "sources": [
+            "pages/title.png",
+            "pages/ready.png",
+            "pages/guardian.png",
+            "pages/demon.png",
+            "pages/clear.png",
+            "pages/continue.png",
+            "pages/over.png",
+            "pages/finished.png"
+          ],
+          "offset": 1405924,
+          "length": 1154,
+          "crc32": "FB390375"
+        },
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "round 1: colours and figures",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 1824,
+          "length": 2919,
+          "crc32": "82334C7A"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "round 1: street and patterns, part 1",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 26738,
+          "length": 21380,
+          "crc32": "19C89BC6"
+        },
+        {
+          "key": "0x00020001",
+          "kind": 2,
+          "number": 1,
+          "what": "round 1: street and patterns, part 2",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 48118,
+          "length": 25808,
+          "crc32": "97385CE0"
+        },
+        {
+          "key": "0x00020002",
+          "kind": 2,
+          "number": 2,
+          "what": "round 1: street and patterns, part 3",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 73926,
+          "length": 25550,
+          "crc32": "FC410321"
+        },
+        {
+          "key": "0x00020003",
+          "kind": 2,
+          "number": 3,
+          "what": "round 1: street and patterns, part 4",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 99476,
+          "length": 26197,
+          "crc32": "0D74ABCA"
+        },
+        {
+          "key": "0x00020004",
+          "kind": 2,
+          "number": 4,
+          "what": "round 1: street and patterns, part 5",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 125673,
+          "length": 24001,
+          "crc32": "65230AFD"
+        },
+        {
+          "key": "0x00020005",
+          "kind": 2,
+          "number": 5,
+          "what": "round 1: street and patterns, part 6",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 149674,
+          "length": 19474,
+          "crc32": "E1D05E68"
+        },
+        {
+          "key": "0x00020006",
+          "kind": 2,
+          "number": 6,
+          "what": "round 1: street and patterns, part 7",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 169148,
+          "length": 15105,
+          "crc32": "E84C01C8"
+        },
+        {
+          "key": "0x00020007",
+          "kind": 2,
+          "number": 7,
+          "what": "round 1: street and patterns, part 8",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 184253,
+          "length": 15104,
+          "crc32": "3A160F26"
+        },
+        {
+          "key": "0x00020008",
+          "kind": 2,
+          "number": 8,
+          "what": "round 1: street and patterns, part 9",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 199357,
+          "length": 13390,
+          "crc32": "36024145"
+        },
+        {
+          "key": "0x00020009",
+          "kind": 2,
+          "number": 9,
+          "what": "round 1: street and patterns, part 10",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 212747,
+          "length": 20700,
+          "crc32": "0546C327"
+        },
+        {
+          "key": "0x0002000A",
+          "kind": 2,
+          "number": 10,
+          "what": "round 1: street and patterns, part 11",
+          "sources": [
+            "figures.json",
+            "streets/r1.png"
+          ],
+          "offset": 233447,
+          "length": 4561,
+          "crc32": "32B4693C"
+        },
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "round 2: colours and figures",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 4743,
+          "length": 3084,
+          "crc32": "074DF957"
+        },
+        {
+          "key": "0x00020010",
+          "kind": 2,
+          "number": 16,
+          "what": "round 2: street and patterns, part 1",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 238008,
+          "length": 21075,
+          "crc32": "765D3031"
+        },
+        {
+          "key": "0x00020011",
+          "kind": 2,
+          "number": 17,
+          "what": "round 2: street and patterns, part 2",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 259083,
+          "length": 19283,
+          "crc32": "451CC8F7"
+        },
+        {
+          "key": "0x00020012",
+          "kind": 2,
+          "number": 18,
+          "what": "round 2: street and patterns, part 3",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 278366,
+          "length": 18081,
+          "crc32": "660E82CA"
+        },
+        {
+          "key": "0x00020013",
+          "kind": 2,
+          "number": 19,
+          "what": "round 2: street and patterns, part 4",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 296447,
+          "length": 19910,
+          "crc32": "F1D76F38"
+        },
+        {
+          "key": "0x00020014",
+          "kind": 2,
+          "number": 20,
+          "what": "round 2: street and patterns, part 5",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 316357,
+          "length": 19728,
+          "crc32": "1B0A0B04"
+        },
+        {
+          "key": "0x00020015",
+          "kind": 2,
+          "number": 21,
+          "what": "round 2: street and patterns, part 6",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 336085,
+          "length": 14996,
+          "crc32": "34A32E7D"
+        },
+        {
+          "key": "0x00020016",
+          "kind": 2,
+          "number": 22,
+          "what": "round 2: street and patterns, part 7",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 351081,
+          "length": 14468,
+          "crc32": "56AA792B"
+        },
+        {
+          "key": "0x00020017",
+          "kind": 2,
+          "number": 23,
+          "what": "round 2: street and patterns, part 8",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 365549,
+          "length": 17387,
+          "crc32": "4E88EEB8"
+        },
+        {
+          "key": "0x00020018",
+          "kind": 2,
+          "number": 24,
+          "what": "round 2: street and patterns, part 9",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 382936,
+          "length": 16666,
+          "crc32": "334D02AE"
+        },
+        {
+          "key": "0x00020019",
+          "kind": 2,
+          "number": 25,
+          "what": "round 2: street and patterns, part 10",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 399602,
+          "length": 16652,
+          "crc32": "6B0262B6"
+        },
+        {
+          "key": "0x0002001A",
+          "kind": 2,
+          "number": 26,
+          "what": "round 2: street and patterns, part 11",
+          "sources": [
+            "figures.json",
+            "streets/r2.png"
+          ],
+          "offset": 416254,
+          "length": 4253,
+          "crc32": "968F3F6E"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "round 3: colours and figures",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 7827,
+          "length": 2805,
+          "crc32": "87089CFF"
+        },
+        {
+          "key": "0x00020020",
+          "kind": 2,
+          "number": 32,
+          "what": "round 3: street and patterns, part 1",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 420507,
+          "length": 22613,
+          "crc32": "6C9A399F"
+        },
+        {
+          "key": "0x00020021",
+          "kind": 2,
+          "number": 33,
+          "what": "round 3: street and patterns, part 2",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 443120,
+          "length": 24773,
+          "crc32": "234158FD"
+        },
+        {
+          "key": "0x00020022",
+          "kind": 2,
+          "number": 34,
+          "what": "round 3: street and patterns, part 3",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 467893,
+          "length": 25824,
+          "crc32": "2A43D72C"
+        },
+        {
+          "key": "0x00020023",
+          "kind": 2,
+          "number": 35,
+          "what": "round 3: street and patterns, part 4",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 493717,
+          "length": 23080,
+          "crc32": "600BEA98"
+        },
+        {
+          "key": "0x00020024",
+          "kind": 2,
+          "number": 36,
+          "what": "round 3: street and patterns, part 5",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 516797,
+          "length": 23688,
+          "crc32": "FD098D0E"
+        },
+        {
+          "key": "0x00020025",
+          "kind": 2,
+          "number": 37,
+          "what": "round 3: street and patterns, part 6",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 540485,
+          "length": 18493,
+          "crc32": "7F8C1901"
+        },
+        {
+          "key": "0x00020026",
+          "kind": 2,
+          "number": 38,
+          "what": "round 3: street and patterns, part 7",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 558978,
+          "length": 14186,
+          "crc32": "A3593044"
+        },
+        {
+          "key": "0x00020027",
+          "kind": 2,
+          "number": 39,
+          "what": "round 3: street and patterns, part 8",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 573164,
+          "length": 14882,
+          "crc32": "6F7B3BFF"
+        },
+        {
+          "key": "0x00020028",
+          "kind": 2,
+          "number": 40,
+          "what": "round 3: street and patterns, part 9",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 588046,
+          "length": 15006,
+          "crc32": "2C39D612"
+        },
+        {
+          "key": "0x00020029",
+          "kind": 2,
+          "number": 41,
+          "what": "round 3: street and patterns, part 10",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 603052,
+          "length": 11084,
+          "crc32": "2D81C771"
+        },
+        {
+          "key": "0x0002002A",
+          "kind": 2,
+          "number": 42,
+          "what": "round 3: street and patterns, part 11",
+          "sources": [
+            "figures.json",
+            "streets/r3.png"
+          ],
+          "offset": 614136,
+          "length": 2995,
+          "crc32": "188D4E20"
+        },
+        {
+          "key": "0x00000003",
+          "kind": 0,
+          "number": 3,
+          "what": "round 4: colours and figures",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 10632,
+          "length": 2883,
+          "crc32": "0BE1DADD"
+        },
+        {
+          "key": "0x00020030",
+          "kind": 2,
+          "number": 48,
+          "what": "round 4: street and patterns, part 1",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 617131,
+          "length": 22832,
+          "crc32": "EE22B3BC"
+        },
+        {
+          "key": "0x00020031",
+          "kind": 2,
+          "number": 49,
+          "what": "round 4: street and patterns, part 2",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 639963,
+          "length": 24434,
+          "crc32": "9F60044B"
+        },
+        {
+          "key": "0x00020032",
+          "kind": 2,
+          "number": 50,
+          "what": "round 4: street and patterns, part 3",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 664397,
+          "length": 24340,
+          "crc32": "6C2DCE1C"
+        },
+        {
+          "key": "0x00020033",
+          "kind": 2,
+          "number": 51,
+          "what": "round 4: street and patterns, part 4",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 688737,
+          "length": 20718,
+          "crc32": "3C772929"
+        },
+        {
+          "key": "0x00020034",
+          "kind": 2,
+          "number": 52,
+          "what": "round 4: street and patterns, part 5",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 709455,
+          "length": 19324,
+          "crc32": "6AC6DDCD"
+        },
+        {
+          "key": "0x00020035",
+          "kind": 2,
+          "number": 53,
+          "what": "round 4: street and patterns, part 6",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 728779,
+          "length": 17736,
+          "crc32": "2DB8C85F"
+        },
+        {
+          "key": "0x00020036",
+          "kind": 2,
+          "number": 54,
+          "what": "round 4: street and patterns, part 7",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 746515,
+          "length": 18981,
+          "crc32": "A2BAFF90"
+        },
+        {
+          "key": "0x00020037",
+          "kind": 2,
+          "number": 55,
+          "what": "round 4: street and patterns, part 8",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 765496,
+          "length": 16207,
+          "crc32": "59245E1C"
+        },
+        {
+          "key": "0x00020038",
+          "kind": 2,
+          "number": 56,
+          "what": "round 4: street and patterns, part 9",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 781703,
+          "length": 14361,
+          "crc32": "92EE016D"
+        },
+        {
+          "key": "0x00020039",
+          "kind": 2,
+          "number": 57,
+          "what": "round 4: street and patterns, part 10",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 796064,
+          "length": 14047,
+          "crc32": "F3065D77"
+        },
+        {
+          "key": "0x0002003A",
+          "kind": 2,
+          "number": 58,
+          "what": "round 4: street and patterns, part 11",
+          "sources": [
+            "figures.json",
+            "streets/r4.png"
+          ],
+          "offset": 810111,
+          "length": 5325,
+          "crc32": "53850080"
+        },
+        {
+          "key": "0x00000004",
+          "kind": 0,
+          "number": 4,
+          "what": "round 5: colours and figures",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 13515,
+          "length": 2747,
+          "crc32": "DF4D2128"
+        },
+        {
+          "key": "0x00020040",
+          "kind": 2,
+          "number": 64,
+          "what": "round 5: street and patterns, part 1",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 815436,
+          "length": 29760,
+          "crc32": "02F568E2"
+        },
+        {
+          "key": "0x00020041",
+          "kind": 2,
+          "number": 65,
+          "what": "round 5: street and patterns, part 2",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 845196,
+          "length": 29652,
+          "crc32": "9D6E7FE6"
+        },
+        {
+          "key": "0x00020042",
+          "kind": 2,
+          "number": 66,
+          "what": "round 5: street and patterns, part 3",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 874848,
+          "length": 29135,
+          "crc32": "267BE9C1"
+        },
+        {
+          "key": "0x00020043",
+          "kind": 2,
+          "number": 67,
+          "what": "round 5: street and patterns, part 4",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 903983,
+          "length": 27414,
+          "crc32": "C0BA13FD"
+        },
+        {
+          "key": "0x00020044",
+          "kind": 2,
+          "number": 68,
+          "what": "round 5: street and patterns, part 5",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 931397,
+          "length": 26098,
+          "crc32": "9C9F8578"
+        },
+        {
+          "key": "0x00020045",
+          "kind": 2,
+          "number": 69,
+          "what": "round 5: street and patterns, part 6",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 957495,
+          "length": 23127,
+          "crc32": "D1BA869F"
+        },
+        {
+          "key": "0x00020046",
+          "kind": 2,
+          "number": 70,
+          "what": "round 5: street and patterns, part 7",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 980622,
+          "length": 20158,
+          "crc32": "E35A8AF1"
+        },
+        {
+          "key": "0x00020047",
+          "kind": 2,
+          "number": 71,
+          "what": "round 5: street and patterns, part 8",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 1000780,
+          "length": 20032,
+          "crc32": "D32F072C"
+        },
+        {
+          "key": "0x00020048",
+          "kind": 2,
+          "number": 72,
+          "what": "round 5: street and patterns, part 9",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 1020812,
+          "length": 19089,
+          "crc32": "875EE00D"
+        },
+        {
+          "key": "0x00020049",
+          "kind": 2,
+          "number": 73,
+          "what": "round 5: street and patterns, part 10",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 1039901,
+          "length": 18502,
+          "crc32": "EE1F41A0"
+        },
+        {
+          "key": "0x0002004A",
+          "kind": 2,
+          "number": 74,
+          "what": "round 5: street and patterns, part 11",
+          "sources": [
+            "figures.json",
+            "streets/r5.png"
+          ],
+          "offset": 1058403,
+          "length": 3427,
+          "crc32": "D5290DA5"
+        },
+        {
+          "key": "0x00000005",
+          "kind": 0,
+          "number": 5,
+          "what": "round 6: colours and figures",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 16262,
+          "length": 3240,
+          "crc32": "6AF2A94E"
+        },
+        {
+          "key": "0x00020050",
+          "kind": 2,
+          "number": 80,
+          "what": "round 6: street and patterns, part 1",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1061830,
+          "length": 26583,
+          "crc32": "05E670BE"
+        },
+        {
+          "key": "0x00020051",
+          "kind": 2,
+          "number": 81,
+          "what": "round 6: street and patterns, part 2",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1088413,
+          "length": 26672,
+          "crc32": "2F3E98ED"
+        },
+        {
+          "key": "0x00020052",
+          "kind": 2,
+          "number": 82,
+          "what": "round 6: street and patterns, part 3",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1115085,
+          "length": 25822,
+          "crc32": "2348E3A3"
+        },
+        {
+          "key": "0x00020053",
+          "kind": 2,
+          "number": 83,
+          "what": "round 6: street and patterns, part 4",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1140907,
+          "length": 26556,
+          "crc32": "15F2E89F"
+        },
+        {
+          "key": "0x00020054",
+          "kind": 2,
+          "number": 84,
+          "what": "round 6: street and patterns, part 5",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1167463,
+          "length": 29752,
+          "crc32": "E402E6D7"
+        },
+        {
+          "key": "0x00020055",
+          "kind": 2,
+          "number": 85,
+          "what": "round 6: street and patterns, part 6",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1197215,
+          "length": 28558,
+          "crc32": "153B19EC"
+        },
+        {
+          "key": "0x00020056",
+          "kind": 2,
+          "number": 86,
+          "what": "round 6: street and patterns, part 7",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1225773,
+          "length": 23284,
+          "crc32": "81D3DD18"
+        },
+        {
+          "key": "0x00020057",
+          "kind": 2,
+          "number": 87,
+          "what": "round 6: street and patterns, part 8",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1249057,
+          "length": 18780,
+          "crc32": "5F705B76"
+        },
+        {
+          "key": "0x00020058",
+          "kind": 2,
+          "number": 88,
+          "what": "round 6: street and patterns, part 9",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1267837,
+          "length": 18182,
+          "crc32": "2D07D98B"
+        },
+        {
+          "key": "0x00020059",
+          "kind": 2,
+          "number": 89,
+          "what": "round 6: street and patterns, part 10",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1286019,
+          "length": 18973,
+          "crc32": "86731512"
+        },
+        {
+          "key": "0x0002005A",
+          "kind": 2,
+          "number": 90,
+          "what": "round 6: street and patterns, part 11",
+          "sources": [
+            "figures.json",
+            "streets/r6.png"
+          ],
+          "offset": 1304992,
+          "length": 4657,
+          "crc32": "C587DB06"
+        }
+      ],
+      "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python nexclash.py auto <game>.z80 writes <game>.nxb beside the builds"
+    }
+  ]
+}
