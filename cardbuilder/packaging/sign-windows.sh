@@ -8,11 +8,12 @@
 # and only its owner can read: $OVERSPEC_CODESIGN_PIN, or ~/.config/overspec-release/codesign-pin. The PIN is never on
 # a command line, in the environment or in what this prints. A wrong PIN costs one of the token's few tries, so the
 # first file that fails stops the run.
-# Needs osslsigncode, OpenSC, libp11's engine, and the smart card service (systemctl start pcscd.socket).
+# Needs osslsigncode, OpenSC, libp11 (its engine, or its provider since OpenSSL 4, which has no engines), and the smart card
+# service (systemctl start pcscd.socket).
 set -euo pipefail
 umask 077
 module=/usr/lib/opensc-pkcs11.so
-engine=/usr/lib/engines-3/pkcs11.so
+engine=/usr/lib/engines-3/pkcs11.so provider=/usr/lib/ossl-modules/pkcs11prov.so
 label='Artella Software Inc'
 token='pkcs11:token=Artella%20Software%20Inc;id=%00%01'
 publisher='YELLOWBRICK LEARNING'
@@ -37,6 +38,12 @@ done
 [[ $(stat -c %a -- "$pin") == [46]00 ]] || fail "the PIN file must be its owner's alone: chmod 600 $pin"
 slots=$(pkcs11-tool --module "$module" --list-slots 2> /dev/null) || fail "the smart card service does not answer: systemctl start pcscd.socket"
 grep -Eq "token label[[:space:]]*: ${label}[[:space:]]*\$" <<< "$slots" || fail "the code signing token is not plugged in"
+if [[ -e $engine ]] && osslsigncode sign --help 2>&1 | grep -q -e '^-engine '; then via=(-engine "$engine" -login)
+elif [[ -e $provider ]]; then via=(-provider "$provider")   # it logs in to the token when the key is asked for
+else fail "libp11 is not installed: neither $engine nor $provider is there"
+fi
+tries=$(pkcs15-tool --list-pins 2> /dev/null | awk '!n && /Tries left/ {n = $NF} END {print n}') || tries=
+[[ -z $tries || $tries -ge 3 ]] || fail "the token's PIN has $tries tries left: not signing"
 
 mkdir -p -- "$out"
 work=$(mktemp -d -- "$out/.signing.XXXXXXXX")
@@ -54,7 +61,7 @@ openssl verify -CAfile "$work/root.pem" "$work/issuer.pem" > /dev/null || fail "
 
 for file in "$@"; do
   name=$(basename -- "$file")
-  osslsigncode sign -engine "$engine" -login -pkcs11module "$module" \
+  osslsigncode sign "${via[@]}" -pkcs11module "$module" \
     -pkcs11cert "$token;type=cert" -key "$token;type=private" -readpass "$pin" \
     -ac "$work/issuer.pem" -h sha256 -n "NXC Card Builder" -i "https://github.com/jattree/nxc" -ts "$stamp" \
     -in "$file" -out "$work/$name" > "$work/sign.log" 2>&1 || { shown "$work/sign.log"; fail "$name was not signed: stopped there"; }
