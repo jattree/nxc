@@ -194,6 +194,21 @@ class Release(unittest.TestCase):
         other = Path(make_release.build(str(again), say=lambda s: None, make_zip=False, date="2026-11-29"))
         self.assertEqual((other / "RELEASE.TXT").read_bytes(), (release / "RELEASE.TXT").read_bytes())
 
+    def test_the_date_is_the_commits_day_in_utc(self):
+        """A merge in California after one in Sydney has the earlier day in its own zone; a Next would take its release
+        for an old one."""
+        repo = self.out / "repo"
+        repo.mkdir()
+        def commit(when):
+            subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                            "commit", "-q", "--allow-empty", "-m", "x"], check=True, capture_output=True,
+                           env=dict(os.environ, GIT_COMMITTER_DATE=when, GIT_AUTHOR_DATE=when))
+            return make_release.repo_date(str(repo))
+        subprocess.run(["git", "init", "-q", str(repo)], check=True, capture_output=True)
+        self.assertEqual(commit("2026-12-31T14:30:34+11:00"), "2026-12-31")
+        self.assertEqual(commit("2026-12-30T19:48:24-08:00"), "2026-12-31")
+        self.assertEqual(commit("2027-01-01T09:00:00+11:00"), "2026-12-31")
+
     def test_known_holds_the_earlier_releases(self):
         release = self.build(make_zip=False)
         lines = (release / "KNOWN.TXT").read_bytes().split(b"\r\n")
