@@ -362,7 +362,13 @@ class PlayMenu(unittest.TestCase):
         self.assertEqual(got["features"]["menu-in-play"]["views"], sorted(v for v, w in got["views"].items() if w["base"] != "plain"))
         path.with_suffix(".nxcr").write_bytes(data)
         self.assertEqual(update.update(path, index)[0], data)
-        nxcr_check_release.check_release(path, [folder / "game.z80"])
+        self.assertEqual(nxcr_check_release.check_release(path, [folder / "game.z80"])["old_version"], [])
+        old = (nxc.inf1_value(path.read_bytes(), "version") or b"").decode()
+        path.write_bytes(nxc.set_version(path.read_bytes(), self.game, "9.8")); before = path.read_bytes()
+        self.assertEqual(P.versions_in_play(before, nxc.apply(before, game=self.game)), {old} if old else set())
+        path.with_suffix(".nxcr").write_bytes(update.update(path, index)[0])
+        self.assertEqual(nxcr_check_release.check_release(path, [folder / "game.z80"])["old_version"], [old] if old else [])
+        self.assertTrue(old, "the test's patch has no version")
 
     def test_refusals(self) -> None:
         got = self.menu()

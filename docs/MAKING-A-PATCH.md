@@ -143,6 +143,8 @@ python tools/nxcr_update.py patches path/to/your/games
 It finds the files by size and MD5, whatever their names, rebuilds the recipe's views with each of them, and says which
 accepted files it did not find. Then take the assets out with each file, which it does not do itself:
 `python tools/nxcr_check_release.py Game.nxc Other.z80`. Both need jsonschema, as the other recipe tools do.
+It also warns when the menu in play (G+H) shows another version than the patch: that text is part of the build, and
+`nxc.py version` does not reach it.
 
 A `.nex` with a loading screen is packaged too, in `V1.0` to `V1.2` screen types. Such a screen may be art
 the player's file doesn't hold, and the patch then holds it, encrypted.
