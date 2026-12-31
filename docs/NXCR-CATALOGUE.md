@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 295 released patches against 2,193 supported original file sets. It reconstructed 8,243 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 296 released patches against 2,196 supported original file sets. It reconstructed 8,258 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-106 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+106 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -172,6 +172,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Impossamole (1990)(Gremlin Graphics Software) | 11 | 8 | 8 | 0 | — | Yes | Yes |
 | Incredible Shrinking Fireman, The (1986)(Mastertronic) | 11 | 7 | 2 | 0 | — | Yes | Yes |
 | Inferno (1993)(Proxima Software) | 4 | 8 | 1 | 0 | — | Yes | — |
+| Inside Outing (1988)(The Edge) | 3 | 5 | 0 | 0 | — | — | — |
 | International Karate (1985)(System 3) | 9 | 3 | 0 | 0 | — | — | — |
 | Into the Eagle's Nest (1987)(Pandora)(128K) | 1 | 3 | 3 | 0 | sprites | Yes | Yes |
 | Jack the Nipper (1986)(Gremlin Graphics Software) | 9 | 6 | 2 | 0 | — | Yes | Yes |

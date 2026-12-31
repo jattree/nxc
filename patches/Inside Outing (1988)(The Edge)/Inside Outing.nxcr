@@ -1,0 +1,258 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.inside-outing",
+  "revision": 1,
+  "game": {
+    "id": "inside-outing",
+    "title": "Inside Outing"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "The Edge, 1988",
+      "files": [
+        {
+          "name": "Inside Outing (1988)(Edge, The)[a].tap",
+          "kind": "tap",
+          "size": 49343,
+          "sha256": "10316c17e4c33eae01591accab83009c4463d164dd08e477c9e024d0a51e1327"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "The Edge, 1988",
+      "files": [
+        {
+          "name": "Inside Outing (1988)(Edge, The)[h].tzx",
+          "kind": "tzx",
+          "size": 49371,
+          "sha256": "ff52509b861e213f7158a7e52478cf09dcf55b6b7ef9d0b828c991a0e7505544"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "The Edge, 1988",
+      "files": [
+        {
+          "name": "Inside Outing (1988)(Edge, The).z80",
+          "kind": "z80",
+          "size": 44020,
+          "sha256": "b94b231d5d4c9ebcec3e1aab73a87d8de273732a967f6ac6df382f818197b118"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5b0f9a07288f1e8cc2104e50e14b019c94ed2dc3c50aaaaac1b73ec3c0e9e981",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0126e1cef4f596ecd3d551e0a9849bba56aa94ce4e7102104246df2692ef28c3",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bde53d7aba0ed99af5c4802e3a3bbcdf7390cd66c2f5ff3f87a5395aa6e2ef6e",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f6bdb60df0ea3ff83250105c875debc6f6559e22e5871d6dcb9859ccc534daf3",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e14c118ec019f84f2261f203e5af47327af6f0cfcaff4f71be75cffbba8f035d",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original look",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original look"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the original's own drawing on the screen, one ink a room",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original look"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "f5d8299e38a4816631b2ddd46d609ee0f11da8ab0bb37d76bffee17672e49816",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "The Edge, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "inside_outing_sprites",
+      "nex_md5": "a0ec9f7f89d0bd433ee458b3cd452838",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "New features: People, animals and things in colours of their own; Thin black outline where a figure had none (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original look: The original's own drawing on the screen, one ink a room."
+    },
+    "patch_proof_sha256": "578329b8bca7f52951c24e50297a98d7743fccb069d8aa2d0d69cdfd8aa5a12f",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-31 (NexClash record inside_outing)",
+      "replay_when": "2026-12-31",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -3.98%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "0644c5a9809b0da1c93c9883a230c7fd1bd851c3eec0db313afe8c8b153e9564"
+}
