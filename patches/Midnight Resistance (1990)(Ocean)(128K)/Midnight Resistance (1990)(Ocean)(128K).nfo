@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Midnight Resistance
   Publisher   Ocean, 1990
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -60,6 +60,7 @@
               the python tool only)
               1.5: G and H held together in play open the cheats.
               1.6: accepts 4 more known dumps
+              1.7: the G+H menu no longer uses memory the game needs.
 
   Note        Known issues: pace against the original in JNext, 6 runs of 600
               updates with the same input: overall -0.81 to +0.35%, quiet

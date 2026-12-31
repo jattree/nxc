@@ -34,6 +34,7 @@ except ImportError:
 
 ZX0 = Path(os.environ["NXC_ZX0_DIR"]) / "zx0"
 HOOK, WAS = 0x9000, bytes.fromhex("f5e521005c")
+MORE = bytes.fromhex("130bdd23")                  # INC DE, DEC BC, INC IX: what the game goes on with
 
 
 @unittest.skipUnless(nxc is not None and ZX0.exists(), "tools/nxc.py or the zx0 compressor is missing")
@@ -53,7 +54,7 @@ class PlayMenu(unittest.TestCase):
                   mock.patch.object(P, "FONT_CRC", zlib.crc32(rom[0x3D00:0x4000]))):
             m.start(); cls.addClassCleanup(m.stop)
         built = dict(cls.banks)
-        built[2] = built[2][:0x1000] + WAS + built[2][0x1000 + len(WAS):]
+        built[2] = built[2][:0x1000] + WAS + MORE + built[2][0x1000 + len(WAS + MORE):]
         built[12] = rom
         cls.built = nex(built)
         (tmp / "out.nex").write_bytes(cls.built)
@@ -246,6 +247,21 @@ class PlayMenu(unittest.TestCase):
         got = self.menu(way_at=0x5B80)
         for bad in ((0x5B90,), (0x8010,), (0x9000,), (0xBFF0,), (0x3000,), (0xFFF0,), (0xA180, 0xA186), (0xA180, 0xA200, 0xA300, 0xA400), (0xA180, 0xA188, 0xA200), (0xA180, 0xA200, 0xA205), (0x5B80, 0xA200, 0xA300)):
             with self.subTest([hex(z) for z in bad]), self.assertRaises(nxc.Wrong): P.move_way(got, self.game, *bad)
+        code = WAS + MORE
+        for patch in (self.patch, self.norom):
+            for had in (dict(way_at=0x5B80), dict(way_at=0x5B80, off=0xA100)):
+                own, report = P.move_way(self.menu(patch, **had), self.game, code=code, ints=True); self.assertIn("own place, 9 bytes, hook 0x9000, interrupts on", report); new = make(own); at = offsets(new); old = make(patch); a = offsets(old)
+                with self.subTest("in the hook's own place", had=had):
+                    self.assertEqual({(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[at[k] + i]} - {(2, 0x1000 + i) for i in range(9)}, set())
+                    self.assertEqual({q for q in P.places(new) if q[0] != 47}, {(2, 0x1000 + i) for i in range(9)}); self.assertEqual(new[at[2] + 0x1000:][:9], bytes.fromhex("f3ed91505ec3020f00"))
+                    for more in (dict(colours="Enhanced"), dict(chosen=[1, 3])) if patch is self.patch else (dict(chosen=[2]),): self.assertEqual(make(own, **more)[at[2] + 0x1000:][:9], new[at[2] + 0x1000:][:9])
+                    with self.assertRaises(nxc.Wrong): P.move_way(own, self.game, 0xA180)
+                    eight, _ = P.move_way(self.menu(patch, **had), self.game, 0xA180, ints=False); new = make(eight); places = {(2, 0x2180 + i) for i in range(8)} | {(2, 0x1000 + i) for i in range(3)}
+                    self.assertEqual(({(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[at[k] + i]} | places, {q for q in P.places(new) if q[0] != 47}), (places, places))
+        for bad in (dict(), dict(code=code), dict(ints=True), dict(code=code[:7], ints=True), dict(code=code[:8], ints=True), dict(code=WAS + b"\x13\x0b\xdd\x24", ints=True)):
+            with self.subTest(bad), self.assertRaises(nxc.Wrong): P.move_way(got, self.game, **bad)
+        for to, more in ((0x5B7C, {}), (0x5B90, {}), (0x8010, {}), (0x3000, {}), (0xBFFA, {}), (0xA180, dict(code=code))):
+            with self.subTest(hex(to)), self.assertRaises(nxc.Wrong): P.move_way(got, self.game, to, ints=True, **more)
         put = (2, 0x2200, bytes(10), bytes((3, 0, 0, 0xC1)) + bytes.fromhex("3a0060c3805b"))
         for patch in (self.patch, self.menu(), P.add(self.patch, self.game, 0xC100, bytes.fromhex("3a0060"), put=put, way_at=0x5B80)[0], self.menu(hook=0xA123, was=WAS, late=(2, 0x0800, bytes(3), 0x8803), way_at=0x5B80)):
             with self.assertRaises(nxc.Wrong): P.move_way(patch, self.game, 0xA180)
