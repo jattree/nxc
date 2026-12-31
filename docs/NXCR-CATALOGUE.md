@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 293 released patches against 2,183 supported original file sets. It reconstructed 8,213 target and view combinations. The 6,575 asset entries include 2,292 with verified edit footprints. The other 4,283 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 294 released patches against 2,190 supported original file sets. It reconstructed 8,234 target and view combinations. The 6,648 asset entries include 2,292 with verified edit footprints. The other 4,356 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-104 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+105 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -295,6 +295,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Switchblade (1991)(Gremlin Graphics) | 6 | 2 | 1 | 0 | palettes | — | — |
 | Target - Renegade (1988)(Imagine)(128K) | 9 | 3 | 2 | 0 | — | Yes | Yes |
 | Technician Ted (1984)(Hewson Consultants) | 5 | 7 | 195 | 0 | palettes, sprites | — | — |
+| Teenage Mutant Hero Turtles (1990)(Image Works) | 7 | 4 | 73 | 0 | palettes, sprites | — | — |
 | Terra Cresta (1986)(Imagine)(128K) | 5 | 3 | 0 | 0 | — | — | — |
 | Terramex (1987)(Grandslam Entertainments)(128K) | 10 | 8 | 0 | 0 | — | — | — |
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |
