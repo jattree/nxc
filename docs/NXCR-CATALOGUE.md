@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 280 released patches against 2,099 supported original file sets. It reconstructed 7,663 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 281 released patches against 2,101 supported original file sets. It reconstructed 7,667 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 185 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 186 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -312,5 +312,6 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Who Dares Wins II (1986)(Alligata Software) | 9 | 2 | 0 | 0 | — | — | — |
 | Winter Sports (1985)(Electric Dreams Software) | 4 | 8 | 4 | 0 | — | Yes | Yes |
 | Wizball (1987)(Ocean)[48-128K] | 6 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
+| WWF WrestleMania (1991)(Ocean) | 2 | 2 | 0 | 0 | — | — | — |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 2 | 4 | 2 | 0 | — | Yes | Yes |
 | Zynaps (1987)(Hewson Consultants) | 11 | 4 | 1 | 0 | palettes | — | — |
