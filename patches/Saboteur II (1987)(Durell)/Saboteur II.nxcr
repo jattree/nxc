@@ -1,0 +1,2949 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.saboteur-ii",
+  "revision": 1,
+  "game": {
+    "id": "saboteur-ii",
+    "title": "Saboteur II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Saboteur II (1989)(Encore)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 47682,
+          "sha256": "b923f1c5fc488274154aa9be3c8259906db4e11e2cbbab57ac575cf6c43fdabf"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Saboteur II - Avenging Angel (1987)(Durell)(48K-128K).tap",
+          "kind": "tap",
+          "size": 47640,
+          "sha256": "3d4b03af507e38ea0de94b94612f5b8abfd5347b9804283ebbda8846b0662fc0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Big 4 Vol II - Saboteur II - Avenging Angel (1987)(Durell).tzx",
+          "kind": "tzx",
+          "size": 47682,
+          "sha256": "14d6ec438cbb3edb703c5e5c5ca0f0f12267d61ea91424a8e5dec7296717c9df"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Saboteur II - Avenging Angel (1987)(Durell)[tr pl].tzx",
+          "kind": "tzx",
+          "size": 47668,
+          "sha256": "786092f13982f7989c435014dfcb9a96902cb569e1efb1e7b39107f8d0a9b9bb"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Saboteur II (1987)(Erbe)(48K-128K)(ES)[tr pl][re-release].tzx",
+          "kind": "tzx",
+          "size": 47508,
+          "sha256": "495f84f7e8dbf932abbac908016ba1664c6bc0d4db437f9720043ac1a5c58442"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Saboteur II - Avenging Angel (1987)(Durell)(48K-128K)[tr pl].tzx",
+          "kind": "tzx",
+          "size": 47668,
+          "sha256": "8998a6deb67742a56b166970d9f6c010773336b090f5091699e58d153193f35d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Saboteur II (1987)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47693,
+          "sha256": "741e15744d2756fc91029128c39a3bb736c6a8f3cfd12b6682dc72ee19355e1a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "Top 10 Collection - Saboteur II - Avenging Angel (1988)(Hit-Pak)(Tape 2 of 5 Side A)[aka Top Ten Collection].tzx",
+          "kind": "tzx",
+          "size": 47682,
+          "sha256": "5ceb84fc9960648f92e03b2afb9e121ba6462522e03d33e5332f72833c1877ec"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Durell, 1987",
+      "files": [
+        {
+          "name": "saboteur_ii.z80",
+          "kind": "z80",
+          "size": 39604,
+          "sha256": "00202217767542f522b518eab24b20ec93324c092b17dbb15d7785efd8069464"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4bfe8dae75ac1c0f91b134c577f24ac3ce4ff2ccbb6a403e3ab00e59a18d5cb2",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2ae9ff13b41b723f4de7c95fb62b0833b73c7c1d1e6a3851cd673c0667d05916",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "402ac6098ca58e0be91c36c13a9b24d3f3a0b305cb0433be2f9fd26e678c345f",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "ninja-0r",
+        "ninja-1r",
+        "ninja-2r",
+        "ninja-3r",
+        "ninja-4r",
+        "ninja-5r",
+        "ninja-6r",
+        "ninja-7r",
+        "ninja-8r",
+        "ninja-9r",
+        "ninja-10r",
+        "ninja-11r",
+        "ninja-12r",
+        "ninja-13r",
+        "ninja-14r",
+        "ninja-15r",
+        "ninja-16r",
+        "ninja-17r",
+        "ninja-18r",
+        "ninja-19r",
+        "ninja-20r",
+        "ninja-21r",
+        "ninja-22r",
+        "ninja-23r",
+        "ninja-24r",
+        "ninja-25r",
+        "guard-0r",
+        "guard-1r",
+        "guard-2r",
+        "guard-3r",
+        "guard-4r",
+        "guard-5r",
+        "guard-6r",
+        "guard-7r",
+        "puma-0r",
+        "puma-1r",
+        "puma-2r",
+        "puma-3r",
+        "puma-4r",
+        "thrown-0r",
+        "thrown-1r",
+        "thrown-2r",
+        "thrown-3r",
+        "thrown-8r",
+        "thrown-9r",
+        "thrown-10r",
+        "thrown-11r",
+        "thrown-12r",
+        "thrown-13r",
+        "bat-14r",
+        "bat-15r",
+        "flame-0r",
+        "flame-1r",
+        "flame-2r",
+        "glider-0r",
+        "bike-0r",
+        "bike-1r"
+      ]
+    }
+  },
+  "assets": {
+    "ninja-0r": {
+      "label": "Ninja picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 384,
+          "length": 512
+        }
+      ],
+      "file": "ninja-0r.png",
+      "view": "base"
+    },
+    "ninja-1r": {
+      "label": "Ninja picture 1R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 1792,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "ninja-1r.png",
+      "view": "base"
+    },
+    "ninja-2r": {
+      "label": "Ninja picture 2R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 3328,
+          "length": 768
+        }
+      ],
+      "file": "ninja-2r.png",
+      "view": "base"
+    },
+    "ninja-3r": {
+      "label": "Ninja picture 3R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4864,
+          "length": 640
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "ninja-3r.png",
+      "view": "base"
+    },
+    "ninja-4r": {
+      "label": "Ninja picture 4R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 6144,
+          "length": 768
+        }
+      ],
+      "file": "ninja-4r.png",
+      "view": "base"
+    },
+    "ninja-5r": {
+      "label": "Ninja picture 5R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 7680,
+          "length": 640
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "ninja-5r.png",
+      "view": "base"
+    },
+    "ninja-6r": {
+      "label": "Ninja picture 6R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 8960,
+          "length": 1024
+        }
+      ],
+      "file": "ninja-6r.png",
+      "view": "base"
+    },
+    "ninja-7r": {
+      "label": "Ninja picture 7R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 11008,
+          "length": 1024
+        }
+      ],
+      "file": "ninja-7r.png",
+      "view": "base"
+    },
+    "ninja-8r": {
+      "label": "Ninja picture 8R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13056,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13568,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 13824,
+          "length": 256
+        }
+      ],
+      "file": "ninja-8r.png",
+      "view": "base"
+    },
+    "ninja-9r": {
+      "label": "Ninja picture 9R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 15104,
+          "length": 896
+        }
+      ],
+      "file": "ninja-9r.png",
+      "view": "base"
+    },
+    "ninja-10r": {
+      "label": "Ninja picture 10R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 512,
+          "length": 640
+        }
+      ],
+      "file": "ninja-10r.png",
+      "view": "base"
+    },
+    "ninja-11r": {
+      "label": "Ninja picture 11R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 1792,
+          "length": 1024
+        }
+      ],
+      "file": "ninja-11r.png",
+      "view": "base"
+    },
+    "ninja-12r": {
+      "label": "Ninja picture 12R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 3840,
+          "length": 768
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 4608,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 4864,
+          "length": 256
+        }
+      ],
+      "file": "ninja-12r.png",
+      "view": "base"
+    },
+    "ninja-13r": {
+      "label": "Ninja picture 13R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 6400,
+          "length": 1024
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 7424,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "ninja-13r.png",
+      "view": "base"
+    },
+    "ninja-14r": {
+      "label": "Ninja picture 14R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8960,
+          "length": 512
+        }
+      ],
+      "file": "ninja-14r.png",
+      "view": "base"
+    },
+    "ninja-15r": {
+      "label": "Ninja picture 15R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 9984,
+          "length": 1024
+        }
+      ],
+      "file": "ninja-15r.png",
+      "view": "base"
+    },
+    "ninja-16r": {
+      "label": "Ninja picture 16R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 12032,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 12288,
+          "length": 512
+        }
+      ],
+      "file": "ninja-16r.png",
+      "view": "base"
+    },
+    "ninja-17r": {
+      "label": "Ninja picture 17R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 13568,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 13824,
+          "length": 640
+        }
+      ],
+      "file": "ninja-17r.png",
+      "view": "base"
+    },
+    "ninja-18r": {
+      "label": "Ninja picture 18R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 15360,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 15,
+          "offset": 15488,
+          "length": 768
+        }
+      ],
+      "file": "ninja-18r.png",
+      "view": "base"
+    },
+    "ninja-19r": {
+      "label": "Ninja picture 19R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 768,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 896,
+          "length": 768
+        }
+      ],
+      "file": "ninja-19r.png",
+      "view": "base"
+    },
+    "ninja-20r": {
+      "label": "Ninja picture 20R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 2560,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 2688,
+          "length": 768
+        }
+      ],
+      "file": "ninja-20r.png",
+      "view": "base"
+    },
+    "ninja-21r": {
+      "label": "Ninja picture 21R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 4352,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 4480,
+          "length": 768
+        }
+      ],
+      "file": "ninja-21r.png",
+      "view": "base"
+    },
+    "ninja-22r": {
+      "label": "Ninja picture 22R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 6144,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 6272,
+          "length": 768
+        }
+      ],
+      "file": "ninja-22r.png",
+      "view": "base"
+    },
+    "ninja-23r": {
+      "label": "Ninja picture 23R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 768
+        }
+      ],
+      "file": "ninja-23r.png",
+      "view": "base"
+    },
+    "ninja-24r": {
+      "label": "Ninja picture 24R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9728,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 9856,
+          "length": 768
+        }
+      ],
+      "file": "ninja-24r.png",
+      "view": "base"
+    },
+    "ninja-25r": {
+      "label": "Ninja picture 25R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 11520,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 11648,
+          "length": 768
+        }
+      ],
+      "file": "ninja-25r.png",
+      "view": "base"
+    },
+    "guard-0r": {
+      "label": "Guard picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13312,
+          "length": 1024
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "guard-0r.png",
+      "view": "base"
+    },
+    "guard-1r": {
+      "label": "Guard picture 1R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 15360,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 15616,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 16000,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 16256,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "guard-1r.png",
+      "view": "base"
+    },
+    "guard-2r": {
+      "label": "Guard picture 2R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1024,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 1152,
+          "length": 768
+        }
+      ],
+      "file": "guard-2r.png",
+      "view": "base"
+    },
+    "guard-3r": {
+      "label": "Guard picture 3R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 2816,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 2944,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3328,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "guard-3r.png",
+      "view": "base"
+    },
+    "guard-4r": {
+      "label": "Guard picture 4R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 4096,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 4224,
+          "length": 768
+        }
+      ],
+      "file": "guard-4r.png",
+      "view": "base"
+    },
+    "guard-5r": {
+      "label": "Guard picture 5R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 5888,
+          "length": 1024
+        }
+      ],
+      "file": "guard-5r.png",
+      "view": "base"
+    },
+    "guard-6r": {
+      "label": "Guard picture 6R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 7936,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 8192,
+          "length": 640
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 8832,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 8960,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "guard-6r.png",
+      "view": "base"
+    },
+    "guard-7r": {
+      "label": "Guard picture 7R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 10240,
+          "length": 512
+        }
+      ],
+      "file": "guard-7r.png",
+      "view": "base"
+    },
+    "puma-0r": {
+      "label": "Puma picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 11264,
+          "length": 1024
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "puma-0r.png",
+      "view": "base"
+    },
+    "puma-1r": {
+      "label": "Puma picture 1R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 13312,
+          "length": 1024
+        }
+      ],
+      "file": "puma-1r.png",
+      "view": "base"
+    },
+    "puma-2r": {
+      "label": "Puma picture 2R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 15360,
+          "length": 1024
+        }
+      ],
+      "file": "puma-2r.png",
+      "view": "base"
+    },
+    "puma-3r": {
+      "label": "Puma picture 3R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1024,
+          "length": 768
+        }
+      ],
+      "file": "puma-3r.png",
+      "view": "base"
+    },
+    "puma-4r": {
+      "label": "Puma picture 4R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "file": "puma-4r.png",
+      "view": "base"
+    },
+    "thrown-0r": {
+      "label": "Thrown picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 3584,
+          "length": 128
+        }
+      ],
+      "file": "thrown-0r.png",
+      "view": "base"
+    },
+    "thrown-1r": {
+      "label": "Thrown picture 1R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 3840,
+          "length": 128
+        }
+      ],
+      "file": "thrown-1r.png",
+      "view": "base"
+    },
+    "thrown-2r": {
+      "label": "Thrown picture 2R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4096,
+          "length": 128
+        }
+      ],
+      "file": "thrown-2r.png",
+      "view": "base"
+    },
+    "thrown-3r": {
+      "label": "Thrown picture 3R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4352,
+          "length": 128
+        }
+      ],
+      "file": "thrown-3r.png",
+      "view": "base"
+    },
+    "thrown-8r": {
+      "label": "Thrown picture 8R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4608,
+          "length": 128
+        }
+      ],
+      "file": "thrown-8r.png",
+      "view": "base"
+    },
+    "thrown-9r": {
+      "label": "Thrown picture 9R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 128
+        }
+      ],
+      "file": "thrown-9r.png",
+      "view": "base"
+    },
+    "thrown-10r": {
+      "label": "Thrown picture 10R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5120,
+          "length": 128
+        }
+      ],
+      "file": "thrown-10r.png",
+      "view": "base"
+    },
+    "thrown-11r": {
+      "label": "Thrown picture 11R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5376,
+          "length": 128
+        }
+      ],
+      "file": "thrown-11r.png",
+      "view": "base"
+    },
+    "thrown-12r": {
+      "label": "Thrown picture 12R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5632,
+          "length": 128
+        }
+      ],
+      "file": "thrown-12r.png",
+      "view": "base"
+    },
+    "thrown-13r": {
+      "label": "Thrown picture 13R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5888,
+          "length": 128
+        }
+      ],
+      "file": "thrown-13r.png",
+      "view": "base"
+    },
+    "bat-14r": {
+      "label": "Bat picture 14R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6144,
+          "length": 128
+        }
+      ],
+      "file": "bat-14r.png",
+      "view": "base"
+    },
+    "bat-15r": {
+      "label": "Bat picture 15R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6400,
+          "length": 128
+        }
+      ],
+      "file": "bat-15r.png",
+      "view": "base"
+    },
+    "flame-0r": {
+      "label": "Flame picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6656,
+          "length": 128
+        }
+      ],
+      "file": "flame-0r.png",
+      "view": "base"
+    },
+    "flame-1r": {
+      "label": "Flame picture 1R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6912,
+          "length": 128
+        }
+      ],
+      "file": "flame-1r.png",
+      "view": "base"
+    },
+    "flame-2r": {
+      "label": "Flame picture 2R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 7168,
+          "length": 128
+        }
+      ],
+      "file": "flame-2r.png",
+      "view": "base"
+    },
+    "glider-0r": {
+      "label": "Glider picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 6,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 7424,
+          "length": 1536
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 8960,
+          "length": 384
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "glider-0r.png",
+      "view": "base"
+    },
+    "bike-0r": {
+      "label": "Bike picture 0R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9344,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 9600,
+          "length": 1280
+        }
+      ],
+      "file": "bike-0r.png",
+      "view": "base"
+    },
+    "bike-1r": {
+      "label": "Bike picture 1R",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#b60000",
+          "#ff0000",
+          "#b600b6",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 10880,
+          "length": 256
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 14,
+          "offset": 896,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 11136,
+          "length": 1280
+        }
+      ],
+      "file": "bike-1r.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "0ca6e340a3d62553a114a84ed35415d8843742609c00f4b759a2dabb7b3edf96",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Durell, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "saboteur_ii_sprites",
+      "nex_md5": "70c8abba6ad1d1cb008e475ff1f55269",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Heroine, guards, pumas and bats have an outline; Motorbike and glider without blue squares round them; No red or yellow square on the puma's head; Two guards close together: both whole, not scrambled. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "619d8408a7b4cebace598ffb5b4d3173783128a32c3af919b2d41aa1cbcb3b16",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2027-01-01 (NexClash record saboteur_ii)",
+      "replay_when": "2027-01-01",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.31%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "1cf85f969618e536a7fad8838af01cbd176f752fdb4b84a80642f443831d789c"
+}

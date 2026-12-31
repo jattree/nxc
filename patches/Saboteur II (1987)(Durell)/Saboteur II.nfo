@@ -1,0 +1,90 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Saboteur II
+  Publisher   Durell, 1987
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        saboteur_ii.z80
+  MD5         3df891060b330a52be8e79970e31206d
+
+  File        Saboteur II (1989)(Encore)(48K-128K).tzx
+  MD5         45b8e3f9dfa1ae480427b131aeb310f9
+
+  File        Saboteur II - Avenging Angel (1987)(Durell)(48K-128K).tap
+  MD5         3610ee643dcefc3eb4ae12f2664ef004
+
+  File        Big 4 Vol II - Saboteur II - Avenging Angel (1987)(Durell).tzx
+  MD5         6faf46dcf04a174cc62c36e59779ffc6
+
+  File        Saboteur II - Avenging Angel (1987)(Durell)[tr pl].tzx
+  MD5         11dc1f1132694412da188e980d6e618c
+
+  File        Saboteur II (1987)(Erbe)(48K-128K)(ES)[tr pl][re-release].tzx
+  MD5         4054cb34fc4b63ff5981e30cf30b1e82
+
+  File        Saboteur II - Avenging Angel (1987)(Durell)(48K-128K)[tr pl].tzx
+  MD5         7c3d1e08970cac3366a5a6d9ff6f88d4
+
+  File        Saboteur II (1987)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         cc1cea28802d832ad46062b189cb4469
+
+  File        Top 10 Collection - Saboteur II - Avenging Angel (1988)(Hit-
+              Pak)(Tape 2 of 5 Side A)[aka Top Ten Collection].tzx
+  MD5         3dde9751d9690db09957a57e6e8cb44c
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.31% measured)
+
+  Note        New features: Heroine, guards, pumas and bats have an outline;
+              Motorbike and glider without blue squares round them; No red or
+              yellow square on the puma's head; Two guards close together:
+              both whole, not scrambled. Pictures: made from your own copy of
+              the game when it starts. Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite time
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Durell, 1987, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2027-01-01 (NexClash record saboteur_ii)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
