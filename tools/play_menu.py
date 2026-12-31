@@ -192,17 +192,38 @@ def clashes(f, leave=()):
     return [(i, j) for k, (i, a) in enumerate(got) for j, b in got[k + 1:] if any(b.get(at, v) != v for at, v in a.items())]
 
 
+def head(f):
+    """The menu's texts before the version, as `description` writes them: the title, the publisher, an empty line, the patch's author."""
+    title = next((t['title'] for t in nxc.targets(f) if t.get('title')), b'') or b''
+    return [nxc.menu_text(v, n) + b'\0' for v, n in ((title.upper(), nxc.MENU_TITLE), (nxc.inf1_value(f, 'publisher') or b'', nxc.MENU_ROW),
+                                                     (b'', 0), (nxc.inf1_value(f, 'patch_by') or b'', nxc.CREDIT_NAME))]
+
+
+def versions_in_play(f, nex):
+    """The version numbers the G+H menu inside a built .nex shows, as text; empty without such a menu or number. The menu's
+    text is part of the build: `nxc.py version` gives the patch a new number and leaves the old one there."""
+    texts = head(f); got = set()
+    for at in {i for key in (b''.join(texts), texts[-1]) if len(key) > 4 for i in ends(nex, key)}:
+        ver, end, _ = nex[at:at + nxc.VERSION_MAX + 1].partition(b'\0')
+        if end and ver[:1].isdigit() and not ver.strip(b'0123456789.'): got.add(ver.decode())
+    return got
+
+
+def ends(data, key):
+    at = data.find(key)
+    while at >= 0:
+        yield at + len(key)
+        at = data.find(key, at + 1)
+
+
 def description(f, base, leave=(), moved=(), live=()):
     """The menu's description with the cheats' lines alone, their data after it, and how many lines. The data: for each
     POKE its 8K page, the offset in it, its value and the build's own byte."""
     got = shown(f, leave)
     helps = nxc.help_texts(f)
-    title = next((t['title'] for t in nxc.targets(f) if t.get('title')), b'') or b''
     ver = nxc.inf1_value(f, 'version') or b''
     d = bytearray((nxc.DESC_FIXED | (nxc.DESC_VERSION if ver else 0), nxc.OLD_HOLD, len(got)))
-    for v, n in ((title.upper(), nxc.MENU_TITLE), (nxc.inf1_value(f, 'publisher') or b'', nxc.MENU_ROW), (b'', 0),
-                 (nxc.inf1_value(f, 'patch_by') or b'', nxc.CREDIT_NAME)):
-        d += nxc.menu_text(v, n) + b'\0'
+    d += b''.join(head(f))
     if ver: d += nxc.menu_text(ver, nxc.VERSION_MAX) + b'\0'
     offs = offsets(base); data = bytearray(); where = []
     for i, name, pokes in got:
