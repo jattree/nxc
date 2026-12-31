@@ -397,30 +397,23 @@ lines:  ld      (ln_call),de
         jr      z,.end
         ld      (ln_cnt),bc
         ld      hl,IOB
-.byte:  ld      a,(hl)
-        inc     hl
-        push    hl
+.span:  ld      d,h                         ; from here to an LF, or to the piece's end
+        ld      e,l
+        ld      a,10
+        cpir
         push    bc
-        cp      10
-        jr      z,.lf
-        ld      e,a
-        ld      hl,(lb_len)
-        ld      bc,LB_MAX
-        or      a
-        sbc     hl,bc
-        jr      nc,.over
-        add     hl,bc
-        ld      bc,LB
-        add     hl,bc
-        ld      (hl),e
-        ld      hl,(lb_len)
-        inc     hl
-        ld      (lb_len),hl
-        jr      .on
-.over:  ld      a,1
-        ld      (lb_over),a
-        jr      .on
-.lf:    ld      de,IOB                      ; the next line's place: the piece's, and how far in
+        push    hl
+        push    af
+        jr      nz,.len
+        dec     hl
+.len:   or      a
+        sbc     hl,de
+        call    .take
+        pop     af
+        jr      nz,.none                    ; (no LF: BC is 0)
+        pop     hl
+        push    hl
+        ld      de,IOB                      ; the next line's place: the piece's, and how far in
         or      a
         sbc     hl,de
         ld      de,(ln_base)
@@ -435,12 +428,11 @@ lines:  ld      (ln_call),de
         ld      de,ln_at
         ld      bc,4
         ldir
-.on:    pop     bc
-        pop     hl
-        dec     bc
+.none:  pop     hl
+        pop     bc
         ld      a,b
         or      c
-        jr      nz,.byte
+        jr      nz,.span
         ld      hl,(ln_base)                ; the piece's length counted
         ld      de,(ln_cnt)
         add     hl,de
@@ -457,6 +449,34 @@ lines:  ld      (ln_call),de
         ld      hl,h_in
         call    hclose
         or      a
+        ret
+.take:  push    de                          ; HL bytes at DE after what the line has, to its longest
+        ex      de,hl
+        ld      hl,LB_MAX
+        ld      bc,(lb_len)
+        or      a
+        sbc     hl,bc
+        sbc     hl,de                       ; (NC before: it is never longer)
+        jr      nc,.fits
+        add     hl,de                       ; the room there is, and no more
+        ex      de,hl
+        ld      a,1
+        ld      (lb_over),a
+.fits:  ld      hl,LB
+        add     hl,bc
+        push    hl
+        ld      h,b
+        ld      l,c
+        add     hl,de
+        ld      (lb_len),hl
+        ld      b,d
+        ld      c,e
+        pop     de
+        pop     hl
+        ld      a,b
+        or      c
+        ret     z
+        ldir
         ret
 
 ln_emit:
@@ -696,7 +716,16 @@ walk:   ld      hl,s_nxc_full
         call    dir_open
         ld      hl,0
         ld      (wk_n),hl
-        jr      c,.counted
+        jr      nc,.opened
+        ld      hl,wk_hash                  ; not opened: none of ours, as an empty one; one the list or the record has: the
+        ld      de,hk_a                     ; card cannot be read
+        ld      bc,6
+        ldir
+        ld      a,T_SUM
+        call    pt_find
+        jp      z,card_fail
+        jr      .counted
+.opened:
         ld      (h_dir2),a
 .in:    ld      a,(h_dir2)
         call    dir_next

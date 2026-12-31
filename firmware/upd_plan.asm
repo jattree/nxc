@@ -496,12 +496,17 @@ r1_line:
         ld      hl,cr_val
         ld      de,rc_crc
         call    same4
-        ret     nz
+        push    af
         ld      hl,(pt_i)
         call    pt_at
         ld      de,7
         add     hl,de
+        pop     af
+        jr      nz,.theirs
         set     FB_OURS,(hl)
+        ret
+.theirs:res     FB_KIND,(hl)                ; the player's own now: not asked about again
+        res     FB_LSIZE,(hl)
         ret
 .clip:  ld      a,T_CLIP                    ; a clip the list has
         call    pt_find
