@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 274 released patches against 2,075 supported original file sets. It reconstructed 7,491 target and view combinations. The 5,198 asset entries include 2,292 with verified edit footprints. The other 2,906 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 275 released patches against 2,081 supported original file sets. It reconstructed 7,509 target and view combinations. The 5,284 asset entries include 2,292 with verified edit footprints. The other 2,992 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 179 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+96 games have mapped gameplay art, a title, a menu, a palette or audio. The other 179 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -233,6 +233,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Pinball Wizard (1983)(CP)(16K) | 8 | 6 | 1 | 0 | sprites | — | — |
 | Platoon (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Pogo (1984)(Ocean Software) | 10 | 13 | 0 | 0 | — | — | — |
+| Power Drift (1989)(Activision) | 6 | 3 | 86 | 0 | sprites | — | — |
 | Pssst (1983)(Ultimate Play The Game)[16K] | 10 | 8 | 3 | 0 | — | Yes | Yes |
 | Pyjamarama (1984)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
