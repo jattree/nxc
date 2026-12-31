@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Zombie Calavera Prologue
+  Publisher   Ubhres Productions, 2010
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        zombie_calavera_prologue.z80
+  MD5         57e45ce79cfe07152c98c9a62a91cb72
+
+  File        Zombie Calavera Prologue (2010)(Ubhres Productions)(ES)(en).tap
+  MD5         fd7a57fc60a0ad07322293643b2812c5
+
+  File        Zombie Calavera Prologue (2010)(Ubhres Productions)(ES)(en).tzx
+  MD5         c89c7eee30ef5a0ba78300e502dac231
+
+  File        Zombie Calavera Prologue (2010)(Ubhres Productions).z80
+  MD5         420ec2cd9f1568c30942e1ba04fe80a5
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Black edges, No edges, chosen on
+              the menu, off by default.
+  Black edges Coloured figures: one fixed colour a figure, with a black edge
+              or without; off, every figure is black, as in the original. A
+              painted set, colourist not named.
+  No edges    Coloured figures: one fixed colour a figure, with a black edge
+              or without; off, every figure is black, as in the original. A
+              painted set, colourist not named.
+
+  Pace        original (+4.11% measured)
+
+  Note        Pictures: made from your own copy of the game when it starts.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ubhres Productions, 2010, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-31 (NexClash record zombie_calavera_prologue)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
