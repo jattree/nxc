@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 288 released patches against 2,160 supported original file sets. It reconstructed 7,874 target and view combinations. The 6,354 asset entries include 2,292 with verified edit footprints. The other 4,062 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 289 released patches against 2,164 supported original file sets. It reconstructed 7,890 target and view combinations. The 6,355 asset entries include 2,292 with verified edit footprints. The other 4,063 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-100 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+101 games have mapped gameplay art, a title, a menu, a palette or audio. The other 188 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -321,4 +321,5 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Wizball (1987)(Ocean)[48-128K] | 6 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | WWF WrestleMania (1991)(Ocean) | 2 | 2 | 0 | 0 | — | — | — |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 2 | 4 | 2 | 0 | — | Yes | Yes |
+| Zombie Calavera Prologue (2010)(Ubhres Productions) | 4 | 5 | 1 | 0 | sprites | — | — |
 | Zynaps (1987)(Hewson Consultants) | 11 | 4 | 1 | 0 | palettes | — | — |
