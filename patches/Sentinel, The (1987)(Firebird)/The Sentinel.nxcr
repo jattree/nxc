@@ -1,0 +1,287 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.the-sentinel",
+  "revision": 1,
+  "game": {
+    "id": "the-sentinel",
+    "title": "The Sentinel"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Firebird, 1987",
+      "files": [
+        {
+          "name": "Sentinel, The (1987)(Firebird).tap",
+          "kind": "tap",
+          "size": 45932,
+          "sha256": "46c364cb474118ba951dada9c54e3315d63f070a08d9edfdce118722ce072abd"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Firebird, 1987",
+      "files": [
+        {
+          "name": "Sentinel, The (1987)(Firebird).tzx",
+          "kind": "tzx",
+          "size": 48149,
+          "sha256": "059975d72511bfedca30348015ae1a6167ac31d3e80183d421f3dbbecb8a5871"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Firebird, 1987",
+      "files": [
+        {
+          "name": "Sentinel, The (1987)(Firebird)[a].tzx",
+          "kind": "tzx",
+          "size": 48303,
+          "sha256": "1473040b57319cf4e8f38eaeb8bef32889f4bfd02b727edfb69d1a459f59bbb8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Firebird, 1987",
+      "files": [
+        {
+          "name": "Sentinel, The (1987)(Dro Soft)(ES)(en)[BleepLoad][re-release].tzx",
+          "kind": "tzx",
+          "size": 48384,
+          "sha256": "4edaf2729a15d1bc8e445f053dc105b93c09bef537e2f0078ef144f902e01f64"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Firebird, 1987",
+      "files": [
+        {
+          "name": "the_sentinel.z80",
+          "kind": "z80",
+          "size": 35113,
+          "sha256": "cb69329805159c5955d740d23d0b5a26b57845e3d9c058b0dc7aed2b1eb4266c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9ad00afe486b97a62e4649355d2c3a42dcfb79d5fd7d830c87a7de99922f1c74",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e1c4e22958b67c243c1cf7a958b01ff62983b5b1cdc624dcd8a7384ca55044bc",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Quick turning"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "172dd12d56fcedd499aaa6f276a6422677f4a9fde2a7f00c11ec261567163188",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Fast slide"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1a902a642da29e893f451769703937ed7496ffa4372681dab6b86ce3e21467b0",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Quick turning"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Fast slide"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b09d8de55f0785b54ae41978d136601e68fa52bfea5f0d9bb5e00312fdbd53b3",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Quick turning",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Quick turning"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "no wait after a turn, a look up or down or a new view: the next one can start as soon as the picture is there, so you get about 1.6 times as many looks for each enemy turn (easier than the original: off by default)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Fast slide",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Fast slide"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "the view slides faster in every turn and look up or down, and the enemies' clock, which counts the slide's steps, runs faster with it (changes the game: off by default)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Quick turning"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Fast slide"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "f7f9372a9648de0727217cd6840742c275a092d987626b78e7bdd6f9ec7b3631",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Firebird, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "the_sentinel_sprites",
+      "nex_md5": "cf71ddea86c7e47e57f5a482cf88a697",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Whole pictures while turning and looking; Quick turning (option); Fast slide (option). Options on the menu, all off by default: Quick turning: No wait after a turn, a look up or down or a new view; Fast slide: The view slides faster in every turn and look up or down.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "f685c82e82e92b0bf65cc0673ce9c0ef1c03d39831a3dd6334fc226d6fa9aa95",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-28 (NexClash record the_sentinel)",
+      "replay_when": "2026-12-28",
+      "toggle_1": "no wait after a turn, a look up or down or a new view: the next one can start as soon as the picture is there, so you get about 1.6 times as many looks for each enemy turn (easier than the original: off by default); its builds checked with the others (replay)",
+      "toggle_2": "the view slides faster in every turn and look up or down, and the enemies' clock, which counts the slide's steps, runs faster with it (changes the game: off by default); its builds checked with the others (replay)",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +1.20%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "69bd4c10e779b53cf37518c60af22a82596fb9256b24989b66780e679f78b91e"
+}

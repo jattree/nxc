@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       La Corona Encantada
   Publisher   Karoshi Corporation - RELEVO Videogames, 2009
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,7 @@
   Pace        original (+0.01% measured)
 
   Changes     1.1: G and H held together in play open the cheats.
+              1.2: the G+H menu no longer uses memory the game needs.
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them. Hold G and H together

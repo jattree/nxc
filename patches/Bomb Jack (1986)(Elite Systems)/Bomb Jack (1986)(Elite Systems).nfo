@@ -112,8 +112,9 @@
               line alone and together, the twelve layouts, one and two
               players, GAME OVER, the names, the high scores, the cheats, no
               pack, 1 MB and 2 MB. The recordings were made by a program, not
-              by a person. Version 1.6, with the same painting and music, was
-              played on a ZX Spectrum Next (KS3), 2026-12-30: good.
+              by a person. A test copy of 1.7 was played on a ZX Spectrum Next
+              (KS3), 2026-12-30: good; since then only the speed chosen with
+              F8 is given back.
 
   Replay      Sixteen recordings, 52,185 frames: memory and registers are the
               original's at every frame's end, but for values the game does

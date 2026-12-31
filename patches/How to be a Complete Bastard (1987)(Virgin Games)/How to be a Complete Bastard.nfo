@@ -1,0 +1,76 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       How to be a Complete Bastard
+  Publisher   Virgin Games, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        complete_bastard.z80
+  MD5         1cf5800b48999fc80711bfaafd8b7763
+
+  File        How to be a Complete Bastard Game (1987)(Virgin
+              Games)(48K-128K).tap
+  MD5         602c99621b2cf9a3f3c23394d2f172c8
+
+  File        How to be a Complete Bastard Game (1987)(Virgin
+              Games)(48K-128K).tzx
+  MD5         a4c3b702a46f9b0f592ab5793f92e20a
+
+  File        How to be a Complete Bastard (1987)(Ricochet)(48K-128K)[re-
+              release].tzx
+  MD5         54e45ccb0f05bede9e1ee28b88ebb677
+
+  File        How to be a Complete Bastard Game (1987)(Virgin
+              Games)(48K-128K)[a].tap
+  MD5         f7f43af1e15fa8ce18071f23a35f29dc
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.41% measured)
+
+  Note        New features: Every party guest in a colour of his own; Outline
+              round everybody in the wall's colour (option). Options on the
+              menu, all off by default: No figure outlines: The figures
+              without the thin line round them; Guests in black: All guests
+              black like Adrian; Original look: People and rooms in one black,
+              as the original shows them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Virgin Games, 1987, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-28 (NexClash record complete_bastard)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

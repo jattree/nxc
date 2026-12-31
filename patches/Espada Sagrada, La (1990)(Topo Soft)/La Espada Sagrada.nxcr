@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.la-espada-sagrada",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "la-espada-sagrada",
     "title": "La Espada Sagrada"
@@ -131,7 +131,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "840ece25087b15b400ce52446b5e362af5577135e0796fc59c556ebb5af1bad1",
+      "banks_sha256": "4a9953d463843ccbe5edb42d1dc144cff0ee9eb29f2518a05f7ca82d789ca0d7",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -162,8 +162,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "bc6eb2bf5d53476fab69afb646d3b0663d3c109b4c5da7cea815d0067604740e",
+    "patch_version": "1.3",
+    "patch_sha256": "8775b138e5e1e28b55bda79eabbe726586afd6c93b90fea5cc00c343dce230a2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -187,14 +187,14 @@
       "publisher": "Topo Soft, 1990",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "game_sprites",
-      "nex_md5": "2670888bccb397fa3885754ce25cc39f",
+      "nex_md5": "1272813193bc11fcfdba9cd37d6d1d28",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: the G+H menu no longer uses memory the game needs.",
       "notes": "Hold G and H together in play for the cheats. H no longer pauses: this menu does."
     },
     "patch_proof_sha256": "7e08d86361d33144325465d3f380bd0f88f492a9f56a1693ffcc25772340b3fd",

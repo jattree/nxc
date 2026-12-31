@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.r-type-1988-electric-dreams-software-rzx-snapshot",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "r-type",
     "title": "R-Type"
@@ -48,7 +48,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "6051a58a413e081da94ad7bc41d8b8ac433c24214f9bccfe4232c97aced46948",
+      "banks_sha256": "d6f0d4dccdf3805cf5787194810dd2d4e5afea921b50dc3ad9b8b25d19d00350",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -68,7 +68,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "9d0fceec95f96321b6fa72a1d9121d0c01c2d2f59f2722f30939140af0803728",
+      "banks_sha256": "3b8049df01ed40e580cf58e5def412d5cb6efa139996224bb5e6f99cb8942c7f",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -141,8 +141,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "58e92b4348fe9e87cec95cd77d0124200598f568ffd5ef7d7c28e129bc1690c4",
-    "patch_version": "1.1",
+    "patch_sha256": "2c11dfc90ee1ed8f64078a5418571d8a781a08cd1b2b26ff6e20f6e38070eba5",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -192,12 +192,12 @@
       "publisher": "Electric Dreams, 1988",
       "patch_by": "Bleugh",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "r_type_sprites_loading",
-      "nex_md5": "6a9861ed9912042f268b6314169d035d",
+      "nex_md5": "02addd443bce329022dd3e3b4e834f24",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide, four pictures per game update; the original code runs as the logic. Start-up shows a technical-spec screen (Advanced intro screen toggle). This patch's game file is a 128K snapshot, r_type.z80 (MD5 above), the snapshot embedded in the RZX Archive recording R-Type (1988)(Activision)[RZX].rzx, taken out with an RZX tool; it is not a TOSEC or ZXDB download. The main patch is the tape patch beside this one, R-Type (1988)(Electric Dreams Software).nxc (1.1), which takes the tape releases; a tape and this snapshot cannot share a patch. The loading screen shows from ENTER and needs the current NXC loader (NEXCLASH). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. Not verified: a full playthrough; the replay check was not run (no recordings). Hold G and H together in play for the cheats.",
-      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER | 1.1: G and H held together in play open the cheats.",
+      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER | 1.1: G and H held together in play open the cheats. | 1.2: the G+H menu no longer uses memory the game needs.",
       "tested": "Run on a Spectrum Next through the NXC loader by the owner, 2026-11-22 (works); not played through every level"
     },
     "patch_proof": {
