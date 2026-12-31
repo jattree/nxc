@@ -1,0 +1,152 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.barbarian-the-ultimate-warrior",
+  "revision": 1,
+  "game": {
+    "id": "barbarian-the-ultimate-warrior",
+    "title": "Barbarian - The Ultimate Warrior"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Palace, 1987",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior - 1 Player (1990)(Kixx)(Tape 2 of 2).tzx",
+          "kind": "tzx",
+          "size": 49472,
+          "sha256": "fa600066ec510d8df77c367f105a7953051208e3a828667a32e272751a1746e5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Palace, 1987",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior - 1 Player (1987)(Palace)(Tape 2 of 2).tzx",
+          "kind": "tzx",
+          "size": 49442,
+          "sha256": "cbbe231f5a8159f711ecd58c586f6d0af51a2e3116ed97c21ca0200473c83072"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Palace, 1987",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior - 2 Players (1987)(Palace)[a].tap",
+          "kind": "tap",
+          "size": 49423,
+          "sha256": "5b27fa9fee0b524110fedf889c1dfccd749360cca89c9f8065fa127560f8fc85"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Palace, 1987",
+      "files": [
+        {
+          "name": "barbarian_the_ultimate_warrior.z80",
+          "kind": "z80",
+          "size": 40577,
+          "sha256": "ab0a54f1be5fa50e526c183b1cd94f26e1e903639ab1f077e4493a82ed586d46"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "75d69af4f0aef33bcbfb24d3b41b789459376405ef0c7037a30b6d463af73810",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d1942a0aad7467b26bdc2ddcd04246b729e8a900b883da36c93c2bc7af29bc21",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "2ea7ea80045939a589124f47d00201059c56a4d5da6832f9ad896fc236775a16",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Palace, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "barbarian_the_ultimate_warrior_sprites",
+      "nex_md5": "bec789df7542c322307f9f374da434d5",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "0553719eb748a9247f5e8711fb27fb31c7ba17948b6691b94d6ad1905eff0d81",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record barbarian_the_ultimate_warrior)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -12.60%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "45a6f0f9708995d27320aa44901e897fb807768c3f2ec9ffe17632c17a57f07a"
+}

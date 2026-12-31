@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       RoboCop
   Publisher   Ocean, 1988
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -82,6 +82,7 @@
               the python tool only)
               1.2: G and H held together in play open the cheats.
               1.3: accepts 7 more known dumps
+              1.4: the G+H menu no longer uses memory the game needs.
 
   Note        Keys: on the title press 0 for the controls menu: 1 keyboard, 2
               Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's

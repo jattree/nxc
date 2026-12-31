@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.fat-worm-blows-a-sparky",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "fat-worm-blows-a-sparky",
     "title": "Fat Worm Blows a Sparky"
@@ -102,7 +102,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "56b002c6eca5d70c52964d37e5504e012b1b1acef879d217c7aa9a3e1e41c874",
+      "banks_sha256": "17b1cef720c8880317f9b585f49eb342af89cb0a7129cc3c24cb2d923519170b",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -127,7 +127,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "5f0c666cb7ffa3c44cb6a58c51d8c5d4b5c243e351384aa47f551f8a4523c5d7",
+      "banks_sha256": "812acb1fda1605c8c93c7970926a7899062c73f008e48fc441a31d1f63883aec",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -152,7 +152,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "40cb4539af9fd649f914327eb9cc7dca5d5dc9aaa690c284fc71c89ac0a55564",
+      "banks_sha256": "67d84b28d0384a9f4dc1ba77f41ce029bf4e889180b2139041b9fae63fb691cc",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -177,7 +177,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "329197df05f21384235aa904fdd2e204b81aa5aa384e824a301a776429a7154d",
+      "banks_sha256": "8076d22860bd6418d72ed11facfbb8755aa4cf8185c4336907069a700d700aca",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -207,7 +207,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "d77d23f9da2ea812fb6089bae43439f00a0f3a1c517c38a58302953c446395f9",
+      "banks_sha256": "a18f156ac7fa42eb919004b47b9435136405675a65c044af14e9b68d0abb260d",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -237,7 +237,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "58843b68fe8940df663e58980f7ecfb7c46eb2039338b6d1804d361b93357ae4",
+      "banks_sha256": "24f59af9ab11b6450f5ae9d29f155556b72498e6ea36c13a9535f0860afddc88",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -267,7 +267,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "ca22f260c6e161852796a0d800a3b94e01c211cf939af0da08b4e525cc136411",
+      "banks_sha256": "4ad9785dfd72716dc6913d537448dd57b367f706d8767f34be7588defc7ab3bb",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -302,7 +302,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "565bdb5f2c23f1ecd8ff920ea486a8918a4ea3d3cd1fc8c3832caa90ec2127d8",
+      "banks_sha256": "35cf7b4f1a91198eed70d903f5c1dd1ba370b527610ed742d907c77232fd7b75",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped",
@@ -563,8 +563,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "6a46ba1821cf4834966ee744ca226af12bb81fba37af41a0638a29cd05e662b1",
+    "patch_version": "1.1",
+    "patch_sha256": "45a1e488401d8b11740b03ec719917efc57d2c1aa5a32134db3750e15d3c4153",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -585,14 +585,15 @@
       "publisher": "Durell, 1986",
       "patch_by": "Jon Attree",
       "main_line": "none",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "base",
-      "nex_md5": "f929bf416f3e7f8da5a7c019003b64c4",
+      "nex_md5": "3d52bc05471fbc5c20c3e3a60be86f70",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Enhanced speed: the same speed in every scene; Enhanced scrolling: pictures between the steps; A new key layout, the cursor keys and pad buttons; With Enhanced speed, short taps count. No main line: the game draws in one colour, with no clash to fix. With every line off it runs at the original's own pace, slower when a lot is on screen. Enhanced speed: a step every 6 frames in every scene, where the original takes 4 to 20. Enhanced scrolling: that speed, with up to two more pictures between steps; in OverSpec 14 to 25 pictures a second in 18 scenes with the blaster held. Let go to brake: the worm slows when faster is let go. The title, the worm's death and the win play as on the tape. Keys: Q faster, A slower, O and P turn, or the cursor keys; SPACE blaster, M burper, ENTER halt, X held quits. Redefine them on the title screen. Pad: up, down speed, left, right turn, B blaster and start, C or A burper, START halt. G and H together in play: the cheats and the two Enhanced lines.",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-12-29: good (the test copy 0.2, which differs from this in its version number). The whole recorded game in simulation; run from its menu in OverSpec.",
-      "cheats_source": "Infinite sparkies from gamesexplained cheats.md; the others found in the game's code for this patch"
+      "cheats_source": "Infinite sparkies from gamesexplained cheats.md; the others found in the game's code for this patch",
+      "changes": "1.1: the G+H menu no longer uses memory the game needs."
     },
     "patch_proof_sha256": "d0d729b12e2286b71d2043d04ba68de0b68547cce3c3c93537e87d3c816f5d8c",
     "patch_proof": {

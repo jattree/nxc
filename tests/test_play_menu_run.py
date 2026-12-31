@@ -93,7 +93,7 @@ class PlayMachine(N.NexMachine):
         code = bytes(self.page(2 * bank)) + bytes(self.page(2 * bank + 1)) + bytes(2)
         for a in range(0x2000):
             if code[a] == 0xED and code[a + 1] in Z80N: m.set_breakpoint(a)
-        for a in (*range(0x5B80, 0x5B80 + 27), 0xA100): m.set_breakpoint(a)
+        for a in (*range(0x5B80, 0x5B80 + 27), 0xA100, *range(0x5C00, 0x5C10), 0xA110, 0xA200): m.set_breakpoint(a)
         m.set_breakpoint(to); m.pc = hook
         for _ in range(4_000_000):
             m.ticks_to_stop = 5_000_000; m.run(); pc = m.pc
@@ -128,6 +128,7 @@ class PlayMenuRun(unittest.TestCase):
         fix = T.PlayMenu(); cls.game = fix.game
         cls.kinds = {name: T.nxc.apply(fix.menu(patch, **more), game=fix.game) for name, patch, more in
                      (("in the ROM copy", fix.patch, {}), ("in memory", fix.patch, dict(way_at=0x5B80)), ("no ROM copy", fix.norom, dict(way_at=0x5B80)))}
+        cls.kinds["in three places"] = T.nxc.apply(T.P.move_way(fix.menu(fix.patch, way_at=0x5B80), fix.game, 0x5C00, 0xA110, 0xA200)[0], game=fix.game)
 
     def run_one(self, kind, keys, iff, there=()):
         nex = self.kinds[kind]; offs = T.offsets(nex)
@@ -184,7 +185,8 @@ class PlayMenuRun(unittest.TestCase):
         fix = T.PlayMenu(); cheat = T.PlayMenu.cheats[0][1][0]
         for name, patch in (("in the ROM copy", fix.patch), ("no ROM copy", fix.norom)):
             plain = self.run_one(name, (), False).all()
-            with mock.patch.dict(self.kinds, {name: T.nxc.apply(fix.menu(patch, way_at=0x5B80, off=0xA100), game=fix.game)}):
+            for menu in (fix.menu(patch, way_at=0x5B80, off=0xA100), T.P.move_way(fix.menu(patch, way_at=0x5B80), fix.game, 0x5C00, 0xA110)[0], T.P.move_way(fix.menu(patch, way_at=0x5B80, off=0xA100), fix.game, 0x5C00, 0xA110)[0]):
+              with mock.patch.dict(self.kinds, {name: T.nxc.apply(menu, game=fix.game)}):
                 for keys in ((), ("1", "enter")):
                     with self.subTest(name, keys=keys):
                         got = self.run_one(name, keys, False).all()
