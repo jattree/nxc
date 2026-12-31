@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
-  "revision": 9,
+  "revision": 11,
   "game": {
     "id": "rainbow-islands",
     "title": "Rainbow Islands"
@@ -18,7 +18,7 @@
       "release": "Ocean, 1990",
       "files": [
         {
-          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K)[a2].z80",
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K)[a][a].z80",
           "kind": "z80",
           "size": 83138,
           "sha256": "c225741ad7cee7606ee5c19c4485ac96cb75f786d2a0a9586e2f739cad86a348"
@@ -255,7 +255,7 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "ce580e721238fc7e3242a49ccb05178f4904e8a8ed31729022ad649d8e231350",
+      "banks_sha256": "eb05cfb8109b6884f3e7da4d3dda2a9feadcaf78e4adfdf38653cbd732f626dc",
       "coverage": {
         "trainers": "partial",
         "options": "unmapped",
@@ -290,9 +290,84 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "af3b984564bd386f1d2c67e9f76964eb43869b872ce8b77221fa0c0f8bf3f533",
+      "banks_sha256": "cf458a4ca6de6c3e3f4818309713ee11612e3f2c4ff6d6fa88aa6e40ed03ab5e",
       "coverage": {
         "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "a0a33e74c8d9107d84398bdf2da0f3e4f518d6d2365247e6cd2a3fd397672e3a",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "208fec641c90a04c3cc5627deb5ab2acd2f12adf000f9da604d99881980a2831",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
         "options": "unmapped"
       }
     },
@@ -334,7 +409,26 @@
       "description": "Painted scenery",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-0"
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
       ]
     },
     "menu-in-play": {
@@ -348,7 +442,9 @@
       "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
       "views": [
         "base",
-        "set-0"
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -401,6 +497,11 @@
         "stream": 0,
         "kind": "toggle",
         "name": "Painted scenery"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST music"
       }
     ],
     "trainers": [
@@ -418,8 +519,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "2.0",
-    "patch_sha256": "2bca1dd4c4f9ac49705353afc5940b0e73fe6df88de34c457268c78aec07a7d5",
+    "patch_version": "2.1",
+    "patch_sha256": "606312d8aed23ec61654292d10801c525510f0a0d89dd31c218dc9012b3af2a7",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -435,32 +536,31 @@
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
     "patch_info": {
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
       "colours_by": "Jon Attree",
-      "version": "2.0",
+      "version": "2.1",
       "build_screen": "nex",
       "nxb": "rainbow-islands-1990 rainbow-islands.levels.1 1 8:1024",
       "build": "rainbow_islands_sprites",
-      "nex_md5": "ecc0c537a95c007c13d85655e845ffee",
+      "nex_md5": "2422aff6c27d7ae11fb6539d2324bd3f",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "The colour clash fix is Dean Woodyatt's build of 1.7. The random prizes are the original's again: the game reads them from the 128K's ROM, which every line now brings. Painted scenery: all 28 rounds, the figures, rainbows, fruit, jewels, water and panel, and the pages from the title to both endings, in the Next's own colours, from the .nxb. It turns the clash fix on by itself. The rules, the scores and what can be touched are the original's. Pace: with the clash fix or the painting on, busy scenes and two bosses (rounds 16 and 24) run about a quarter faster than the original, which slows down there; with every line off they run at the original's pace. If the .nxb is missing or damaged, the menu says so, or the rounds it cannot read show the original's picture. Hold G and H together in play for the cheats.",
-      "changes": "2.0: new line Painted scenery; the random prizes are the original's again (the game reads them from the ROM, and 1.7 left it the Next's own); accepts the same 16 files as 1.7 | 1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps | 1.7: the G+H menu no longer uses memory the game needs.",
-      "tested": "In OverSpec, from the Next's Browser with Painted scenery on: the start of all 28 rounds, all seven bosses, the map, lost lives, game over, continue, the scores, the title and both endings, every change of page frame by frame; the picture pack missing or damaged; all lines on together, up to round 1, with the loaders 26.12.29, 26.12.30 and 26.12.31. The rounds were reached with the next-level cheat or from states of a recorded game: nobody has played it through yet. NexClash: every picture of a whole recorded game (28 rounds, 195,356 frames) compared with the paintings and the game's own memory. Tested with the memory above 768K filled with garbage, not on a 1 MB machine. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "notes": "The colour clash fix is Dean Woodyatt's build of 1.7; the random prizes are the original's. Painted scenery: all 28 rounds, the figures, the panel and every page in the Next's own colours, from the .nxb. Atari ST music: the ST version's tunes in place of the game's; the effects stay. Which tune plays on the title and the scores, on the map, on CONTINUE and when a life is lost is our own choice, not taken from the ST game. HURRY! has its siren over the round's tune. No tune on the ROUND page once the map's has ended, nor from GOAL IN to the next map, nor in the endings. Both lines turn the clash fix on. Rules and scores are the original's. Pace: with a line on, busy scenes and two bosses (rounds 16 and 24) run about a quarter faster than the original, which slows down there. If the .nxb is missing or damaged, the menu says so, or the original's picture shows. With the game file (128K).z80 and every line off, \"Press P for next level\" does nothing. Hold G and H together in play for the cheats.",
+      "changes": "2.1: new line Atari ST music | 2.0: new line Painted scenery; the random prizes are the original's again (the game reads them from the ROM, and 1.7 left it the Next's own); accepts the same 16 files as 1.7 | 1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps | 1.7: the G+H menu no longer uses memory the game needs.",
+      "tested": "In OverSpec, from the Next's Browser. The painting (2.0): the start of all 28 rounds, the seven bosses, every page and both endings, frame by frame; the picture pack missing or damaged. The music, with the clash fix and with the painting, loaders 26.12.29, 26.12.30 and 26.12.31: each frame's sound registers compared with the tune (title, map, rounds 1 to 5, lost lives, game over, CONTINUE, initials, HURRY!); silence in pause, in the menu and with S; most effects are a third to a quarter as strong as the tune, the loudest, for tenths of a second, as strong. Nobody has played it through yet: later rounds were reached with the next-level cheat or from states of a recorded game. NexClash: a whole recorded game (28 rounds, 195,356 frames) compared with the paintings and the game's memory; the music along 15 recordings. Tested with the memory above 768K filled with garbage, not on a 1 MB machine. 2.0 was played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (1-128) At Start (asks for a value), Lives (1-128) During Game (asks for a value), Merge the first basic and add the following s before RANDOMIZE USR 41850 (BASIC-merge instruction, a duplicate of Press P)",
       "cheats_source": "The published POKEs for this release."
     },
-    "patch_proof_sha256": "beff0c91ff1d700fcf56c5b55a79e14ea0e77927d937c844dd6fc7c6fd921af8",
+    "patch_proof_sha256": "fc8f96e38a96b877e8f58f7f3f53b7b3e488d426130246876839743948632563",
     "patch_proof": {
-      "replay": "2.0 (2026-12-30): a recorded game through all 28 rounds, 195,356 frames, with Painted scenery: 55,735 pictures of play and 2,618 looks at the pages compared with the paintings and the game's memory, none wrong; 20 planted faults, all found. The random numbers: with the clash fix and with the painting, the bytes the game reads from the ROM, and its own routine run 2,048 times from each of its eight starts, are the 128K's; with the Next's own ROM there both checks fail, as they must; with every line off the bytes were read back in play. The clash fix's code in play is 1.7's, byte for byte. 1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette negatives 7 of 7, unit tests pass; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared. 1.1 (2026-11-07, nexclash main 102091f): every game bank byte for byte the published 1.0's; only the start-up stub changed, the v2.10 fix-up; replay re-run on this build: IDENTICAL on all 15 recordings (rainbow, rainbownew and the 13 round recordings), 112468 frames, unit tests and negative controls pass.",
+      "replay": "2.1 (2026-12-30), Atari ST music: along 15 recordings (all seven islands), 106,722 frames, the game's memory, registers and first AY behind every hook as the game has them, and 85,540 frames of the tunes register for register, two frames late at most; 20 planted faults, all found. 2.0 (2026-12-30): a recorded game through all 28 rounds, 195,356 frames, with Painted scenery: 55,735 pictures of play and 2,618 looks at the pages compared with the paintings and the game's memory, none wrong; 20 planted faults, all found. The random numbers: with the clash fix and with the painting, the bytes the game reads from the ROM, and its own routine run 2,048 times from each of its eight starts, are the 128K's; with the Next's own ROM there both checks fail, as they must; with every line off the bytes were read back in play. The clash fix's code in play is 1.7's, byte for byte. 1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette negatives 7 of 7, unit tests pass; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared.",
       "replay_when": "2026-12-30",
       "emulator": "OverSpec, from the Next's Browser on a virtual card: see tested",
       "emulator_when": "2026-12-30",
-      "hardware": "Played on a ZX Spectrum Next (KS3), 2026-12-30"
+      "hardware": "2.0 played on a ZX Spectrum Next (KS3), 2026-12-30: good; 2.1 not yet"
     }
   },
   "checks": [],
@@ -480,6 +580,10 @@
     {
       "who": "NexClash project",
       "role": "Engine"
+    },
+    {
+      "who": "Jason Page",
+      "role": "Music of the Atari ST version"
     }
   ],
   "packs": [

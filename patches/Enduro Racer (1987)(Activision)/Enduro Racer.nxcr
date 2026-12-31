@@ -1,0 +1,1511 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.enduro-racer",
+  "revision": 2,
+  "game": {
+    "id": "enduro-racer",
+    "title": "Enduro Racer"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Activision)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 51505,
+          "sha256": "0585430de722b6fcf25a23ad30f554339585c1a26dab35aae0b2ea092394b9f1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Activision)(48K-128K).tap",
+          "kind": "tap",
+          "size": 47599,
+          "sha256": "342d11457bd757fd000a8b5e38d352033e6fc1c54a587b32b997accfd21c297a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Activision)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 52935,
+          "sha256": "2ce658e9d47c9e8a9521dec83d04bd8ec4d1150e5979b66d334ea715a6b53127"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Activision)(48K-128K)[SpeedLock 2].tzx",
+          "kind": "tzx",
+          "size": 50199,
+          "sha256": "8354f078710aaca01e2ba855c9e4d58ae0d72b3af571852b2afa75968e8ec1a6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Activision)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 57329,
+          "sha256": "78abfee0c0c11b75c22a2d2613f12cb3834ad179093d27e12a9bb335ebc97b4c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Activision)(48K-128K)[t].tzx",
+          "kind": "tzx",
+          "size": 48014,
+          "sha256": "4392588cb7e83b9d4fb6ff90eceb7ab767086a8aaaa240971e9c8847b05a3aac"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Hit Squad, 1989",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 01 - Enduro Racer (1989)(Hit Squad, The)(48K-128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 52044,
+          "sha256": "eadb3c786a1251de7cd42fcf13c14c1047cfe46613871a3cd1b31f575a2bbd71"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Proein Soft Line, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer (1987)(Proein Soft Line)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50292,
+          "sha256": "b35449bac57f66b77900210cf5dacfa4ee2d44d58e386bbfed0e0a7db4f45f57"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Activision, 1987",
+      "files": [
+        {
+          "name": "Enduro Racer - 1628.tap",
+          "kind": "tap",
+          "size": 47614,
+          "sha256": "aadcb78ca56c5c1a101a055a17f9b4b4cc91ad9c779f746ee6340d263cb91238"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "ee864df297258a14e186f0f257d1e32fd9be239c52a4e821dedac0266cacf385",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "3673806fe38163a2c1d16be7b021784f4de6f728d2973208759b1322e2215e52",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c142c63f8cdeec3f8742764e139dcae77a20572066435065f9e0ab87cdfa2fd9",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "9c1a53eef34e4d2b9795e428c3ea4e93c79e7f90a3887fe625bb9cbd76c10b0b",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c281fb50e6a747015eaca634ae739e774b200beebe31df88b4adb2cd7500a239",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "9d608023598ff1d7bee9b4b8dd3e0a924509e44e867920befff2fc803e69c011",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "7c901d8a2ace5bbb49fac25d47d035320293f4ca655cf15aa07e41b2a76de7de",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "62ca74913f5c385dc2b54511f4e593509de2da9bd0420faeb61b69be885ef45b",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "9d20589e0c145fb68b2f4f4399cbd8596accd76937828d6dd335d887ee8d4346",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "d71e120e21aee28151840ce2b6fa8fdd1cab42f75c36ad946356c794d1b6ee5c",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "a80926dbc37760400556fc0767af4459926a09277088bda493cb730691cfd051",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "5046bbb9ab617b85d2e8cfb6846209dd847f301aa2dc446797a22951e7eddb21",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "090ee5240b6f83f76d9176600c945c87d86c71c6812969a13ee0bfb9a300a454",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "9fc1c30015bc2538f30f41975283095e0152cfc44c2265d5b43f6e527e14a815",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "81c6d56aa0359556bceb17b957508b176aa480ff98bc7b950702b7524bfba332",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "893f103ef2bca0593a26798ae4bbfdb8e849d0cfb99e75ac10bf37290cb30b77",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "b594ca54ed225cecafb35a45b373d8ea3e1f32bea5db4a3a6b8f10b68762f305",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "35516121b033ba4c79add4319802505081830fcc41c2ad0180ae59fc3f155c8f",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c00e7c73bf002c308fbaec8ce7d87fda6edca13cf3ae438bd2628ba254b75b85",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "1135c429ca4706e0164bc15618c9d9135e61a53e20abd22e47b3a7149559e545",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "69fb27e22501b50e5f6ec3ccd6fba5d4ae08dafd74a2525f8e76efa5098ae9b8",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "435b42632c200190484ed6b7e08790c86f5a964a9dedd877705fb9a9f7949511",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "75aab932bbf030c258dda8b363df5a48655981e77cb019f4bccfa5af7eb0829a",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "24ba2438e056cddaf62389056c15976f7ea2bf0e327304381f82a42e56695745",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "AY sound"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "54502d8d03917db3fca2147ba5b8d7a940398753ff7fa40bd78535dc787bc493",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced colours",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced colours"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Enhanced colours",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-1": {
+      "label": "AY sound",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "AY sound"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "AY sound",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-1-3",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-2-3-4",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-2": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted scenery",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-1-2",
+        "set-2-3",
+        "set-2-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0-2",
+        "set-0-1-2",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-3": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-3",
+        "set-1-3",
+        "set-2-3",
+        "set-1-2-3",
+        "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0-3",
+        "set-0-1-3",
+        "set-0-2-3",
+        "set-0-1-2-3",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "stream-4": {
+      "label": "Enhanced movement",
+      "binding": {
+        "stream": 4,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Enhanced movement",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2-4",
+        "set-1-2-4",
+        "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0-2-4",
+        "set-0-1-2-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-2-3",
+        "set-0-1-2-3-4",
+        "set-0-1-2-4",
+        "set-0-1-3",
+        "set-0-2",
+        "set-0-2-3",
+        "set-0-2-3-4",
+        "set-0-2-4",
+        "set-0-3",
+        "set-1",
+        "set-1-2",
+        "set-1-2-3",
+        "set-1-2-3-4",
+        "set-1-2-4",
+        "set-1-3",
+        "set-2",
+        "set-2-3",
+        "set-2-3-4",
+        "set-2-4",
+        "set-3"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced colours"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "AY sound"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      {
+        "stream": 4,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Nothing slows you down"
+      },
+      {
+        "number": 3,
+        "name": "Harder: faster clock"
+      },
+      {
+        "number": 4,
+        "name": "Harder: less lap time"
+      }
+    ],
+    "option_rules": [
+      "Enhanced movement needs Painted scenery"
+    ],
+    "patch_version": "1.5",
+    "patch_sha256": "6bfe5895c808073a8e67a313e56c70213950796a90a45df4909e6fd79cd9ff1a",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Activision, 1987",
+      "patch_by": "Jon Attree",
+      "main_line": "none",
+      "version": "1.5",
+      "build_screen": "nex",
+      "nxb": "enduro-racer-1987 enduro-racer.race.1 2 8:1024",
+      "build": "enduro_racer_original_colours",
+      "nex_md5": "b8eca78f490260b5a5e50c92b4f2919f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: A pad works from the title on, whichever controls are chosen; Enhanced colours: riders stand out from the mountains; Enhanced colours: nearer trees and rocks cover the riders. Every line of the menu starts off: that is the original in its one colour. Painted scenery paints the whole game as in the arcade; it needs the .nxb file beside the patch. If PAINTED SCENERY NOT LOADED and a number show, please tell us the number. Enhanced movement, with Painted scenery, shows 23 to 24 pictures a second, not 6: all come 1/50 s later, the keys, the speed and the crashes are the original's. It wants core 3.03, else it does nothing; with 2 MB things grow in finer steps. At a touch the picture stops a moment, as in the original. Atari ST music plays David Whittaker's three tunes, the engine quietly behind. Enhanced colours gives riders, vehicles and your bike their own. AY sound is a 128K's; the game runs a little faster. H or a pad's Start pauses, R ends the game; hold G and H together in play for the cheats.",
+      "tested": "NexClash: every picture of a recorded game over all five stages compared with the original, with Painted scenery every picture of it and of the pages before and behind the race against a second drawing made apart from the patch, with Atari ST music every frame of the tunes and the game's own sound; with Enhanced movement the pictures in between against a second drawing made from the original's steps alone, with keys changing at any moment, the game's memory, registers and sound chip after every step; simulated boot. OverSpec, from the Browser. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "cheats_source": "Infinite time and Nothing slows you down: the published POKEs for Enduro Racer, as collected in the Super Collection 2011 .pok files (43649,58; and 41457,58 43033,58 43622,58 43177,0 42971,1 43151,1). New here, both harder: the clock counts every 8 pictures, not 10; a lap adds 40 to the time, not 50."
+    },
+    "patch_proof_sha256": "b77cadd633098eff1fa2becb0217472dbe5816d07be1e0c415e573907e919f7e",
+    "patch_proof": {
+      "display_model": "The game's own one-colour picture: its play area has no colour clash. With Enhanced colours, riders, vehicles and the player in colours of their own. With Painted scenery, the title, the credits, the menu, the names and the race in 256 colours on Layer 2, the panel in sprites",
+      "replay": "A recorded game over all five stages: every picture as the original has it, dot for dot; with Enhanced colours all but the figures (NexClash record enduro_racer); with Painted scenery every dot by its own model, the game's memory and registers the original's after every update; the pages outside the race with keys, beside the original; with Atari ST music what both AY chips get in every interrupt; with Enhanced movement the steps worked out ahead beside the original, keys and pad changing",
+      "pace": "ORIGINAL",
+      "pace_measured": "the demonstration: -0.11%"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch and paintings"
+    },
+    {
+      "who": "NexClash project",
+      "role": "Engine"
+    },
+    {
+      "who": "David Whittaker",
+      "role": "Music of the Atari ST version"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Enduro Racer.nxb",
+      "size": 172202,
+      "sha256": "6ffa74c015226ea9b7bfc4c4dd44932fe5081cf7b1027ef0f3312b93b8e9f5e0",
+      "format": "NXBP 1.0",
+      "game_id": "enduro-racer-1987",
+      "fits": "enduro-racer.race.1",
+      "codec": "nxc.enduro-racer-painted-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "the number of pages",
+          "sources": [
+            "objects.json"
+          ],
+          "offset": 768,
+          "length": 1,
+          "crc32": "1AD5BE0D"
+        },
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "pages 44 to 49",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 769,
+          "length": 3637,
+          "crc32": "DC8F9A8F"
+        },
+        {
+          "key": "0x00010001",
+          "kind": 1,
+          "number": 1,
+          "what": "pages 50 to 55",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 4406,
+          "length": 7017,
+          "crc32": "EE790C3D"
+        },
+        {
+          "key": "0x00010002",
+          "kind": 1,
+          "number": 2,
+          "what": "pages 56 to 61",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 11423,
+          "length": 2660,
+          "crc32": "E90B8A8C"
+        },
+        {
+          "key": "0x00010003",
+          "kind": 1,
+          "number": 3,
+          "what": "pages 62 to 67",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 14083,
+          "length": 8789,
+          "crc32": "079C1ABE"
+        },
+        {
+          "key": "0x00010004",
+          "kind": 1,
+          "number": 4,
+          "what": "pages 68 to 73",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 22872,
+          "length": 9739,
+          "crc32": "89422C05"
+        },
+        {
+          "key": "0x00010005",
+          "kind": 1,
+          "number": 5,
+          "what": "pages 74 to 79",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 32611,
+          "length": 11102,
+          "crc32": "9C4381F9"
+        },
+        {
+          "key": "0x00010006",
+          "kind": 1,
+          "number": 6,
+          "what": "pages 80 to 85",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 43713,
+          "length": 10847,
+          "crc32": "900B4066"
+        },
+        {
+          "key": "0x00010007",
+          "kind": 1,
+          "number": 7,
+          "what": "pages 86 to 91",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 54560,
+          "length": 10305,
+          "crc32": "4F786386"
+        },
+        {
+          "key": "0x00010008",
+          "kind": 1,
+          "number": 8,
+          "what": "pages 92 to 93",
+          "sources": [
+            "objects.json",
+            "road.json",
+            "skies",
+            "hud"
+          ],
+          "offset": 64865,
+          "length": 1671,
+          "crc32": "ED4489BD"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "the letters, the credits, the menu, its boxes, the names",
+          "sources": [
+            "pages"
+          ],
+          "offset": 66536,
+          "length": 24552,
+          "crc32": "38781A92"
+        },
+        {
+          "key": "0x00020001",
+          "kind": 2,
+          "number": 1,
+          "what": "the title",
+          "sources": [
+            "pages"
+          ],
+          "offset": 91088,
+          "length": 18028,
+          "crc32": "F339F44B"
+        },
+        {
+          "key": "0x00030000",
+          "kind": 3,
+          "number": 0,
+          "what": "every thing in many sizes, pages 96 to 104",
+          "sources": [
+            "objects.json"
+          ],
+          "offset": 109116,
+          "length": 15597,
+          "crc32": "235C7E94"
+        },
+        {
+          "key": "0x00030001",
+          "kind": 3,
+          "number": 1,
+          "what": "every thing in many sizes, pages 105 to 113",
+          "sources": [
+            "objects.json"
+          ],
+          "offset": 124713,
+          "length": 16811,
+          "crc32": "E30EEC9E"
+        },
+        {
+          "key": "0x00030002",
+          "kind": 3,
+          "number": 2,
+          "what": "every thing in many sizes, pages 114 to 122",
+          "sources": [
+            "objects.json"
+          ],
+          "offset": 141524,
+          "length": 17772,
+          "crc32": "A43CB562"
+        },
+        {
+          "key": "0x00030003",
+          "kind": 3,
+          "number": 3,
+          "what": "every thing in many sizes, pages 123 to 129",
+          "sources": [
+            "objects.json"
+          ],
+          "offset": 159296,
+          "length": 12906,
+          "crc32": "DD128F7E"
+        }
+      ],
+      "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python nexclash.py auto <game>.z80 writes <game>.nxb beside the builds"
+    }
+  ]
+}

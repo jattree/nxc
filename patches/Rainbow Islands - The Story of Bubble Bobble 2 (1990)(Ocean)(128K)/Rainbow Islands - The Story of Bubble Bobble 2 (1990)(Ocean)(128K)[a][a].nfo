@@ -7,14 +7,14 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rainbow Islands
   Publisher   Ocean, 1990
-  Version     2.0
+  Version     2.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
   (one of these files):
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
-              (1990)(Ocean)(128K)[a2].z80
+              (1990)(Ocean)(128K)[a][a].z80
   MD5         4c98b980b1726af545fccc99665ef29b
   Source      TOSEC, ZXDB
 
@@ -105,7 +105,8 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Changes     2.0: new line Painted scenery; the random prizes are the
+  Changes     2.1: new line Atari ST music
+              2.0: new line Painted scenery; the random prizes are the
               original's again (the game reads them from the ROM, and 1.7 left
               it the Next's own); accepts the same 16 files as 1.7
               1.1: works on NextZXOS v2.10 (System/Next 26.11).
@@ -121,19 +122,22 @@
               1.6: accepts 6 more known dumps
               1.7: the G+H menu no longer uses memory the game needs.
 
-  Note        The colour clash fix is Dean Woodyatt's build of 1.7. The random
-              prizes are the original's again: the game reads them from the
-              128K's ROM, which every line now brings. Painted scenery: all 28
-              rounds, the figures, rainbows, fruit, jewels, water and panel,
-              and the pages from the title to both endings, in the Next's own
-              colours, from the .nxb. It turns the clash fix on by itself. The
-              rules, the scores and what can be touched are the original's.
-              Pace: with the clash fix or the painting on, busy scenes and two
-              bosses (rounds 16 and 24) run about a quarter faster than the
-              original, which slows down there; with every line off they run
-              at the original's pace. If the .nxb is missing or damaged, the
-              menu says so, or the rounds it cannot read show the original's
-              picture. Hold G and H together in play for the cheats.
+  Note        The colour clash fix is Dean Woodyatt's build of 1.7; the random
+              prizes are the original's. Painted scenery: all 28 rounds, the
+              figures, the panel and every page in the Next's own colours,
+              from the .nxb. Atari ST music: the ST version's tunes in place
+              of the game's; the effects stay. Which tune plays on the title
+              and the scores, on the map, on CONTINUE and when a life is lost
+              is our own choice, not taken from the ST game. HURRY! has its
+              siren over the round's tune. No tune on the ROUND page once the
+              map's has ended, nor from GOAL IN to the next map, nor in the
+              endings. Both lines turn the clash fix on. Rules and scores are
+              the original's. Pace: with a line on, busy scenes and two bosses
+              (rounds 16 and 24) run about a quarter faster than the original,
+              which slows down there. If the .nxb is missing or damaged, the
+              menu says so, or the original's picture shows. With the game
+              file (128K).z80 and every line off, "Press P for next level"
+              does nothing. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -150,44 +154,48 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      In OverSpec, from the Next's Browser with Painted scenery on:
-              the start of all 28 rounds, all seven bosses, the map, lost
-              lives, game over, continue, the scores, the title and both
-              endings, every change of page frame by frame; the picture pack
-              missing or damaged; all lines on together, up to round 1, with
-              the loaders 26.12.29, 26.12.30 and 26.12.31. The rounds were
-              reached with the next-level cheat or from states of a recorded
-              game: nobody has played it through yet. NexClash: every picture
-              of a whole recorded game (28 rounds, 195,356 frames) compared
-              with the paintings and the game's own memory. Tested with the
-              memory above 768K filled with garbage, not on a 1 MB machine.
-              Played on a ZX Spectrum Next (KS3), 2026-12-30: good.
+  Tested      In OverSpec, from the Next's Browser. The painting (2.0): the
+              start of all 28 rounds, the seven bosses, every page and both
+              endings, frame by frame; the picture pack missing or damaged.
+              The music, with the clash fix and with the painting, loaders
+              26.12.29, 26.12.30 and 26.12.31: each frame's sound registers
+              compared with the tune (title, map, rounds 1 to 5, lost lives,
+              game over, CONTINUE, initials, HURRY!); silence in pause, in the
+              menu and with S; most effects are a third to a quarter as strong
+              as the tune, the loudest, for tenths of a second, as strong.
+              Nobody has played it through yet: later rounds were reached with
+              the next-level cheat or from states of a recorded game.
+              NexClash: a whole recorded game (28 rounds, 195,356 frames)
+              compared with the paintings and the game's memory; the music
+              along 15 recordings. Tested with the memory above 768K filled
+              with garbage, not on a 1 MB machine. 2.0 was played on a ZX
+              Spectrum Next (KS3), 2026-12-30: good.
 
-  Replay      2.0 (2026-12-30): a recorded game through all 28 rounds, 195,356
-              frames, with Painted scenery: 55,735 pictures of play and 2,618
-              looks at the pages compared with the paintings and the game's
-              memory, none wrong; 20 planted faults, all found. The random
-              numbers: with the clash fix and with the painting, the bytes the
-              game reads from the ROM, and its own routine run 2,048 times
-              from each of its eight starts, are the 128K's; with the Next's
-              own ROM there both checks fail, as they must; with every line
-              off the bytes were read back in play. The clash fix's code in
-              play is 1.7's, byte for byte. 1.2 (2026-11-08, cell hooks at 28
-              MHz outside a game frame, nexclash branch
-              nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and
-              Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette
+  Replay      2.1 (2026-12-30), Atari ST music: along 15 recordings (all seven
+              islands), 106,722 frames, the game's memory, registers and first
+              AY behind every hook as the game has them, and 85,540 frames of
+              the tunes register for register, two frames late at most; 20
+              planted faults, all found. 2.0 (2026-12-30): a recorded game
+              through all 28 rounds, 195,356 frames, with Painted scenery:
+              55,735 pictures of play and 2,618 looks at the pages compared
+              with the paintings and the game's memory, none wrong; 20 planted
+              faults, all found. The random numbers: with the clash fix and
+              with the painting, the bytes the game reads from the ROM, and
+              its own routine run 2,048 times from each of its eight starts,
+              are the 128K's; with the Next's own ROM there both checks fail,
+              as they must; with every line off the bytes were read back in
+              play. The clash fix's code in play is 1.7's, byte for byte. 1.2
+              (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash
+              branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts
+              and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette
               negatives 7 of 7, unit tests pass; game state equal at every
               update against the plain build in JNext, 4 runs of 600 updates;
-              R not compared. 1.1 (2026-11-07, nexclash main 102091f): every
-              game bank byte for byte the published 1.0's; only the start-up
-              stub changed, the v2.10 fix-up; replay re-run on this build:
-              IDENTICAL on all 15 recordings (rainbow, rainbownew and the 13
-              round recordings), 112468 frames, unit tests and negative
-              controls pass.
+              R not compared.
 
   Emulator    OverSpec, from the Next's Browser on a virtual card: see tested
 
-  Hardware    Played on a ZX Spectrum Next (KS3), 2026-12-30
+  Hardware    2.0 played on a ZX Spectrum Next (KS3), 2026-12-30: good; 2.1
+              not yet
 
   Nothing here claims a result on real hardware unless the line above says so.
 
