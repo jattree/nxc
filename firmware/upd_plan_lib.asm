@@ -14,6 +14,8 @@ T_FOLDER        equ 2                       ; a folder of c:/nxc, or one a new f
 T_CLIP          equ 3                       ; a clip the list has
 T_GONE          equ 4                       ; a clip of the record the list has not
 T_MARK          equ 5                       ; a folder's name as NEWS.TXT has it once
+T_SUM           equ 6                       ; a folder of c:/nxc: +8 its files' sizes, +12 their CRCs, the list's less the
+                                            ; record's (q_sum): both 0, nothing to do in it
 T_OBJ           equ 6                       ; an object of the plan (PLAN2's need), by its hash's first 4 bytes;
                                             ; +8 where the whole of it is
 
@@ -38,6 +40,7 @@ DB_UNDER        equ 1                       ; its name starts with _
 DB_CHG          equ 2                       ; a file of it written
 DB_NEW          equ 3
 DB_UPD          equ 4
+DB_OPEN         equ 5                       ; a file of it that the record does not decide: looked in again
 
 LB_MAX          equ 336                     ; a line kept: a file list's is at most 327
 IOB_SIZE        equ 512
@@ -58,6 +61,8 @@ fx_dig:         ds      96                  ; and hashes
 pt_n:           dw      0                   ; entries in the table
 s1_n:           dw      0                   ; of them the scan's
 sh_del:         db      0                   ; a file to delete
+sh_rows:        dw      0                   ; the list's lines
+sh_dup:         db      0                   ; a folder's name twice: no folder passed over
 sh_end:
 SH_SIZE         equ     sh_end - sh_start
 
@@ -103,6 +108,26 @@ tick:   push    af
 .stop:  ld      a,E_CANCEL
         jr      pl_end
 
+; HL: a text, for U's page: what is done now, none of it yet (upd_of: of how many). Then one more of it.
+say:    ld      (upd_text),hl
+        ld      hl,0
+        ld      (upd_at),hl
+        ret
+say_more:
+        push    hl
+        push    de
+        ld      hl,(upd_at)
+        ld      de,(upd_of)                 ; (never more than those)
+        or      a
+        sbc     hl,de
+        add     hl,de
+        jr      nc,.all
+        inc     hl
+        ld      (upd_at),hl
+.all:   pop     de
+        pop     hl
+        ret
+
 ; Page 10 at 0x4000, for NextZXOS. Keeps all.
 d_off:  push    af
         ld      a,BASIC_MMU2
@@ -137,6 +162,20 @@ hash_folder:
         jr      nz,.c
         djnz    .c
         xor     a
+        ret
+
+; hk_a: a folder's hash. Z if the list and the record say the same of it (T_SUM, all 0): it is not looked into.
+q_same: ld      a,T_SUM
+        call    pt_find
+        ret     nz
+        ld      de,8
+        add     hl,de
+        xor     a
+        ld      b,8
+.z:     or      (hl)
+        inc     hl
+        djnz    .z
+        or      a
         ret
 
 ; HL: a text. A: how many '/' it has (255 at most).
@@ -643,8 +682,10 @@ walk:   ld      hl,s_nxc_full
         jr      nz,.g
         inc     a
 .g:     ld      (wk_games),a
+        call    say_more
         ld      hl,(wk_folder)
         call    .go
+        jp      c,.entry                    ; (nothing in it to look at)
         ld      de,NAMEBUF + 6              ; c:/nxc/FOLDER
         ld      a,'/'
         ld      (de),a

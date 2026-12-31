@@ -219,6 +219,10 @@ upd_main:
         call    stage_dir
         ld      a,UP_FETCH
         ld      (upd_phase),a
+        ld      hl,0                        ; (its bytes shown, from none)
+        ld      (upd_text),hl
+        ld      (upd_got),hl
+        ld      (upd_got + 2),hl
         xor     a                           ; each object
         ld      hl,s_objs
         ld      de,obj_line

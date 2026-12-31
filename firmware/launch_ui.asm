@@ -60,11 +60,9 @@ ui_init:
         call    nr_write
         xor     a                           ; NEW's and UPDATED's glow, at its first step
         call    glow_set
-        ld      hl,0                        ; all black (each screen draws its own)
-        xor     a
-        ld      bc,320
+        xor     a                           ; all black (each screen draws its own)
         ld      de,0
-        call    rect
+        call    rect_wide
         ld      a,$69                       ; Layer 2 on, once it is black
         ld      e,$80
         jp      nr_write
@@ -164,6 +162,10 @@ fill_rect:
         dec     de
         jr      .col
 
+; A row, D height, E colour: the screen's whole width.
+rect_wide:
+        ld      hl,0
+        ld      bc,320
 ; HL column, A row, BC width, D height, E colour: fill_rect.
 rect:   ld      (rx),hl
         ld      (ry),a

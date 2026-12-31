@@ -802,6 +802,6 @@ b2_end:
 
         include "launch_library.asm"
 code0_end:
-        ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"
+        ASSERT  code0_end > $c000 && code0_end <= PART_TAG_AT, "bank 0 is full"     ; (past its end: from 0 again)
         ds      PART_TAG_AT - $, 0
         db      "NXL1"

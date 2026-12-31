@@ -43,16 +43,38 @@ plan_make:
         ld      (hk_cs),a
         call    crc_make
         call    tab_init                    ; the table empty
+        ld      hl,t_pl_list                ; 0. the folders nothing has changed in
+        call    say
+        ld      (upd_of),hl                 ; (0)
+        ld      hl,s_files_txt
+        ld      de,q_list
+        call    lines
+        jp      c,card_fail
+        ld      hl,(upd_of)
+        ld      (sh_rows),hl
+        ld      hl,s_record_txt
+        ld      de,q_rec
+        call    lines
+        ld      a,E_NO_RECORD
+        jp      c,pl_end
         ld      hl,s1_folder                ; 1. the card
         ld      (wk_folder),hl
         ld      hl,s1_fend
         ld      (wk_fend),hl
         ld      hl,s1_file
         ld      (wk_file),hl
+        ld      hl,(game_count)
+        ld      (upd_of),hl
+        ld      hl,t_pl_games
+        call    say
         call    walk
         ld      hl,(pt_n)
         ld      (s1_n),hl
-        ld      hl,s_files_txt              ; 2. the list
+        ld      hl,(sh_rows)                ; 2. the list
+        ld      (upd_of),hl
+        ld      hl,t_pl_files
+        call    say
+        ld      hl,s_files_txt
         ld      de,l1_line
         call    lines
         jp      c,card_fail
@@ -65,8 +87,13 @@ plan_make:
         ld      a,(nd_crc)
         or      a
         jr      z,.known
-        ld      hl,s2_none
+        ld      hl,(game_count)
+        ld      (upd_of),hl
+        ld      hl,t_pl_other
+        call    say
+        ld      hl,s2_folder
         ld      (wk_folder),hl
+        ld      hl,s2_none
         ld      (wk_fend),hl
         ld      hl,s2_file
         ld      (wk_file),hl
@@ -90,10 +117,106 @@ plan_make:
         call    part_call
         jp      pl_end
 
+; ---- 0. the folders nothing has changed in
+
+; A line of FILES.TXT, then of the record: a file in a folder of c:/nxc, but a clip, into its folder's sums. NextZXOS
+; searches c:/nxc for each folder opened, longer the more there are, so one of which the list and the record say the same
+; is not opened at all.
+q_list: call    ln_body
+        ret     nz
+        ld      hl,(upd_of)                 ; (how many there are is known once they are read)
+        inc     hl
+        ld      (upd_of),hl
+        ld      (upd_at),hl
+        call    row_parse
+        ld      a,(rw_kind)
+        cp      'c'
+        ret     nz
+        ld      hl,(rw_path)
+        ld      de,rw_size
+        ld      bc,rw_crc
+        xor     a
+        jr      q_sum
+q_rec:  call    ln_body
+        ret     nz
+        call    rec_parse
+        ret     nz
+        ld      hl,(rc_path)
+        ld      de,rc_size
+        ld      bc,rc_crc
+        ld      a,1
+; HL: a path, DE: its size, BC: its CRC; A: 1 to take away. The CRC with the path's hash over it, so that two files
+; whose contents have changed places are not the same.
+q_sum:  ld      (q_neg),a
+        push    bc
+        push    de
+        push    hl
+        call    is_clip
+        pop     hl
+        jr      z,.out
+        push    hl
+        call    hash_init
+        pop     hl
+        push    hl
+        call    hash_text
+        ld      hl,(hk_a)
+        ld      (q_x),hl
+        ld      hl,(hk_a + 2)
+        ld      (q_x + 2),hl
+        pop     hl
+        call    hash_folder
+        jr      nz,.out
+        ld      a,T_SUM
+        call    pt_find
+        ld      a,T_SUM
+        call    nz,pt_add
+        ld      de,8
+        add     hl,de
+        pop     de
+        call    .four
+        pop     de
+        push    hl
+        ld      hl,q_x
+        ld      b,4
+.x:     ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .x
+        pop     hl
+        ld      de,q_x
+.four:  ld      b,4                         ; the 32 bits at HL and those at DE; HL after them
+        ld      a,(q_neg)
+        or      a                           ; (NC)
+        jr      nz,.less
+.more:  ld      a,(de)
+        adc     a,(hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .more
+        ret
+.less:  ld      a,(de)
+        ld      c,a
+        ld      a,(hl)
+        sbc     a,c
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .less
+        ret
+.out:   pop     de
+        pop     bc
+        ret
+
 ; ---- 1. the card
 
-; A folder: its entry (a name twice, as a card in another system may have it: the first).
+; A folder: its entry (a name twice, as a card in another system may have it: the first). C if it is passed over.
 s1_folder:
+        call    q_same
+        scf
+        ret     z
         ld      a,T_FOLDER
         call    pt_find
         jr      z,.dup
@@ -108,10 +231,12 @@ s1_folder:
         or      1 << DB_UNDER
 .f:     ld      (hl),a
         ld      hl,(pt_i)
-        ld      (s1_fold),hl
-        ret
-.dup:   ld      hl,$ffff
-        ld      (s1_fold),hl
+        jr      .is
+.dup:   ld      a,1
+        ld      (sh_dup),a
+        ld      hl,$ffff
+.is:    ld      (s1_fold),hl
+        or      a                           ; (NC: looked in)
         ret
 
 ; HL: its entries.
@@ -325,6 +450,7 @@ fixed_i:
 
 ; A line of the record: the first of a path only (read_record).
 r1_line:
+        call    say_more
         call    ln_body
         ret     nz
         call    rec_parse
@@ -400,12 +526,14 @@ r1_line:
 ; ---- 4. what the record does not decide
 
 ; nd_crc: a file the record does not decide whose CRC is wanted: the list has it at its size, or it is of KNOWN.TXT's
-; kind; nd_known: one of that kind (candidates() fetches KNOWN.TXT for it).
+; kind; nd_known: one of that kind (candidates() fetches KNOWN.TXT for it). DB_OPEN for its folder (in the table before
+; its files).
 undecided:
         xor     a
         ld      (nd_known),a
         ld      (nd_crc),a
         ld      hl,0
+        ld      (ud_fold),hl
 .e:     ld      de,(s1_n)
         or      a
         sbc     hl,de
@@ -415,7 +543,10 @@ undecided:
         push    hl
         call    pt_kind
         pop     hl
-        inc     hl
+        cp      T_FOLDER
+        jr      nz,.file
+        ld      (ud_fold),hl
+.file:  inc     hl
         cp      T_FILE
         jr      nz,.e
         bit     FB_OURS,c
@@ -424,16 +555,38 @@ undecided:
         jr      z,.list
         ld      a,1
         ld      (nd_known),a
+.crc:   ld      a,1
         ld      (nd_crc),a
+        bit     FB_TOP,c
+        jr      nz,.e
+        push    hl
+        ld      hl,(ud_fold)
+        call    pt_at
+        ld      de,7
+        add     hl,de
+        set     DB_OPEN,(hl)
+        pop     hl
         jr      .e
 .list:  ld      a,c
         and     (1 << FB_INLIST) | (1 << FB_LSIZE)
         cp      (1 << FB_INLIST) | (1 << FB_LSIZE)
         jr      nz,.e
-        ld      a,1
-        ld      (nd_crc),a
-        jr      .e
+        jr      .crc
 
+; A folder of the second walk: passed over (C) if the record decides each file in it.
+s2_folder:
+        ld      a,(sh_dup)
+        or      a
+        ret     nz
+        ld      a,T_FOLDER
+        call    pt_find
+        jr      nz,.over
+        ld      de,7
+        add     hl,de
+        bit     DB_OPEN,(hl)
+        ret     nz                          ; (NC, from pt_find's Z)
+.over:  scf
+        ret
 s2_none:
         ret
 
@@ -504,6 +657,11 @@ known:  ld      a,(nd_known)
         ld      a,(kn_on)
         or      a
         ret     z
+        ld      hl,2                        ; (its two halves: fetched, then compared)
+        ld      (upd_of),hl
+        ld      hl,t_pl_older
+        call    say
+        call    say_more
         ld      hl,s_obj_url
         ld      de,upd_url
         call    copy_text
@@ -536,7 +694,8 @@ known:  ld      a,(nd_known)
         call    copy_text
         ld      a,E_WRONG_COPY
         jp      pl_end
-.read:  ld      hl,s_known_file
+.read:  call    say_more
+        ld      hl,s_known_file
         ld      de,k_line
         call    lines
         jp      c,card_fail
@@ -917,8 +1076,11 @@ kn_on:          db      0                   ; the list has KNOWN.TXT:
 kn_size:        ds      4                   ; its size,
 kn_hex:         ds      16                  ; its hash's first 16 hex digits,
 kn_dig:         ds      32                  ; its hash
+q_neg:          db      0
+q_x:            ds      4
 nd_known:       db      0
 nd_crc:         db      0
+ud_fold:        dw      0                   ; undecided's: the folder of the files looked at
 s1_fold:        dw      0
 s2_list:        db      0
 s2_i:           dw      0
