@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 278 released patches against 2,093 supported original file sets. It reconstructed 7,607 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 279 released patches against 2,097 supported original file sets. It reconstructed 7,643 target and view combinations. The 5,282 asset entries include 2,292 with verified edit footprints. The other 2,990 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 183 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+95 games have mapped gameplay art, a title, a menu, a palette or audio. The other 184 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -264,6 +264,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 15 | 3 | 2 | 0 | — | Yes | Yes |
 | Sentinel, The (1987)(Firebird) | 5 | 5 | 0 | 0 | — | — | — |
 | Seymour at the Movies (1991)(Codemasters)[128K] | 1 | 8 | 1 | 0 | — | Yes | — |
+| Shadow Warriors (1990)(Ocean)(128K) | 4 | 9 | 0 | 0 | — | — | — |
 | Silkworm (1989)(Virgin Games)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Sir Fred (1986)(Made in Spain) | 15 | 6 | 0 | 0 | — | — | — |
