@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rastan
   Publisher   Imagine, 1988
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -64,18 +64,17 @@
               colours: the title's hero, GAME OVER too; A pad works from the
               title on, its second button jumps; Painted scenery: view, panel,
               figures, from a pack; Painted scenery: title, menu and end pages
-              too. Everything optional is off at the start: the game looks as
-              the original does. Enhanced colours: the arcade's, by round.
-              Painted scenery: a painted view over a backdrop that moves at
-              half speed, painted figures and panel. New in 1.4: with it the
-              title, the menu, the pages after a castle and at the end and
-              GAME OVER are painted too. It needs the .nxb beside the patch;
-              without it the line is grey. A Next with 2 MB gets finer
-              pictures. Each part starts up to 3 seconds later, while its
-              pictures are read. The pace is the original's. A pad works from
-              the title on: button 1 starts and strikes, button 2 jumps. SPACE
-              ends the game, as in the original; hold G and H together in play
-              for the cheats.
+              too; Painted scenery: enemies walk in four steps. Everything
+              optional is off at the start: the game looks as the original
+              does. Painted scenery: a painted view over a backdrop that moves
+              at half speed, painted figures, panel, title, menu and end
+              pages. New in 1.5: the lion walks in four steps and the arms of
+              six more enemies swing as they walk; what they do and what hits
+              them is the original's. It needs the .nxb beside the patch. A
+              Next with 2 MB gets finer pictures. Each part starts up to 3
+              seconds later. The pace is the original's. A pad: button 1
+              starts and strikes, button 2 jumps. SPACE ends the game, as in
+              the original; hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy
