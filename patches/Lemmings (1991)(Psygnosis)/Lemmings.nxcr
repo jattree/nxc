@@ -1,0 +1,231 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.lemmings",
+  "revision": 1,
+  "game": {
+    "id": "lemmings",
+    "title": "Lemmings"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Psygnosis, 1991",
+      "files": [
+        {
+          "name": "lemmings.z80",
+          "kind": "z80",
+          "size": 94674,
+          "sha256": "5d2cf60fefad0f3d6d61f98b16eacb35f7d644623de64c3c7b0a85d8f598d84f"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e222a6e7f0362d3dc76332aeb5e6914e4439746f873c3bc737e81056c44a2efd",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "568eb66ab2fcd9e64dbe96c10736145acf9f66270b332f0c6def3b7962e7f499",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a702238bcc3d7a2fadd09c7fe772f3350ab3d641fb006aadb789f5d9b849c2a0",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "sprite-patterns",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 9 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#91daff",
+          "#48b648",
+          "#000000",
+          "#dab691",
+          "#b6916d",
+          "#b6b6b6",
+          "#dadada",
+          "#000000",
+          "#dadada",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 6784,
+          "length": 1152
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4275,
+          "length": 32
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "8da46d7041dd5e702041fc96c59427cfa8603d5d0594871d9d51791dacefb50e",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Psygnosis, 1991",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "lemmings_sprites",
+      "nex_md5": "e24928d70e06fb0644cd1cf9b797829c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Lemmings in colour: green hair, blue clothes, umbrellas; Thin outline round figures (option to switch off); The cursor and the bombers' numbers in light grey. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "262a91195f2a73de767833342c39c6a6bdb754b536e8a8952fb9f8d3da438585",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-30 (NexClash record lemmings)",
+      "replay_when": "2026-12-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.28%",
+      "pace_when": "2026-12-30"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "591e7456b45df31b2b3e070c5d0895dfaea8bab123eb743a43bc7f6b96ecdd57"
+}

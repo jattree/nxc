@@ -93,9 +93,10 @@ class ToggleOn(T.Base):
         # The line's value not turned round: [OFF] with its set not chosen, which the test sees.
         binary, symbols = H.assemble([("""        ld      a,c
         ret     z
-        xor     1
+        ifndef MENU_FIX_KEY
 """, """        ld      a,c
-        ret     z
+        ret
+        ifndef MENU_FIX_KEY
 """)])
         m = self.go(["enter"], binary=binary, symbols=symbols)
         self.assertNotIn(T.row("3", "Music", "[ ON]"), m.screens[1])

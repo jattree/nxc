@@ -51,11 +51,9 @@ upd_at_open:
         ld      a,(upd_say)
         or      a
         ret     z
-        ld      hl,0                        ; its words gone
-        ld      a,CHECK_Y
-        ld      bc,320
+        ld      a,CHECK_Y                   ; its words gone
         ld      de,8 << 8 | L_BLACK
-        jp      rect
+        jp      rect_wide
 
 .not_begun:                                 ; A: why not (E_*). Only a clean-up: the list as ever
         ld      (upd_result),a
@@ -123,11 +121,9 @@ upd_at_open:
 .line:  ld      de,CHECK_X
         ld      bc,L_RED
         jp      draw_text_at
-.clear: ld      hl,0
-        ld      a,CHECK_Y
-        ld      bc,320
+.clear: ld      a,CHECK_Y
         ld      de,(8 + 24) << 8 | L_BLACK
-        jp      rect
+        jp      rect_wide
 
 ; HL: a name in full. Z if there is a file of that name (it is opened, then closed).
 file_there:
@@ -510,6 +506,7 @@ update_page:
         ld      (upd_done + 2),hl
         ld      (upd_got),hl
         ld      (upd_got + 2),hl
+        ld      (upd_text),hl
         xor     a                           ; (UP_CHECK)
         ld      (upd_phase),a
         ld      (up_shown),a
@@ -537,11 +534,9 @@ update_page:
         ld      (up_t),hl
         call    upd_progress
         jr      .run
-.end:   ld      hl,0                        ; its words gone
-        ld      a,CHECK_Y
-        ld      bc,320
+.end:   ld      a,CHECK_Y                   ; its words gone
         ld      de,(8 + 12) << 8 | L_BLACK
-        call    rect
+        call    rect_wide
         call    stops_clear
         ld      a,(upd_phase)
         cp      UP_APPLY
@@ -580,11 +575,9 @@ upd_heading:
         ld      h,(hl)
         ld      l,a
         push    hl
-        ld      hl,0
         ld      a,CHECK_Y
-        ld      bc,320
         ld      de,8 << 8 | L_BLACK
-        call    rect
+        call    rect_wide
         pop     hl
         ld      de,CHECK_X
         ld      a,CHECK_Y
@@ -593,8 +586,23 @@ upd_heading:
 t_phases:       dw      t_checking, t_working_out, t_fetching, t_putting
 up_shown:       db      0
 
-; "Fetched N K of M K", once the plan has said how much (upd_staged), at CHECK_Y + 12.
+; What a step says it is at, "TEXT N of M" (upd_text, upd_at, upd_of: PLAN, PLAN2 and APPLY); while it is fetched
+; "N K of M K, about T min", once the plan has said how much (upd_staged); and a sign that turns. At CHECK_Y + 12.
 upd_progress:
+        ld      hl,(upd_text)
+        ld      a,h
+        or      l
+        jr      z,.bytes
+        ld      de,SBUF
+        call    copy_text
+        ld      hl,(upd_at)
+        call    dec_text
+        ld      hl,t_n_of
+        call    copy_text
+        ld      hl,(upd_of)
+        call    dec_text
+        jr      .draw
+.bytes:
         ld      hl,upd_staged
         ld      a,(hl)
         inc     hl
@@ -603,10 +611,8 @@ upd_progress:
         or      (hl)
         inc     hl
         or      (hl)
-        ret     z
         ld      de,SBUF
-        ld      hl,t_fetched
-        call    copy_text
+        jr      z,.draw                     ; (nothing to say yet)
         ld      hl,upd_done                 ; the objects whole, and of the one coming
         ld      bc,upd_got
         call    k_of_sum
@@ -619,13 +625,7 @@ upd_progress:
         call    k_of_sum
         ld      (up_m),hl
         call    dec_text
-        ld      a,(upd_phase)               ; putting it in place: all fetched, and the minutes were the fetching's
-        cp      UP_APPLY
-        jr      nz,.about
-        ld      hl,t_k
-        call    copy_text
-        jr      .draw
-.about: ld      hl,t_k_about                ; " K, about T min": what is left at 10K a second, 600K a minute (the
+        ld      hl,t_k_about                ; " K, about T min": what is left at 10K a second, 600K a minute (the
                                             ; owner's KS3 fetched 1.1 MB at 11.5K a second, every GET a little more)
         call    copy_text
         push    de
@@ -642,13 +642,27 @@ upd_progress:
         call    dec_text
         ld      hl,t_min
         call    copy_text
-.draw:  ld      hl,0
-        ld      a,CHECK_Y + 12
-        ld      bc,320
-        push    de
-        ld      de,8 << 8 | L_BLACK
-        call    rect
-        pop     de
+.draw:  ld      hl,SBUF + UP_SIGN           ; written over the line before, never cleared first: spaces to its end, and
+        or      a                           ; there a sign that turns, for as long as the task comes back
+        sbc     hl,de
+        jr      c,.sign
+        jr      z,.sign
+        ld      b,l
+        ld      a,' '
+.pad:   ld      (de),a
+        inc     de
+        djnz    .pad
+.sign:  ld      hl,up_turn
+        ld      a,(hl)
+        add     a,2
+        and     6
+        ld      (hl),a
+        ld      e,a
+        ld      d,0
+        ld      hl,t_turn
+        add     hl,de
+        ld      de,SBUF + UP_SIGN           ; (what is longer is cut here)
+        call    copy_text
         ld      hl,SBUF
         ld      de,CHECK_X
         ld      a,CHECK_Y + 12
@@ -695,6 +709,8 @@ k_of_sum:
         ret
 
 up_t:           dw      0
+up_turn:        db      0
+UP_SIGN         equ     (304 - CHECK_X) / 8 - 1     ; the line's last place, under the end of the header's
 upd_updated:    db      0
 s_zero32:       dd      0
 up_n:           dw      0

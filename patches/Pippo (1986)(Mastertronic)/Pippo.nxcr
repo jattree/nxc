@@ -1,0 +1,368 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.pippo",
+  "revision": 2,
+  "game": {
+    "id": "pippo",
+    "title": "Pippo"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic, 1986",
+      "files": [
+        {
+          "name": "Pippo (1986)(Mastertronic).z80",
+          "kind": "z80",
+          "size": 45118,
+          "sha256": "5b43884df9581e859817c7ad8df17fc32b2230e633c62f1206bfba677b02e0fe"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7dabcfb254659d0beef6b965ef94cf53a20c2aa8ddae61fdab3a5370f7e2873e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "708f240b29fe56073fb181bcba2b55f49c6a6ca06e6c41534cde66a5d21ce94b",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "26380cd0353595659a9c45978307301fb649d3659c30d98aa805b8266b6a8779",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "64e28599beccb39b2227b7a36b1a08e53dd6d2c5bffca4cd0990933bc0aa8d46",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "300d98d89ba6131a5d249f12b51bce85eb86b6e3089e29e4c20c1171b7ed16d3",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bbd3e2b6ebb2cdb2c3ebb23751b6b004cbb8ede0cf12d6da3bc9abcad7c326ef",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1cf462bd73ed3f09563e24045e73d80b0df627b94cb4a628d2c19de2dfed2303",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a604eb05ce40ed4a13fdf140b1129833d9f04536e2dba3be751f7d67668fe12d",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "11c863655b0a792f0080368c08e8c6d9c134115f7a03f69ae59762eeda94393f",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced movement",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Enhanced movement",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "No figure outlines",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Original see-through",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-2",
+        "set-1",
+        "set-1-2",
+        "set-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original see-through"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "One life only"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "27f7bcac3f28eec709301f379baf063282a59a7cd057f1faa10b7f1695d1da83",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Mastertronic, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "pippo",
+      "nex_md5": "1cc617001a10866075d42ec7256db4f4",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Smooth movement, one pixel a frame. Pippo and the things on the board are hardware sprites in fixed colours; the board, panel and text stay as the game draws them. Enhanced movement, off at the start, lets the figures glide where the game moves them 4 pixels at a time. Keys: S past the pictures, 0 starts, Q, A, O and P move, or a joystick from the menu. Hold G and H together in play for the cheats.",
+      "tested": "NexClash: the hooks compared with the original over a recorded game; simulated boot. Played on a ZX Spectrum Next (KS3), 2026-12-30: good; since then only the springs that follow a burst have a colour of their own.",
+      "cheats_source": "The published POKE for Pippo, as collected in the Tipshop and the Super Collection .pok files. New here: One life only."
+    },
+    "patch_proof_sha256": "dbe4fae890ea8bc03ecc0e2ec39efe57017c01c42e6e73a336b4bb8dffc114e5",
+    "patch_proof": {
+      "replay": "The same hooks, built from a recorded game's own start: identical over the recording (NexClash record pippo). This build starts from the released file.",
+      "replay_when": "2026-12-29",
+      "emulator": "OverSpec, from the Next's Browser on a virtual card: menu, play, every cheat, the cheats menu in play (G+H), each option and the clash fix off.",
+      "emulator_when": "2026-12-29"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Elevator Action
+  Publisher   Quicksilva, 1987
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        elevator_action.z80
+  MD5         25429f2ac0271853a6d2407439c5b7c2
+
+  File        Elevator Action (corrected 48k version).TAP
+  MD5         3077e439a59a8c1a8fb464d80662d4b4
+
+  File        Elevator Action (corrected 128k version).TAP
+  MD5         1458259db5597e86a3485546a2f7bc91
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K).tap
+  MD5         43b5cdf6fbb895cf22ff920de5d9932b
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K).tzx
+  MD5         89df5d1aee07806c2a29e4f95afbe7dd
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K)[a].tap
+  MD5         5298a71d27258ae812dba892c42d1fb0
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K)[a].tzx
+  MD5         92bac1fe2be0a3d2cc24a4c3e6766e06
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K)[h].tzx
+  MD5         87518b65b7613f4a54039c764a99b4d3
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K)[a2].tap
+  MD5         aa06dc2b1c16746d966f9f6c376325ee
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K)[a2].tzx
+  MD5         74ad534d6590de4820cd9255007235dd
+
+  File        Elevator Action (1987)(Bug-Byte)(48K-128K)[re-release].tzx
+  MD5         c51717f574ceb1ad6055d7c625d667d6
+
+  File        Elevator Action (1987)(Quicksilva)(48K-128K)[h Bill Gilbert].tap
+  MD5         9deb6c5fe48e73bcdc9707935c969c36
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.01% measured)
+
+  Note        Pictures: made from your own copy of the game when it starts.
+              Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Immunity
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Quicksilva, 1987, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. An earlier version was played briefly by a
+              person on a ZX Spectrum Next (KS3), 2026-12-26; this version has
+              not been yet.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-31 (NexClash record elevator_action)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

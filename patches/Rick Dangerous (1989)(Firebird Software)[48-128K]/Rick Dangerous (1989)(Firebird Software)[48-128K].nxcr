@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rick-dangerous-1989-firebird-software-48-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "rick-dangerous",
     "title": "Rick Dangerous"
@@ -118,7 +118,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "fc5d36b19c309e27887de6d19e087bd6b09bc8f8c34bb6b2931e55f973b99867",
+      "banks_sha256": "581ace90e7df1c6df91355049625be326ef9a566099f6ab8b5abe65d456e0515",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -143,7 +143,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "8e508c9586cccbf406c3768fb22e72de847313d909caf2981c6a5ac4618f9ff4",
+      "banks_sha256": "ab4dd4a48787105c4b3a1ffc4f02ee105f659b41458ab2d2ca2591bebd3685ad",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -221,8 +221,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "7254e459c8a79d1846f8fc09d07d15e84b0d852ec4dad3ff1444e44929878c1f",
-    "patch_version": "1.3",
+    "patch_sha256": "284d0b5caa7474b6329f150657c2d5afe6dc0af8bbad5d086ffc79afb7bc79da",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -276,12 +276,12 @@
       "publisher": "Firebird Software, 1989",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "rick1-start_sprites_loading",
-      "nex_md5": "338c8f649a1b5a83c46fef6efe4e9545",
+      "nex_md5": "cf9465df82743cfecd28862d91d86e06",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Moving figures as hardware sprites, each figure kind in its own colour (the approved colours), black lines kept; Enhanced colours paints every figure pixel by pixel. Scenery, HUD and text unchanged. Hold G and H together in play for the cheats.",
-      "changes": "1.1: each figure kind its own colour (1.0 took the colour of the scenery under it), the same colours as Rick Dangerous 2 for Rick, his shot, dynamite and explosions; new Enhanced colours line. 1.0: first release, the colour clash fix with five trainers | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.1: each figure kind its own colour (1.0 took the colour of the scenery under it), the same colours as Rick Dangerous 2 for Rick, his shot, dynamite and explosions; new Enhanced colours line. 1.0: first release, the colour clash fix with five trainers | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: the G+H menu no longer uses memory the game needs.",
       "enhanced_1": "Every figure painted pixel by pixel in the approved colours; off by default.",
       "cheats_source": "archive POK mapped to this release and checked in the code, plus Immunity (new)",
       "trainers_played": "each checked in the unconverted game: bullets and dynamite counters kept; lives kept through 16 deaths; no death with Immunity; an enemy dies at its first hit test; all 32 combinations ran 3,000 frames",

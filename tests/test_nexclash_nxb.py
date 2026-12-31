@@ -296,7 +296,9 @@ class PackLoader(T.Base):
                 tail = [] if keys and keys[-1] == "space" else ["enter"]
                 new = self.go(dict(card), keys + tail, arg='"patch.nxc"')
                 old = self.go(dict(card), keys + tail, arg='"patch.nxc"', binary=binary, symbols=symbols)
-                self.assertEqual(bytes(new.written[NEX]), bytes(old.written[NEX]))
+                got, was = bytes(new.written[NEX]), bytes(old.written[NEX])
+                # SPACE's .nex carries the menu, and with it the limit that went in 26.12.31; ENTER's has no menu.
+                self.assertEqual(got, T.no_limit(was, got) if keys and keys[-1] == "space" else was)
 
     def test_the_loader_before_offers_the_toggle_and_writes_no_path(self) -> None:
         binary, symbols = assemble_old(BEFORE)
@@ -325,11 +327,13 @@ class PackLoader(T.Base):
         self.assertNotEqual(card[NEX], self.enter(["Painted scenery"], path="C:/MORE/Pack Game.nxb"),
                             "a loader that does not write the path on a cache hit passed")
         # The toggle's key taken with the pack missing: the toggle on, and no path.
-        binary, symbols = H.assemble([("""        push    hl
+        binary, symbols = H.assemble([("""        jr      z,.yes
+        push    hl
         sbc     hl,de                       ; (carry clear from the or)
-        pop     hl
-        ret     z
-""", "")])
+""", """        jr      .yes
+        push    hl
+        sbc     hl,de                       ; (carry clear from the or)
+""")])
         m = self.go(self.card(None), [self.key, "enter"], binary=binary, symbols=symbols)
         self.assertNotEqual(bytes(m.written[NEX]), self.enter(), "a loader that lets the toggle on without its pack passed")
         # The key's end not checked: nxb= with something after BANK:OFFSET taken as a pack.

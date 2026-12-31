@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.smash-tv-1991-ocean-128k",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "smash-tv",
     "title": "Smash TV"
@@ -130,7 +130,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "8a177a0a6ca27b10f3630e481e5faa4e0e05c4d35f934943bf2d04494de5b9af",
+      "banks_sha256": "5e42fe654b6b9a9a90e4ab1e353f5982e855d6a20602fe54ce9f214167bd5ed4",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -221,8 +221,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0690f5104c1d8c24e08a8a27bce8e7013c7975784233eb2c9dddf2c24903bf92",
-    "patch_version": "1.6",
+    "patch_sha256": "3eea2522df7313275dbdf38d44489874fe7cda16daea1358a18fc7818b5912c0",
+    "patch_version": "1.7",
     "sets": [],
     "trainers": [
       {
@@ -258,14 +258,14 @@
       "publisher": "Ocean, 1991",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "smash_tv_sprites",
-      "nex_md5": "1a31ad9c126fcb32eb897e7d9411dcb8",
+      "nex_md5": "6ec7a71659ba7d2bf3854b5aae7a8aa3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy",
       "notes": "Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -0.30 to -0.27%, quiet scenes -0.34 to -0.23%, busy scenes -0.26 to -0.19%, stretches of 20 updates -1.0 to +0.6% (1.1: overall +7.1 to +7.8%, slowest stretch +9.4%). These runs are arena 1 only, by script; later arenas and the bosses are not measured. One recorded play path runs Next ROM routines that differ from the 48K ROM's, and the game reads a few ROM bytes as data (found by replay; JNext reached play; effect on play not established). Missing: no Enhanced colour set; hardware untested. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
-      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the game now holds the original's pace; 1.1 ran about 7% slower everywhere. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 5 more known dumps"
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the game now holds the original's pace; 1.1 ran about 7% slower everywhere. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 5 more known dumps | 1.7: the G+H menu no longer uses memory the game needs."
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter on the blit, nexclash branch nexttang/smash_tv-pace aa54b95): 2 bot recordings from the start state, 18002 frames, IDENTICAL, 12712 plots, unit tests pass, 46 of 46 negatives detected, 3 of 3 limiter negatives detected; Dean's recording from its own snapshot IDENTICAL, 7010 plots; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared: the game has no LD A,R or LD R,A. 1.1 (2026-11-07, nexclash main 102091f with the clean-release start switch of 1.0, kept local): 2 bot recordings from the start state, 18002 frames, IDENTICAL, 12712 plots, unit tests pass, 46 of 46 negatives detected; Dean's recording from its own snapshot IDENTICAL, 7010 plots, 24 of 24 negatives. 1.0: 2 bot recordings from the start state, 18000 frames: IDENTICAL, 12712 plots, 2712078 sprite pixels. Dean's recording from its own snapshot, same game banks: IDENTICAL, 7010 plots. Negative controls 46/46 detected",

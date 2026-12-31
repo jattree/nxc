@@ -178,8 +178,9 @@ class TestBack(Base):
 
 
 class TestHandOff(unittest.TestCase):
-    """sdcard/nextzxos/NXCHAND.BAS is tools/nxc.py's handoff_bas(): line 0 the .nex, line 1 the loader's menu left
-    (%x=3) to 9000, which runs `.nxc back` and starts the game chosen there, or ends the program (9002)."""
+    """sdcard/nextzxos/NXCHAND.BAS is tools/nxc.py's handoff_bas(): line 0 the .nex, lines 2 to 7 the
+    snapshot loader's own defaults saved for a game with no options, so that its page does not show, and past them if
+    .metadata is missing; line 1 the loader's menu left (%x=3) to 9000, which runs `.nxc back` and starts the game chosen there, or ends the program (9002)."""
 
     def test_its_lines(self):
         sys.path.insert(0, str(TL.ROOT / "tools"))
@@ -187,7 +188,8 @@ class TestHandOff(unittest.TestCase):
         data = (TL.ROOT / "sdcard" / "nextzxos" / "NXCHAND.BAS").read_bytes()
         self.assertEqual(data, nxc.handoff_bas())
         prog, lines, at = data[128:], {}, 0
-        words = {0xfa: "IF ", 0xcb: " THEN ", 0xfb: "CLS", 0xec: "GO TO ", 0xd5: "MERGE ", 0xa0: "CD "}
+        words = {0xfa: "IF ", 0xcb: " THEN ", 0xfb: "CLS", 0xec: "GO TO ", 0xd5: "MERGE ", 0xa0: "CD ",
+                 0xe9: "DIM ", 0xd3: "OPEN #", 0xd4: "CLOSE #", 0xfe: "RETURN ", 0xcc: " TO ", 0x90: "ON ", 0x8f: "ERROR "}
         while at < len(prog):
             n, size = prog[at] << 8 | prog[at + 1], prog[at + 2] | prog[at + 3] << 8
             code, text, i = prog[at + 4:at + 4 + size], "", 0
@@ -202,6 +204,12 @@ class TestHandOff(unittest.TestCase):
         self.assertEqual(lines, {
             0: 'IF %x=1 THEN CLS:.nexload nexclash.nex',
             1: 'IF %x=3 THEN GO TO 9000',
+            2: 'ON ERROR CLOSE #2:ON ERROR :GO TO 8',
+            3: 'DIM v$(100):OPEN #2,"v>v$"',
+            4: '.metadata r "c:/tmp/nexclash.z80" LOAD',
+            5: 'RETURN #2 TO n:CLOSE #2',
+            6: 'IF n<10 THEN .metadata w "c:/tmp/nexclash.z80" LOAD l0001E0000 0',
+            7: 'ON ERROR ',
             9000: '%x=0',
             9001: '.nxc back:IF %g THEN MERGE "c:/tmp/nxcgame.bas":CD d$:.$ nxcload p$:CD "c:/tmp":GO TO 0',
             9002: 'GO TO 9999'})

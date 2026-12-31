@@ -86,7 +86,11 @@ plan_emit:
 .dels:  ld      a,(sh_del)                  ; nxc's files the list has not
         or      a
         call    nz,deletes
-        ld      hl,s_files_txt              ; the list's files, and the record
+        ld      hl,(sh_rows)                 ; the list's files, and the record
+        ld      (upd_of),hl
+        ld      hl,t_pl_plan
+        call    say
+        ld      hl,s_files_txt
         ld      de,w_line
         call    lines
         jp      c,card_fail
@@ -244,13 +248,30 @@ deletes:
         ld      de,TOPB
         ld      bc,4
         ldir
-        ld      hl,dl_none
+        ld      hl,dl_folder
         ld      (wk_folder),hl
+        ld      hl,dl_none
         ld      (wk_fend),hl
         ld      hl,dl_file
         ld      (wk_file),hl
         jp      walk
 dl_none:
+        ret
+; A folder of the walk: passed over (C) if none of its files is to be deleted (+12).
+dl_folder:
+        ld      a,(sh_dup)
+        or      a
+        ret     nz
+        ld      a,T_FOLDER
+        call    pt_find
+        jr      nz,.over
+        ld      de,12
+        add     hl,de
+        ld      a,(hl)
+        inc     hl
+        or      (hl)
+        ret     nz                          ; (NC)
+.over:  scf
         ret
 
 ; A file of the walk: D if it is to be deleted.
@@ -279,7 +300,8 @@ dl_file:
 
 ; A line of FILES.TXT: the loader's three and the clips recorded; a file not there, or nxc's and not the list's,
 ; written (C) and recorded; nxc's and the list's, recorded; the player's left alone.
-w_line: call    ln_body
+w_line: call    say_more
+        call    ln_body
         ret     nz
         call    row_parse
         ld      a,(rw_kind)
@@ -314,7 +336,12 @@ w_line: call    ln_body
         call    pt_find
         call    z,.chg
         jp      rec_line
-.new:   call    .write
+.new:   ld      hl,(rw_path)
+        call    hash_folder
+        jr      nz,.new1
+        call    q_same                      ; a folder not looked into: as it was
+        jp      z,rec_line
+.new1:  call    .write
         ld      hl,(rw_path)                ; a file more in its folder
         call    hash_folder
         jp      nz,rec_line

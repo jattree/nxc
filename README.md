@@ -24,7 +24,7 @@ Play Spectrum games on your ZX Spectrum Next without colour clash. A `.nxc` patc
 one whose moving figures are Next sprites in their own colours. Many patches also offer Enhanced colours and cheats,
 chosen from a menu before the game starts, and the original game is always one switch away.
 
-There are 254 patches so far, for 250 games. No game files are included: you need your own copy of each game.
+There are 296 patches so far, for 292 games. No game files are included: you need your own copy of each game.
 [NXC Card Builder](#nxc-card-builder), an app for Windows, macOS and Linux, finds your copies among the games you
 already have and puts each one on the card beside its patch.
 
@@ -99,14 +99,14 @@ it sees the new games at once.
 
 ### Set it up
 
-- **Windows 10 or later**: [NXC-Card-Builder-windows-0.1.1.zip][cb-windows]. Unzip it and run
+- **Windows 10 or later**: [NXC-Card-Builder-windows-0.1.2.zip][cb-windows]. Unzip it and run
   `NXC Card Builder.exe`: there is nothing to install. It is signed. If Windows SmartScreen says it does not
   recognise the app, choose **More info**, then **Run anyway**.
-- **macOS 11 or later**, Apple silicon or Intel: [NXC-Card-Builder-mac-0.1.1.zip][cb-mac]. Unzip it and open
+- **macOS 11 or later**, Apple silicon or Intel: [NXC-Card-Builder-mac-0.1.2.zip][cb-mac]. Unzip it and open
   `NXC Card Builder` (drag it to Applications first if you like). It is signed and notarised by Apple, so it opens as
   any app does. If macOS asks whether it may access files on a removable volume, choose **Allow**: that is the SD card.
-- **Linux**, with glibc 2.34 or later, under X11 or Wayland: [NXC-Card-Builder-linux-0.1.1.tar.gz][cb-linux].
-  Unpack it with `tar -xzf NXC-Card-Builder-linux-0.1.1.tar.gz` and run `NXC Card Builder/nxc-cardbuilder`. It
+- **Linux**, with glibc 2.34 or later, under X11 or Wayland: [NXC-Card-Builder-linux-0.1.2.tar.gz][cb-linux].
+  Unpack it with `tar -xzf NXC-Card-Builder-linux-0.1.2.tar.gz` and run `NXC Card Builder/nxc-cardbuilder`. It
   finds a card mounted under `/run/media`, `/media` or `/mnt`. F and Z open your desktop's file chooser (through
   xdg-desktop-portal, or zenity).
 
@@ -152,10 +152,10 @@ Up and down, 6 and 7, and the mouse wheel move; page up and down, 5 and 8, move 
 When an update brings new patches, run NXC Card Builder again: it copies only what the card does not have yet.
 [cardbuilder/README.md](cardbuilder/README.md) says how it works and how its releases are built.
 
-[cb-windows]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.1/NXC-Card-Builder-windows-0.1.1.zip
-[cb-mac]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.1/NXC-Card-Builder-mac-0.1.1.zip
-[cb-linux]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.1/NXC-Card-Builder-linux-0.1.1.tar.gz
-[cb-release]: https://github.com/jattree/nxc/releases/tag/cardbuilder-v0.1.1
+[cb-windows]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.2/NXC-Card-Builder-windows-0.1.2.zip
+[cb-mac]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.2/NXC-Card-Builder-mac-0.1.2.zip
+[cb-linux]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.2/NXC-Card-Builder-linux-0.1.2.tar.gz
+[cb-release]: https://github.com/jattree/nxc/releases/tag/cardbuilder-v0.1.2
 
 ## Play
 
@@ -176,7 +176,8 @@ FIRE plays. Hold FIRE, or press START, for a box with the other actions. A pad's
 back.
 
 Starting a game opens its patch's menu: cheats under `TRAINER`, and the clash fix and any colour options under
-`OPTIONS`. Press a line's number to turn it on or off, then ENTER. The first time you start a game with those choices,
+`OPTIONS`. Every line starts off: press ENTER straight away and you play the original game. Press a line's number to
+turn it on or off, then ENTER. Turning on a colour option turns the clash fix on with it. The first time you start a game with those choices,
 the Next builds it while `Patching...` flashes, which can take a few seconds; the next time it loads at once. With the
 clash fix off you play the original game, with any cheats you chose. Leaving the menu (BACK, C or BREAK) takes you
 back to NXC Games.
@@ -209,13 +210,14 @@ The loader stops with a message.
 | `Wrong game file for this patch` | Your file is a different dump. Check its MD5 against the `.nfo`. If a file has the name the `.nfo` gives but is another dump, remove it: the loader tries that name first. NXC Card Builder shows such a game as `A wrong file is there`. |
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
-| `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. In Winter Sports, or with `Start in Egypt` in Renegade III, it can also mean a cheat chosen with `Colour clash fix` off: those cheats need it on. |
+| `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
+| `Cheat needs fix ON` | The cheat you chose works only in the rebuilt game. Turn `Colour clash fix` on too, or leave the cheat off. Three cheats in Winter Sports and `Start in Egypt` in Renegade III are like that. (A loader before 26.12.30 says `Patch damaged: get it again`.) |
 | `Patch needs a newer .NEXCLASH`, from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30`, or from 2026-12-03 on `Needs a .nxcload after 26.12.03` (the date of the one on the card) | Update nxc: U in NXC Games, or the latest `nxc-install.zip` and UPDATE in its `INSTALL.NEX`. The date at the end of the patch menu's blue bar is the loader's. |
 | `.nxcload cut or mixed: recopy it` (before 2026-12-03, `NEXCLASH cut or mixed: recopy it`) | Open `INSTALL.NEX` again and choose UPDATE. |
 | `Needs NEXT/enNextZX.rom: no font` | The card is missing `machines/next/enNextZX.rom`. Use a standard NextZXOS card. |
 | `Cannot write to /tmp` | The card needs a `tmp` folder at its top, and room for the game. |
 | `Needs more RAM: turn fix off` | The rebuilt game needs more memory than this Next has. With the clash fix off, the original game still plays. |
-| `Needs 72K free RAM` and the like | Not enough memory is free for the rebuild. Restart the Next and try again. |
+| `Needs 48K free RAM`, `Needs 72K free RAM` or `Needs 96K free RAM` | Not enough memory is free for the rebuild. Restart the Next and try again. |
 | `No menu .nex: press ENTER` | SPACE, which saves a `.nex` with the menu in it, can't be used for this game. Press ENTER. |
 
 </details>

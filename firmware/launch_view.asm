@@ -57,11 +57,9 @@ ELLIPSIS        equ 127
 
 ; ---- the frame every screen has
 
-cls:    ld      hl,0                        ; black, all 256 rows
-        xor     a
-        ld      bc,320
+cls:    xor     a                           ; black, all 256 rows
         ld      de,0
-        call    rect
+        call    rect_wide
         ld      hl,LOGO_X
         ld      a,LOGO_Y
         call    draw_logo
@@ -156,11 +154,9 @@ list_footer:
         jr      footer
 
 foot_clear:
-        ld      hl,0
         ld      a,FOOT_TOP
-        ld      bc,320
         ld      de,FOOT_H << 8 | L_BLACK
-        jp      rect
+        jp      rect_wide
 
 ; The other of keyboard and pad used, in the list (key_get): its footer, or the update's banner, and an empty view's
 ; hint, drawn for it.
@@ -180,7 +176,7 @@ hints_new:
         ret     nz
         jp      draw_list
 
-; The count, big, and what it counts under it: the ready view's "of N ready", the others' the games they list.
+; The count, big, and what it counts under it: the ready view's "ready, N need files", the others' the games they list.
 draw_count:
         ld      hl,COUNT_CLEAR_X            ; (what was there cleared: the view may have changed)
         ld      a,COUNT_Y
@@ -198,14 +194,22 @@ draw_count:
         ld      a,(all_mode)
         or      a
         jr      nz,.word
-        ld      de,SBUF                     ; "of N ready"
-        ld      hl,t_of
-        call    copy_text
-        ld      hl,(game_count)
-        call    dec_text
+        ld      hl,(game_count)             ; "ready", or "ready, N need files" if the card has not every game's
+        ld      de,(ready_count)
+        or      a
+        sbc     hl,de
+        jr      z,.all
+        push    hl
+        ld      de,SBUF
         ld      hl,t_ready
         call    copy_text
+        pop     hl
+        call    dec_text
+        ld      hl,t_need_files
+        call    copy_text
         ld      hl,SBUF
+        jr      .say
+.all:   ld      hl,t_view_ready
         jr      .say
 .word:  add     a,a                         ; "games", "favourites", "played lately"
         ld      e,a
@@ -836,11 +840,6 @@ bg_changed:
         cp      (hl)
         jr      z,.panel
         call    count_ready
-        ld      hl,COUNT_CLEAR_X
-        ld      a,COUNT_Y
-        ld      bc,320 - COUNT_CLEAR_X
-        ld      de,(OF_Y + 8 - COUNT_Y) << 8 | L_BLACK
-        call    rect
         call    draw_count
         ld      a,(all_mode)
         or      a
@@ -1331,11 +1330,9 @@ page_show:
         ld      a,KEYS2_Y
         ld      bc,L_IVORY
         call    draw_text_at
-.lines: ld      hl,0                        ; the lines' place cleared
-        ld      a,INFO_TOP - 1
-        ld      bc,320
+.lines: ld      a,INFO_TOP - 1              ; the lines' place cleared
         ld      de,(FOOT_RULE_Y - INFO_TOP) << 8 | L_BLACK
-        call    rect
+        call    rect_wide
         ld      a,(det_page)
         call    map2
         ld      hl,$4000
@@ -1493,11 +1490,9 @@ check_page:
         call    latch_start                 ; (BREAK, or the pad's FIRE or C, pressed from now stops it)
         ld      a,UJ_CHECK
         call    upd_run
-        ld      hl,0                        ; its words gone
-        ld      a,CHECK_Y
-        ld      bc,320
+        ld      a,CHECK_Y                   ; its words gone
         ld      de,8 << 8 | L_BLACK
-        call    rect
+        call    rect_wide
         call    stops_clear
         call    upd_banner_set
         call    upd_line                    ; its line, in SBUF; A its colour
@@ -1515,11 +1510,9 @@ stops_hint:
         jp      draw_marked
 
 stops_clear:
-        ld      hl,0
         ld      a,INFO_KEYS_Y - 1           ; (with its caps' row above it)
-        ld      bc,320
         ld      de,9 << 8 | L_BLACK
-        jp      rect
+        jp      rect_wide
 
 ; Press any key or button to go back, under the page.
 press_any:

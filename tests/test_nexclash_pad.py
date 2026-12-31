@@ -369,10 +369,11 @@ class PadSets(F.Case):
 
     def test_left_and_right(self):
         # Lines: 1 Lives, 2 the fix, 3 colours, 4 language; PLAY, BACK.
-        keys = ["pad:up", "pad:right", "pad:right", "pad:left", "pad:left", "pad:left",   # the language
+        keys = ["pad:up", "pad:up", "pad:up", "pad:left", "pad:right",                    # the fix: off, on
+                "pad:down", "pad:down",
+                "pad:right", "pad:right", "pad:left", "pad:left", "pad:left",             # the language
                 "pad:up", "pad:left",                                                     # colours: off back to Blue
-                "pad:up", "pad:left", "pad:right",                                        # the fix: off, on
-                "pad:up", "pad:right",                                                    # Lives: on
+                "pad:up", "pad:up", "pad:right",                                          # Lives: on
                 "pad:up", "pad:up", "pad:left", "pad:right", "pad:fire"]                  # BACK, PLAY: plays
         m, failed, message = self.go(self.patch2, keys=keys, pad=0x00)
         self.assertFalse(failed, message)
@@ -380,10 +381,10 @@ class PadSets(F.Case):
         def value(i, label):
             line = next(t for t in m.at_keys[i][1].split("\n") if label in t)
             return line[line.rindex("["):]
-        self.assertEqual([value(i, "Language") for i in range(1, 7)], ["[OFF]", "[Deutsch]", "[Espanol]", "[Deutsch]", "[OFF]", "[Espanol]"])
-        self.assertEqual([value(i, "Enhanced colours") for i in (7, 8)], ["[OFF]", "[Blue]"])
-        self.assertEqual([value(i, "Colour clash fix") for i in (9, 10, 11)], ["[ ON]", "[OFF]", "[ ON]"])
-        self.assertEqual([value(i, "Lives") for i in (12, 13)], ["[OFF]", "[ ON]"])
+        self.assertEqual([value(i, "Language") for i in range(7, 13)], ["[OFF]", "[Deutsch]", "[Espanol]", "[Deutsch]", "[OFF]", "[Espanol]"])
+        self.assertEqual([value(i, "Enhanced colours") for i in (13, 14)], ["[OFF]", "[Blue]"])
+        self.assertEqual([value(i, "Colour clash fix") for i in (3, 4, 5)], ["[ ON]", "[OFF]", "[ ON]"])
+        self.assertEqual([value(i, "Lives") for i in (16, 17)], ["[OFF]", "[ ON]"])
         self.assertEqual(bytes(m.written[NEX]), nxc.apply(self.patch2, game=self.game, colours="Blue", language="Espanol",
                                                           chosen=[1]))
         # Negative control: left stepping on, as right does.

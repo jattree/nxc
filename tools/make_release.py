@@ -21,8 +21,8 @@ The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
 - RELEASE.TXT: "NXC release DATE HASH", then a line for each file the release puts on a card, those INSTALL.NEX
   carries first, "CRC SIZE PATH": the
   file's CRC-32 in eight lower-case hex digits, its length in decimal, and its path from the card's top, such as
-  nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the date of the repository's last commit (or --date) and
-  HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
+  nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the day of the repository's last commit in UTC (or
+  --date) and HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
 The launcher's gameplay clips go in every release, in nxc/_games/ beside GAMES.TXT: SHOW.IDX and a file for each clip
 in SHOW/<letter>/, packed by tools/show_pack.py from the clip files in show/ for the games this release lists
 (spec/SHOW-FORMAT.md). They hold rendered pixels only. --no-show leaves them out.
@@ -525,8 +525,11 @@ def list_lines(release):
 
 
 def repo_date(root=ROOT):
-    """The date of the repository's last commit, or today's if it is not a repository."""
-    r = subprocess.run(['git', '-C', root, 'log', '-1', '--format=%cs'], capture_output=True, text=True)
+    """The day of the repository's last commit in UTC, or today's if it is not a repository. In UTC because the Next takes
+    a release of an earlier date than its own for an old one, and a commit's own zone is its author's: a merge in
+    California after one in Sydney would go back a day."""
+    r = subprocess.run(['git', '-C', root, 'log', '-1', '--date=format-local:%Y-%m-%d', '--format=%cd'],
+                       capture_output=True, text=True, env=dict(os.environ, TZ='UTC'))
     return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else time.strftime('%Y-%m-%d', time.gmtime())
 
 
@@ -758,7 +761,7 @@ def main(argv=None):
     ap.add_argument('out', metavar='OUT_DIR', help='where to write the folder and the zip')
     ap.add_argument('--name', default=NAME, help='the folder\'s name (default %(default)s)')
     ap.add_argument('--no-zip', action='store_true', help='write the folder only')
-    ap.add_argument('--date', help='the date in the release\'s id (default: the last commit\'s)')
+    ap.add_argument('--date', help='the date in the release\'s id (default: the last commit\'s, in UTC)')
     ap.add_argument('--no-history', action='store_true', help='leave KNOWN.TXT empty (no earlier releases)')
     ap.add_argument('--no-show', action='store_true', help="leave the launcher's gameplay clips out")
     ap.add_argument('--sign', metavar='KEY_FILE', help='sign it for updates over Wi-Fi: write OUT_DIR/%s' % ANNOUNCE)

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Alter Ego
   Publisher   RetroSouls, 2011
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,6 +38,7 @@
   Pace        original (+0.00% measured)
 
   Changes     1.2: G and H held together in play open the cheats.
+              1.3: the G+H menu no longer uses memory the game needs.
 
   Note        New features: Smooth walking, one pixel a frame; Joystick,
               Sinclair 1 (option). Options on the menu, all off by default:

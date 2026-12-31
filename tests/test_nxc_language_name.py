@@ -110,7 +110,8 @@ class Writer(unittest.TestCase):
             with self.subTest(**{k: str(v) for k, v in kw.items()}):
                 self.assertEqual(old.apply(f, game=GAME, **kw), nxc.apply(f, game=GAME, **kw))
                 self.assertEqual(old.apply_menu(f, GAME, **kw), old.apply_menu(PATCH, GAME, **kw))
-                self.assertEqual(old.apply_menu(PATCH, GAME, **kw), nxc.apply_menu(PATCH, GAME, **kw))   # unchanged without it
+                self.assertEqual(T.no_limit(old.apply_menu(PATCH, GAME, **kw), nxc.apply_menu(PATCH, GAME, **kw)),
+                                 nxc.apply_menu(PATCH, GAME, **kw))   # unchanged without it, but for the limit
 
 
 @TT.needs

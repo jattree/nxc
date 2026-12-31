@@ -1,0 +1,1173 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.amaurote",
+  "revision": 1,
+  "game": {
+    "id": "amaurote",
+    "title": "Amaurote"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "files": [
+        {
+          "name": "Amaurote (1987)(Mastertronic Added Dimension)(128K).tap",
+          "kind": "tap",
+          "size": 90861,
+          "sha256": "ce1f4af8e186b6a52b378abe5700761090ee4cc552dfea8134b396237a322454"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "files": [
+        {
+          "name": "Amaurote (1987)(Mastertronic Added Dimension)(128K).tzx",
+          "kind": "tzx",
+          "size": 90907,
+          "sha256": "f088959f1f61dd8c7addae702e05dadf1d7daea62a6a9cdbdf8c38d3d988a243"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "files": [
+        {
+          "name": "Amaurote (1987)(Mastertronic Added Dimension)(128K)[a].tap",
+          "kind": "tap",
+          "size": 90661,
+          "sha256": "e1ecc8664f38d4fe588603b97a0d16636d772ce0f6773a8a8d3cd34a3bf1ddf7"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "files": [
+        {
+          "name": "Amaurote (1987)(Dro Soft)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 90737,
+          "sha256": "cdeff51c1600fc5e81efb0c93bac824255fd00b2392a79b6418c204e2882984c"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "files": [
+        {
+          "name": "amaurote.z80",
+          "kind": "z80",
+          "size": 74096,
+          "sha256": "6d017590c3cfc3f084b212d4f6a187b17bddb14283f0df39ef4990c3ac436534"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eca57510275458d0eddd2eae67a04e4b5b2811dd9c757ccea0c71bf27601f2df",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "de4b43eec6c55b5673f592222a65cd2572a762aca61ecff01a9ddefa28e60b8a",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "01addef656068bc614ffc830cfc557d9b9ee6ed2b66fb55793dda0454a4f0f62",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "player-0",
+        "player-1",
+        "player-2",
+        "player-3",
+        "player-4",
+        "player-5",
+        "player-6",
+        "insect-0",
+        "insect-1",
+        "insect-2",
+        "insect-3",
+        "insect-4",
+        "insect-5",
+        "insect-6",
+        "insect-7",
+        "insect-8",
+        "insect-9",
+        "insect-10",
+        "insect-11",
+        "bomb-0",
+        "bomb-1",
+        "bomb-2",
+        "bomb-3",
+        "supply-0"
+      ]
+    }
+  },
+  "assets": {
+    "player-0": {
+      "label": "Player picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "file": "player-0.png",
+      "view": "base"
+    },
+    "player-1": {
+      "label": "Player picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "file": "player-1.png",
+      "view": "base"
+    },
+    "player-2": {
+      "label": "Player picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "file": "player-2.png",
+      "view": "base"
+    },
+    "player-3": {
+      "label": "Player picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 512
+        }
+      ],
+      "file": "player-3.png",
+      "view": "base"
+    },
+    "player-4": {
+      "label": "Player picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "player-4.png",
+      "view": "base"
+    },
+    "player-5": {
+      "label": "Player picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "file": "player-5.png",
+      "view": "base"
+    },
+    "player-6": {
+      "label": "Player picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "player-6.png",
+      "view": "base"
+    },
+    "insect-0": {
+      "label": "Insect picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "file": "insect-0.png",
+      "view": "base"
+    },
+    "insect-1": {
+      "label": "Insect picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 512
+        }
+      ],
+      "file": "insect-1.png",
+      "view": "base"
+    },
+    "insect-2": {
+      "label": "Insect picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "file": "insect-2.png",
+      "view": "base"
+    },
+    "insect-3": {
+      "label": "Insect picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 512
+        }
+      ],
+      "file": "insect-3.png",
+      "view": "base"
+    },
+    "insect-4": {
+      "label": "Insect picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        }
+      ],
+      "file": "insect-4.png",
+      "view": "base"
+    },
+    "insect-5": {
+      "label": "Insect picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        }
+      ],
+      "file": "insect-5.png",
+      "view": "base"
+    },
+    "insect-6": {
+      "label": "Insect picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 512
+        }
+      ],
+      "file": "insect-6.png",
+      "view": "base"
+    },
+    "insect-7": {
+      "label": "Insect picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        }
+      ],
+      "file": "insect-7.png",
+      "view": "base"
+    },
+    "insect-8": {
+      "label": "Insect picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        }
+      ],
+      "file": "insect-8.png",
+      "view": "base"
+    },
+    "insect-9": {
+      "label": "Insect picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "file": "insect-9.png",
+      "view": "base"
+    },
+    "insect-10": {
+      "label": "Insect picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "file": "insect-10.png",
+      "view": "base"
+    },
+    "insect-11": {
+      "label": "Insect picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 512
+        }
+      ],
+      "file": "insect-11.png",
+      "view": "base"
+    },
+    "bomb-0": {
+      "label": "Bomb picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9728,
+          "length": 256
+        }
+      ],
+      "file": "bomb-0.png",
+      "view": "base"
+    },
+    "bomb-1": {
+      "label": "Bomb picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10240,
+          "length": 256
+        }
+      ],
+      "file": "bomb-1.png",
+      "view": "base"
+    },
+    "bomb-2": {
+      "label": "Bomb picture 2",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10752,
+          "length": 256
+        }
+      ],
+      "file": "bomb-2.png",
+      "view": "base"
+    },
+    "bomb-3": {
+      "label": "Bomb picture 3",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11264,
+          "length": 256
+        }
+      ],
+      "file": "bomb-3.png",
+      "view": "base"
+    },
+    "supply-0": {
+      "label": "Supply picture 0",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 512
+        }
+      ],
+      "file": "supply-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite money"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "8f591031aad505011117b7f6048e02b9778ca1a0d930fc7b7ded2c9348bedceb",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Mastertronic Added Dimension, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "amaurote_sprites",
+      "nex_md5": "30eb241cd5433db335128a808dfd5321",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Every kind of figure keeps its own colour; Outline round each figure, can be switched off. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "3ab3764b43c003ee92a286207c58c46f86a7e09f367787f904be441c7eb2e903",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-29 (NexClash record amaurote)",
+      "replay_when": "2026-12-29",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +1.32%",
+      "pace_when": "2026-12-29"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "3bebaffbb28f15447825efd34342b4c87c429afb233bed6a348bc6c1ac6b3ea0"
+}

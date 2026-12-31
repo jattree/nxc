@@ -1,0 +1,526 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.barbarian-the-ultimate-warrior",
+  "revision": 2,
+  "game": {
+    "id": "barbarian-the-ultimate-warrior",
+    "title": "Barbarian - The Ultimate Warrior"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Palace, 1987",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior - 1 Player (1987)(Palace)(Tape 2 of 2).tzx",
+          "kind": "tzx",
+          "size": 49442,
+          "sha256": "cbbe231f5a8159f711ecd58c586f6d0af51a2e3116ed97c21ca0200473c83072"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Palace, 1987",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior - 2 Players (1987)(Palace)[a].tap",
+          "kind": "tap",
+          "size": 49423,
+          "sha256": "5b27fa9fee0b524110fedf889c1dfccd749360cca89c9f8065fa127560f8fc85"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Kixx, 1990",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior - 1 Player (1990)(Kixx)(Tape 2 of 2).tzx",
+          "kind": "tzx",
+          "size": 49472,
+          "sha256": "fa600066ec510d8df77c367f105a7953051208e3a828667a32e272751a1746e5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Erbe",
+      "files": [
+        {
+          "name": "Barbarian (Erbe).tzx",
+          "kind": "tzx",
+          "size": 49562,
+          "sha256": "cddc3121ebc9d8978b32e83ebd48dfa23f6c9b0978956bb2d1de70b1db2da2ed"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Erbe, 1987",
+      "files": [
+        {
+          "name": "Barbarian - El Guerrero Definitivo - 1 Player (1987)(Erbe)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49541,
+          "sha256": "ebe8d3303774b404cd0ed0289084512e0133f95c112c1c51f9d9f4c0b128ae40"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "c01ee7a5166f0c11eca2bf42efbf1ddec76d27a1b2f87f85923549ab9873ef62",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "38d033d3d0ec402e25ae96aea1cf879bcb8cc4bcf32bfcee6ade8540131f3a13",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d0c5dfa842520ddf8e91b453afbf6acaf843f0ce823ca82a2128b1a9cad75119",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "21b71f46ab505318065d20df48b5d00fbc96c491da310226588fd5293ccc8a28",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "45abd26cc2eba4093742b10afa1b28d9c124b6a39cfeea9859023e62658cdb5a",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "87cd14fbac6968c67618bdd334f5695d2a6899123ed0abcba125a5a53ef1f5ca",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "cfd882d81973f3046d0b5a732c8bee318ee1add2e33a1370cc1e574ff9da3d19",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced colours",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Enhanced colours",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted scenery",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0-1",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "effect": "audio",
+      "categories": [
+        "music"
+      ],
+      "description": "Atari ST music",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-2",
+        "set-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "No beheading"
+      },
+      {
+        "number": 3,
+        "name": "Start at level 6"
+      },
+      {
+        "number": 4,
+        "name": "Harder: best opponents"
+      },
+      {
+        "number": 5,
+        "name": "Harder: hits cost double"
+      }
+    ],
+    "option_rules": [
+      "Painted scenery needs Enhanced colours"
+    ],
+    "patch_version": "2.0",
+    "patch_sha256": "001e4a5d00e9fda914f406d9d534145987c805fe01d033ff54973457fb03b1c8",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Palace Software",
+      "patch_by": "Jon Attree",
+      "version": "2.0",
+      "build_screen": "nex",
+      "nxb": "barbarian-the-ultimate-warrior-1987 barbarian.scenery.1 2 13:1024",
+      "build": "barbarian_the_ultimate_warrior_sprites",
+      "nex_md5": "4137d4d2206410a8ef8968db61977d75",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "For the \"1 Player\" tape: demo, one player, eight opponents, the sorcerer and the princess. The \"2 Players\" tape is another program and is refused (one .tap named \"2 Players [a]\" holds this one, and is taken). No tape to wait for. Hold G and H together in a fight for the cheats. Enhanced colours: both fighters, the goblin, the sorcerer, the princess, heads and weapons painted, over the game's own scenery. Painted scenery adds the throne room, the arena, the panel, the opening picture and all pages, from the .nxb, and switches Enhanced colours on. Atari ST music (by Richard Joseph) on the Next's second sound chip: one tune on the pages, one in the fights; the game's beeper tune is silent then, its effects stay. A third, very short tune is not used. Where the menu's tune begins again is our choice. The fight's moves, rules, energy, score and pace are the original's. With every line off it is the original.",
+      "changes": "2.0: New lines Enhanced colours, Painted scenery (from the .nxb) and Atari ST music; five cheats, three easier and two harder, and the menu in play (G and H together). Colour clash fix is a line of its own now, off at the start, and the fights with it have the original's pace: in 1.0 they ran too fast. Two Spanish tapes are accepted too. 1.0, by Bleugh: First version",
+      "tested": "NexClash: a recorded game of 28,340 frames beside the original with the clash fix, Enhanced colours, Painted scenery, and that with Atari ST music; scenes no recording has, with every line: all pages, pause, the way out, any move of both fighters at any place, heads off, the goblin, the sorcerer lost to and beaten, the princess, the end; every note sent to the sound chip against the ST's; simulated boot. OverSpec, from the Next's Browser: every line alone and together in more than one order, all eight fights to the end, the cheats and the menu in play (G+H), no pack, 1 MB and 2 MB, three versions of the loader, all five dumps. On a loader older than 26.12.30 the Colour clash fix line starts on.",
+      "cheats_source": "All five were found in the game's code for this patch. Infinite energy is the player's alone, and the sorcerer's fire does nothing either; a blow to the neck still kills, unless No beheading is on, which is for both fighters. Start at level 6: two fights, then the sorcerer. Harder, best opponents: every opponent fights as well as the eighth. Harder, hits cost double: for both fighters."
+    },
+    "patch_proof_sha256": "234c6c138ac7b6dd5051607a1820c0664171ae25be19aa54bd62670bc2d233b6",
+    "patch_proof": {
+      "replay": "A recorded game, 28,340 frames: at every place the patch changes, memory and registers as the original leaves them, but for values the game does not read again, and the original's time. Painted scenery: every dot of every picture against a second drawing made from the paintings and the original's own steps, apart from the patch; who stands before whom as in the original. Music: every step of both tunes, and the right one at every place. The picture pack missing, cut short and damaged. Every one of 41 broken builds made for the test was found. Pace over 3,000 frames of the demo: no line slower than the original; with all on one picture of 652 a frame late",
+      "replay_when": "2026-12-30",
+      "emulator": "OverSpec, from the Next's Browser on a virtual card",
+      "emulator_when": "2026-12-30",
+      "display_model": "The scenery is whole up to each figure's edge. Colour clash fix: one colour a figure, a tile of 16 x 16 shared by two figures has the colour of one of them. Enhanced colours and Painted scenery: every dot the painting's",
+      "logic": "The rules and the pace of the game are unchanged. The patch adds the cheats."
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch and paintings"
+    },
+    {
+      "who": "NexClash project",
+      "role": "Engine"
+    },
+    {
+      "who": "Richard Joseph",
+      "role": "Music of the Atari ST version"
+    },
+    {
+      "who": "Bleugh",
+      "role": "Patch 1.0"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Barbarian - The Ultimate Warrior.nxb",
+      "size": 70347,
+      "sha256": "7a6382a9b0f3463323810ef6b073aac1212205e908c1250c2180687c5ac29639",
+      "format": "NXBP 1.0",
+      "game_id": "barbarian-the-ultimate-warrior-1987",
+      "fits": "barbarian.scenery.1",
+      "codec": "nxc.barbarian-painted-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "the wall behind the menu",
+          "sources": [
+            "menu.png",
+            "serpents.png"
+          ],
+          "offset": 608,
+          "length": 8301,
+          "crc32": "AC1FEF32"
+        },
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "the throne room",
+          "sources": [
+            "room.png",
+            "serpents.png"
+          ],
+          "offset": 8909,
+          "length": 14173,
+          "crc32": "A533AC4B"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "the arena",
+          "sources": [
+            "arena.png",
+            "serpents.png"
+          ],
+          "offset": 23082,
+          "length": 15612,
+          "crc32": "733F0D2E"
+        },
+        {
+          "key": "0x00000003",
+          "kind": 0,
+          "number": 3,
+          "what": "the arena, its windows empty",
+          "sources": [
+            "arena_empty.png",
+            "serpents.png"
+          ],
+          "offset": 38694,
+          "length": 15143,
+          "crc32": "A2FE3F84"
+        },
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "the opening picture, and the colours of everything",
+          "sources": [
+            "opening.png",
+            "serpents.png",
+            "scenes.json"
+          ],
+          "offset": 53837,
+          "length": 13069,
+          "crc32": "59F1F10F"
+        },
+        {
+          "key": "0x00020000",
+          "kind": 2,
+          "number": 0,
+          "what": "lettering, life marks, serpents",
+          "sources": [
+            "font.png",
+            "marks.png",
+            "serpents.png"
+          ],
+          "offset": 66906,
+          "length": 3441,
+          "crc32": "843B5731"
+        }
+      ],
+      "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python nexclash.py auto <game>.z80 writes <game>.nxb beside the builds"
+    }
+  ]
+}

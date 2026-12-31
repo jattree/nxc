@@ -1,0 +1,108 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       the original game on Next hardware
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Fat Worm Blows a Sparky
+  Publisher   Durell, 1986
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Fat Worm Blows a Sparky (1986)(Durell).tzx
+  MD5         3e94bc0ebd159b3e1696ba24f9f3210d
+  Source      TOSEC, ZXDB
+
+  File        Fat Worm Blows a Sparky (1986)(Durell)[a].tzx
+  MD5         b7bd7ee577fd7e81283cc2071a951d5f
+  Source      TOSEC, ZXDB
+
+  File        Fat Worm Blows a Sparky (1986)(Durell)[a2].tzx
+  MD5         3325ed154cf1abb04ebf5190c9490d83
+  Source      TOSEC, ZXDB
+
+  File        Fat Worm Blows a Sparky (1986)(Durell).z80
+  MD5         d4ca59d36830560e85d4334e78607203
+  Source      TOSEC, ZXDB
+
+  File        Fat Worm Blows a Sparky (1986)(Durell)[a2].tap
+  MD5         b35577d2e622c806db1c390db3a1c3c4
+  Source      TOSEC, ZXDB
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  The game's play area has no colour clash, so none is removed: the default
+  keeps the original look. The patch adds the menu, its cheats and the Next
+  start-up. The rules of the game are unchanged. The patch changes its keys
+  and pad, and adds the options and cheats.
+
+  Pace        original (+0.15% measured in OverSpec against a 48K)
+
+  Changes     1.1: the G+H menu no longer uses memory the game needs.
+
+  Note        New features: Enhanced speed: the same speed in every scene;
+              Enhanced scrolling: pictures between the steps; A new key
+              layout, the cursor keys and pad buttons; With Enhanced speed,
+              short taps count. No main line: the game draws in one colour,
+              with no clash to fix. With every line off it runs at the
+              original's own pace, slower when a lot is on screen. Enhanced
+              speed: a step every 6 frames in every scene, where the original
+              takes 4 to 20. Enhanced scrolling: that speed, with up to two
+              more pictures between steps; in OverSpec 14 to 25 pictures a
+              second in 18 scenes with the blaster held. Let go to brake: the
+              worm slows when faster is let go. The title, the worm's death
+              and the win play as on the tape. Keys: Q faster, A slower, O and
+              P turn, or the cursor keys; SPACE blaster, M burper, ENTER halt,
+              X held quits. Redefine them on the title screen. Pad: up, down
+              speed, left, right turn, B blaster and start, C or A burper,
+              START halt. G and H together in play: the cheats and the two
+              Enhanced lines.
+
+-- MENU ----------------------------------------------------------------------
+   1  Bugs cannot kill
+   2  Infinite sparkies
+   3  10 spindles open the disk
+   4  Harder: 3 bugs kill
+   5  Harder: fewer sparkies
+   6  Harder: faster game
+
+  Infinite sparkies from gamesexplained cheats.md; the others found in the
+  game's code for this patch
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Durell, 1986, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-12-29:
+              good (the test copy 0.2, which differs from this in its version
+              number). The whole recorded game in simulation; run from its
+              menu in OverSpec.
+
+  Replay      A whole recorded game, 32,057 passes from start to win, with
+              every line off, with each line that changes the pace and with
+              two together: memory, picture and sound values the same as the
+              original at every pass
+
+  Emulator    OverSpec
+
+  Hardware    ZX Spectrum Next (Kickstarter 3): played by the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

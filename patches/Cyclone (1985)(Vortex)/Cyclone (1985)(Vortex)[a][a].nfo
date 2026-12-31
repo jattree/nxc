@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyclone
   Publisher   Vortex, 1985
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -94,6 +94,7 @@
               the python tool only)
               1.6: G and H held together in play open the cheats.
               1.7: accepts 15 more known dumps
+              1.8: the G+H menu no longer uses memory the game needs.
 
   Note        Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the
               original's pace: three measured runs came to +0.2%, +0.1% and

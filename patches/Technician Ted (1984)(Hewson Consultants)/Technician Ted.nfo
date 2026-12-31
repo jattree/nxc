@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Technician Ted
+  Publisher   Hewson Consultants, 1984
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        technician_ted.z80
+  MD5         b46a6d01103a897e2ded009ddca820c0
+
+  File        Chip Factory - Featuring 'Technician Ted', The (1985)(Hewson
+              Consultants).z80
+  MD5         c029c516ce15e85fd4fff133ad0fa0d6
+
+  File        Technician Ted (1984)(Rack-It)[re-release].z80
+  MD5         966505e39cedd37a7ca3ef4a77bdab5a
+
+  File        Chip Factory - Featuring 'Technician Ted', The (1985)(Hewson
+              Consultants)[a].z80
+  MD5         776a364a41d0309b66f2dc818daecb88
+
+  File        Chip Factory - Featuring 'Technician Ted', The (1985)(Hewson
+              Consultants)[a3].z80
+  MD5         e3c89038fa87edf827deea869ad56fee
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.01% measured)
+
+  Note        New features: Figures keep their own colours over the scenery.
+              Pictures: made from your own copy of the game when it starts.
+              Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Hewson Consultants, 1984, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record technician_ted)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

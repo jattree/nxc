@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Altered Beast (128K)
   Publisher   Activision, 1988
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -98,6 +98,7 @@
               the python tool only)
               1.6: G and H held together in play open the cheats.
               1.7: accepts 7 more known dumps
+              1.8: the G+H menu no longer uses memory the game needs.
 
   Note        Keys: SPACE starts; 6 left, 7 right, 8 duck, 9 jump, 0 punch;
               ENTER on the menu adds a second player. Every figure, graves and

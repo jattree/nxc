@@ -27,7 +27,7 @@ import play_menu  # noqa: E402
 
 nxc = T.nxc
 PATCH = T.ROOT / "patches" / "R-Type (1988)(Electric Dreams Software)" / "R-Type (1988)(Electric Dreams Software).nxc"
-MENU_MD5 = "8131fcd8ff6c3a208923569620b9bd6c"        # Dean's build (R.BASE_MD5) with the G+H menu in it
+MENU_MD5 = "89df77631d292402a2c40a06fa1124dc"        # Dean's build (R.BASE_MD5) with the G+H menu in it
 HOOK = (2, 0x3E31, b"\x21\x60\xBE")                   # what the menu's JP took the place of; its way in is in empty memory
 
 
@@ -243,7 +243,7 @@ class Published(unittest.TestCase):
 
     def test_dean_s_recipe_and_the_credits(self) -> None:
         inf, prf = nxc.text_fields(self.f, b"INF1"), nxc.text_fields(self.f, b"PRF1")
-        self.assertEqual((inf["version"], inf["patch_by"], inf["build_screen"], inf["nex_md5"]), ("1.3", "Bleugh", "nex", MENU_MD5))
+        self.assertEqual((inf["version"], inf["patch_by"], inf["build_screen"], inf["nex_md5"]), ("1.4", "Bleugh", "nex", MENU_MD5))
         self.assertIn("Goodboy & Tiboh", inf["credit"])
         self.assertIn("Goodboy & Tiboh", inf["notes"])
         for n in (1, 2, 3):                                           # the logic toggles' proof lines, by choice

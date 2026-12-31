@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.manic-miner-1983-bug-byte-software",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "manic-miner",
     "title": "Manic Miner"
@@ -23,7 +23,6 @@
   "targets": {
     "target-0": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte Software).tzx",
@@ -31,11 +30,11 @@
           "size": 33738,
           "sha256": "c2fc117354d15592a42b15826cc7933fa879fa27ae9454770fd71eecd59ba21d"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-1": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte).tap",
@@ -43,11 +42,11 @@
           "size": 33168,
           "sha256": "0229ca09bb87c58024d68b05a6a5ecd8ac93fb4932d937883722467f86277f4e"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-2": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte)[alternate cover].tzx",
@@ -55,11 +54,11 @@
           "size": 33738,
           "sha256": "8ba4a88bdf64fd34253455ed54fa3fbc5e39bc7afd07a9b2595350d1352bb694"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-3": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte)[a2].tzx",
@@ -67,11 +66,11 @@
           "size": 33708,
           "sha256": "6bfeab43024e3b93a8963aae8190ec5ba3c1712cce31e03bf889a1ee028a06d5"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-4": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte)[a3].tzx",
@@ -79,11 +78,11 @@
           "size": 33226,
           "sha256": "26dc355bca44fddb165ddf1c01fd63465fe7541ae1163258da2a512664f52d10"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-5": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte).tzx",
@@ -91,11 +90,11 @@
           "size": 33205,
           "sha256": "3c9bbf17c2a9f4c0aa10e2799d127c05d1b24de639a14adedc935c5667dfa724"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-6": {
-      "release": "Bug-Byte Software Ltd, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte Software Ltd).tap",
@@ -103,11 +102,11 @@
           "size": 33689,
           "sha256": "25dc71a59e75444f52aa1a602c457c62ec38d7bd17bbe07236c43e0b717ee32c"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-7": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte)[a3].tap",
@@ -115,11 +114,11 @@
           "size": 33177,
           "sha256": "8b9a7a7b54696d0c9f741bb9e9efe89c910d24b5fdb204a0e5afea885ec60d54"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-8": {
-      "release": "Broadsoft, 1998",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner Screen Editor - Loader (1998)(Broadsoft)(128K).tap",
@@ -127,11 +126,11 @@
           "size": 34378,
           "sha256": "a119556976b3b56030ddb31433b962670cc870667898323488e70bd69ac62c4f"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-9": {
-      "release": "Ventamatic, 1984",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1984)(Ventamatic)(ES).tzx",
@@ -139,11 +138,11 @@
           "size": 33998,
           "sha256": "6c563b97684f466192cf63dbad20c3aade8466181ac5143ca0f4db5ac286cdfd"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-10": {
-      "release": "Woodmass, Mark, 2002",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner - Fast Version (2002)(Woodmass, Mark).tzx",
@@ -151,11 +150,11 @@
           "size": 34446,
           "sha256": "669148a473eb68f341888c4c8feb546db5a92edc51a199f194d42135db5c7e8f"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-11": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[re-release].tap",
@@ -163,11 +162,11 @@
           "size": 33218,
           "sha256": "6bd1cee52de30682c5d29723573ca26e9fecbd453d30b5a7c0267ce57c953b4c"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-12": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[re-release].tzx",
@@ -175,11 +174,11 @@
           "size": 33299,
           "sha256": "c36e401394dba6d827589badcf94007f44d8a874bd654e5940fc040462e008d8"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-13": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[a][re-release].tap",
@@ -187,11 +186,11 @@
           "size": 33317,
           "sha256": "31b6a74344514744c010b378e9c4eec7fe02e0026b1a66aea83ca190890df439"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-14": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[a][re-release].tzx",
@@ -199,11 +198,11 @@
           "size": 33299,
           "sha256": "87c32d6c1c0472faa0c1ae23de6a88f2e339569bf9e8f98a38fc649635728a3d"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-15": {
-      "release": "Mastertronic Added Dimension, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Mastertronic Added Dimension)[re-release].tzx",
@@ -211,11 +210,11 @@
           "size": 33276,
           "sha256": "d5ad8468df6992eb3d8a78adeaeb1fb40ec4918427d45af18275b85ada613a80"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-16": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[re-release].z80",
@@ -223,11 +222,11 @@
           "size": 24560,
           "sha256": "edc383904c4087bb1185a03a4b8ebb1a21517c8ae16e3a14eb80133f3b19ec80"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-17": {
-      "release": "Bug-Byte Software, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte Software).z80",
@@ -235,11 +234,11 @@
           "size": 26694,
           "sha256": "22de6df1225f69710983effeb27a461ee2ec93b661b04a2a4f7ef770ec212562"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-18": {
-      "release": "Bug-Byte Software, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte Software).sna",
@@ -247,11 +246,11 @@
           "size": 49179,
           "sha256": "fa35a62a2bfbd9d00d71aef792c670c4d0ce223257bda41f622e8e822ea5f9a0"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-19": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte).z80",
@@ -259,11 +258,11 @@
           "size": 26676,
           "sha256": "4231bd7632def2953b5050cd9169ef08c567ee28c34d839bcbca70c795c980a2"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-20": {
       "release": "Bug-Byte, 1983",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte).sna",
@@ -271,11 +270,11 @@
           "size": 49179,
           "sha256": "3731d17e84cc53d6e9677ebce393fc6c50f6c99b3d17a2b035270e3bd9ae82fb"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-21": {
-      "release": "Bug-Byte Software Ltd, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Bug-Byte Software Ltd).sna",
@@ -283,11 +282,11 @@
           "size": 49179,
           "sha256": "034d8bc06dbe388fac4463791a5c4e2042e44fa013251e2e015a1b18630aa5f3"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-22": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[a2][re-release].z80",
@@ -295,11 +294,11 @@
           "size": 28992,
           "sha256": "06c4534b8090da724b8e3ab4ba489deb8782fddb6abd61f1fa1d961933cfbb40"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-23": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[a3][re-release].z80",
@@ -307,11 +306,11 @@
           "size": 29185,
           "sha256": "7c566cb534c4b4d299d701fca8789f62b8b9a0b70f89e28b0bf07c851d8e6efe"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     },
     "target-24": {
-      "release": "Software Projects, 1983",
-      "machine": "spectrum-48k",
+      "release": "Bug-Byte, 1983",
       "files": [
         {
           "name": "Manic Miner (1983)(Software Projects)[a][re-release].z80",
@@ -319,7 +318,8 @@
           "size": 49182,
           "sha256": "4cbb7216a01ac7beaf92a6e765857ddd5cb62741b3d0ce4bfd0747f75a671541"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     }
   },
   "views": {
@@ -382,9 +382,53 @@
         "target-24"
       ],
       "mask": [],
-      "banks_sha256": "8bd676b01b8d21c4b6829fb3d85f2be2c6866f120f6f7a7a9a6fd7e50937a5d6",
+      "banks_sha256": "e775d927389f2573ed0c18a7563b0785f91d3870906680d368a78e1277e916f3",
       "coverage": {
         "options": "unmapped",
+        "trainers": "partial",
+        "sprites": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced movement"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22",
+        "target-23",
+        "target-24"
+      ],
+      "mask": [],
+      "banks_sha256": "3b188d5c1145f683502284b38b34a022d6c8bd98839e90beb69a1d5100628827",
+      "coverage": {
+        "options": "partial",
         "trainers": "partial",
         "sprites": "partial"
       }
@@ -540,6 +584,21 @@
     }
   },
   "features": {
+    "stream-0": {
+      "label": "Enhanced movement",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "The plots note their figures instead of moving sprites, and at the step's picture copy ($87A2) the copper gets a list that takes each sprite from its last place to the new one a pixel at a time, at line 250. The hooks are 1,328 bytes in the alt ROM from $3700; the game's own code and pace stay. After Jason Godwin's manic-miner-smooth.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
     "menu-in-play": {
       "label": "Cheat menu in play (G+H)",
       "binding": "base",
@@ -550,7 +609,8 @@
       "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
       "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
       "views": [
-        "base"
+        "base",
+        "set-0"
       ]
     }
   },
@@ -558,13 +618,21 @@
     {
       "who": "Jon Attree",
       "role": "Patch"
+    },
+    {
+      "who": "Jason Godwin",
+      "role": "Idea and first version of the smooth movement, for the 48K Spectrum: github.com/jasongodwin/manic-miner-smooth"
     }
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b138aa7567de579c78bdbcf64359f7119f057d04527f016e3a2c58c90db8d9b0",
-    "patch_version": "1.3",
-    "sets": [],
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced movement"
+      }
+    ],
     "trainers": [
       {
         "number": 1,
@@ -592,6 +660,8 @@
       }
     ],
     "option_rules": [],
+    "patch_version": "1.4",
+    "patch_sha256": "97408af8010d6ead358c78476f73ad8ad717d816d0adb40d685be58ab559efff",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -609,25 +679,26 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "5e279533c91aa84caa80bd27bfa767bf7c405f9746e62d8a5f6410ea42037051",
     "patch_info": {
       "publisher": "Bug-Byte, 1983",
       "patch_by": "Jon Attree",
-      "version": "1.3",
+      "version": "1.4",
       "build": "manic_miner_sprites",
-      "nex_md5": "62c61945a68843fd738ce0243acb8fb5",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape. Hold G and H together in play for the cheats. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do).",
-      "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the air-out jump, the dying flag's store, the fall counter and the two guardian routines. Its lines for other releases are left out.",
-      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 16 more known dumps"
+      "nex_md5": "68ff6c5f9fef136b9db2adddbcabdf12",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later). Enhanced movement: the idea and the first version, for the 48K Spectrum, are Jason Godwin's (github.com/jasongodwin/manic-miner-smooth), used with thanks and with Jason Godwin's permission.",
+      "notes": "Enhanced movement is an option, off at the start. The game takes about 11 steps a second, and in each a figure jumps 2 pixels across or up to 4 up or down. With the option on, figures glide between those steps a pixel at a time; the game is the same, step for step. They are then seen about 30 ms later, 45 in a fast fall. It needs the main line on. Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape. Hold G and H together in play for the cheats; Enhanced movement is chosen before the start. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do).",
+      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 16 more known dumps | 1.4: the option Enhanced movement: figures glide between the steps of the game.",
+      "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec. 1.4, with the option Enhanced movement, played by the owner on a ZX Spectrum Next (KS3), 2026-12-29: good. Without the option also: Tang FPGA board, loads and plays; played by the owner on the same Next, 2026-11-27: good.",
+      "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the air-out jump, the dying flag's store, the fall counter and the two guardian routines. Its lines for other releases are left out."
     },
+    "patch_proof_sha256": "a015bfabb9c60a46aec153aa8ed3d842fdab89a355ef21213786cbd71789758f",
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
-      "replay": "IDENTICAL on four recordings (37,345 frames): every blit, guardian, item and portal hook and the whole game in lockstep against the original; 6 broken builds detected",
-      "replay_when": "2026-11-21",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays)",
-      "hardware_when": "2026-11-27"
+      "replay": "IDENTICAL on four recordings (37,345 frames, 8,345 steps of the game), option off and on: memory, registers and key reads the same as the original's at every step, and the screen under the sprites the same with the option as without. With Enhanced movement every figure ends each step where it stands without it (a slow guardian a pixel behind), and every place shown lies between the last and the new; 8 broken builds detected",
+      "replay_when": "2026-12-29",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): 1.4 played by the owner, 2026-12-29, good; before it, without Enhanced movement, with System/Next 26.11a, good (earlier: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays)",
+      "hardware_when": "2026-12-29",
+      "toggle_1": "Changes only what is shown. In OverSpec: no jump of more than one pixel, every move below the play area, none cut off by the next step in any of the 20 caverns, the sound the same, and the game's steps as long as without it to 0.5% (0.15% shorter on average)."
     },
     "nexclash_builds": {
       "base": {

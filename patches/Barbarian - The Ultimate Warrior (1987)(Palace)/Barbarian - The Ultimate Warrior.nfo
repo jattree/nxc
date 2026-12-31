@@ -1,0 +1,133 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Barbarian: The Ultimate Warrior
+  Publisher   Palace Software
+  Version     2.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Barbarian - The Ultimate Warrior - 1 Player (1987)(Palace)(Tape
+              2 of 2).tzx
+  MD5         0a43f17d46918a1a00b1fe4c52b7a74a
+  Source      TOSEC, ZXDB
+
+  File        Barbarian - The Ultimate Warrior - 2 Players
+              (1987)(Palace)[a].tap
+  MD5         3aa1c1127c8cde5f3084c4b8f6caefd4
+  Source      TOSEC, ZXDB
+
+  File        Barbarian - The Ultimate Warrior - 1 Player (1990)(Kixx)(Tape 2
+              of 2).tzx
+  MD5         4ff73cd966a4ea8926e366ad5fd35b93
+  Source      TOSEC, ZXDB
+
+  File        Barbarian (Erbe).tzx
+  MD5         60295b6c8c639148c9bd37092ba4819b
+  Source      TOSEC, ZXDB
+
+  File        Barbarian - El Guerrero Definitivo - 1 Player
+              (1987)(Erbe)(ES)(en)(Side A)[re-release].tzx
+  MD5         4ae1f571e69e9c3836b24aa3ab5f8c49
+  Source      TOSEC, ZXDB
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+  The menu's Painted scenery line also needs Barbarian - The Ultimate
+  Warrior.nxb, the patch's picture pack, in the same folder. Without it, or
+  with a pack for another build, that line reads N/A and the game keeps its
+  own scenery.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). The rules and the pace
+  of the game are unchanged. The patch adds the cheats.
+
+  Changes     2.0: New lines Enhanced colours, Painted scenery (from the .nxb)
+              and Atari ST music; five cheats, three easier and two harder,
+              and the menu in play (G and H together). Colour clash fix is a
+              line of its own now, off at the start, and the fights with it
+              have the original's pace: in 1.0 they ran too fast. Two Spanish
+              tapes are accepted too. 1.0, by Bleugh: First version
+
+  Note        For the "1 Player" tape: demo, one player, eight opponents, the
+              sorcerer and the princess. The "2 Players" tape is another
+              program and is refused (one .tap named "2 Players [a]" holds
+              this one, and is taken). No tape to wait for. Hold G and H
+              together in a fight for the cheats. Enhanced colours: both
+              fighters, the goblin, the sorcerer, the princess, heads and
+              weapons painted, over the game's own scenery. Painted scenery
+              adds the throne room, the arena, the panel, the opening picture
+              and all pages, from the .nxb, and switches Enhanced colours on.
+              Atari ST music (by Richard Joseph) on the Next's second sound
+              chip: one tune on the pages, one in the fights; the game's
+              beeper tune is silent then, its effects stay. A third, very
+              short tune is not used. Where the menu's tune begins again is
+              our choice. The fight's moves, rules, energy, score and pace are
+              the original's. With every line off it is the original.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  No beheading
+   3  Start at level 6
+   4  Harder: best opponents
+   5  Harder: hits cost double
+
+  All five were found in the game's code for this patch. Infinite energy is
+  the player's alone, and the sorcerer's fire does nothing either; a blow to
+  the neck still kills, unless No beheading is on, which is for both fighters.
+  Start at level 6: two fights, then the sorcerer. Harder, best opponents:
+  every opponent fights as well as the eighth. Harder, hits cost double: for
+  both fighters.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Palace Software, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash: a recorded game of 28,340 frames beside the original
+              with the clash fix, Enhanced colours, Painted scenery, and that
+              with Atari ST music; scenes no recording has, with every line:
+              all pages, pause, the way out, any move of both fighters at any
+              place, heads off, the goblin, the sorcerer lost to and beaten,
+              the princess, the end; every note sent to the sound chip against
+              the ST's; simulated boot. OverSpec, from the Next's Browser:
+              every line alone and together in more than one order, all eight
+              fights to the end, the cheats and the menu in play (G+H), no
+              pack, 1 MB and 2 MB, three versions of the loader, all five
+              dumps. On a loader older than 26.12.30 the Colour clash fix line
+              starts on.
+
+  Replay      A recorded game, 28,340 frames: at every place the patch
+              changes, memory and registers as the original leaves them, but
+              for values the game does not read again, and the original's
+              time. Painted scenery: every dot of every picture against a
+              second drawing made from the paintings and the original's own
+              steps, apart from the patch; who stands before whom as in the
+              original. Music: every step of both tunes, and the right one at
+              every place. The picture pack missing, cut short and damaged.
+              Every one of 41 broken builds made for the test was found. Pace
+              over 3,000 frames of the demo: no line slower than the original;
+              with all on one picture of 652 a frame late
+
+  Emulator    OverSpec, from the Next's Browser on a virtual card
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

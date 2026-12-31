@@ -43,10 +43,10 @@ class LabelLoader(T.Base):
         self.assertEqual(bytes(m.written[NEX]), self.nex)
 
     def test_it_is_still_the_fix(self) -> None:
-        m, failed, message = self.go(["2", "4", "enter"])
+        m, failed, message = self.go(["4", "2", "enter"])
         self.assertFalse(failed, message)
         self.assertIn(T.row("2", "Colour", "[OFF]"), m.screens[-2])
-        self.assertIn(T.row("4", "Smooth scrolling", "[N/A]"), m.screens[-2])
+        self.assertIn(T.row("4", "Smooth scrolling", "[OFF]"), m.screens[-2])      # off with it
         want = nxc.original_with_pokes(self.patch, self.tap, [])
         self.assertEqual(list(m.written), [T.fix_off_name(want)])            # never the fixed build
         self.assertEqual(bytes(m.written[T.fix_off_name(want)]), want)

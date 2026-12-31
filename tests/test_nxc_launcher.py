@@ -280,7 +280,7 @@ class TestList(Base):
         m = self.run_it(root, steps)
         titles = [l.split("\t")[0] for l in lines]
         self.assertEqual(list_rows(m.shots[1]), [L.shorten(t, 17) for t in titles[:15]])
-        self.assertEqual(read(m.shots[1], 216, 38, 12), "of 40 ready")
+        self.assertEqual(read(m.shots[1], 216, 38, 12).strip(), "ready")
         # 8 a page down, three times (the last page ends with the last game), 5 a page up, then the moves
         tops = [m.var("top", at=i) for i in range(2, 12)]
         cursors = [m.var("cursor", at=i) for i in range(2, 12)]
@@ -450,7 +450,7 @@ class TestLongList(Base):
         first_z = next(i for i, g in enumerate(games) if g["title"][0] == "Z")
         self.assertEqual([f & 7 for f in self.flags(m, 1500)], want)
         self.assertEqual(self.flags(m, 1500)[first_z] & 16, 16)
-        self.assertEqual(read(m.shots[1], 200, 38, 14).strip(), "of 1500 ready")
+        self.assertEqual(read(m.shots[1], 304 - 176, 38, 22), "ready, 1470 need files")
         self.assertEqual(m.var("view_n", at=1), 30)
         self.assertEqual(list_rows(m.shots[4])[0], L.list_title(games[first_z], marked=bool(want[first_z] & 6)))
         self.check_card(m.shots[4], games[first_z], "needed")
@@ -757,7 +757,7 @@ class TestPad(Base):
         self.assertEqual(m.var("ident_on", 1, at=1), 1)
         self.assertEqual(m.var("ident_on", 1, at=2), 0)
         self.assertLess(m.var("frames", at=3) - m.var("ident_t0", at=3), L.IDENT_FRAMES // 2)
-        self.assertEqual(read(m.shots[3], 304 - 80, 38, 10), "of 2 ready")
+        self.assertEqual(read(m.shots[3], 304 - 80, 38, 10).strip(), "ready")
         self.assertIsNone(m.handoff())
 
     def test_a_button_held_all_along(self) -> None:
@@ -1440,7 +1440,7 @@ class TestShow(Base):
                         self.assertEqual(ring, {BLACK}, (run, t))
                     if run == "cold" and t > L.IDENT_DATA[1] + 1:      # (the scan begun under it)
                         self.assertEqual(read(rows, 16, 150, 23), "Looking at the games...")
-                elif listed is None and read(rows, 304 - 80, 38, 10) == "of 2 ready":
+                elif listed is None and read(rows, 304 - 80, 38, 10).strip() == "ready":
                     listed = t
             self.assertEqual(phases, {"pilot", "data", "after"}, run)
             self.assertGreaterEqual(listed, L.IDENT_FRAMES, run)
@@ -1448,7 +1448,7 @@ class TestShow(Base):
         self.assertEqual(m.var("ident_on", 1, at=1), 1)
         self.assertEqual(m.var("ident_on", 1, at=2), 0)                     # skipped,
         self.assertLess(m.var("frames", at=3) - m.var("ident_t0", at=3), L.IDENT_FRAMES // 2)
-        self.assertEqual(read(m.shots[3], 304 - 80, 38, 10), "of 2 ready")      # the list there at once
+        self.assertEqual(read(m.shots[3], 304 - 80, 38, 10).strip(), "ready")      # the list there at once
         self.assertEqual(m.var("cursor", at=3), 0)                          # and the key not taken by it
 
     def test_the_ident_touches_nothing_else(self) -> None:

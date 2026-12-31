@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Smash TV
   Publisher   Ocean, 1991
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -58,6 +58,7 @@
               the python tool only)
               1.5: G and H held together in play open the cheats.
               1.6: accepts 5 more known dumps
+              1.7: the G+H menu no longer uses memory the game needs.
 
   Note        Known issues: pace against the original in JNext, 4 runs of 600
               updates with the same input and game state equal at every

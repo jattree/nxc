@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rainbow Islands
   Publisher   Ocean, 1990
-  Version     1.6
+  Version     2.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -16,57 +16,71 @@
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(128K)[a][a].z80
   MD5         4c98b980b1726af545fccc99665ef29b
+  Source      TOSEC, ZXDB
 
   File        Power Up - Rainbow Islands - The Story of Bubble Bobble 2
               (1991)(Ocean)(48K-128K)(Side A).tzx
   MD5         27cc037561dc4062c2e8227c3b8ec6da
+  Source      TOSEC, ZXDB
 
   File        Power Up - Rainbow Islands - The Story of Bubble Bobble 2
               (1991)(Ocean)(48K-128K).tzx
   MD5         efb567a5de264138adb55bda580546ee
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(48K-128K).tzx
   MD5         7a079bb28a18a91d34a8f52b56fa2fa6
+  Source      TOSEC, ZXDB
 
   File        ARCADE COLLECTION 41 - Rainbow Islands (1992)(Hit Squad,
               The)(48K-128K).tzx
   MD5         3a7f6d759e95b73d1d81698f309d25df
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(48K-128K)[a].tzx
   MD5         f5ab0026a7b896b2bf4dec450e5b3616
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(48K-128K).tap
   MD5         d07c2039079f17b8d5b417efcab12f90
+  Source      TOSEC, ZXDB
 
   File        ARCADE COLLECTION 41 - Rainbow Islands (1992)(Hit Squad,
               The)(48K-128K)(Side A).tzx
   MD5         27bafaa818d14535d1c638832079d07d
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(48K-128K)(Side A).tzx
   MD5         4962d7a32512b306c444525a80fb4f37
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(48K-128K)(Side A)[a].tzx
   MD5         1ead45ddfa47fb67e7cd31bda35147d0
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)[re-release].tap
   MD5         14b7c434e048705f8e4a6b21a41b759f
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands (1990)(Musical 1)(48K-128K)(ES)(en)[re-
               release].tzx
   MD5         2a2061cae7e68d5842c5d523f3d00bb3
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
               release].tzx
   MD5         bf2cbffecc18c710df17ab4a0a947201
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
               release][small case].tzx
   MD5         3fa8f411524b76fb2329752e261934b8
+  Source      TOSEC, ZXDB
 
   File        Rainbow Islands - The Story of Bubble Bobble 2
               (1990)(Ocean)(128K)[a].z80
@@ -82,11 +96,20 @@
   that exact dump, under that name or any other: anything else is refused,
   with a message naming the file it wants.
 
+  The menu's Painted scenery line also needs Rainbow Islands - The Story of
+  Bubble Bobble 2 (1990)(Ocean)(128K)[a][a].nxb, the patch's picture pack, in
+  the same folder. Without it, or with a pack for another build, that line
+  reads N/A and the game keeps its own scenery.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Changes     1.1: works on NextZXOS v2.10 (System/Next 26.11).
+  Changes     2.1: new line Atari ST music
+              2.0: new line Painted scenery; the random prizes are the
+              original's again (the game reads them from the ROM, and 1.7 left
+              it the Next's own); accepts the same 16 files as 1.7
+              1.1: works on NextZXOS v2.10 (System/Next 26.11).
               1.2: the redraw after a life is lost takes the original's time;
               1.1 took about 1.3 s longer each time.
               1.3: Starts with the Next's DivMMC automap switched off:
@@ -97,28 +120,31 @@
               the python tool only)
               1.5: G and H held together in play open the cheats.
               1.6: accepts 6 more known dumps
+              1.7: the G+H menu no longer uses memory the game needs.
 
-  Note        Dean Woodyatt's build with a sky palette fix: the dim-blue
-              squares round objects against the bright sky are brightened on
-              islands 1 and 4-7. Islands 2 and 3 use dim blue on purpose and
-              are left alone. Known issues: pace against the original in
-              JNext, 4 runs of 600 updates with the same input and game state
-              equal at every update: overall -1.33 to -0.21%, quiet scenes
-              +0.00%, busy scenes -3.68 to -0.61%, slowest stretch of 20
-              updates +0.0%, fastest -9.1%, where the original lags and this
-              build does not (1.1: overall up to +6.2%, slowest stretch
-              +57.9%, all from the redraw after a lost life); round 1 only, by
-              script. The game reads a few ROM bytes as data and gets the Next
-              ROM's values, not the 48K ROM's (found by replay; effect on play
-              not established). Missing: no Enhanced colour set; hardware
-              untested. Hold G and H together in play for the cheats.
+  Note        The colour clash fix is Dean Woodyatt's build of 1.7; the random
+              prizes are the original's. Painted scenery: all 28 rounds, the
+              figures, the panel and every page in the Next's own colours,
+              from the .nxb. Atari ST music: the ST version's tunes in place
+              of the game's; the effects stay. Which tune plays on the title
+              and the scores, on the map, on CONTINUE and when a life is lost
+              is our own choice, not taken from the ST game. HURRY! has its
+              siren over the round's tune. No tune on the ROUND page once the
+              map's has ended, nor from GOAL IN to the next map, nor in the
+              endings. Both lines turn the clash fix on. Rules and scores are
+              the original's. Pace: with a line on, busy scenes and two bosses
+              (rounds 16 and 24) run about a quarter faster than the original,
+              which slows down there. If the .nxb is missing or damaged, the
+              menu says so, or the original's picture shows. With the game
+              file (128K).z80 and every line off, "Press P for next level"
+              does nothing. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
    2  Immune except to water
    3  Press P for next level
 
-  Cheats come from the archive's POKEs for this release.
+  The published POKEs for this release.
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Dean Woodyatt
@@ -128,68 +154,52 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by Jon Attree in JNext through the real loader,
-              2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2
-              played by the owner in JNext 1.1.104, 2026-11-08: approved;
-              through the real loader on a NextZXOS 26.11 card copy
+  Tested      In OverSpec, from the Next's Browser. The painting (2.0): the
+              start of all 28 rounds, the seven bosses, every page and both
+              endings, frame by frame; the picture pack missing or damaged.
+              The music, with the clash fix and with the painting, loaders
+              26.12.29, 26.12.30 and 26.12.31: each frame's sound registers
+              compared with the tune (title, map, rounds 1 to 5, lost lives,
+              game over, CONTINUE, initials, HURRY!); silence in pause, in the
+              menu and with S; most effects are a third to a quarter as strong
+              as the tune, the loudest, for tenths of a second, as strong.
+              Nobody has played it through yet: later rounds were reached with
+              the next-level cheat or from states of a recorded game.
+              NexClash: a whole recorded game (28 rounds, 195,356 frames)
+              compared with the paintings and the game's memory; the music
+              along 15 recordings. Tested with the memory above 768K filled
+              with garbage, not on a 1 MB machine. 2.0 was played on a ZX
+              Spectrum Next (KS3), 2026-12-30: good.
 
-  Replay      1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame,
-              nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee
-              round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL,
-              sky palette negatives 7 of 7, unit tests pass; game state equal
-              at every update against the plain build in JNext, 4 runs of 600
-              updates; R not compared. 1.1 (2026-11-07, nexclash main
-              102091f): every game bank byte for byte the published 1.0's;
-              only the start-up stub changed, the v2.10 fix-up; replay re-run
-              on this build: IDENTICAL on all 15 recordings (rainbow,
-              rainbownew and the 13 round recordings), 112468 frames, unit
-              tests and negative controls pass. 1.0: Dean Woodyatt's build
-              with a sky palette fix: rainbow_z80n_sprites + one ULA palette
-              entry (17, blue paper) set at each game frame start. RZX
-              IDENTICAL on rainbow.rzx (7178 frames) and rainbownew.rzx
-              (11799) and on 13 round recordings from a full playthrough
-              (rounds 1, 4, 5, 8, 9, 12, 13, 17, 21, 24, 25, 28 and the
-              ending; islands 1-7); diagnostic IDENTICAL; entry 17 = the model
-              at every game frame start (bright on islands 1 and 4-7, default
-              on 2-3); 7 negative controls on the palette writes detected;
-              rainbow.rzx and rainbownew unit PASS
+  Replay      2.1 (2026-12-30), Atari ST music: along 15 recordings (all seven
+              islands), 106,722 frames, the game's memory, registers and first
+              AY behind every hook as the game has them, and 85,540 frames of
+              the tunes register for register, two frames late at most; 20
+              planted faults, all found. 2.0 (2026-12-30): a recorded game
+              through all 28 rounds, 195,356 frames, with Painted scenery:
+              55,735 pictures of play and 2,618 looks at the pages compared
+              with the paintings and the game's memory, none wrong; 20 planted
+              faults, all found. The random numbers: with the clash fix and
+              with the painting, the bytes the game reads from the ROM, and
+              its own routine run 2,048 times from each of its eight starts,
+              are the 128K's; with the Next's own ROM there both checks fail,
+              as they must; with every line off the bytes were read back in
+              play. The clash fix's code in play is 1.7's, byte for byte. 1.2
+              (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash
+              branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts
+              and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette
+              negatives 7 of 7, unit tests pass; game state equal at every
+              update against the plain build in JNext, 4 runs of 600 updates;
+              R not compared.
 
-  Emulator    1.2 (2026-11-08): JNext 1.1.104 headless on a private copy of
-              the NextZXOS 26.11 card, real .NEXCLASH, default and two cheats:
-              /tmp/NEXCLASH.NEX equal to nxc.py, menu v1.2, loading screen,
-              title, round 1 and a lost life reached, frames viewed; 15
-              emulated minutes of soak with no freeze, sheet viewed; no person
-              played it. 1.1 (2026-11-07): JNext 1.1.104 headless on a copy of
-              the v2.09 card, Browser, the .nxc, the loader's menu, ENTER:
-              /tmp/NEXCLASH.NEX equal to the bare build (33639cab), the
-              loading screen, attract, credit, Insect Island round 1 play
-              reached, frames viewed; no person played it. 1.0: JNext 1.1.104
-              headless, this .nex with the P and immunity cheats, islands 1-7,
-              title, round intro and ending, beside Dean's f49494f2 with the
-              same keys: frames the same except blue-paper pixels turned
-              bright on islands 1 and 6; viewed; no person played it; JNext
-              1.1.104 headless through the real loader, 2026-11-03: chosen in
-              the Browser with every cheat on, /tmp/NEXCLASH.NEX equal to
-              apply
+  Emulator    OverSpec, from the Next's Browser on a virtual card: see tested
 
-  Coverage    owner-approved in JNext 2026-11-04; built on Dean's f49494f2
-              (loading screen stub in bank 32 as there); palette change only,
-              inks and game code untouched; emulator only; cheats proved in a
-              simulator on the original game: Infinite lives: both of Dean's
-              RZXs replayed with the POKE in bank 0: lives (25456) held at 2
-              through every death (plain 2, 1, 0, game over); DEC (HL) at FE56
-              ran with bank 0 paged; Immune except to water: free run from
-              rainbow.rzx frame 900, player idle: plain dies 3 times and game
-              over by frame 2803; with the POKE in bank 0 no death in 3000
-              frames; in bank 1 (as published) identical to plain; Press P for
-              next level: free run from frame 900, P pressed twice: round
-              (25455) 0 to 1 to 2, new island drawn; plain P pauses
-
-  Hardware    none
+  Hardware    2.0 played on a ZX Spectrum Next (KS3), 2026-12-30: good; 2.1
+              not yet
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

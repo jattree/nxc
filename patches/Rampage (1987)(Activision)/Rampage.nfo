@@ -1,0 +1,94 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Rampage
+  Publisher   Activision, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Rampage (1987)(Activision).z80
+  MD5         71ebedd5337b6bb4a5fbd053c5fdb195
+
+  File        Rampage (1987)(Activision).tzx
+  MD5         89da4297338cda1edb1dd016dd4a8eff
+
+  File        Rampage (1987)(Activision)[a].tap
+  MD5         ebff630feff598e206d187c46ff2de57
+
+  File        Rampage (1987)(Activision)[a].tzx
+  MD5         11ef631c3dbd5f75a56307c2ea14158b
+
+  File        Rampage (1987)(Activision)[t].tap
+  MD5         45ed5c1b610cde333149fe6ef6521173
+
+  File        Rampage (1987)(Activision)[t].tzx
+  MD5         3e199a937d291d38ccf578c2fdae1a1e
+
+  File        Rampage (1987)(Activision)[a2].tzx
+  MD5         b028433afb35fb5fdb3ea0bbbbf7fc3a
+
+  File        Rampage (1987)(Activision)[a3].tzx
+  MD5         61756b6a36bc590a7be7b3557cc1c3a4
+
+  File        ARCADE COLLECTION 05 - Rampage (1989)(Hit Squad, The)[re-
+              release].tzx
+  MD5         dca213198b7915d3f3c6e8e979b35afc
+
+  File        Rampage (1988)(Activision).z80
+  MD5         3237a7c6493b9fbf042ddcc071656b74
+
+  File        Rampage (1987)(Activision)[a].z80
+  MD5         4c78d60fe3dffde0f17c4f1f78187fc3
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+1.64% measured)
+
+  Note        New features: Each monster in its own colour on every building;
+              Ralph's knee without the square beside it (option); Optional: no
+              outline dots added by the build. Pictures: made from your own
+              copy of the game when it starts. Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them; Original Ralph leg: The plain square beside one of
+              Ralph's knees stays.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Activision, 1987, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-31 (NexClash record rampage)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,0 +1,437 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.zombie-calavera-prologue",
+  "revision": 1,
+  "game": {
+    "id": "zombie-calavera-prologue",
+    "title": "Zombie Calavera Prologue"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Ubhres Productions, 2010",
+      "files": [
+        {
+          "name": "Zombie Calavera Prologue (2010)(Ubhres Productions)(ES)(en).tap",
+          "kind": "tap",
+          "size": 37966,
+          "sha256": "91f04407b6c35467f17c74557a123954f3c1258a5ce28f2fdbac6508e5cb8537"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Ubhres Productions, 2010",
+      "files": [
+        {
+          "name": "Zombie Calavera Prologue (2010)(Ubhres Productions)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 38000,
+          "sha256": "c8f2d431965b13c8c094c95f400e92dc58d654a6ae972b865fefaa482f54ead1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Ubhres Productions, 2010",
+      "files": [
+        {
+          "name": "Zombie Calavera Prologue (2010)(Ubhres Productions).z80",
+          "kind": "z80",
+          "size": 38434,
+          "sha256": "619b20a700c74424075a35bf7bd5913055500f2f5d7830773302dce0a4dfe736"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Ubhres Productions, 2010",
+      "files": [
+        {
+          "name": "zombie_calavera_prologue.z80",
+          "kind": "z80",
+          "size": 38463,
+          "sha256": "29d80253317fbe2cb2657c56c6db4376bc62b8190b16086b6ef9853a30c2951a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "85857acf94cb9a17ca8c5c72de21d87ce0ef23ad0d2a6f4fd3a48e500d7e21bd",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c26a9c9f87e166811d65022165cf57ac76e7b850bd597b3151867f1ff067d11b",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Black edges"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "600adeccd12a338a9aa25893971f7474215359ec9506875f903350a3335f5713",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "colours",
+          "name": "No edges"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e08567e7b6b3413c1e7d86ffa8bcd83c73c2879461061122678be428d59c9f18",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "plain-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "3ea482b0f997d39bf066a9aeb4698bbb4e72c1918d63a097d7a918e2a8a75eda",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Black edges",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Black edges"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Black edges",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "stream-1": {
+      "label": "No edges",
+      "binding": {
+        "stream": 1,
+        "kind": "colours",
+        "name": "No edges"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "No edges",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 34 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 256,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 769,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 255,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 2815,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 260,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 4608,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2813,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 128
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Black edges"
+      },
+      {
+        "stream": 1,
+        "kind": "colours",
+        "name": "No edges"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "eaea36b4bb218836cce5e313e52cb937288f40b9d2e2b280e418dff9dff4f3d0",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Ubhres Productions, 2010",
+      "patch_by": "Bleugh",
+      "colours_label": "Coloured figures",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "zombie_calavera_prologue_sprites",
+      "nex_md5": "fb5c4dd927da3ace7c2fdd94d90830da",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Pictures: made from your own copy of the game when it starts.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "enhanced_1": "Coloured figures: one fixed colour a figure, with a black edge or without; off, every figure is black, as in the original.",
+      "enhanced_2": "Coloured figures: one fixed colour a figure, with a black edge or without; off, every figure is black, as in the original."
+    },
+    "patch_proof_sha256": "0304a00cd53b4f478d1dacdb97a674b0f4a62c1516182ffc6a38b18d63f962c7",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-31 (NexClash record zombie_calavera_prologue)",
+      "replay_when": "2026-12-31",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +4.11%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "6305abe913e9fc7bd66951c427da9af4520887a2fe79f458a2d8020d4d31674d"
+}

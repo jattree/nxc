@@ -265,6 +265,11 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
    - Every file in `c:/nxc` and each folder in it is looked at (F_OPENDIR, F_READDIR; a folder's `.` and `..` are not
      entries), but `INSTALLED.TXT`, `NEWS.TXT` and `LAUNCH.DAT` in `c:/nxc`, the clips, and the loader's build cache,
      the folder `c:/nxc/_cache`.
+   - **Folders not looked into** (since 26.12.31). A folder of `c:/nxc` of whose files, the clips aside, the record and
+     the new list say the same (each path, size and CRC) is not opened: NextZXOS searches `c:/nxc` for each folder
+     opened, longer the more there are (150 ms each on a card with 280, and that was most of the time U took). Its
+     files stay in the record. So a file the player has deleted or changed there stays as the player left it until a
+     release changes that game, when the rules below hold. INSTALL.NEX's UPDATE still looks into every folder.
    - **Patch ownership.** When the record and the new list agree on the path, size and CRC, and the card file has
      that size, leave it in place without reading it. Before replacing or deleting a recorded file, read its CRC
      and compare it with the record. A local edit is left in place and omitted from the new record. An unrecorded

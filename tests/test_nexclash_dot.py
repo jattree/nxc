@@ -103,6 +103,14 @@ def row(key: str, label: str, value: str) -> str:
     return (key + " " + label)[:32 - len(value)].ljust(32 - len(value)) + value
 
 
+def no_limit(before: bytes, now: bytes) -> bytes:
+    """A .nex that carries its menu as a version before 26.12.31 made it, with that menu's limit of two choices taken out:
+    its one byte goes from 2 to none (255). Nothing else may differ; `now` only says where the byte is."""
+    at = [i for i, (a, b) in enumerate(zip(before, now)) if a != b]
+    assert len(before) == len(now) and len(at) == 1 and before[at[0]] == nxc.OLD_HOLD, (len(before), len(now), at[:8])
+    return before[:at[0]] + bytes((nxc.NO_CAP,)) + before[at[0] + 1:]
+
+
 def text_of(patch: bytes, tag: bytes) -> dict[str, str]:
     for t, d in nxc.blocks(patch)[1]:
         if t == tag:
@@ -649,7 +657,7 @@ class Cobra(Base):
         # The menu's page is taken first; the rebuild's own check then wants 6 more, and says only what it needs.
         for free in range(1, 7):
             m, failed, message = self.run_cobra(free_pages=free)
-            self.assert_refused(m, failed, message, "Not enough free RAM: needs 48K")
+            self.assert_refused(m, failed, message, "Needs 48K free RAM")
             self.assertEqual(m.free_pages, free)
             self.assertGreater(len(m.screens), 2)              # past the menu
         m, failed, message = self.run_cobra(free_pages=7)
@@ -1246,27 +1254,27 @@ class Choices:
                 self.assertEqual(m.clean(), [])
                 self.assertEqual(bytes(m.written[NEX if fix else Z80]), self.want(fix, which, trainer))
 
-    def test_enhanced_is_ignored_with_the_fix_off_and_the_choice_kept(self) -> None:
+    def test_enhanced_goes_with_the_fix(self) -> None:
         one, fix_key, set_key = self.lines()
-        # Its key does nothing with the fix off.
-        m, failed, message = self.run_it([fix_key, set_key, set_key, "enter"])
+        shown = "[ ON]" if len(self.sets) == 1 else f"[{self.sets[0][:12]}]"
+        # Its key with the fix off turns the fix on too.
+        m, failed, message = self.run_it([fix_key, set_key, "enter"])
+        self.assertFalse(failed, message)
+        self.assertEqual(bytes(m.written[NEX]), self.want(True, 1, False))
+        self.assertIn(val("Enhanced colours", "[OFF]"), m.screens[-3])
+        self.assertIn(val("Enhanced colours", shown), m.screens[-2])
+        self.assertEqual(len(m.screens), 5)          # before, the fix on, off, on with the set, after
+        # The fix off turns it off, and on again leaves it off.
+        m, failed, message = self.run_it([set_key, fix_key, "enter"])
         self.assertFalse(failed, message)
         self.assertEqual(bytes(m.written[Z80]), self.game)
         self.assertEqual(m.peak_pages, 0)
-        self.assertIn(val("Enhanced colours", "[N/A]"), m.screens[-2])
-        self.assertEqual(len(m.screens), 6)          # before, default, fix off, its key twice, after
-        # So back on: still off.
-        m, failed, message = self.run_it([fix_key, set_key, fix_key, "enter"])
-        self.assertFalse(failed, message)
-        self.assertEqual(bytes(m.written[NEX]), self.want(True, 0, False))
-        # A choice made first survives the fix going off and on, and is shown again.
+        self.assertIn(val("Enhanced colours", shown), m.screens[-3])
+        self.assertIn(val("Enhanced colours", "[OFF]"), m.screens[-2])
         m, failed, message = self.run_it([set_key, fix_key, fix_key, "enter"])
         self.assertFalse(failed, message)
-        self.assertEqual(bytes(m.written[NEX]), self.want(True, 1, False))
-        shown = "[ ON]" if len(self.sets) == 1 else f"[{self.sets[0][:12]}]"
-        self.assertIn(val("Enhanced colours", shown), m.screens[-2])
-        self.assertIn(val("Enhanced colours", "[N/A]"), m.screens[-3])
-        self.assertIn(val("Enhanced colours", shown), m.screens[-4])
+        self.assertEqual(bytes(m.written[NEX]), self.want(True, 0, False))
+        self.assertIn(val("Enhanced colours", "[OFF]"), m.screens[-2])
 
     def test_the_key_steps_through_what_there_is(self) -> None:
         one, fix_key, set_key = self.lines()
@@ -1534,13 +1542,13 @@ class Choices:
         ld      hl,blk_pos
         ld      de,set_tag
 """)],
-        "the key taken with the fix off": [("""        ret     z                       ; the main line is off: nothing
-""", """        nop
+        "the fix not turned on with the key": [("""        ld      (hl),1
+        call    md_value                ; as the line reads now
+""", """        call    md_value                ; as the line reads now
 """)],
-        "a set applied to the plain game": [("""        xor     a                           ; with the fix off, no set applies
-        ld      (set_choices),a
-        ld      (set_choices+1),a
-""", "")],
+        "a set left on when the fix goes off": [("""        jp      md_rules.fail           ; the main line off: every set and toggle off
+""", """        ret
+""")],
         "a chunk left over is passed": [("""        pop     hl
         jp      nz,bad_patch
         ld      de,REC
@@ -1620,12 +1628,12 @@ class Choices:
         if name == "the output's CRC not checked":
             m, failed, message = go([set_key, "enter"], self.forge_set([], crc=zlib.crc32(base) ^ 1))
             return not failed
-        if name == "the key taken with the fix off":
-            m, failed, message = go([fix_key, set_key, fix_key, "enter"])
-            return bytes(m.written.get(NEX, b"")) != base
-        if name == "a set applied to the plain game":
+        if name == "the fix not turned on with the key":
+            m, failed, message = go([fix_key, set_key, "enter"])
+            return bytes(m.written.get(NEX, b"")) != nxc.apply(self.patch, game=self.game, colours=self.sets[0])
+        if name == "a set left on when the fix goes off":
             m, failed, message = go([one, set_key, fix_key, "enter"])
-            return m.peak_pages != 6
+            return val("Enhanced colours", "[OFF]") not in m.screens[-2]
         no_bank = next(b for b in nxc.ORDER if not base[18 + b])
         a_bank = next(b for b in nxc.ORDER if base[18 + b])
         if name == "a chunk left over is passed":
@@ -2208,7 +2216,7 @@ class LargeSets(Base):
                     print(f"\n{name}: {'enhanced' if key in keys else 'default'}: {m.ticks / (28_000_000):.2f} s at 28 MHz with no file I/O, "
                           f"8K for the menu + {pages * 8}K", flush=True)
             # one page short, either way: refused after the menu, naming what the rebuild needs
-            for keys, free, said in ((["enter"], 6, "Not enough free RAM: needs 48K"), ([key, "enter"], 9, "Needs 72K free RAM")):
+            for keys, free, said in ((["enter"], 6, "Needs 48K free RAM"), ([key, "enter"], 9, "Needs 72K free RAM")):
                 with self.subTest(name, keys=keys, free=free):
                     m = self.machine({"patch.nxc": f, nxc.targets(f)[0]["file"].lower(): g}, keys=keys, total_pages=96, free_pages=free)
                     failed, message = m.run('"patch.nxc"')

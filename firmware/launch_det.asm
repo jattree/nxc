@@ -514,9 +514,12 @@ det_played:
         sbc     hl,bc
         ld      b,h
         ld      c,l
+        ld      a,b                         ; (the last of a full list: none after it)
+        or      c
         pop     hl
+        jr      z,.up
         ldir
-        ld      hl,rc_n
+.up:    ld      hl,rc_n
         dec     (hl)
         ld      de,(d_game)
 .top:   ld      (d_game),de
@@ -1658,6 +1661,8 @@ options:
         call    map2
         ld      hl,s_options
         call    d_head
+        ld      a,1
+        ld      (d_main),a
         ld      de,k_main_line              ; main_line=none: the menu has no main line
         call    .menu
         jr      c,.main
@@ -1670,6 +1675,7 @@ options:
         inc     de
         or      a
         jr      nz,.nl
+        ld      (d_main),a                  ; (0: its place goes to a cheat, .trainers)
         jr      .colours
 .main:  ld      de,k_fix_label
         call    .menu
@@ -1736,7 +1742,7 @@ options:
 .trainers:                                  ; room: of ten, less the lines above, at most eight
         ld      a,(d_cn)
         or      a
-        ld      a,1
+        ld      a,(d_main)
         jr      z,.r1
         inc     a
 .r1:    ld      c,a
@@ -2232,6 +2238,7 @@ dw_to:          dw      0
 d_cn:           db      0
 d_found:                                    ; (cleared for each card)
 d_blocks:       db      0
+d_main:         db      0                   ; the menu's main line: 1, or 0 with main_line=none
 d_hlp_got:      db      0                   ; HLP1 read (its first byte)
 d_inf_at:       ds      8                   ; INF1's place and length in the patch
 d_prf_at:       ds      8

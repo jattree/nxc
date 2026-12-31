@@ -1,0 +1,382 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.anarchy",
+  "revision": 1,
+  "game": {
+    "id": "anarchy",
+    "title": "Anarchy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Rack-It, 1987",
+      "files": [
+        {
+          "name": "Anarchy (1987)(Rack-It).z80",
+          "kind": "z80",
+          "size": 33184,
+          "sha256": "dd0dd485c092bab9df4491a6d1d96702db272b5cead37cd3c9c5f8f602887a4d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Rack-It, 1987",
+      "files": [
+        {
+          "name": "Anarchy (1987)(Rack-It)[a].z80",
+          "kind": "z80",
+          "size": 33216,
+          "sha256": "9a1b9a9b25685dfe5bba5300cce3a79749579358b1c03aac3edc3b7659eb6991"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Rack-It, 1987",
+      "files": [
+        {
+          "name": "Anarchy (1987)(Rack-It)[a2].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "887cc87af91696caedad87f82fb359af4876ed40eb9e7879c0515a10e7b3697c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Rack-It, 1987",
+      "files": [
+        {
+          "name": "Anarchy (1987)(Rack-It)[a3].z80",
+          "kind": "z80",
+          "size": 33188,
+          "sha256": "fa229c32925cbec2b6413d4b3e64b4021964633a3f7fdab8f40905b74df184fd"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Rack-It, 1987",
+      "files": [
+        {
+          "name": "Anarchy (1987)(Rack-It) [2].z80",
+          "kind": "z80",
+          "size": 33214,
+          "sha256": "6eee4cd779e0571f81e3b15f451886047bdcb953741fa5a0ed40ba7efc8b1d46"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "af13116216d831eccd060e170ddd948d490b39ba8c7264edeb5f62c0f85be40d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6f18f58bde4f71c5b779ba6d3a85ad47dbb6495a36bf81bd2b4d73d4b08a86f1",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "979742fdcb7afae6587d7ee33e8021d8ed6911e1afc04cbf7aa81a92b8c93465",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f2465a096f624fb49a90ef70468ea149eb2ee9bb04baa1624af0cce9c20f1d01",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9662e2c1b80d7854458385b59acfa97cda1ea3edf0568b1d3ed88c71317c6a28",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "plain-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "5881b9131aef83189062b1f8ce4860f33b2db2b4658b85e9cebe81b8352dcd8a",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "43f0906f0ffc75af1ad6014123bb55a303c2320db202bcd40873a46f7412b877",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "78c861fad95833b994b112e3c85e35b468b3e8f6530be03905f3f92a520ed9ea",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-0": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "67b8223ef161dd0d282fffee7002a4d281b1b8daf83ad4f64a8edb776c0ea3c6",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original look",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original look"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "everybody in the floor's colours, as the original shows it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 4864,
+          "length": 32
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original look"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "9bee61858b9b3d063f3301cef40977ab659558c3a4f8c7f0b5071e3e2bb87dab",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Rack-It, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "anarchy_sprites",
+      "nex_md5": "c4468195e391a3cf2f964a3eb221701c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "New features: machines and tank keep their colours while the floor flashes. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original look: Everybody in the floor's colours, as in the original."
+    },
+    "patch_proof_sha256": "a0b770b9a9cc89828eebc674c6c0004d8a9e729b398f9803cc36f360cd504abd",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-29 (NexClash record anarchy)",
+      "replay_when": "2026-12-29",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "d299a7a2071f3fb8d557cb95a2ed02eb3eefff4dd14a36d26d19f767b51c140e"
+}

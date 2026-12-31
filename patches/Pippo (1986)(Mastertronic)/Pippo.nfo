@@ -1,0 +1,70 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Pippo
+  Publisher   Mastertronic, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Pippo (1986)(Mastertronic).z80
+  MD5         ba013e4dd402d3c216aecc90811252e9
+  Source      TOSEC, ZXDB
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        New features: Smooth movement, one pixel a frame. Pippo and the
+              things on the board are hardware sprites in fixed colours; the
+              board, panel and text stay as the game draws them. Enhanced
+              movement, off at the start, lets the figures glide where the
+              game moves them 4 pixels at a time. Keys: S past the pictures, 0
+              starts, Q, A, O and P move, or a joystick from the menu. Hold G
+              and H together in play for the cheats.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  One life only
+
+  The published POKE for Pippo, as collected in the Tipshop and the Super
+  Collection .pok files. New here: One life only.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Mastertronic, 1986, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash: the hooks compared with the original over a recorded
+              game; simulated boot. Played on a ZX Spectrum Next (KS3),
+              2026-12-30: good; since then only the springs that follow a
+              burst have a colour of their own.
+
+  Replay      The same hooks, built from a recorded game's own start:
+              identical over the recording (NexClash record pippo). This build
+              starts from the released file.
+
+  Emulator    OverSpec, from the Next's Browser on a virtual card: menu, play,
+              every cheat, the cheats menu in play (G+H), each option and the
+              clash fix off.
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

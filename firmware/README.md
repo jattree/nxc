@@ -13,9 +13,11 @@ nothing beyond that. It has not run on an official Next board.**
 
 The file is longer than 8K, in one piece, which NextZXOS allows. It needs nothing else on the card. It reads sets as `SET2`; a patch made with `SET1` plays with no enhanced line, and has to be made again. It reads a `SET3`, an option that needs more memory and adds banks of its own (spec, "SET3"): it asks NextZXOS for the total of ZX memory (`IDE_BANK` through `M_P3DOS`, H = 0, L = 0, the answer in E) before the menu and at ENTER, shows the line as `[N/A]` with the help `Needs a 2MB Next` when there is too little, and otherwise builds it, its added banks from zeros, with any set of the other kind, toggles and trainers chosen besides, each set's CRC term from the `SET3`'s table (`big_term`), and no chunk of another set taken on a bank it adds (`big_slot`). Since 2026-11-30: a loader from before refuses a `SET3` with another set or toggle as needing a newer loader. SPACE writes the bare `.nex` when a patch has one, as this command writes no carrier. That code runs from the menu's page mapped at 0x6000 (`big_call`), as the command's 8K is full; `check_screen` and `all_banks_available` moved there too, to make room. Tested on the Z80 harness (`tests/test_nexclash_ram.py`) and in JNext 1.1.104 with NextZXOS v2.09 and 26.11 card copies, where 1MB is NextZXOS's answer set to 96 by a script, as JNext's memory is a fixed 2MB. Not run on a Next. A `SET3` with other sets, toggles and trainers: every menu combination of the 31 published patches with a `SET3`, 117 runs, 16 of them 3D Stock Car's (Backgrounds, Enhanced colours, Engines, a trainer), was byte for byte what `nxc.py` writes, on the Z80 harness with NextZXOS saying 2MB, with the games to hand; not in JNext, not on a Next.
 
+It offers five toggles (from 26.12.31; four before), `TOGGLES_MAX`, and lets every line be on at once (from 26.12.31; at most two sets and toggles before, in a patch without `OPR1`). A sixth leaves a tape's third part no room under the variables, which end where the key state starts. With INF1's `main_line=none` the main line's place among the ten goes to a trainer: ten lines are counted before the menu, and `nb_menu` takes one trainer back once it knows that there is a main line and eleven lines. Tested on the Z80 harness (`tests/test_nexclash_five_toggles.py`). Not on a Next.
+
 INF1's `toggle_on_1` to `toggle_on_4` (from 26.12.16; spec, "INF1"): the toggle line of that choice shows the name given and reads `[ ON]` with its set not chosen and `[OFF]` with it, the other way round, the build unchanged (chosen, the set is built). The pack check's part reads the names (`nb_names`, `mp_ton_in`) and notes each toggle line's choice (`mp_ton_note`); `menu.asm`, only with `MENU_TOGGLE_ON` (the command's own menu, never a stub, whose bytes stay the same), asks it for a line's name (`mp_ton_line`) as it draws the line, its value, and the rules' "Also on/off". The description keeps the set's own name, so that a `.nex` that carries its menu is as `nxc.py` writes it. Tested on the Z80 harness (`tests/test_nexclash_toggle_on.py`). Not in JNext, not on a Next.
 
-With INF1's `build_screen` (spec, "INF1"), ENTER with the main line on reads a screen the game file itself holds, 6,912 bytes at the offset given, straight to the display before anything is checked, with `Patching` on the last line and a dot for each bank made. Tested on the Z80 harness (`tests/test_nexclash_build_screen.py`); on a Next (Dean's, 2026-11-22) one tape patch showed its loading screen from ENTER and started. Not in JNext.
+With INF1's `build_screen` (spec, "INF1"), ENTER with the main line on reads a screen the game file itself holds, 6,912 bytes at the offset given, straight to the display before anything is checked, and leaves it as it is: from 26.12.31 only the mascot in the border says that it patches (the owner, 2026-12-30). `Patching` and a dot for each bank made, on its last line until 26.12.30, are left for a machine with no page to spare for the mascot (`scr_bank`, `look_page`). Tested on the Z80 harness (`tests/test_nexclash_build_screen.py`); on a Next (Dean's, 2026-11-22) one tape patch showed its loading screen from ENTER and started. Not in JNext.
 
 While the menu waits for a key, the command makes the key and the keyed check that the clash fix needs (spec, "INF1", "The key during the menu"): a piece of at most 1K of the game or the patch each time round the menu's key loop, about 2 ms at 28 MHz, in a page of its own taken with the menu's, mapped at 0x8000 only while it works with the stack in the 8K, and freed when the menu ends; ENTER does what is left, 6K at a time into the same page (until 2026-11-30 1K, which in JNext made the rest of a 1.17 MB patch's check 13.3 s, now 6.0 s; the harness gives file calls no time, so it shows no change), and unlock then takes the state as it was left. With `build_screen=nex` the patch's own ULA loading screen (`SCR1`) is decoded to the display at ENTER, once the check has passed. Tested on the Z80 harness: the R-Type patch (577K, its `.z80` 112K) showed its loading screen with `Patching` and wrote the same `.nex` byte for byte, the key 2.9 s after an immediate ENTER and none of it after the menu. Not run in JNext or on a Next.
 
@@ -373,7 +375,7 @@ and BACK, C or BREAK there ends it with no report and `%x` 3, which NXCHAND.BAS'
 **The hand-off** (`../sdcard/nextzxos/NXCHAND.BAS`, `../tools/nxc.py`'s `handoff_bas`): merged into the snapshot
 loader (`c:/nextzxos/snapload.bas`, lines 10 to 3120) by the Browser's NXC line and by the NXC Games item, which then
 GO TO 0 after the loader. Line 0: `IF %x=1 THEN CLS:.nexload nexclash.nex`, the loader's `.nex`; `%x` 2, the `.z80`,
-goes on to the snapshot loader's lines. Line 1: `IF %x=3 THEN GO TO 9000`, the loader's menu left when NXC Games
+goes on to lines 2 to 7 and then the snapshot loader's lines. Line 1: `IF %x=3 THEN GO TO 9000`, the loader's menu left when NXC Games
 started it. Line 9000: `%x=0`; 9001: `.nxc back`, then for a game chosen there `MERGE "c:/tmp/nxcgame.bas"` (its d$
 and p$), `CD d$`, `.$ nxcload p$`, `CD "c:/tmp"` and `GO TO 0`, as the item does; 9002: none chosen (BREAK, or the
 pad's C or Main menu), `GO TO 9999` ends the program, and NextZXOS shows its main menu again (seen in OverSpec,
@@ -381,6 +383,15 @@ NextZXOS 26.11). So cancelling the patch menu lands back in the list, on the sam
 from the item as every card has it (unchanged): only the loader and this file are new, and they go out together, as a
 hand-off that only knows `%x` 1 would take the loader's 3 as a `.z80` and load a stale one. `%x=0` has a line of its
 own, as a dot command after it on the same line was not run. From the Browser the loader's cancel stays `Cancelled`.
+
+**No page before the original game (from 26.12.30).** The snapshot loader shows its page of options, "To begin loading,
+press ENTER", for a snapshot that has none saved. With every line of the menu off, that page stood between ENTER and the
+game. Lines 2 to 7 of `NXCHAND.BAS` ask NextZXOS's `.metadata` for the game's saved options as the loader does, and only
+if there are none save the loader's own defaults, `l0001E0000`: 3 MHz, the hardware as the page has it, the joysticks
+left as they are. Options a player has saved for a game are kept. `.metadata` needs NextZXOS 2.09; where it is missing or
+fails, `ON ERROR` goes on to the loader, which does as it always did. Tried in OverSpec (NextZXOS 26.11), from the Browser:
+three games on a card without options start straight from ENTER; a game with 7 MHz saved for it starts at 7 MHz; without
+`.metadata` on the card, a stand-in for an older loader is reached. Not on a Next yet.
 
 **The pad** (`launch.asm`, `launch_box.asm`, `launch_box0.asm`, `pad_art.asm`). Port $1F, as the loader reads it
 (`scan_pad`, `pad_code`: bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A, 7 START; none for $FF or two opposite
@@ -791,7 +802,7 @@ nothing until it is let go, and a stuck one never acts.
   as they were saved.
 - FIRE on a line does what its number key does, rules and the "Also" rows included; on `PLAY` what ENTER does, on `BACK`
   what BREAK does. Left and right step a line of more than two values (colour sets, languages) back and on, where its key
-  would change it (the main line on; from off only with room for one more); on any other line they do what fire does, and
+  would change it (from off, the main line comes on with it, and only with room for one more); on any other line they do what fire does, and
   on `PLAY` and `BACK` nothing. START plays, C goes back, and A shows the marked line's help as its key does, changing
   nothing (no help: nothing).
 - The marker, `PLAY` and `BACK` show from the first press, or from the start when NextREG $7F held $50 as the command
@@ -807,6 +818,16 @@ nothing until it is let go, and a stuck one never acts.
   Games and `INSTALL.NEX` do. In I/O mode (111, its pins another device's) it is left alone and never read: no joystick
   in the menu, and no joystick's view for NXC Games' $50.
 - At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
+
+**Every line starts off (from 26.12.30).** `mp_head` writes state 0 for every line, the main line too, so ENTER alone
+writes the player's own game. A set's or a toggle's line needs the rebuilt game, so its key turns the main line on with
+it (`md_fix_with` in `menu.asm`), and the main line off turns every set and toggle off (`md_rules.fail`). A line of
+`colours_on` or `toggle_on_N` reads `[OFF]` while the main line is off, and turning the main line on is all it needs.
+`[N/A]` is left for a pack that is missing or damaged (`mp_pack_there`) and a set with too little memory. All of it is
+behind `MENU_FIX_KEY`, defined by the command alone: the stubs of a `.nex` that carries its menu, whose main line is
+fixed on, keep their bytes. A trainer whose bank only the rebuilt game has stops with `Cheat needs fix ON`
+(`load_pokes`). `tests/test_nexclash_starts_off.py`; every other loader test opens its menu with the main line on
+(`fix_on` in `tests/nexclash_harness.py`).
 
 **No main line (from 26.12.16).** A patch whose `INF1` says `main_line=none` (spec, "main_line") has no main line:
 the pack check's part, read in for every patch, reads the key before the lines are counted (`nb_names`, `mp_main_line`, `no_main`), leaves the line out, and every line
@@ -840,8 +861,8 @@ for three to decode sets in when the patch has any.
 **Assumed, and tested only in JNext running the card's own NextZXOS v2.09:** that all of the above behaves the same on
 a Next, including the Browser's 8.3 matching, the merge at line 0, `cd` before `.nexload`, and the Enter that chose being
 cleared from `FLAGS` (bit 5, or `PAUSE` and the snapshot loader see it). The snapshot loader keeps per-file options under
-`/tmp/NEXCLASH.Z80`, so options set for one game apply to the next one started this way. Its "To begin loading, press
-ENTER" page shows the first time, as it does for any snapshot.
+`/tmp/NEXCLASH.Z80`. Its "To begin loading, press ENTER" page shows for every snapshot with no options saved: in OverSpec
+(NextZXOS 26.11) again for a second game started this way, so from 26.12.30 the hand-off saves the defaults (above).
 
 ## Testing on the Tang
 
@@ -853,8 +874,8 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 3. Cobra starts: any key, any key, hold 1, then P and O to move. Sprites stay clean over the backdrop.
 4. Space and Enter with the clash fix off reach the snapshot loader. Number keys toggle the trainers; with Infinite lives
    on, the lives stay at three.
-   With a patch with sets, a set's key steps through them, the `.nex` has the chosen ones, and with the fix off each line reads
-   `[N/A]`.
+   With a patch with sets, a set's key steps through them and turns the fix on, the `.nex` has the chosen ones, and with the fix
+   off each line reads `[OFF]`.
 5. Press Break at the menu: it stops with "Cancelled". Rename the game: it is still found. Put another file of the same length in its place: it refuses and names the file.
 6. After a refusal, `.MEM` (or the menu's free RAM figure) shows the same as before: the pages are freed.
 
@@ -1130,7 +1151,7 @@ as it is with the fix off and no trainer, which takes no pages, has none.
 
 **Where it lives.** In a part of its own (`lk_*`, "the patching look" in `nexclash.asm`), read at the build's start
 (`big_look`, from `work_begin`) into an 8K page taken after all the build's own, the last, and run from it at 0x6000
-as the packed part is. With no page to spare it is not shown, and the build is the same. `after_os`, which every call
+as the packed part is. With no page to spare it is not shown, the build is the same, and a loading picture has `Patching` and its dots on the last line instead. `after_os`, which every call
 to NextZXOS passes through, calls it (`look_end`) while the build's pages are in; `finish` calls it at the end, on a
 refusal and on the hand-off alike, and there it hides all 128 sprites, puts NextReg $15 back and gives its page back. It
 changes only NextReg $15 (sprites on, over the border, bit 5 clear so that no clip window applies there, sprite 127 on
