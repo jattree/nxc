@@ -1,0 +1,155 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.wwf-wrestlemania",
+  "revision": 1,
+  "game": {
+    "id": "wwf-wrestlemania",
+    "title": "WWF WrestleMania"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Ocean, 1991",
+      "files": [
+        {
+          "name": "WWF WrestleMania (1991)(Ocean)(128K)[m].tzx",
+          "kind": "tzx",
+          "size": 209498,
+          "sha256": "224295daad262fe577011c9f61c1b59d817d755b93642c8727c50a7563da6d7c"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Ocean, 1991",
+      "files": [
+        {
+          "name": "WWF WrestleMania (1991)(Ocean)(128K).tap",
+          "kind": "tap",
+          "size": 209329,
+          "sha256": "40eb994b5bacf16d73d3912c1dc70ff4e972cfa712ced2b004f121613bbfbccb"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c7660251ab9c44884b925fb3f40be2d2aa5c625981795598e19917514029f1fc",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "af6a1a302c524347c4d37561fba4ccd125850fa02a8e357ee9ba477425c37ed9",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "afe661334d04bd9aca4058cf585ccb52a1d63730e2eb8300da32a81fd0157474",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Ocean, 1991",
+      "patch_by": "Bleugh",
+      "main_line": "none",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "wwf_wrestlemania_sprites",
+      "nex_md5": "f20ab40aac1be8f770b1b1461121c73f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "New features: Opponents load from memory, no tape prompts; The wrestlers in colours of their own; NXC option: no figure outlines. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "172eb2d8d8c4a9e941116e032e0207ef3422a64dcaef2c6d7265a50b3d2c0da0",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-31 (NexClash record wwf_wrestlemania)",
+      "replay_when": "2026-12-31",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.26%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "6f9649f99509d5e7ccbec1416f3f3ef82aa7e838b45894d5fe43e91af5364c72"
+}
