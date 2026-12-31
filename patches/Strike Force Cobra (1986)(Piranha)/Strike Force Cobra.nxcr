@@ -1,0 +1,284 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.strike-force-cobra",
+  "revision": 1,
+  "game": {
+    "id": "strike-force-cobra",
+    "title": "Strike Force Cobra"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Piranha, 1986",
+      "files": [
+        {
+          "name": "Strike Force Cobra (1986)(Piranha).z80",
+          "kind": "z80",
+          "size": 43378,
+          "sha256": "fed8a64e70f39c6f7c41b2f85742720e24408c2bee93cb200bd5ebdb2f8ebdcc"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Piranha, 1986",
+      "files": [
+        {
+          "name": "Strike Force Cobra (1986)(Piranha) [2].z80",
+          "kind": "z80",
+          "size": 43428,
+          "sha256": "397250d6aa203b685547869593c8436d9d3971edda9a0ba51e2900b83c6ae87d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Piranha, 1986",
+      "files": [
+        {
+          "name": "strike_force_cobra.z80",
+          "kind": "z80",
+          "size": 43428,
+          "sha256": "e5db5819c10de4ec8639927b8cd46991fe04ed56e60570ab918aa72fcaed27dc"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "5aa9963b6039dc17647969f002ee2be113933dc68256beb557f20dc9f7cc2f6e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d1106fd573b984864e4ad7dac02c994e17fffe4ef099da34a9e73bf2fb314694",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c4b7404464f415844192a63cc05c584642244a97acc9064a50f74abdf993fb5d",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9d0cbcd59a28b6147537c1ba5eefb8ba130af9ee6da9fa10bfdee4dbbef479ee",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "12123858aad7e3f21e135529e92fd33a7282132656de709a48cd8e51f654483f",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "plain-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "03c1473d91c0d2af174830d2572f33f196b8d01b6c3decd7f4713271d820f045",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-0": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "611b2d1791674ec4582281f3083bfb303788395ba9a64d24f778804834306b24",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "a34ae8e2b9def6b5237b5e9fe52fdb06366f97fa398f759344dca3050cf2e077",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Piranha, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "strike_force_cobra_sprites",
+      "nex_md5": "07162c37c33f5557b8bd153c2b1195ac",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+    },
+    "patch_proof_sha256": "8cc19199ffefd724b5bb7fae7bb7894d687b3728cfd4e8a26537b41e1eea71a4",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record strike_force_cobra)",
+      "replay_when": "2026-12-26",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.48%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "1fc8128099cf8e3f2ea5bd856761203cbcd926a55690753b0910e28e3f65c0be"
+}
