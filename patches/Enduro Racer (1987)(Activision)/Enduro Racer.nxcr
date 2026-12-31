@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.enduro-racer",
-  "revision": 5,
+  "revision": 1,
   "game": {
     "id": "enduro-racer",
     "title": "Enduro Racer"
@@ -159,7 +159,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "3673806fe38163a2c1d16be7b021784f4de6f728d2973208759b1322e2215e52",
+      "banks_sha256": "8ae65009a7787db99b30a09b8fbdef9bd5bda3eb04e54f6ffc6e43d333a1a140",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -186,7 +186,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "c142c63f8cdeec3f8742764e139dcae77a20572066435065f9e0ab87cdfa2fd9",
+      "banks_sha256": "b2bc6050d94b863d9eadd87c962648f90e3b84d55fbcac0249eab7c1df9bfccc",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -213,7 +213,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "9c1a53eef34e4d2b9795e428c3ea4e93c79e7f90a3887fe625bb9cbd76c10b0b",
+      "banks_sha256": "fa2010f891bed78633ebd302db735ba203adb3870939d9940610cc69b28bb5ce",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -240,7 +240,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "c281fb50e6a747015eaca634ae739e774b200beebe31df88b4adb2cd7500a239",
+      "banks_sha256": "0660782daa789ac599000392f167e4477eb749659762f14321e8bd4e0b51bf5f",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -273,7 +273,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "9d608023598ff1d7bee9b4b8dd3e0a924509e44e867920befff2fc803e69c011",
+      "banks_sha256": "7befd0b36f6bb83067b2d50141279c05d38a0bc2ac19a69aef30838c38fb915b",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -305,7 +305,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "7c901d8a2ace5bbb49fac25d47d035320293f4ca655cf15aa07e41b2a76de7de",
+      "banks_sha256": "73425bd6cc8d64b768b96de09f8c83dbba29cd0f5c0d38481f874a84b47d352b",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -338,7 +338,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "62ca74913f5c385dc2b54511f4e593509de2da9bd0420faeb61b69be885ef45b",
+      "banks_sha256": "274ad1d138b6e681ceac0768836b89c25461ffa32da02fcd9ef41ed79cc5cb52",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -371,7 +371,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "9d20589e0c145fb68b2f4f4399cbd8596accd76937828d6dd335d887ee8d4346",
+      "banks_sha256": "52c5a60f06104ca3b5fed4797769f537efd0603299d0e67a76974597b978b4ff",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -408,7 +408,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "d71e120e21aee28151840ce2b6fa8fdd1cab42f75c36ad946356c794d1b6ee5c",
+      "banks_sha256": "4ceb074cb68ba63f101e0b1409287b8044492d39a247f78e5065e3afae69f2eb",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -446,7 +446,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "a80926dbc37760400556fc0767af4459926a09277088bda493cb730691cfd051",
+      "banks_sha256": "8d368a9c4de2507d8f8df5c8d9ba0151597d02611e3768ca2fe708fbc20fa71d",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -483,7 +483,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "5046bbb9ab617b85d2e8cfb6846209dd847f301aa2dc446797a22951e7eddb21",
+      "banks_sha256": "643d4d69c396fda63d9881ccfd5e0905a5fac2ea63f64152e9c33dce2dbea091",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -526,7 +526,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "090ee5240b6f83f76d9176600c945c87d86c71c6812969a13ee0bfb9a300a454",
+      "banks_sha256": "855944907a7fea1ff7c92c0a063ac9f6377a9171e731a8833a50f735b0044b4e",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -554,7 +554,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "9fc1c30015bc2538f30f41975283095e0152cfc44c2265d5b43f6e527e14a815",
+      "banks_sha256": "1ef94949639abd9421e3e8eb6f908d1c9de42bbf6c800795cb0fa06be5528445",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -587,7 +587,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "81c6d56aa0359556bceb17b957508b176aa480ff98bc7b950702b7524bfba332",
+      "banks_sha256": "4e9bf7dbc821968164178c0b308a18f089bd35e0deaf940714f1b65d143948cb",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -620,7 +620,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "893f103ef2bca0593a26798ae4bbfdb8e849d0cfb99e75ac10bf37290cb30b77",
+      "banks_sha256": "2c11ab252ff607375aa4df45aa3d38bc89d8aba388779c8ebe4153e3f5daee17",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -653,7 +653,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "b594ca54ed225cecafb35a45b373d8ea3e1f32bea5db4a3a6b8f10b68762f305",
+      "banks_sha256": "34cd35d730c6382b028a5870e26db709757a28bb73baf4e7d70001e9029c9e43",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -692,7 +692,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "35516121b033ba4c79add4319802505081830fcc41c2ad0180ae59fc3f155c8f",
+      "banks_sha256": "a88b00e0605232b043ef087a0e0111fa4e28926a1c6fb992d297adf36e2ba35b",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -730,7 +730,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "c00e7c73bf002c308fbaec8ce7d87fda6edca13cf3ae438bd2628ba254b75b85",
+      "banks_sha256": "ad87200126966faecee1b57ceae0e0ed3b7762082636cd5bbc6b8d7c523fe860",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -769,7 +769,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "1135c429ca4706e0164bc15618c9d9135e61a53e20abd22e47b3a7149559e545",
+      "banks_sha256": "079e97eaeef970989dd9acae5655f1730d3625b07b19810c59ebbb88f2badef4",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -808,7 +808,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "69fb27e22501b50e5f6ec3ccd6fba5d4ae08dafd74a2525f8e76efa5098ae9b8",
+      "banks_sha256": "206df82eae00d5441186d8adc1c1b3eab4d2b6076dee2b83d846f0418eb13b19",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -851,7 +851,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "435b42632c200190484ed6b7e08790c86f5a964a9dedd877705fb9a9f7949511",
+      "banks_sha256": "745e42ff56dfdfbd22f37c88e9e663f90815e5d56c96b245897eda1071788768",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -895,7 +895,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "75aab932bbf030c258dda8b363df5a48655981e77cb019f4bccfa5af7eb0829a",
+      "banks_sha256": "fbf64d0ccf7eeb3e32c409aaed80a94873787a6d81cdfe09b293360e0ee1c739",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -938,7 +938,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "24ba2438e056cddaf62389056c15976f7ea2bf0e327304381f82a42e56695745",
+      "banks_sha256": "935d38497838cddb593aad484f31775aaa26dab83633e106cc51c057a7549ec1",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -987,7 +987,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "54502d8d03917db3fca2147ba5b8d7a940398753ff7fa40bd78535dc787bc493",
+      "banks_sha256": "025ded97760d1df2556b6672296582cd8d1f7ae690193bf0f5ffc7890eb382f3",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -1218,8 +1218,8 @@
     "option_rules": [
       "Enhanced movement needs Painted scenery"
     ],
-    "patch_version": "1.5",
-    "patch_sha256": "f0083556ea2d692e5ce58535d410e7ca8b165dd1aaa0136f39c9d98c8cdad79f",
+    "patch_version": "1.6",
+    "patch_sha256": "791e9e6b26149e1eba2c1689868504e2b53d3129b145e5c260474fb4fce72ddd",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -1240,28 +1240,36 @@
       "publisher": "Activision, 1987",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.5",
-      "build_screen": "nex",
       "main_line": "none",
+      "version": "1.6",
+      "build_screen": "nex",
       "nxb": "enduro-racer-1987 enduro-racer.race.1 2 8:1024",
       "build": "enduro_racer_original_colours",
-      "nex_md5": "b8eca78f490260b5a5e50c92b4f2919f",
+      "nex_md5": "6fc8b45517834f5876693da172939dcf",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: A pad works from the title on, whichever controls are chosen; Enhanced colours: riders stand out from the mountains; Enhanced colours: nearer trees and rocks cover the riders. Every line of the menu starts off: that is the original in its one colour. Painted scenery paints the whole game as in the arcade; it needs the .nxb file beside the patch. If PAINTED SCENERY NOT LOADED and a number show, please tell us the number. Enhanced movement, with Painted scenery, shows 23 to 24 pictures a second, not 6: all come 1/50 s later, the keys, the speed and the crashes are the original's. It wants core 3.03, else it does nothing; with 2 MB things grow in finer steps. At a touch the picture stops a moment, as in the original. Atari ST music plays David Whittaker's three tunes, the engine quietly behind. Enhanced colours gives riders, vehicles and your bike their own. AY sound is a 128K's; the game runs a little faster. H or a pad's Start pauses, R ends the game; hold G and H together in play for the cheats.",
-      "tested": "NexClash: every picture of a recorded game over all five stages compared with the original, with Painted scenery every picture of it and of the pages before and behind the race against a second drawing made apart from the patch, with Atari ST music every frame of the tunes and the game's own sound; with Enhanced movement the pictures in between against a second drawing made from the original's steps alone, with keys changing at any moment, the game's memory, registers and sound chip after every step; simulated boot. OverSpec, from the Browser. The comparison of the whole game is that of 1.4: no wrong picture or memory, but with Enhanced movement and Atari ST music together a frame was lost now and then. 1.5 cures that and was compared in shorter parts. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "tested": "NexClash: a recorded game over all five stages, every picture compared with the original. With Painted scenery every picture of it, and of the pages before and behind the race, against a second drawing made apart from the patch. With Atari ST music the sound chips at every interrupt of the race and the pages looked at, and the game's own sound. With Enhanced movement runs from places all over that game: every picture, also the ones in between, against a second drawing made from the original's steps alone, with keys changing at any moment; the game's memory, registers and sound chip after every step. Simulated boot. OverSpec, from the Browser, with every line on, with none, and without the .nxb file. Version 1.5 was played on a ZX Spectrum Next (KS3), 2026-12-30: good. 1.6 differs from it only in how the panel's digits are drawn with Enhanced movement, and has not been played on a Next yet.",
       "cheats_source": "Infinite time and Nothing slows you down: the published POKEs for Enduro Racer, as collected in the Super Collection 2011 .pok files (43649,58; and 41457,58 43033,58 43622,58 43177,0 42971,1 43151,1). New here, both harder: the clock counts every 8 pictures, not 10; a lap adds 40 to the time, not 50.",
-      "enhanced_1": "Your bike in red, the other riders in magenta, the vehicles in a colour of their own, over the game's unchanged scenery; without it all are black, as in the original. For a painted game choose Painted scenery."
+      "enhanced_1": "Your bike in red, the other riders in magenta, the vehicles in bright blue, over the game's unchanged scenery; without it all are black, as in the original. For a painted game choose Painted scenery."
     },
-    "patch_proof_sha256": "b77cadd633098eff1fa2becb0217472dbe5816d07be1e0c415e573907e919f7e",
+    "patch_proof_sha256": "08aa5b7027008952fcd5111db309d40861ae9b7109fc23d7b23cbb6616e97a57",
     "patch_proof": {
       "display_model": "The game's own one-colour picture: its play area has no colour clash. With Enhanced colours, riders, vehicles and the player in colours of their own. With Painted scenery, the title, the credits, the menu, the names and the race in 256 colours on Layer 2, the panel in sprites",
-      "replay": "A recorded game over all five stages: every picture as the original has it, dot for dot; with Enhanced colours all but the figures (NexClash record enduro_racer); with Painted scenery every dot by its own model, the game's memory and registers the original's after every update; the pages outside the race with keys, beside the original; with Atari ST music what both AY chips get in every interrupt; with Enhanced movement the steps worked out ahead beside the original, keys and pad changing",
+      "replay": "A recorded game over all five stages: every picture as the original has it, dot for dot; with Enhanced colours all but the figures (NexClash record enduro_racer); with Painted scenery every dot by its own model, the game's memory and registers the original's after every update; the pages outside the race with keys, beside the original; with Atari ST music what the AY chips get in every interrupt of runs from about 45 places of that game; with Enhanced movement runs of five updates from every 13th one, the steps worked out ahead beside the original, keys and pad changing, and the time of every update",
       "pace": "ORIGINAL",
       "pace_measured": "the demonstration: -0.11%"
     }
   },
   "checks": [],
   "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    },
     {
       "who": "Jon Attree",
       "role": "Patch and paintings"

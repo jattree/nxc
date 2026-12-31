@@ -1,0 +1,360 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.quadrax",
+  "revision": 1,
+  "game": {
+    "id": "quadrax",
+    "title": "Quadrax"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Ultrasoft, 1994",
+      "files": [
+        {
+          "name": "Quadrax (1994)(Ultrasoft - Sintech).z80",
+          "kind": "z80",
+          "size": 47069,
+          "sha256": "3dd88fb18bc1eab7356cc6842580e99874ebd7e5f047c614407228499109e4f8"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Ultrasoft, 1994",
+      "files": [
+        {
+          "name": "Quadrax (1994)(Ultrasoft)(SK).z80",
+          "kind": "z80",
+          "size": 45625,
+          "sha256": "3ac262de453a7b4b925459332dc6075b81641bf2039e195738239afabb52b3e9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "34a0dd62f939f10a93f075a8282182310d56affe807115af46546782a60072d3",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2b8d299bedb43c9cfa5aa86515828195be6ad05e3b6aaf378e838ee789ea0843",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fd667bd5b3765ab673905e76ce8f1d9cc0e89af30f44351534a98120a006a03c",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a8017f83402d5981c03f1fd6d5518597b5511bcd65d8fcca4baae247e1d619e3",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "082ab3fa50cba25552ecd216957f71f7b9d6c22cb06f6bf0a96734e09f111d5e",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "de7b6f25122697d66ef8e659970bbc6c549259a9512b1f2cadfc1681b7dceb06",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c75defbaf801a3616db916b6c0fff40701407361306c85859351067ab34ad9eb",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "plain-0": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "637ea77b3dc4923a5797db59ef2a123bc3eac33b7028b02967508bf2d50b74e2",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "stream-2": {
+      "label": "Joystick: keys",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Joystick: keys"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "joystick 1 presses right=P,left=O,down=A,up=Q,fire=M (core 3.01.10+)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4184,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Joystick: keys"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [
+      "Original see-through excludes Joystick: keys"
+    ],
+    "patch_version": "1.1",
+    "patch_sha256": "67dc1341f9ec3ad14eee2bf3286c75ca08c8474eb92d06def3bda84df44f891d",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Ultrasoft, 1994",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "Quadrax (1994)(Ultrasoft)(SK)_sprites",
+      "nex_md5": "265b38e594dc6cf24bf69fab3aa9420f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Joystick plays the game's keys (option). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "a666d17427268c0c7930d48f705b1bb1c58675ca91362cb34d1e4b58baad70b1",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-31 (NexClash record quadrax)",
+      "replay_when": "2026-12-31",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-31"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "51e2facd760ab4ba14cde26e1e28f082d319304eeca6ebd6381eedf383e4a3f6"
+}

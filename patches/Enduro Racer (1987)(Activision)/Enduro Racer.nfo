@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Enduro Racer
   Publisher   Activision, 1987
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -69,10 +69,10 @@
 
   Colours     Default (the game's own) plus: Enhanced colours, chosen on the
               menu, off by default.
-  Enhanced    Your bike in red, the other riders in magenta, the vehicles in a
-              colour of their own, over the game's unchanged scenery; without
-              it all are black, as in the original. For a painted game choose
-              Painted scenery. A painted set, colourist not named.
+  Enhanced    Your bike in red, the other riders in magenta, the vehicles in
+              bright blue, over the game's unchanged scenery; without it all
+              are black, as in the original. For a painted game choose Painted
+              scenery. A painted set, colourist not named.
 
   Pace        original (-0.11% measured)
 
@@ -114,29 +114,32 @@
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      NexClash: every picture of a recorded game over all five stages
-              compared with the original, with Painted scenery every picture
-              of it and of the pages before and behind the race against a
-              second drawing made apart from the patch, with Atari ST music
-              every frame of the tunes and the game's own sound; with Enhanced
-              movement the pictures in between against a second drawing made
-              from the original's steps alone, with keys changing at any
-              moment, the game's memory, registers and sound chip after every
-              step; simulated boot. OverSpec, from the Browser. The comparison
-              of the whole game is that of 1.4: no wrong picture or memory,
-              but with Enhanced movement and Atari ST music together a frame
-              was lost now and then. 1.5 cures that and was compared in
-              shorter parts. Played on a ZX Spectrum Next (KS3), 2026-12-30:
-              good.
+  Tested      NexClash: a recorded game over all five stages, every picture
+              compared with the original. With Painted scenery every picture
+              of it, and of the pages before and behind the race, against a
+              second drawing made apart from the patch. With Atari ST music
+              the sound chips at every interrupt of the race and the pages
+              looked at, and the game's own sound. With Enhanced movement runs
+              from places all over that game: every picture, also the ones in
+              between, against a second drawing made from the original's steps
+              alone, with keys changing at any moment; the game's memory,
+              registers and sound chip after every step. Simulated boot.
+              OverSpec, from the Browser, with every line on, with none, and
+              without the .nxb file. Version 1.5 was played on a ZX Spectrum
+              Next (KS3), 2026-12-30: good. 1.6 differs from it only in how
+              the panel's digits are drawn with Enhanced movement, and has not
+              been played on a Next yet.
 
   Replay      A recorded game over all five stages: every picture as the
               original has it, dot for dot; with Enhanced colours all but the
               figures (NexClash record enduro_racer); with Painted scenery
               every dot by its own model, the game's memory and registers the
               original's after every update; the pages outside the race with
-              keys, beside the original; with Atari ST music what both AY
-              chips get in every interrupt; with Enhanced movement the steps
-              worked out ahead beside the original, keys and pad changing
+              keys, beside the original; with Atari ST music what the AY chips
+              get in every interrupt of runs from about 45 places of that
+              game; with Enhanced movement runs of five updates from every
+              13th one, the steps worked out ahead beside the original, keys
+              and pad changing, and the time of every update
 
   Nothing here claims a result on real hardware unless the line above says so.
 

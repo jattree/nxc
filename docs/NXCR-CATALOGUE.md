@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 290 released patches against 2,173 supported original file sets. It reconstructed 8,147 target and view combinations. The 6,355 asset entries include 2,292 with verified edit footprints. The other 4,063 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 292 released patches against 2,181 supported original file sets. It reconstructed 8,179 target and view combinations. The 6,518 asset entries include 2,292 with verified edit footprints. The other 4,226 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-101 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+103 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -87,6 +87,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Contact Sam Cruise (1986)(Microsphere) | 10 | 10 | 0 | 0 | — | — | — |
 | Cookie (1983)(Ultimate Play The Game)[16K] | 14 | 11 | 3 | 0 | — | Yes | Yes |
 | Corona Encantada, La (2009)(Karoshi Corporation - RELEVO Videogames)(48K-128K)(ES) | 3 | 3 | 65 | 64 | palettes, sprites | — | — |
+| Curse of Sherwood, The (1987)(Mastertronic) | 6 | 6 | 162 | 0 | sprites | — | — |
 | Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | 7 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | 8 | 3 | 2 | 0 | — | Yes | Yes |
 | Cyberun (1985)(Ultimate Play The Game) | 3 | 4 | 2 | 0 | — | Yes | Yes |
@@ -243,6 +244,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Preliminary Monty (2009)(Zhiglov, Andrew) | 2 | 2 | 0 | 0 | — | — | — |
 | Pssst (1983)(Ultimate Play The Game)[16K] | 10 | 8 | 3 | 0 | — | Yes | Yes |
 | Pyjamarama (1984)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Quadrax (1994)(Ultrasoft) | 2 | 8 | 1 | 0 | palettes | — | — |
 | Quazatron (1986)(Hewson Consultants) | 11 | 16 | 2 | 0 | palettes | — | Yes |
 | R-Type (1988)(Electric Dreams Software) | 7 | 12 | 2 | 0 | — | Yes | Yes |
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
