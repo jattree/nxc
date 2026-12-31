@@ -69,6 +69,10 @@
 
   Colours     Default (the game's own) plus: Enhanced colours, chosen on the
               menu, off by default.
+  Enhanced    Your bike in red, the other riders in magenta, the vehicles in a
+              colour of their own, over the game's unchanged scenery; without
+              it all are black, as in the original. For a painted game choose
+              Painted scenery. A painted set, colourist not named.
 
   Pace        original (-0.11% measured)
 

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.enduro-racer",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "enduro-racer",
     "title": "Enduro Racer"
@@ -1219,7 +1219,7 @@
       "Enhanced movement needs Painted scenery"
     ],
     "patch_version": "1.5",
-    "patch_sha256": "df9e685a79a93c5eea1894ccdeb3414210976ee86ea444f5287b1f76cfbb4de5",
+    "patch_sha256": "f0083556ea2d692e5ce58535d410e7ca8b165dd1aaa0136f39c9d98c8cdad79f",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -1239,16 +1239,18 @@
     "patch_info": {
       "publisher": "Activision, 1987",
       "patch_by": "Jon Attree",
-      "main_line": "none",
+      "colours_by": "Jon Attree",
       "version": "1.5",
       "build_screen": "nex",
+      "main_line": "none",
       "nxb": "enduro-racer-1987 enduro-racer.race.1 2 8:1024",
       "build": "enduro_racer_original_colours",
       "nex_md5": "b8eca78f490260b5a5e50c92b4f2919f",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: A pad works from the title on, whichever controls are chosen; Enhanced colours: riders stand out from the mountains; Enhanced colours: nearer trees and rocks cover the riders. Every line of the menu starts off: that is the original in its one colour. Painted scenery paints the whole game as in the arcade; it needs the .nxb file beside the patch. If PAINTED SCENERY NOT LOADED and a number show, please tell us the number. Enhanced movement, with Painted scenery, shows 23 to 24 pictures a second, not 6: all come 1/50 s later, the keys, the speed and the crashes are the original's. It wants core 3.03, else it does nothing; with 2 MB things grow in finer steps. At a touch the picture stops a moment, as in the original. Atari ST music plays David Whittaker's three tunes, the engine quietly behind. Enhanced colours gives riders, vehicles and your bike their own. AY sound is a 128K's; the game runs a little faster. H or a pad's Start pauses, R ends the game; hold G and H together in play for the cheats.",
       "tested": "NexClash: every picture of a recorded game over all five stages compared with the original, with Painted scenery every picture of it and of the pages before and behind the race against a second drawing made apart from the patch, with Atari ST music every frame of the tunes and the game's own sound; with Enhanced movement the pictures in between against a second drawing made from the original's steps alone, with keys changing at any moment, the game's memory, registers and sound chip after every step; simulated boot. OverSpec, from the Browser. The comparison of the whole game is that of 1.4: no wrong picture or memory, but with Enhanced movement and Atari ST music together a frame was lost now and then. 1.5 cures that and was compared in shorter parts. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
-      "cheats_source": "Infinite time and Nothing slows you down: the published POKEs for Enduro Racer, as collected in the Super Collection 2011 .pok files (43649,58; and 41457,58 43033,58 43622,58 43177,0 42971,1 43151,1). New here, both harder: the clock counts every 8 pictures, not 10; a lap adds 40 to the time, not 50."
+      "cheats_source": "Infinite time and Nothing slows you down: the published POKEs for Enduro Racer, as collected in the Super Collection 2011 .pok files (43649,58; and 41457,58 43033,58 43622,58 43177,0 42971,1 43151,1). New here, both harder: the clock counts every 8 pictures, not 10; a lap adds 40 to the time, not 50.",
+      "enhanced_1": "Your bike in red, the other riders in magenta, the vehicles in a colour of their own, over the game's unchanged scenery; without it all are black, as in the original. For a painted game choose Painted scenery."
     },
     "patch_proof_sha256": "b77cadd633098eff1fa2becb0217472dbe5816d07be1e0c415e573907e919f7e",
     "patch_proof": {
