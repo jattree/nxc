@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 265 released patches against 2,036 supported original file sets. It reconstructed 7,350 target and view combinations. The 4,665 asset entries include 2,292 with verified edit footprints. The other 2,373 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 266 released patches against 2,041 supported original file sets. It reconstructed 7,375 target and view combinations. The 4,665 asset entries include 2,292 with verified edit footprints. The other 2,373 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-89 games have mapped gameplay art, a title, a menu, a palette or audio. The other 176 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+89 games have mapped gameplay art, a title, a menu, a palette or audio. The other 177 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -252,6 +252,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Sabre Wulf (1984)(Ultimate Play The Game) | 6 | 7 | 2 | 0 | — | Yes | Yes |
 | Sai Combat (1986)(Mirrorsoft) | 11 | 9 | 57 | 13 | palettes, sprites | — | — |
 | Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 15 | 3 | 2 | 0 | — | Yes | Yes |
+| Sentinel, The (1987)(Firebird) | 5 | 5 | 0 | 0 | — | — | — |
 | Seymour at the Movies (1991)(Codemasters)[128K] | 1 | 8 | 1 | 0 | — | Yes | — |
 | Silkworm (1989)(Virgin Games)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |

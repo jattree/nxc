@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       The Sentinel
+  Publisher   Firebird, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        the_sentinel.z80
+  MD5         8a87ff9640a4af9a666d53ab354f6747
+
+  File        Sentinel, The (1987)(Firebird).tap
+  MD5         ba6f12d97e57089d353316f222dd3483
+
+  File        Sentinel, The (1987)(Firebird).tzx
+  MD5         e1f6bbbc7ee6802d785cdd374280b8d5
+
+  File        Sentinel, The (1987)(Firebird)[a].tzx
+  MD5         c5173bff3bf36192dd62c47769cde941
+
+  File        Sentinel, The (1987)(Dro Soft)(ES)(en)[BleepLoad][re-
+              release].tzx
+  MD5         74f705fe477b3ee7aef9b9dc1f6f8b59
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+1.20% measured)
+
+  Note        New features: Whole pictures while turning and looking; Quick
+              turning (option); Fast slide (option). Options on the menu, all
+              off by default: Quick turning: No wait after a turn, a look up
+              or down or a new view; Fast slide: The view slides faster in
+              every turn and look up or down.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Firebird, 1987, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-28 (NexClash record the_sentinel)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
