@@ -39,3 +39,6 @@ upd_written:    ds      4                   ; bytes the plan's steps write
 upd_staged:     ds      4                   ; bytes still to fetch
 upd_done:       ds      4                   ; fetched so far (the objects whole)
 upd_phase:      db      0                   ; UP_*: what U is doing
+upd_text:       dw      0                   ; PLAN's, PLAN2's and APPLY's, for U's page: a text (part 11's; 0 none),
+upd_at:         dw      0                   ; and how far: this many
+upd_of:         dw      0                   ; of these

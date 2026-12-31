@@ -319,6 +319,17 @@ class TestRecent(Views):
         self.assertEqual(read(rows, 8, KEYS1_Y, 37), "ENTER play 0 ready F fav BREAK menu")
         self.assertEqual(self.file(root, RECENT), L.recent_bytes(games, L.played(before, before[2]), 3))
 
+    def test_the_oldest_of_ten_played_again(self) -> None:
+        """The last of a full list has nothing after it to move up: it goes to the top, and nothing else changes."""
+        root, games = self.games(12)
+        ten = list(range(1, 11))
+        (root / RECENT).write_bytes(L.recent_bytes(games, ten, 3))
+        m = self.run_it(root, [("wait", 10)] + [("key", "6")] * 9 + [("wait", 10), ("key", "enter")])
+        self.assertIsNone(m.error)
+        self.assertIsNotNone(m.handoff())
+        self.assertEqual(self.file(root, RECENT), L.recent_bytes(games, L.played(ten, 10), 3))
+        self.assertEqual(L.played(ten, 10), [10] + ten[:9])
+
     def test_the_views_in_turn_and_kept(self) -> None:
         """0 steps ready, all, favourites, recent, ready: each counted, the footer naming the next; an empty view
         shows its two lines; RECENT.TXT keeps the view each time, and the next run opens on it."""
@@ -334,7 +345,7 @@ class TestRecent(Views):
             if word:
                 self.assertEqual(self.count_word(rows, word), word)
             else:
-                self.assertEqual(read(rows, COUNT_RIGHT - 80, OF_Y, 10), "of 6 ready")
+                self.assertEqual(read(rows, COUNT_RIGHT - 160, OF_Y, 20).strip(), "ready, 3 need files")
         self.assertEqual(self.view(m, 3), list(range(6)))
         for k, two in ((5, ("No favourites yet", "F marks a game.")), (7, ("Nothing played", "from here yet."))):
             self.assertEqual(tuple(read(m.shots[k], TL.LIST_X, LIST_Y + ROW_H * r, 17) for r in (0, 1)), two)

@@ -30,6 +30,7 @@ NET_AT, VER_AT = 40960, 40960 + 2 * 8192            # parts 2 and 4 in the file
 APPLY_AT = 40960 + 7 * 8192                          # part 9
 E_OK, E_STATUS, E_WRONG_COPY, E_NO_RAM, E_SAME_NAME, E_UPDATED = 0, 3, 11, 18, 24, 25
 F_OPEN, F_CLOSE, F_WRITE, F_MKDIR, F_RMDIR, F_UNLINK, F_RENAME = 0x9A, 0x9B, 0x9E, 0xAA, 0xAB, 0xAD, 0xB0
+F_OPENDIR, F_READ = 0xA3, 0x9D
 MODE_CREATE = 0x0E
 CANARY = 0xA5
 
@@ -403,6 +404,41 @@ class Plan(Twins, unittest.TestCase):
         self.assertEqual(tree(root / "nxc"), before)
         self.assertFalse((root / "nxcupd/PLAN.TXT").exists())
 
+    def stops_at(self, fail):
+        """U with the card failing at one call: the card's error, no plan committed, c:/nxc as it was."""
+        root = self.fresh(self.card0)
+        before = tree(root / "nxc")
+        m, _ = self.launcher(root, self.site1)
+        m.fail = fail
+        m.start("update", limit_seconds=600)
+        self.assertEqual(self.result(m), 15)
+        self.assertEqual(tree(root / "nxc"), before)
+        self.assertFalse((root / "nxcupd/PLAN.TXT").exists())
+
+    def test_a_list_that_cannot_be_read_to_its_end(self):
+        """A read of OBJS.STG that fails is not the end of the file: objects would be missing from what is committed."""
+        state = {"open": False, "failed": 0}
+
+        def fail(_, fn, name):
+            if fn == F_OPEN:
+                state["open"] = name.upper().endswith("OBJS.STG")
+            elif fn == F_READ and state["open"] and not state["failed"]:
+                state["failed"] = 1
+                return 6
+        self.stops_at(fail)
+        self.assertEqual(state["failed"], 1)
+
+    def test_a_game_folder_that_cannot_be_opened(self):
+        """A folder c:/nxc lists, with files of ours, that does not open: not taken for an empty one."""
+        seen = []
+
+        def fail(_, fn, name):
+            if fn == F_OPENDIR and "alpha (1984)" in name.lower():
+                seen.append(name)
+                return 6
+        self.stops_at(fail)
+        self.assertTrue(seen)
+
     def test_menu_update_preserves_a_same_length_local_edit(self):
         card = self.fresh(self.card0)
         path = Path("nxc/Gamma (1986)(C)/Gamma (1986)(C).nxc")
@@ -538,6 +574,26 @@ class Plan(Twins, unittest.TestCase):
         (card / "nxc" / "EPSILON (1990)(F)").mkdir()
         want, got, plan, m = self.same_update(card, self.site1)
         self.assertTrue(any(s[2].startswith("nxc/EPSILON (1990)(F)/") for s in plan.steps))
+
+    def test_a_folder_nothing_has_changed_in(self):
+        """The list and the record say the same of Delta: its folder is not opened, and what a player has done there
+        stays; once a release changes it, it is put right."""
+        card = self.fresh(self.card0)
+        gone = "nxc/Delta (1987)(D)/Delta (1987)(D).nxc"
+        (card / gone).unlink()
+        want, got, plan, m = self.same_update(card, self.site1, "1 new, 1 updated, 2 removed")
+        self.assertFalse((got / gone).exists())
+        self.assertIn(gone.encode(), (got / "nxc" / "INSTALLED.TXT").read_bytes())
+        want, got, plan, m = self.same_update(got, self.site2)
+        self.assertEqual((got / gone).read_bytes(), b"Delta v2")
+        opened = []
+        root = self.fresh(self.card0)
+        m, _ = self.launcher(root, self.site1)
+        m.fail = lambda _, fn, name: opened.append(name.lower()) if fn == F_OPENDIR else None
+        m.start("update", limit_seconds=600)
+        self.assertEqual(self.result(m), E_UPDATED)
+        self.assertTrue(any("alpha (1984)" in n for n in opened), opened)
+        self.assertFalse(any("delta (1987)" in n for n in opened), opened)
 
     def test_two_files_of_one_name_in_c_nxcupd(self):
         """A list (signed) with two files whose hashes start with the same 8 hex digits: E_SAME_NAME, as the

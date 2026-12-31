@@ -725,16 +725,29 @@ class CardFile:
         self.ours, self.crc = False, None
 
 
-def scan(card):
-    """Every file in c:/nxc and in each folder in it, but the record, NEWS.TXT, LAUNCH.DAT, the clips and the loader's
-    build cache (c:/nxc/_cache), as UPDATE looks at them; and how many entries each folder holds (its . and .. not
-    counted)."""
+def unchanged(card_rows, record):
+    """The folders of nxc/ (in lower case) of whose files, but the clips, the list and the record say the same: each
+    path, CRC and size. An update has nothing to do there and does not look into them (NextZXOS searches c:/nxc for each
+    folder opened, longer the more there are); what a player has done to a file there stays until the release changes
+    that game. INSTALL.NEX's UPDATE looks into every folder."""
+    want, have = {}, {}
+    for out, files in ((want, [(p, c, n) for _, c, n, _, p in card_rows]), (have, record.values())):
+        for p, c, n in files:
+            if p.count('/') == 2 and p.lower().startswith('nxc/') and not is_clip(p):
+                out.setdefault(p.split('/')[1].lower(), set()).add((p.lower(), c, n))
+    return {f for f, files in want.items() if have.get(f) == files}
+
+
+def scan(card, but=()):
+    """Every file in c:/nxc and in each folder in it, but the record, NEWS.TXT, LAUNCH.DAT, the clips, the loader's
+    build cache (c:/nxc/_cache) and the folders of but, as UPDATE looks at them; and how many entries each folder holds
+    (its . and .. not counted)."""
     top = card.find('nxc')
     files, entries = [], {}
     if top is None or not card.isdir(top):
         return files, entries
     for name, is_dir, size in card.listdir(top):
-        if is_dir and name.lower() == CACHE.split('/')[1]:
+        if is_dir and (name.lower() == CACHE.split('/')[1] or name.lower() in but):
             continue
         if is_dir:
             inside = card.listdir(top + '/' + name)
@@ -757,7 +770,8 @@ def make_plan(card, rows, rid, record, known):
     card_rows = [r for r in rows if r[3] == 'c']
     entries = [(p, c, n) for _, c, n, _, p in card_rows]
     by_path = {p.lower(): r for r in card_rows for p in [r[4]]}
-    files, counts = scan(card)
+    same_there = unchanged(card_rows, record)
+    files, counts = scan(card, same_there)
     got_known = []
 
     def candidates(path, size):
@@ -785,6 +799,9 @@ def make_plan(card, rows, rid, record, known):
     writes, deletes, keep = [], [], []
     for p, c, n in entries:
         if p in LOADER or is_clip(p):
+            continue
+        if p.count('/') == 2 and p.split('/')[1].lower() in same_there:
+            keep.append(p.lower())
             continue
         f = on_card.get(p.lower())
         if f is None:

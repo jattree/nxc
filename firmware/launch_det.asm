@@ -514,9 +514,12 @@ det_played:
         sbc     hl,bc
         ld      b,h
         ld      c,l
+        ld      a,b                         ; (the last of a full list: none after it)
+        or      c
         pop     hl
+        jr      z,.up
         ldir
-        ld      hl,rc_n
+.up:    ld      hl,rc_n
         dec     (hl)
         ld      de,(d_game)
 .top:   ld      (d_game),de

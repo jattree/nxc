@@ -1,0 +1,77 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       The Sacred Armour of Antiriad
+  Publisher   Palace, 1986
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        the_sacred_armour_of_antiriad.z80
+  MD5         d56dd787554fb27e4dc8d20bd8cced91
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace).tap
+  MD5         bc32e2120c6f8a51fecba79aa45ebb48
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace).tzx
+  MD5         0accb1c6bb0f6568c85633550feba4fe
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace)[a].tzx
+  MD5         f3e20fb5d1c118eae8145e0b24b156d3
+
+  File        Sacred Armour Of Antiriad, The (1986)(Palace)[a2].tzx
+  MD5         9cf62a9218995a4ae398982dc1f65a4f
+
+  File        Sacred Armour of Antiriad, The (1986)(Hi-Tec)[re-release].tzx
+  MD5         20c7de36c42fbeb3a19b9d007692a57b
+
+  File        Armadura Sagrada de Antiriad, La (1986)(IBSA)(ES)[aka Sacred
+              Armour of Antiriad, The][re-release].tzx
+  MD5         734085bf5d108979fcf879b3a2d97941
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        Carries 1212 bytes made from the game.
+
+-- MENU ----------------------------------------------------------------------
+   1  Gives unlimited energy
+   2  Infinite energy on/off
+   3  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Palace, 1986, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-26, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record
+              the_sacred_armour_of_antiriad)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
