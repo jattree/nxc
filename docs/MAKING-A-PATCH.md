@@ -169,7 +169,10 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   Play whole recordings of the game twice, once with those bytes in place, and see that it never writes there and never runs
   differently. Then start the finished patch and look at the bytes again in play: its own start-up code can clear them too.
 - **`--move-way ADDR [ADDR ADDR]`** moves the way in of a finished patch, or its parts of 16, 6 and 5 bytes to three places;
-  two addresses give the short one of 8 and 5. Nothing else in the patch changes.
+  two addresses give the short one of 8 and 5. Nothing else in the patch changes. With **`--ints on`** or **`--ints off`**, for
+  a hook where interrupts are always on or always off, the way out is six bytes on the game's own stack, and the way in 8
+  bytes at one address. With no address at all it is in the hook's own place, and `--expect` is then 8 bytes or more of the
+  whole instructions there: nothing in the game may jump into them. Try it with rubbish under the stack pointer first.
 - **`--bank N`** picks the menu's bank. The tool takes the highest below 48 that neither the build nor an option uses, but
   it cannot see a bank that the game itself fills in play: look at that bank's memory after some play, and give another if
   it has changed.
