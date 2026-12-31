@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 294 released patches against 2,190 supported original file sets. It reconstructed 8,234 target and view combinations. The 6,648 asset entries include 2,292 with verified edit footprints. The other 4,356 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 295 released patches against 2,193 supported original file sets. It reconstructed 8,243 target and view combinations. The 6,650 asset entries include 2,292 with verified edit footprints. The other 4,358 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-105 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+106 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -81,6 +81,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Chuckie Egg (1983)(A'n'F) | 14 | 7 | 6 | 1 | fonts, sprites | Yes | Yes |
 | Chuckie Egg 2 (1985)(A'n'F) | 8 | 3 | 153 | 0 | palettes, sprites | — | — |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
+| City Connection (1988)(Lemos, Manuel) | 3 | 5 | 2 | 0 | palettes, sprites | — | — |
 | Cobra (1986)(Ocean) | 13 | 8 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
 | Comando Quatro (1989)(Zigurat)(ES) | 8 | 6 | 2 | 0 | — | Yes | Yes |
 | Comando Tracer (1989)(Dinamic Software)(es) | 15 | 6 | 2 | 0 | — | Yes | Yes |
