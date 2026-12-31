@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "rainbow-islands",
     "title": "Rainbow Islands"
@@ -256,7 +256,7 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "ffc704f64378bc5c435f476e9b42f230e2753d1fa44db4f85ddc6209bf90b4e1",
+      "banks_sha256": "d2d53cac140ae0821c9dcd5a02e4a4c8720beae48ecfa16769de63ea12b4575b",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -356,8 +356,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "74fdc5283d6e07fb7a8b7775e921657147e18cee0147849c3f48fca727e78171",
-    "patch_version": "1.6",
+    "patch_sha256": "9d473b735a45b11e24695e1bbc925aba104aba15783853806605fbcba09721c0",
+    "patch_version": "1.7",
     "sets": [],
     "trainers": [
       {
@@ -397,15 +397,15 @@
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "rainbow_z80n_sprites_skyfix (rainbow_z80n_sprites with the sky palette fix: ULA blue-paper palette entry only)",
-      "nex_md5": "3615ea81ba30543dcdf4e2c919b1916b",
+      "nex_md5": "46f120cbcd7d78c4bd0b63416e9772c4",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (1-128) At Start (asks for a value), Lives (1-128) During Game (asks for a value), Merge the first basic and add the following s before RANDOMIZE USR 41850 (BASIC-merge instruction, a duplicate of Press P)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Dean Woodyatt's build with a sky palette fix: the dim-blue squares round objects against the bright sky are brightened on islands 1 and 4-7. Islands 2 and 3 use dim blue on purpose and are left alone. Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -1.33 to -0.21%, quiet scenes +0.00%, busy scenes -3.68 to -0.61%, slowest stretch of 20 updates +0.0%, fastest -9.1%, where the original lags and this build does not (1.1: overall up to +6.2%, slowest stretch +57.9%, all from the redraw after a lost life); round 1 only, by script. The game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: no Enhanced colour set; hardware untested. Hold G and H together in play for the cheats.",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps"
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps | 1.7: the G+H menu no longer uses memory the game needs."
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette negatives 7 of 7, unit tests pass; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared. 1.1 (2026-11-07, nexclash main 102091f): every game bank byte for byte the published 1.0's; only the start-up stub changed, the v2.10 fix-up; replay re-run on this build: IDENTICAL on all 15 recordings (rainbow, rainbownew and the 13 round recordings), 112468 frames, unit tests and negative controls pass. 1.0: Dean Woodyatt's build with a sky palette fix: rainbow_z80n_sprites + one ULA palette entry (17, blue paper) set at each game frame start. RZX IDENTICAL on rainbow.rzx (7178 frames) and rainbownew.rzx (11799) and on 13 round recordings from a full playthrough (rounds 1, 4, 5, 8, 9, 12, 13, 17, 21, 24, 25, 28 and the ending; islands 1-7); diagnostic IDENTICAL; entry 17 = the model at every game frame start (bright on islands 1 and 4-7, default on 2-3); 7 negative controls on the palette writes detected; rainbow.rzx and rainbownew unit PASS",
