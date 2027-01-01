@@ -271,8 +271,9 @@ def read_list(data, magic, games, recent=False):
     """FAVS.TXT or RECENT.TXT as the launcher reads it: lines ended by LF, every CR left out, the first D_LINE_MAX
     bytes of each kept; the first its magic, else none. RECENT.TXT's second line the view it keeps ("view N", N 0 to
     3; another N, view 0), and if it is not "view " at all, no games either. Then [game index] of the lines naming a
-    game GAMES.TXT has (a line naming none, or a game twice, passed over; RECENT_MAX at most for RECENT.TXT). Not
-    there: none, view 0."""
+    game GAMES.TXT has (a line naming none, or a game twice, passed over; RECENT_MAX at most for RECENT.TXT). A patch
+    no longer there by that name: the one game of its folder, if the folder has one only (an update may rename a patch,
+    never its folder). Not there: none, view 0."""
     if data is None:
         return [], 0
     lines = data.split(b'\n')
@@ -289,9 +290,15 @@ def read_list(data, magic, games, recent=False):
             view = int(rest[0][5:])
         rest = rest[1:]
     keys = {game_key(g).encode('latin-1'): i for i, g in enumerate(games)}
+    alone = {}
+    for i, g in enumerate(games):
+        f = g['folder'].encode('latin-1')
+        alone[f] = None if f in alone else i
     out = []
     for line in rest:
         i = keys.get(line)
+        if i is None and b'\t' in line:
+            i = alone.get(line.split(b'\t')[0])
         if i is not None and i not in out:
             out.append(i)
             if recent and len(out) == RECENT_MAX:

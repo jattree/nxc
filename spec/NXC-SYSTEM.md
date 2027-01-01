@@ -19,6 +19,9 @@ apart and make their own.
 
 All of a patch's files share its stem: `Game.nxc`, `Game.nfo`, `Game.nxcr`, `Game.nxb`. None of them holds the game.
 
+In `patches/` the stem is the folder's name. A folder with several patches, other releases or parts of one game, tells them
+apart by what each name has more (`tests/test_patch_order.py`).
+
 ## Make and unmake
 
 A recipe works both ways.

@@ -19,7 +19,7 @@ git clone https://github.com/jattree/nxc.git
 
 - **The patch,** a `.nxc` file, with its `.nfo`. The published ones are in `patches/`, one folder per game.
 - **Your copy of the game**, as the exact file the patch was made for. Each patch's `.nfo` names it and gives its
-  MD5. For example, `patches/Spellbound (1985)(Mastertronic Added Dimension)(128K)/…[Magic Knight 2].nfo` asks for
+  MD5. For example, `patches/Spellbound (1985)(Mastertronic Added Dimension)(128K)/Spellbound (1985)(Mastertronic Added Dimension)(128K).nfo` asks for
   `Spellbound (1985)(Mastertronic Added Dimension)(128K)[Magic Knight 2].z80`. Check yours matches:
 
 ```sh
@@ -35,7 +35,7 @@ A different dump of the same game won't do: the tool refuses it and says which f
 Give the tool the patch on its own:
 
 ```sh
-python3 nxc/tools/nxc.py "nxc/patches/Spellbound (1985)(Mastertronic Added Dimension)(128K)/Spellbound (1985)(Mastertronic Added Dimension)(128K)[Magic Knight 2].nxc"
+python3 nxc/tools/nxc.py "nxc/patches/Spellbound (1985)(Mastertronic Added Dimension)(128K)/Spellbound (1985)(Mastertronic Added Dimension)(128K).nxc"
 ```
 
 It lists the colour sets, the cheats (trainers), the RAM the game needs, the game files it accepts, and how the patch
@@ -95,7 +95,7 @@ To build one without the menu, starting straight into the game with your choices
 | `--toggle NAME` | a toggle, such as smooth scrolling, where the patch has one |
 
 ```sh
-python3 nxc/tools/nxc.py "nxc/patches/Spellbound (1985)(Mastertronic Added Dimension)(128K)/Spellbound (1985)(Mastertronic Added Dimension)(128K)[Magic Knight 2].nxc" \
+python3 nxc/tools/nxc.py "nxc/patches/Spellbound (1985)(Mastertronic Added Dimension)(128K)/Spellbound (1985)(Mastertronic Added Dimension)(128K).nxc" \
     "Spellbound (1985)(Mastertronic Added Dimension)(128K)[Magic Knight 2].z80" --bare --colours Enhanced --trainer 1 -o Spellbound.nex
 ```
 

@@ -27,9 +27,9 @@
   that exact dump, under that name or any other: anything else is refused,
   with a message naming the file it wants.
 
-  The menu's Painted scenery line also needs Pang.nxb, the patch's picture
-  pack, in the same folder. Without it, or with a pack for another build, that
-  line reads N/A and the game keeps its own scenery.
+  The menu's Painted scenery line also needs Pang (1990)(Ocean)(128K).nxb, the
+  patch's picture pack, in the same folder. Without it, or with a pack for
+  another build, that line reads N/A and the game keeps its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours

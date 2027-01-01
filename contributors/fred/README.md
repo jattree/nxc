@@ -4,7 +4,7 @@ Fred accepts the 1983 Indescomp Spanish TAP and the 1984 Quicksilva English re-r
 
 ## Inputs and tools
 
-Use the tape names and MD5s in [Fred.nfo](<../../patches/Fred (1983)(Indescomp)(es)/Fred.nfo>). The finaliser checks the SHA-256 of each tape and the original bytes under its hooks. Build in a private working directory. The intermediate snapshots and NEX files contain the game.
+Use the tape names and MD5s in [Fred.nfo](<../../patches/Fred (1983)(Indescomp)(es)/Fred (1983)(Indescomp)(es).nfo>). The finaliser checks the SHA-256 of each tape and the original bytes under its hooks. Build in a private working directory. The intermediate snapshots and NEX files contain the game.
 
 Install the [NexClash](https://github.com/bleughb/nexclash) Python requirements, sjasmplus, and the ZX0 compressor. Set `NXC_ZX0_DIR` to the ZX0 checkout’s `src` directory containing the compiled `zx0`. Its sibling `z80` directory supplies the standard decoder. Provide your own Next ROM for NexClash. Install jsonschema and Pillow for the final recipe checks.
 

@@ -34,6 +34,21 @@ class Published(unittest.TestCase):
                 self.assertIsNone(out_of_order((PATCHES / rel).read_bytes()), "a menu block behind a bank block")
 
 
+class Names(unittest.TestCase):
+    def test_a_patch_has_its_folders_name(self) -> None:
+        """A folder's one patch, its .nfo, .nxcr and .nxb have the folder's name; the manifest lists what is there."""
+        rels = {line.split("\t")[0] for line in (PATCHES / "manifest.tsv").read_text().split("\n")[1:] if line.strip()}
+        there = {p.relative_to(PATCHES).as_posix() for p in PATCHES.glob("*/*.nxc")}
+        self.assertEqual(rels, there)
+        for folder in sorted({rel.split("/")[0] for rel in there}):
+            files = [p for p in (PATCHES / folder).iterdir() if p.suffix in (".nxc", ".nfo", ".nxcr", ".nxb")]
+            stems = {p.stem for p in files if p.suffix == ".nxc"}
+            with self.subTest(folder=folder):
+                self.assertEqual({p.stem for p in files} - stems, set(), "a file of no patch")
+                if len(stems) == 1:
+                    self.assertEqual(stems, {folder})
+
+
 class Writers(unittest.TestCase):
     def setUp(self) -> None:
         self.patch = (V / "vector.nxc").read_bytes()                # an older writer's: blocks after the banks

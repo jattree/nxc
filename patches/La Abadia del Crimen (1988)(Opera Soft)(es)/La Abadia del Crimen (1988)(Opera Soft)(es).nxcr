@@ -76999,7 +76999,7 @@
   ],
   "packs": [
     {
-      "file": "La Abadia del Crimen.nxb",
+      "file": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
       "size": 1079726,
       "sha256": "ed358dd696e7c5eb5e9e80523b795e4d0d98ef63ebfeb414b4383953be124084",
       "format": "NXBP 1.0",
@@ -78407,7 +78407,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000001",
         "offset": 1984,
         "length": 12043,
@@ -78440,7 +78440,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000002",
         "offset": 14027,
         "length": 11949,
@@ -78473,7 +78473,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000003",
         "offset": 25976,
         "length": 13037,
@@ -78506,7 +78506,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000004",
         "offset": 39013,
         "length": 13372,
@@ -78539,7 +78539,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000005",
         "offset": 52385,
         "length": 11335,
@@ -78572,7 +78572,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000006",
         "offset": 63720,
         "length": 9597,
@@ -78605,7 +78605,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000007",
         "offset": 73317,
         "length": 13113,
@@ -78638,7 +78638,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000008",
         "offset": 86430,
         "length": 12869,
@@ -78671,7 +78671,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000009",
         "offset": 99299,
         "length": 12364,
@@ -78704,7 +78704,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000000A",
         "offset": 111663,
         "length": 9132,
@@ -78737,7 +78737,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000000B",
         "offset": 120795,
         "length": 12640,
@@ -78770,7 +78770,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000000C",
         "offset": 133435,
         "length": 10418,
@@ -78803,7 +78803,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000000D",
         "offset": 143853,
         "length": 13014,
@@ -78836,7 +78836,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000000E",
         "offset": 156867,
         "length": 10789,
@@ -78869,7 +78869,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000000F",
         "offset": 167656,
         "length": 9765,
@@ -78902,7 +78902,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000010",
         "offset": 177421,
         "length": 11526,
@@ -78935,7 +78935,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000011",
         "offset": 188947,
         "length": 10748,
@@ -78968,7 +78968,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000012",
         "offset": 199695,
         "length": 11542,
@@ -79001,7 +79001,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000013",
         "offset": 211237,
         "length": 10764,
@@ -79034,7 +79034,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000014",
         "offset": 222001,
         "length": 13251,
@@ -79067,7 +79067,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000015",
         "offset": 235252,
         "length": 14192,
@@ -79100,7 +79100,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000016",
         "offset": 249444,
         "length": 10846,
@@ -79133,7 +79133,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000017",
         "offset": 260290,
         "length": 11169,
@@ -79166,7 +79166,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000018",
         "offset": 271459,
         "length": 12183,
@@ -79199,7 +79199,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000019",
         "offset": 283642,
         "length": 10892,
@@ -79232,7 +79232,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000001A",
         "offset": 294534,
         "length": 13480,
@@ -79265,7 +79265,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000001B",
         "offset": 308014,
         "length": 9619,
@@ -79298,7 +79298,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000001C",
         "offset": 317633,
         "length": 12319,
@@ -79331,7 +79331,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000001D",
         "offset": 329952,
         "length": 13417,
@@ -79364,7 +79364,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000001E",
         "offset": 343369,
         "length": 11489,
@@ -79397,7 +79397,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000001F",
         "offset": 354858,
         "length": 13348,
@@ -79430,7 +79430,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000020",
         "offset": 368206,
         "length": 13842,
@@ -79463,7 +79463,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000021",
         "offset": 382048,
         "length": 12547,
@@ -79496,7 +79496,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000022",
         "offset": 394595,
         "length": 10721,
@@ -79529,7 +79529,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000023",
         "offset": 405316,
         "length": 12368,
@@ -79562,7 +79562,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000024",
         "offset": 417684,
         "length": 13018,
@@ -79595,7 +79595,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000025",
         "offset": 430702,
         "length": 13134,
@@ -79628,7 +79628,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000026",
         "offset": 443836,
         "length": 10560,
@@ -79661,7 +79661,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000027",
         "offset": 454396,
         "length": 11218,
@@ -79694,7 +79694,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000028",
         "offset": 465614,
         "length": 8935,
@@ -79727,7 +79727,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000029",
         "offset": 474549,
         "length": 13010,
@@ -79760,7 +79760,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000002A",
         "offset": 487559,
         "length": 11324,
@@ -79793,7 +79793,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000002B",
         "offset": 498883,
         "length": 10505,
@@ -79826,7 +79826,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000002C",
         "offset": 509388,
         "length": 10792,
@@ -79859,7 +79859,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000002D",
         "offset": 520180,
         "length": 9865,
@@ -79892,7 +79892,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000002E",
         "offset": 530045,
         "length": 12897,
@@ -79925,7 +79925,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000002F",
         "offset": 542942,
         "length": 13170,
@@ -79958,7 +79958,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000030",
         "offset": 556112,
         "length": 12685,
@@ -79991,7 +79991,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000031",
         "offset": 568797,
         "length": 13015,
@@ -80024,7 +80024,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000032",
         "offset": 581812,
         "length": 14482,
@@ -80057,7 +80057,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000033",
         "offset": 596294,
         "length": 13420,
@@ -80090,7 +80090,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000034",
         "offset": 609714,
         "length": 11263,
@@ -80123,7 +80123,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000035",
         "offset": 620977,
         "length": 13064,
@@ -80156,7 +80156,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000036",
         "offset": 634041,
         "length": 13237,
@@ -80189,7 +80189,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000037",
         "offset": 647278,
         "length": 11682,
@@ -80222,7 +80222,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000038",
         "offset": 658960,
         "length": 12062,
@@ -80255,7 +80255,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000039",
         "offset": 671022,
         "length": 12001,
@@ -80288,7 +80288,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000003C",
         "offset": 683023,
         "length": 12652,
@@ -80321,7 +80321,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000003D",
         "offset": 695675,
         "length": 13030,
@@ -80354,7 +80354,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000003E",
         "offset": 708705,
         "length": 11746,
@@ -80387,7 +80387,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000003F",
         "offset": 720451,
         "length": 9226,
@@ -80420,7 +80420,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000040",
         "offset": 729677,
         "length": 12286,
@@ -80453,7 +80453,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000041",
         "offset": 741963,
         "length": 12039,
@@ -80486,7 +80486,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000042",
         "offset": 754002,
         "length": 13775,
@@ -80519,7 +80519,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000043",
         "offset": 767777,
         "length": 12326,
@@ -80552,7 +80552,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000044",
         "offset": 780103,
         "length": 10654,
@@ -80585,7 +80585,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000045",
         "offset": 790757,
         "length": 10990,
@@ -80618,7 +80618,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000046",
         "offset": 801747,
         "length": 7942,
@@ -80651,7 +80651,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000047",
         "offset": 809689,
         "length": 12484,
@@ -80684,7 +80684,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000048",
         "offset": 822173,
         "length": 12553,
@@ -80717,7 +80717,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000049",
         "offset": 834726,
         "length": 11750,
@@ -80750,7 +80750,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000004A",
         "offset": 846476,
         "length": 10343,
@@ -80783,7 +80783,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000004B",
         "offset": 856819,
         "length": 12483,
@@ -80816,7 +80816,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000004C",
         "offset": 869302,
         "length": 9982,
@@ -80849,7 +80849,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000004D",
         "offset": 879284,
         "length": 11898,
@@ -80882,7 +80882,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000004E",
         "offset": 891182,
         "length": 9030,
@@ -80915,7 +80915,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000064",
         "offset": 900212,
         "length": 12347,
@@ -80948,7 +80948,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000065",
         "offset": 912559,
         "length": 11973,
@@ -80981,7 +80981,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000066",
         "offset": 924532,
         "length": 9221,
@@ -81014,7 +81014,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000067",
         "offset": 933753,
         "length": 10541,
@@ -81047,7 +81047,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000068",
         "offset": 944294,
         "length": 12262,
@@ -81080,7 +81080,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000069",
         "offset": 956556,
         "length": 12070,
@@ -81113,7 +81113,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000006A",
         "offset": 968626,
         "length": 11001,
@@ -81146,7 +81146,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000006B",
         "offset": 979627,
         "length": 10410,
@@ -81179,7 +81179,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000006C",
         "offset": 990037,
         "length": 11720,
@@ -81212,7 +81212,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000006D",
         "offset": 1001757,
         "length": 11904,
@@ -81245,7 +81245,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000006E",
         "offset": 1013661,
         "length": 9015,
@@ -81278,7 +81278,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x0000006F",
         "offset": 1022676,
         "length": 10943,
@@ -81311,7 +81311,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000070",
         "offset": 1033619,
         "length": 10909,
@@ -81344,7 +81344,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000071",
         "offset": 1044528,
         "length": 11206,
@@ -81377,7 +81377,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000072",
         "offset": 1055734,
         "length": 12832,
@@ -81410,7 +81410,7 @@
       ],
       "spans": [],
       "params": {
-        "pack": "La Abadia del Crimen.nxb",
+        "pack": "La Abadia del Crimen (1988)(Opera Soft)(es).nxb",
         "key": "0x00000073",
         "offset": 1068566,
         "length": 11160,
