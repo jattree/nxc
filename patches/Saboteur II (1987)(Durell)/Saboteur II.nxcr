@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.saboteur-ii",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "saboteur-ii",
     "title": "Saboteur II"
@@ -159,7 +159,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "2ae9ff13b41b723f4de7c95fb62b0833b73c7c1d1e6a3851cd673c0667d05916",
+      "banks_sha256": "464fbf768d1b29745981a6d5eb78945307dac4e8f6bb5a334a93b9e158277b0d",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -187,7 +187,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "402ac6098ca58e0be91c36c13a9b24d3f3a0b305cb0433be2f9fd26e678c345f",
+      "banks_sha256": "d272bf5f1800fd09ccb6e91eb89bc10e8d8f6c79feb1175c8e462ced0d20e6af",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -282,6 +282,20 @@
         "glider-0r",
         "bike-0r",
         "bike-1r"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -2897,8 +2911,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "0ca6e340a3d62553a114a84ed35415d8843742609c00f4b759a2dabb7b3edf96",
+    "patch_version": "1.2",
+    "patch_sha256": "2fd4b04a913a5ab0ba725c72788a35dc6cb5917ab1c299fdf1bd4bd9641ad491",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2919,15 +2933,16 @@
     "patch_info": {
       "publisher": "Durell, 1987",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "saboteur_ii_sprites",
-      "nex_md5": "70c8abba6ad1d1cb008e475ff1f55269",
+      "nex_md5": "740a7beb67a472ebe66a93cae2f92e2c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Heroine, guards, pumas and bats have an outline; Motorbike and glider without blue squares round them; No red or yellow square on the puma's head; Two guards close together: both whole, not scrambled. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "notes": "New features: Heroine, guards, pumas and bats have an outline; Motorbike and glider without blue squares round them; No red or yellow square on the puma's head; Two guards close together: both whole, not scrambled. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "trainers_played": "Both were played in an emulator with a recorded game, with and without the cheat: the fall from the glider takes nothing from the energy, without the cheat five of its fourteen parts; the clock stays at 547, without the cheat it is at 522. Both off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: G and H held together in play open the cheats. Infinite energy keeps the bar whole."
     },
     "patch_proof_sha256": "619d8408a7b4cebace598ffb5b4d3173783128a32c3af919b2d41aa1cbcb3b16",
     "patch_proof": {

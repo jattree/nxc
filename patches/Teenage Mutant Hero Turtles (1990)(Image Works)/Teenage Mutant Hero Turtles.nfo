@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Teenage Mutant Hero Turtles
   Publisher   Image Works, 1990
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -48,11 +48,15 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.2: G and H held together in play open the cheats. Pause is on
+              S in place of H.
+
   Note        New features: Figures keep their own colours, no colour clash;
               Figures are solid, with an outline. Pictures: made from your own
               copy of the game when it starts. Options on the menu, all off by
               default: No figure outlines: The figures without the thin line
-              round them.
+              round them. Hold G and H together in play for the cheats; the
+              pause key is S in place of H.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

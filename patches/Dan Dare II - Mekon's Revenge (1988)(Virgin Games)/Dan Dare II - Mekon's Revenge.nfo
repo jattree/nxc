@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dan Dare II - Mekon's Revenge
   Publisher   Virgin Games, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,8 @@
 
   Pace        original (+0.00% measured)
 
+  Changes     1.1: G and H held together in play open the cheats.
+
   Note        New features: Figures stay whole when a shot crosses them;
               Figures keep one colour each, with no colour clash; No flicker
               where figures overlap; Thin black outline round figures (option
@@ -41,7 +43,8 @@
               when it starts. Options on the menu, all off by default: No
               figure outlines: The figures without the thin line round them;
               Shot lines cut figures: A shot line cuts the figures it crosses,
-              as in the original.
+              as in the original. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

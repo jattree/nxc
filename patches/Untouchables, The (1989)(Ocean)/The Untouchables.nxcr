@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-untouchables",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-untouchables",
     "title": "The Untouchables"
@@ -204,7 +204,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "52a2c78f21b37678dae0d91a76aeb8183e2f8f4766985049a9a5435a0935a6f8",
+      "banks_sha256": "6827bc023817e875f2f172e84738c64c1ad8a93bb6d1602d7b0e98708f47944a",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -238,7 +238,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "2cb4be68590d983d8ecd4e658f32a15903d9db64698ecb07d7c37a064ec10c55",
+      "banks_sha256": "2c435e727f9bff5b60e76dfb6901789a09e6049dc203cce41be0dc051f3d0a8c",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -493,6 +493,20 @@
         "gang-p5-f0dc",
         "agent-p5-faba",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -9125,11 +9139,15 @@
       {
         "number": 2,
         "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "9ae936c8cda9e0bacf6d4fefcab0ba613d39c36695712ac5fe71cb8859088384",
+    "patch_version": "1.1",
+    "patch_sha256": "21a1974ae5141daa8d6428836a6d179e12dd63bc4483dbee2e7073ca516f4945",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -9150,15 +9168,16 @@
       "publisher": "Ocean, 1989",
       "patch_by": "Bleugh",
       "main_line": "none",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "the_untouchables_sprites",
-      "nex_md5": "31f3b001391222b61b4a2e180d00636b",
+      "nex_md5": "2580eaaf43b60f02148ce4968c38376d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "trainers_played": "Each was played in an emulator, with and without it. Infinite energy, parts 1 to 3: all four agents keep their energy, without it three of them are down to nothing in part 2. Infinite ammo, part 3: the two rounds stay. Infinite time: the clock stands still in parts 1 to 3; parts 4 and 5 were not played with it. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "New features: Figures in their own colours in all five parts; Parts 4 and 5 start with no wait for the tape; Light ring round figures (option to switch off). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "New features: Figures in their own colours in all five parts; Parts 4 and 5 start with no wait for the tape; Light ring round figures (option to switch off). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Infinite energy and Infinite ammo are chosen on the menu at the start; hold G and H together in play for Infinite time. A new game after GAME OVER loads the parts afresh: start again from the Browser to have the cheats. The pause key is S in place of H; if you define your own keys, take neither G nor H for the pause.",
+      "changes": "1.1: G and H held together in play switch Infinite time, new. Infinite energy now holds in parts 1 to 3, not in part 1 alone. Infinite ammo works: it used to spoil pictures of part 1. Pause is on S in place of H."
     },
     "patch_proof_sha256": "01c9d43d9bdb808988e1a2b8d9baeeaa2af9419da915d94eb5fcd8dc8b5b7d6a",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.halls-of-the-things",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "halls-of-the-things",
     "title": "Halls of the Things"
@@ -103,7 +103,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "dc4e9c499f239ff4614b1df8f5fe963ac96dfb05b4ec4b3c69ea29ceac4aa0a8",
+      "banks_sha256": "e0a12fd8ab7e5cafc8b2329df4c16e12680cf5ccab259097268a581d22a43afc",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -127,7 +127,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "363c7c51439961798e288b19ecc307f2f05ec135387c666055b917273929b60d",
+      "banks_sha256": "ea846d52b620d62d7e76a36c852c9e34f6347443ce511073bc92bcb5e7f9e693",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -195,6 +195,20 @@
         "swing-e5",
         "swing-e6",
         "swing-e7"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -1356,11 +1370,15 @@
       {
         "number": 2,
         "name": "Infinite arrows"
+      },
+      {
+        "number": 3,
+        "name": "Infinite magic"
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "3ae36cc393b206f658f1bdf3b1e03e297238f8d255a529a8f27486aa2bf53711",
+    "patch_version": "1.2",
+    "patch_sha256": "4ac89953cbc882b5217af8496667b0be33b9d5685d9ac699f8190a701ec54275",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1381,15 +1399,16 @@
     "patch_info": {
       "publisher": "Crystal Computing, 1983",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "halls_of_the_things_sprites",
-      "nex_md5": "03c284f60edb8d338fdc8fdafa0cea7b",
+      "nex_md5": "dcbff624851e09356b55235ea209da18",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Figures are solid, with an outline, over the walls. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "notes": "New features: Figures are solid, with an outline, over the walls. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats, G first: H alone is the healing spell of the game and costs magic.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "trainers_played": "Each was played in an emulator, with and without it. Infinite energy: no harm at any of seven wounds, without it each takes 15 or more of the 127 you have. Infinite arrows: still 255 after shooting, without it 252. Infinite magic: 120 after spells, without it 106. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: G and H held together in play open the cheats. New cheat: Infinite magic."
     },
     "patch_proof_sha256": "2bbe613f33b7d8fc24462f16e70d8883caed65a1d07b9529d441c40ad627312e",
     "patch_proof": {

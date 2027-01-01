@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.anarchy",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "anarchy",
     "title": "Anarchy"
@@ -99,7 +99,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "6f18f58bde4f71c5b779ba6d3a85ad47dbb6495a36bf81bd2b4d73d4b08a86f1",
+      "banks_sha256": "2af4587860a75debf671d25613aa775df76a70e0dbb3abd2e34e89b08fc4edcd",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -123,7 +123,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "979742fdcb7afae6587d7ee33e8021d8ed6911e1afc04cbf7aa81a92b8c93465",
+      "banks_sha256": "65621f44b64f42ad8b700b31236d64f84565da71882e7edb400d500f4b0deb96",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -147,7 +147,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "f2465a096f624fb49a90ef70468ea149eb2ee9bb04baa1624af0cce9c20f1d01",
+      "banks_sha256": "bfaae3e3dbc6dddac5ec8d5d99b64a78e7890fa4799beafc941affb3e6e1068f",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -176,7 +176,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "9662e2c1b80d7854458385b59acfa97cda1ea3edf0568b1d3ed88c71317c6a28",
+      "banks_sha256": "36be2baaf16311b1059a1826ebc318903304405e0f98ee79c22879174f8df725",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -283,6 +283,22 @@
       "assets": [
         "sprite-colours-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {
@@ -327,11 +343,15 @@
       {
         "number": 2,
         "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Infinite lives"
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "9bee61858b9b3d063f3301cef40977ab659558c3a4f8c7f0b5071e3e2bb87dab",
+    "patch_version": "1.1",
+    "patch_sha256": "21678967e99e97c8766d5196b24273c7d304ccc80241c1c80d65924e9d164ab6",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -352,15 +372,16 @@
     "patch_info": {
       "publisher": "Rack-It, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "anarchy_sprites",
-      "nex_md5": "c4468195e391a3cf2f964a3eb221701c",
+      "nex_md5": "53be6d0e780176bfb91febd02f91aed8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "trainers_played": "Each played in an emulator with a recorded game, with and without it. Infinite time: the clock stays at 1:52, without it 0:33. Immunity: the tank gets on to 18000 points, without it 5400. Infinite lives: still 2 after a crash, without it 1. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "New features: machines and tank keep their colours while the floor flashes. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original look: Everybody in the floor's colours, as in the original."
+      "notes": "New features: machines and tank keep their colours while the floor flashes. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original look: Everybody in the floor's colours, as in the original. Hold G and H together in play for the cheats.",
+      "changes": "1.1: G and H held together in play open the cheats. New cheat: Infinite lives."
     },
     "patch_proof_sha256": "a0b770b9a9cc89828eebc674c6c0004d8a9e729b398f9803cc36f360cd504abd",
     "patch_proof": {

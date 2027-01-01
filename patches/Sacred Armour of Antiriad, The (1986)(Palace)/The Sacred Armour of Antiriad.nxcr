@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-sacred-armour-of-antiriad",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-sacred-armour-of-antiriad",
     "title": "The Sacred Armour of Antiriad"
@@ -131,33 +131,39 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "f6b27c5ffc4e0a879deaeba16ad406daa75111780c6fbef51549ff9eed67de74",
+      "banks_sha256": "4a21e5e5b8dc05e76ee74cdf012f492888c775bc5d2020fd9adf59254e7311f0",
       "coverage": {
         "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
     "trainers": [
       {
         "number": 1,
-        "name": "Gives unlimited energy"
-      },
-      {
-        "number": 2,
-        "name": "Infinite energy on/off"
-      },
-      {
-        "number": 3,
         "name": "Infinite energy"
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "9ea4c4d8bc61b8408ffb4f48b8d228ef3ce23215729c9db2448918040260374f",
+    "patch_version": "1.2",
+    "patch_sha256": "deadefdff42b58bc8be90951cbc87fce32db3f846c6c437585cf3753d78b8be2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -180,15 +186,16 @@
     "patch_info": {
       "publisher": "Palace, 1986",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "bronze",
+      "version": "1.2",
       "build": "the_sacred_armour_of_antiriad_sprites",
-      "nex_md5": "653f3976d6a305e53d36e8c2cce599b8",
+      "nex_md5": "08d11cf3983713d2662368731e505b70",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Carries 1212 bytes made from the game.",
+      "notes": "Carries 1212 bytes made from the game. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version."
+      "trainers_played": "Played in an emulator with a recorded game, with and without it: a hit takes the energy from 32 to 24, with it it stays at 32. Off by default.",
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
+      "changes": "1.2: G and H held together in play open the cheats. The three energy cheats, which changed the same place, are one now."
     },
     "patch_proof_sha256": "8bf037520696a9cd618178cd9039ef1ac3b64d9a1abe269baee18cd1b6b55eb8",
     "patch_proof": {

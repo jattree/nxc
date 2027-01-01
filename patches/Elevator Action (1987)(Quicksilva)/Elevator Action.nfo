@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Elevator Action
   Publisher   Quicksilva, 1987
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -61,12 +61,18 @@
 
   Pace        original (+0.01% measured)
 
+  Changes     1.3: G and H held together in play open the cheats. Immunity
+              repaired: it changed a byte of the drawing code, as the game
+              moves its code after loading. New cheat: Infinite lives.
+
   Note        Pictures: made from your own copy of the game when it starts.
               Options on the menu, all off by default: No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity
+   2  Infinite lives
 
   published POKEs for this game, each checked against its code
 

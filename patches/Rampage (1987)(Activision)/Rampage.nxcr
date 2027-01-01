@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rampage",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "rampage",
     "title": "Rampage"
@@ -185,7 +185,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "8b9644c5149e628aff1345ff3355038c4dc7382297dbdd8e5773df4c4835082b",
+      "banks_sha256": "c8c28a56f4c913a4bb24a7fe96baa6147739206d943dde077e91e91687a14f02",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -216,7 +216,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "ec3dc79bfe8d5c2d07e75568af8e8b5f25343365772cc909cab7435fc9770e76",
+      "banks_sha256": "d0bf36a34da9e010a0bcd550661841fdce1c103d6f5cc419d44e25680627589e",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -247,7 +247,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "92f71dafec7a07937c5f14f23ba8edf0ecb5a763792b587ba7a39cd02ca47f08",
+      "banks_sha256": "e1464c23cea3f2cc09d3a0184b376a72c8ac67e5da041b32a881a129e0535c50",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -283,7 +283,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "fda4bc331527fe4701f52f2becbeed95fc45af6b5fc3f4f23b5934ce584db4d4",
+      "banks_sha256": "d02085bf8e5c0b9df046dbefe41cda220b49b3620c161addfde213a4b7cd7a4a",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -531,6 +531,22 @@
         "ralph-165-161",
         "ralph-165-163",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -8042,8 +8058,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "24e5c9b6707c87f6e922d1e1d5462f81bc36f27603721cd7937d03fb93139955",
+    "patch_version": "1.1",
+    "patch_sha256": "eb9f3589ca0ffa91fda0bc9fb8fccf91466be3e9677f7ba16e2cd71a5d325167",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8063,15 +8079,16 @@
     "patch_info": {
       "publisher": "Activision, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "Rampage (1987)(Activision)_sprites",
-      "nex_md5": "cf73be14aec6449375e80ced9b1ef59e",
+      "nex_md5": "08fd0e8bca6e9abcd43bd93c8317e8da",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Each monster in its own colour on every building; Ralph's knee without the square beside it (option); Optional: no outline dots added by the build. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original Ralph leg: The plain square beside one of Ralph's knees stays.",
+      "notes": "New features: Each monster in its own colour on every building; Ralph's knee without the square beside it (option); Optional: no outline dots added by the build. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original Ralph leg: The plain square beside one of Ralph's knees stays. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "trainers_played": "Played in an emulator with a recorded game, with and without it: the three bars stay full, without it they run down. Off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "eb252958fefde5964cb5c656a7a247ac7b0df67f7083729fa557cbea2933d051",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.motos",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "motos",
     "title": "Motos"
@@ -103,7 +103,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "4c4a2705eeee8e578b1b3103af81c7fecd271688ca0e8108bc32211a5539710e",
+      "banks_sha256": "36cff617bbb2d781a41210dd3a0f832a0b99859cd472d65ed5336ed7dd0846d9",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -127,7 +127,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "8309ca2d5220d31e34699f8e77ba0b973c5686dbef2c375a1d64ebdfc5feb775",
+      "banks_sha256": "69bb9f53f0d5ab7e38c19ece11b21dc509c0f723d8ba07f0fba4e3f266d22c7f",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -151,7 +151,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "0df6b41f5d19c22534a77744d0519eaf03d9da2fe74a781fc53e1b631f9ecd4f",
+      "banks_sha256": "abf40e6deb38e4b2b1ea9689137ed6997d5ed31953d2c18067a972d1d071dd1f",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -180,7 +180,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "3fed90ecabaf37ee7b3ec5dfea7ec12f4032ae3dc11907d80e1cdea2fe7eb18f",
+      "banks_sha256": "9ca550264a5cfff411f34f85cbeb76744a3b7193ea0ea0ffa89232ff3ae15b58",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -437,6 +437,22 @@
         "effect-0xdca8",
         "effect-0xdcb8",
         "effect-0xdcc8"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -8078,16 +8094,20 @@
     "trainers": [
       {
         "number": 1,
-        "name": "Infinite energy"
+        "name": "Infinite power parts"
       },
       {
         "number": 2,
-        "name": "Infinite jumps"
+        "name": "Infinite jump parts"
+      },
+      {
+        "number": 3,
+        "name": "Infinite lives"
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "df65304d13b93fdc7680f2b658505d162800384b831305bd1bed892be121cd7e",
+    "patch_version": "1.1",
+    "patch_sha256": "5b5ee113f09bfc3482b3d5724f89c040bfd524ebba4796daa873c686a5a4dc04",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8108,15 +8128,16 @@
     "patch_info": {
       "publisher": "Mastertronic Added Dimension, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "Motos (1987)(Mastertronic Added Dimension)(128K)_sprites",
-      "nex_md5": "0fdf09900a62c094ccf988d0d977f472",
+      "nex_md5": "467dbfe07f1aee328b68050cb2122b45",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Solid figures in one colour each; White edge round figures over black space; Figure outlines (option); NXC option: no slowdown in busy scenes, which gets harder. Pictures: made from your own copy of the game when it starts. Carries 1772 bytes made from the game. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Busy-screen slowdown fix: Busy scenes run without the slowdown of the original.",
+      "notes": "New features: Solid figures in one colour each; White edge round figures over black space; Figure outlines (option); NXC option: no slowdown in busy scenes, which gets harder. Pictures: made from your own copy of the game when it starts. Carries 1772 bytes made from the game. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Busy-screen slowdown fix: Busy scenes run without the slowdown of the original. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "trainers_played": "Each was played in an emulator, with and without it. Infinite lives: still 5 after five falls, without it the game is over. Infinite power parts and Infinite jump parts: at the end of a round the parts put on are not used up, without them three become one and two become one. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: G and H held together in play open the cheats. Infinite energy and Infinite jumps have their right names: Infinite power parts and Infinite jump parts."
     },
     "patch_proof_sha256": "010d0a3fe26939dcab6a2f8cf0ff00a8f7fa4b3c9222375e610136f7e5e6e4e9",
     "patch_proof": {

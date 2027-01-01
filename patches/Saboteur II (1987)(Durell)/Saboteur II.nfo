@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Saboteur II
   Publisher   Durell, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -54,13 +54,16 @@
 
   Pace        original (-0.31% measured)
 
+  Changes     1.2: G and H held together in play open the cheats. Infinite
+              energy keeps the bar whole.
+
   Note        New features: Heroine, guards, pumas and bats have an outline;
               Motorbike and glider without blue squares round them; No red or
               yellow square on the puma's head; Two guards close together:
               both whole, not scrambled. Pictures: made from your own copy of
               the game when it starts. Options on the menu, all off by
               default: No figure outlines: The figures without the thin line
-              round them.
+              round them. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

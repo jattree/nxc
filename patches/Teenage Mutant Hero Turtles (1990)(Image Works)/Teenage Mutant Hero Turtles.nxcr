@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.teenage-mutant-hero-turtles",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "teenage-mutant-hero-turtles",
     "title": "Teenage Mutant Hero Turtles"
@@ -130,7 +130,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "5d31eec441f9550f4cbd6ccb71ba3fc8d3feabd4c060454232249f345cdf4122",
+      "banks_sha256": "e476a9b889f32e228f70d6395afe56becf86881d32fa60f5e1eb9e154c9d0ddb",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -157,7 +157,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "64c27e7d1204bb26603c3191af090dd00e578a0364f5145cfd5d5a11d5584d73",
+      "banks_sha256": "551248b37e2ee9714636f56c5f48db3ee802303edd127a5a37828b3e118d39e4",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -282,6 +282,20 @@
         "t9",
         "t10",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -3067,8 +3081,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "bb77156e218b6cdca4590f037fe2620f62119377f46e98c5948c85416d97457f",
+    "patch_version": "1.2",
+    "patch_sha256": "fbc749a889ed861cf9539b340d78deffa81714ce0dd414603a11b329618f3d25",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3088,15 +3102,16 @@
     "patch_info": {
       "publisher": "Image Works, 1990",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "teenage_mutant_hero_turtles_sprites",
-      "nex_md5": "45aa44f636df4039e3ba6817100c6d2e",
+      "nex_md5": "67fb750ed40b622c0125fd365ba83b02",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Figures keep their own colours, no colour clash; Figures are solid, with an outline. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "notes": "New features: Figures keep their own colours, no colour clash; Figures are solid, with an outline. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats; the pause key is S in place of H.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "trainers_played": "Played in an emulator with a recorded game, with and without it: the bar stays full, without it one block is left. Off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: G and H held together in play open the cheats. Pause is on S in place of H."
     },
     "patch_proof_sha256": "7be4baabe2515936d637ef2cfcfddc42d910eda87a58b79251a7693dcb4c6603",
     "patch_proof": {
