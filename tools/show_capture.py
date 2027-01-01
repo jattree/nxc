@@ -1320,8 +1320,9 @@ def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), 
     look like the screens the build showed before play began (its title or menu, by 8x8 cell layout: the pictures
     before the recording's first key, before_play, and with no keys at all, menus), moves more than a few cells (a
     blinking menu line does not), has keys held through a quarter of it (held: the player is being played; least_held for
-    another share), and looks like the game's play half the time or more (plays: the original's busiest moments; a menu, a title or a score table
-    shares under half its drawn cells with them, play two thirds or more)."""
+    another share), looks like the game's play half the time or more (plays: the original's busiest moments; a menu, a
+    title or a score table shares under half its drawn cells with them, play two thirds or more), and neither begins nor
+    ends on a title, in the dark, or on a picture with far less drawn in it than the stretch has (half drawn, or the end)."""
     ks = sorted(sampled)
     if len(ks) < 3:
         return []
@@ -1340,6 +1341,7 @@ def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), 
     play = {k: not plays or any(share(lay[k], p) >= 0.5 for p in plays) for k in ks}
     moved = {k: (sampled[k] != sampled[p]).reshape(24, 8, 32, 8).any(axis=(1, 3)) for p, k in zip(ks, ks[1:])}
     dark = {k: (sampled[k] == 0).mean() > black for k in ks}
+    full = {k: int(lay[k].sum()) for k in ks}
     n = length // SAMPLE
     scored = []
     for i in range(1, len(ks) - n):
@@ -1355,6 +1357,8 @@ def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), 
                 sum(title[k] for k in win) > n // 5 or np.logical_or.reduce([moved[k] for k in win]).sum() < 20 or \
                 sum(play[k] for k in win) < n // 2:
             continue                                # (a blinking menu line moves the same few cells)
+        if any(title[k] or dark[k] or full[k] < 0.7 * np.median([full[q] for q in win]) for k in (win[0], win[-1])):
+            continue                                # it would begin or end on something that is not play
         if sprites is not None and not in_play(sprites, win[0], length, dirs)[0]:
             continue                                # not proven play by our build's own sprites
         busy = np.minimum(sum(moved[k].astype(int) for k in win), 0.6 * n).sum()
@@ -1606,12 +1610,13 @@ def presses(scan, last):
     return out
 
 
-def synced_reel(cfg, a, rzx, scratch, length, need):
+def synced_reel(cfg, a, rzx, scratch, length, need, play_at=()):
     """Our build from its own start, led into play by the recording's pictures, not by its clock: before each of the
     recording's presses our build runs until it shows what the recording showed then (a title's tune with interrupts
     off, a loading picture or a slower fade take another time in the two), and the press lasts four frames or more.
     Once our build shows sprites, or the recording's play has begun, its keys follow frame by frame. A second,
-    identical run captures the stretch frame by frame with its master. -> pictures, frames, proof, master, misses."""
+    identical run captures the stretch frame by frame with its master. play_at: frames of the recording that show play as
+    our build meets it, where its busiest moments are of later levels. -> pictures, frames, proof, master, misses."""
     nex = build(dict(cfg, toolkit=None), a.reference, scratch, need == 'enhanced')
     scan = Scan(rzx, stop=8000)
     busiest = [b for b, _ in reel_windows(scan, length, 6) if np.mean(
@@ -1620,8 +1625,8 @@ def synced_reel(cfg, a, rzx, scratch, length, need):
         raise RuntimeError('the recording has no stretch played with keys held')
     todo = presses(scan, min(busiest))[:SYNC_EVENTS] or presses(scan, scan.frames)[:1]
     op, _ = capture_original(a.overspec, rzx, {max(1, e[0] - 1) for e in todo} |
-                             {k for b in busiest[:3] for k in range(b, b + length, 25)}, scan, scratch)
-    plays = [op[k] for b in busiest[:3] for k in range(b, b + length, 25) if k in op]
+                             set(play_at) | {k for b in busiest[:3] for k in range(b, b + length, 25)}, scan, scratch)
+    plays = [op[k] for k in [*play_at, *(k for b in busiest[:3] for k in range(b, b + length, 25))] if k in op]
     sched, pics, spr, missed = [], {}, {}, 0
 
     def start():
@@ -1792,7 +1797,7 @@ def run_reel(cfg, pick, a, route):
         length = int(pick.get('seconds', SECONDS) * 50)
         say('%s: %s route, %s build, %s' % (name, route, need, os.path.basename(cfg['rzx'])))
         if route == 'synced':
-            pics, frames, proof, master, missed = synced_reel(cfg, a, rzx, scratch, length, need)
+            pics, frames, proof, master, missed = synced_reel(cfg, a, rzx, scratch, length, need, pick.get('play_at', ()))
             info = write_reel(cfg, a, name, pics, frames, need, 'OverSpec, our build from its start, led into play by the '
                               'pictures of %s, frames %d-%d' % (os.path.basename(cfg['rzx']), frames[0], frames[-1]))
             keep_master(master, a, name)
