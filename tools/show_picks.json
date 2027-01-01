@@ -169,6 +169,108 @@
   },
   "Super Tank Simulator (1989)(Codemasters)": {
    "remake": "its cause is fixed: Painted scenery was off"
+  },
+  "Dustin (1987)(Dinamic)(ES)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "0"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 4,
+    "player_seen": 1.0,
+    "player_travel_px": 303,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Light Force (1986)(Faster Than Light)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 5,
+    "player_seen": 1.0,
+    "player_travel_px": 752,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Terra Cresta (1986)(Imagine)(128K)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 1,
+    "player_seen": 1.0,
+    "player_travel_px": 196,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Espada Sagrada, La (1990)(Topo Soft)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 3,
+    "player_seen": 0.96,
+    "player_travel_px": 126,
+    "longest_without_sprites": 15,
+    "readings": 80,
+    "answers_keys": true
+   }
   }
  }
 }

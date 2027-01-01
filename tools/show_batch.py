@@ -128,7 +128,7 @@ def patch_file(x):
     return os.path.join(x.get('patch_dir') or os.path.join(ROOT, 'patches'), x['folder'], x['patch'])
 
 
-def discover(reference, records, work, dumps=None):
+def discover(reference, records, work, dumps=None, recordings=None):
     """Every published patch -> its game: folder, patch, the reference copy of its target, its recordings and build."""
     cache_path = os.path.join(work, 'batch', 'md5-cache.json')
     cache = {}
@@ -190,7 +190,8 @@ def discover(reference, records, work, dumps=None):
         pick = picks.get(folder, picks.get(slug(folder), {}))
         tape = not any(k in ('z80', 'sna') for k in kinds)
         g = {'name': slug(folder), 'folder': folder, 'patch': name, 'title': title, 'kinds': kinds, 'tape': tape,
-             'game': target, 'also': also, 'records': named, 'listed': listed, 'rzxs': rzxs, 'others': others,
+             'game': target, 'also': also, 'tapes': [p for p in have if p.lower().endswith(('.tap', '.tzx'))],
+             'records': named, 'listed': listed, 'rzxs': rzxs, 'others': others,
              'toolkit': toolkit,
              'enhanced': pick.get('enhanced', enhanced_args(patch)),
              'painted_default': any('one colour' in n.lower() for n in nxc.colour_sets(patch)),
@@ -198,6 +199,8 @@ def discover(reference, records, work, dumps=None):
              'patch_dir': None if pdir == os.path.join(ROOT, 'patches') else pdir}
         if pick.get('rzx'):
             g['rzxs'] = [os.path.join(reference, pick['rzx'])]
+        if not (g['rzxs'] or g['others']):
+            g['others'] = [p for p in (recordings or {}).get(folder, []) if os.path.isfile(p)]
         games.append(g)
     shared = {g['name'] for g in games if sum(h['name'] == g['name'] for h in games) > 1}
     for g in games:                             # a folder of two patches: a name for each
@@ -415,6 +418,7 @@ def run(g, a):
             if g['game'] and usable:                # the published patch on its game file, a tape's too
                 same = order_recordings(g, [r[0] for r in usable])
                 routes.append(('patch', (same or usable)[0]))
+                routes += [('synced', r) for r in (same or usable)[:TRIES] if r[2] != 'unread']
             if own and g['toolkit'].get(need) and usable:
                 same = order_recordings(g, [r[0] for r in usable], start=g['toolkit']['snapshot'])
                 routes.append(('record', (same or usable)[0]))
@@ -423,6 +427,7 @@ def run(g, a):
                     routes.append(('snapshot', r))
             if g['pick'].get('keys') and g['game']:     # start keys found by the finder: our build and a walk
                 routes.insert(0, ('script', (None, 0, 'start keys')))
+            routes.sort(key=lambda r: r[0] in g.get('failed_before', ()))    # what failed last time comes last
             result = None
             for route, (rzx, frames, how) in routes:
                 cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'patch_dir': g.get('patch_dir'),
@@ -656,6 +661,23 @@ def blank(screen):
     return sum(1 for b in screen[:6144] if b) < 0.03 * 6144 and len(set(screen[6144:6912])) < 2
 
 
+def tape_screens(path):
+    """The blocks of a tape the patch accepts that are as long as a screen (6,912 bytes; 6,914 with the flag and the
+    checksum a tape's block has), in the order of the tape: its loading screen is the first that is not blank."""
+    with open(path, 'rb') as f:
+        tape = f.read()
+    try:
+        blocks = nxc.tape_blocks(tape, nxc.kind_of_name(path))
+    except Exception:                           # a tape the tool cannot read has no picture for us
+        return []
+    out = []
+    for b in blocks:
+        start, n = b[0], b[1]
+        if n in (6912, 6914):
+            out.append(tape[start:start + n][1 if n == 6914 else 0:][:6912])
+    return out
+
+
 def loading_screen(g, st, a):
     """The game's loading screen, 6,912 bytes, or None: the one the capture kept, else the patch's own (the ULA screen
     its build holds, which nxc.py shows while patching, or 6,912 bytes at build_screen in the game file), else a
@@ -687,6 +709,7 @@ def loading_screen(g, st, a):
         if off.isdigit():
             with open(g['game'], 'rb') as f:
                 found.append(f.read()[int(off):int(off) + 6912])
+    found += [x for p in g.get('tapes', []) for x in tape_screens(p)]
     for rec in g['rzxs'] + g['others'] + [r for r in ((g['toolkit'] or {}).get('inputs') or {}).values()]:
         near = sorted(glob.glob(os.path.join(os.path.dirname(rec), '*.scr')))
         near = [p for p in near if os.path.isfile(p) and os.path.getsize(p) == 6912]
@@ -704,7 +727,7 @@ def loading_screen(g, st, a):
 def title_picture(g, a):
     """For a patch with no loading picture: the first settled picture of the game's title or menu, from our build
     (the published patch on its game file) left to run with no keys: one that is not blank and stays nearly the same
-    (all but 3% of it) for 30 frames. 192x256 indices, or None. Kept in WORK as title.npy."""
+    (all but 3% of it, or its drawing in other colours) for 30 frames, or five seconds if it is only a few words. 192x256 indices, or None. Kept in WORK as title.npy."""
     import numpy as np
     import tempfile
     import show_capture as C
@@ -731,10 +754,11 @@ def title_picture(g, a):
                     continue
                 pic = C.next_screen(o.picture(True))
                 lo, hi = C.cell_sigs(pic)
-                drawn = (lo != hi).sum() >= 40 and (pic == 0).mean() < 0.92
-                same = same + 1 if last is not None and drawn and (pic != last).mean() < 0.03 else 0   # a banner may scroll
+                cells = (lo != hi).sum()
+                still = last is not None and ((pic != last).mean() < 0.03 or C.same_drawing(C.edges(pic), C.edges(last)))
+                same = same + 1 if still and cells >= 8 else 0      # a banner may scroll, a name change its colours
                 last = pic
-                if same >= 3:
+                if same >= (3 if cells >= 40 and (pic == 0).mean() < 0.97 else 25):     # a few words: the game waits there
                     os.makedirs(os.path.dirname(keep), exist_ok=True)
                     np.save(keep, pic)
                     return pic
@@ -854,10 +878,13 @@ def check_inputs(a, games):
 
 
 ROUTE_NAMES = {'snapshot': 'snapshot', 'patch': 'drift, published patch', 'record': 'drift, toolkit build',
+               'synced': 'led by the recording\'s pictures, published patch',
                'script': 'start keys and a walk, published patch', 'played': 'played by the owner'}
 ROUTES = {'script': "our build (the published patch) from its own start, the start keys the finder found, then a "
                     "scripted walk (no recording)",
           'snapshot': "our build, built from the recording's own state at the clip's first frame",
+          'synced': "our build (the published patch on its game file) from its start, led into play by the recording's "
+                    "pictures, then its keys",
           'patch': "our build (the published patch on its game file) played from its start, left to drift",
           'record': "our build (the toolkit's, from the record's start snapshot) played from its start, left to drift"}
 
@@ -1111,6 +1138,9 @@ def main(argv=None):
     ap.add_argument('--allow-stale', action='store_true', help='run even when the records are behind their remote')
     ap.add_argument('--dumps', default=os.path.expanduser('~/Dev_Projects/nexclash/show-work/dumps'),
                     help='more game files (the patches\' dumps) to build from, read only; never in a repository')
+    ap.add_argument('--recordings', metavar='FILE',
+                    help='a JSON file, {patch folder: [recordings]}, of RZX files outside the reference files, for the '
+                         'games whose record names none that is there; the file stays on this machine')
     ap.add_argument('--attempt-seconds', type=int, default=240, help='give up an attempt after this long (default 240)')
     ap.add_argument('--videos', default=os.path.expanduser('~/Dev_Projects/nexclash/test/Launcher clips preview/all'),
                     help='where the video a game goes')
@@ -1129,7 +1159,11 @@ def main(argv=None):
         return find_starts(a)
     a.work = os.path.abspath(a.work)
     os.makedirs(os.path.join(a.work, 'batch'), exist_ok=True)
-    games = discover(a.reference, a.records, a.work, a.dumps)
+    recordings = {}
+    if a.recordings:
+        with open(a.recordings) as f:
+            recordings = json.load(f)
+    games = discover(a.reference, a.records, a.work, a.dumps, recordings)
     check_inputs(a, games)
     seen = {}
     for g in sorted(games, key=lambda g: g['folder'].lower()):
@@ -1180,6 +1214,8 @@ def main(argv=None):
             fresh = False                                   # failed by the owner: made again
         if g['pick'].get('remake'):
             g['remade_because'] = g['pick']['remake']
+        if st and st.get('status') == 'failed':
+            g['failed_before'] = sorted({t['route'] for t in st.get('tries', []) if not t.get('ok')})
         if st and (fresh and not a.force or not wanted):
             states[g['name']] = st
         elif wanted:
