@@ -140,7 +140,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.1",
-    "patch_sha256": "3a84a0fd9e4d187a0ac06f5de415e7a71b94df7d9bafda09a3f130f93558ffa1",
+    "patch_sha256": "a3c12ac1881be9e23ec92df2838a306e6d4924f19b088a47c73fdfae458583e2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -169,7 +169,7 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: people, beasts and things each have their own colour. Carries 1289 bytes made from the game. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Infinite time was played in an emulator with a recorded game, with and without it: the sundial stands still. Infinite energy was checked by its bytes only. Both off by default.",
+      "trainers_played": "Both were played in an emulator, with and without the cheat. Infinite time: the sundial stands still. Infinite energy: nothing is lost at any of six bites, without it 4 or 8 each time. Both off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "changes": "1.1: G and H held together in play open the cheats."
     },

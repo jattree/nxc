@@ -103,7 +103,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "d4fcff4d82a33210cc3e6cf5dfd5f3b825e5fd8d3efc0dabcca5a3895aead192",
+      "banks_sha256": "36cff617bbb2d781a41210dd3a0f832a0b99859cd472d65ed5336ed7dd0846d9",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -127,7 +127,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "40716f5ea71c38f48fdfc00b3a7621b043ea3ff81ad0fd4ee2a56194260b65f7",
+      "banks_sha256": "69bb9f53f0d5ab7e38c19ece11b21dc509c0f723d8ba07f0fba4e3f266d22c7f",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -151,7 +151,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "3dbb59fac08d10e57ef447fff139c50d046802caef08a9ccac85b3d0c31c9750",
+      "banks_sha256": "abf40e6deb38e4b2b1ea9689137ed6997d5ed31953d2c18067a972d1d071dd1f",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -180,7 +180,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "463adb65b5a50ea909ccf11ccaa68b68b45cecf797617f751f472877a32ca8dc",
+      "banks_sha256": "9ca550264a5cfff411f34f85cbeb76744a3b7193ea0ea0ffa89232ff3ae15b58",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -8094,11 +8094,11 @@
     "trainers": [
       {
         "number": 1,
-        "name": "Infinite energy"
+        "name": "Infinite power parts"
       },
       {
         "number": 2,
-        "name": "Infinite jumps"
+        "name": "Infinite jump parts"
       },
       {
         "number": 3,
@@ -8107,7 +8107,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.1",
-    "patch_sha256": "dca44914f7706ae887c6bce977c68d3c97cd5c42f2e4db1940ed1ac9edb944a9",
+    "patch_sha256": "5b5ee113f09bfc3482b3d5724f89c040bfd524ebba4796daa873c686a5a4dc04",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8131,13 +8131,13 @@
       "mark": "beta",
       "version": "1.1",
       "build": "Motos (1987)(Mastertronic Added Dimension)(128K)_sprites",
-      "nex_md5": "cc65a776077ca92cf00f3e15d12a8ac0",
+      "nex_md5": "467dbfe07f1aee328b68050cb2122b45",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Solid figures in one colour each; White edge round figures over black space; Figure outlines (option); NXC option: no slowdown in busy scenes, which gets harder. Pictures: made from your own copy of the game when it starts. Carries 1772 bytes made from the game. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Busy-screen slowdown fix: Busy scenes run without the slowdown of the original. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Infinite lives was played in an emulator with a recorded game: still 5 after five falls, without it the game is over. Infinite energy and Infinite jumps were checked by their bytes only. All off by default.",
+      "trainers_played": "Each was played in an emulator, with and without it. Infinite lives: still 5 after five falls, without it the game is over. Infinite power parts and Infinite jump parts: at the end of a round the parts put on are not used up, without them three become one and two become one. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: G and H held together in play open the cheats. New cheat: Infinite lives."
+      "changes": "1.1: G and H held together in play open the cheats. Infinite energy and Infinite jumps have their right names: Infinite power parts and Infinite jump parts."
     },
     "patch_proof_sha256": "010d0a3fe26939dcab6a2f8cf0ff00a8f7fa4b3c9222375e610136f7e5e6e4e9",
     "patch_proof": {

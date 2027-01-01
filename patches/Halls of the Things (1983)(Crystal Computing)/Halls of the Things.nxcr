@@ -1378,7 +1378,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.2",
-    "patch_sha256": "efe3a2048a02fab58657655def724c254a71446c0447ea3df1b22f5cc1abc48d",
+    "patch_sha256": "4ac89953cbc882b5217af8496667b0be33b9d5685d9ac699f8190a701ec54275",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1406,7 +1406,7 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Figures are solid, with an outline, over the walls. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats, G first: H alone is the healing spell of the game and costs magic.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Infinite arrows and Infinite magic were each played in an emulator, with and without it: after shooting 255 arrows stay 255, without it 252; after spells the magic stays 120, without it 106. Infinite energy was checked by its bytes only. All off by default.",
+      "trainers_played": "Each was played in an emulator, with and without it. Infinite energy: no harm at any of seven wounds, without it each takes 15 or more of the 127 you have. Infinite arrows: still 255 after shooting, without it 252. Infinite magic: 120 after spells, without it 106. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "changes": "1.2: G and H held together in play open the cheats. New cheat: Infinite magic."
     },

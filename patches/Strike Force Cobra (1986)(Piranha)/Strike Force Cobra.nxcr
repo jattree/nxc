@@ -248,7 +248,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.2",
-    "patch_sha256": "c9600789186627dd8b76ee6598956f0573f681e43970565a91439caa87a8c71a",
+    "patch_sha256": "67ebdb0415db6c5fa9ffb805717e8540324b9bbb7b6066d60d9bede69fe580ba",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -276,7 +276,7 @@
       "nex_md5": "66274737f146bd8ee5cddc28fb28e583",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Infinite time was played in an emulator with a recorded game: the clock stays at 999, without it 865. Infinite energy was checked by its bytes only. Both off by default.",
+      "trainers_played": "Both were played in an emulator, with and without the cheat. Infinite time: the clock stays at 999, without it 865. Infinite energy: still 23 after each of nine hits, without it 3 less each time. Both off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them. Hold G and H together in play for the cheats.",
       "changes": "1.2: G and H held together in play open the cheats."

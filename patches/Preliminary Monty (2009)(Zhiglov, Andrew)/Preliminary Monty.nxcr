@@ -61,7 +61,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "2253b3da2019d8411d78e10c6ddf01e117926a86837a51c46b2bfd990eb4c180",
+      "banks_sha256": "46e6c62fa90902f8bc84753f15201f7653252e6c0d3775faa0a3b9c9e0e82388",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -88,16 +88,12 @@
     "trainers": [
       {
         "number": 1,
-        "name": "Immunity to chain"
-      },
-      {
-        "number": 2,
         "name": "Infinite lives"
       }
     ],
     "option_rules": [],
     "patch_version": "1.1",
-    "patch_sha256": "e69ce97bebc1b674135ce79e71f74e6e8ee7d7d71b5ba3ee5235a514748f0ba0",
+    "patch_sha256": "0a84872ababa2c834ee8e70a4edc07b519051751f7ba8505f279403cb290fde2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -123,13 +119,13 @@
       "mark": "bronze",
       "version": "1.1",
       "build": "preliminary_monty_sprites",
-      "nex_md5": "3ef980460da6d1b26d11758988bacb7e",
+      "nex_md5": "eb2497da0973a02135003736226ab170",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Carries 2048 bytes made from the game. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Infinite lives was played in an emulator with a recorded game: still 6 after every accident, without it 1. Immunity to chain was checked by its bytes only. Both off by default.",
+      "trainers_played": "Played in an emulator with a recorded game: still 6 after every accident, without it 1. Off by default.",
       "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version.",
-      "changes": "1.1: G and H held together in play open the cheats. New cheat: Infinite lives."
+      "changes": "1.1: G and H held together in play open the cheats. The cheat Immunity to chain is out: in play it showed no use."
     },
     "patch_proof_sha256": "728addfa737ccbb23de8b69b250be4d3d9e86baaba0626021cea5544c0ae0810",
     "patch_proof": {
