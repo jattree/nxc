@@ -227,10 +227,8 @@ def main_args(ap, argv=None):
 def games_of(a):
     """Every published patch, with its video's name."""
     games = B.discover(a.reference, a.records, a.work, a.dumps)
-    seen = {}
-    for g in sorted(games, key=lambda g: g['folder'].lower()):
-        seen[g['title']] = seen.get(g['title'], 0) + 1
-        g['video_title'] = g['title'] if seen[g['title']] == 1 else '%s (%d)' % (g['title'], seen[g['title']])
+    B.name_videos(games, a.work)
+    for g in games:
         g['key'] = B.key_of(g)
     return games
 

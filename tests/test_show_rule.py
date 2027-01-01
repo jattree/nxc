@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -40,6 +41,22 @@ class Rule(unittest.TestCase):
             if build != want and folder not in exceptions and name not in exceptions:
                 short.append("%s: %s" % (folder, "no reel" if build is None else "a reel of build %d" % build))
         self.assertEqual(short, [], "patches short of the rule and not named in tools/show_exceptions.json")
+
+
+class VideoNames(unittest.TestCase):
+    def test_a_game_keeps_its_videos_name(self):
+        """Another edition of a game, sorted before it, must not take its video's name and the verdict with it."""
+        games = [{"name": "paradise_48k", "folder": "Paradise (1985)(48K)", "title": "Paradise"},
+                 {"name": "paradise_128k", "folder": "Paradise (1986)(128K)", "title": "Paradise"},
+                 {"name": "other", "folder": "Other (1984)", "title": "Other"}]
+        with tempfile.TemporaryDirectory() as work:
+            os.mkdir(os.path.join(work, "batch"))
+            show_batch.name_videos(games, work)
+            self.assertEqual([g["video_title"] for g in games], ["Paradise", "Paradise (2)", "Other"])
+            with open(os.path.join(work, "batch", "paradise_128k.json"), "w") as f:
+                json.dump({"mp4": "Paradise.mp4"}, f)
+            show_batch.name_videos(games, work)
+            self.assertEqual([g["video_title"] for g in games], ["Paradise (2)", "Paradise", "Other"])
 
 
 if __name__ == "__main__":

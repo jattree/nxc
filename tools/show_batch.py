@@ -427,6 +427,8 @@ def run(g, a):
                     routes.append(('snapshot', r))
             if g['pick'].get('keys') and g['game']:     # start keys found by the finder: our build and a walk
                 routes.insert(0, ('script', (None, 0, 'start keys')))
+            elif (g['pick'].get('reel') or {}).get('seen_as_play'):     # a stretch of this run passed by eye: no other
+                routes = [r for r in routes if r[0] == 'synced'][:1]
             routes.sort(key=lambda r: r[0] in g.get('failed_before', ()))    # what failed last time comes last
             result = None
             for route, (rzx, frames, how) in routes:
@@ -943,10 +945,7 @@ def find_starts(a):
     games = discover(a.reference, a.records, a.work, a.dumps)
     fails = failures(a)
     held = {f for f, v in fails.items() if len(v) >= 2 and (verdicts(a).get(f) or {}).get('verdict') != 'pass'}
-    seen = {}
-    for g in sorted(games, key=lambda g: g['folder'].lower()):
-        seen[g['title']] = seen.get(g['title'], 0) + 1
-        g['video_title'] = g['title'] if seen[g['title']] == 1 else '%s (%d)' % (g['title'], seen[g['title']])
+    name_videos(games, a.work)
     if a.find_start:
         todo = [g for g in games if g['name'] in a.find_start or g['folder'] in a.find_start]
     else:
@@ -1024,6 +1023,33 @@ def passed(g, a):
     """Whether the owner has passed the game's video as it is now."""
     v = verdicts(a).get(video_name(g)) or {}
     return v.get('verdict') == 'pass' and v.get('stamp') == stamp_of(os.path.join(a.videos, video_name(g)))
+
+
+def name_videos(games, work):
+    """Give every game its video's title: its own, or "Title (2)" and so on where several patches share one. A game keeps
+    the name its state file gives its video, so an edition added later never takes the name, and the owner's verdict,
+    of one already made."""
+    games, taken = sorted(games, key=lambda g: g['folder'].lower()), set()
+    for g in games:
+        g.pop('video_title', None)
+        try:
+            with open(os.path.join(work, 'batch', g['name'] + '.json')) as f:
+                had = str(json.load(f).get('mp4') or '')
+        except (OSError, ValueError):
+            continue
+        n = re.fullmatch(re.escape(re.sub(r'[\\/:*?"<>|]', '-', g['title'])) + r'(?: \((\d+)\))?\.mp4', had)
+        title = n and (g['title'] if not n.group(1) else '%s (%s)' % (g['title'], n.group(1)))
+        if title and title not in taken:
+            taken.add(title)
+            g['video_title'] = title
+    for g in games:
+        k = 1
+        while 'video_title' not in g:
+            title = g['title'] if k == 1 else '%s (%d)' % (g['title'], k)
+            if title not in taken:
+                taken.add(title)
+                g['video_title'] = title
+            k += 1
 
 
 def video_name(g):
@@ -1165,10 +1191,7 @@ def main(argv=None):
             recordings = json.load(f)
     games = discover(a.reference, a.records, a.work, a.dumps, recordings)
     check_inputs(a, games)
-    seen = {}
-    for g in sorted(games, key=lambda g: g['folder'].lower()):
-        seen[g['title']] = seen.get(g['title'], 0) + 1
-        g['video_title'] = g['title'] if seen[g['title']] == 1 else '%s (%d)' % (g['title'], seen[g['title']])
+    name_videos(games, a.work)
     states, todo = {}, []
     held, fails = [], failures(a)
     review = {}
