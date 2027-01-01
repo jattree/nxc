@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
-  "revision": 11,
+  "revision": 12,
   "game": {
     "id": "rainbow-islands",
     "title": "Rainbow Islands"
@@ -255,7 +255,7 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "eb05cfb8109b6884f3e7da4d3dda2a9feadcaf78e4adfdf38653cbd732f626dc",
+      "banks_sha256": "b9f43d1d3fa2fa1a1c451ccff2851fe4cd905fc81f659f51b13687f2cbfb32c2",
       "coverage": {
         "trainers": "partial",
         "options": "unmapped",
@@ -290,7 +290,7 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "cf458a4ca6de6c3e3f4818309713ee11612e3f2c4ff6d6fa88aa6e40ed03ab5e",
+      "banks_sha256": "7d64ad425fc38bd9c1d64187fb1d7ab31ce2977325dddabc3bb4e77efd33949d",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -324,10 +324,44 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "a0a33e74c8d9107d84398bdf2da0f3e4f518d6d2365247e6cd2a3fd397672e3a",
+      "banks_sha256": "714f184e542d0c0119dc4ed58b2aeb25557f9808384dab9b572829aabe2632b5",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "The Lost Levels"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "7f93b1637c0f7a99fa5579ad4506dac93fb871f271b11ea86f32a8638d808e55",
+      "coverage": {
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -364,7 +398,131 @@
         "target-15"
       ],
       "mask": [],
-      "banks_sha256": "208fec641c90a04c3cc5627deb5ab2acd2f12adf000f9da604d99881980a2831",
+      "banks_sha256": "adad5abd50aa54e90ca11b63b0f6b2c5acd0a6b11e8d0d11ca01159fcd3cc6a5",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "The Lost Levels"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "df981cd1344f84bcb84261421dbb537a49e6c1e54d47f7734e5ecb0be41643a6",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "The Lost Levels"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "86e35825f1a38dec25dba85e439637b50c7b1b1a2926f4f359f3323c1749cad0",
+      "coverage": {
+        "trainers": "unmapped",
+        "music": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "The Lost Levels"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "3dff2b00be8a4676f0eef622843a28418eda5d50c107ab43d92a616e3e6ddc90",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -410,7 +568,9 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
       ]
     },
     "stream-1": {
@@ -428,7 +588,27 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-1",
-        "set-0-1"
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "The Lost Levels",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "The Lost Levels"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "The Lost Levels",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
       ]
     },
     "menu-in-play": {
@@ -444,7 +624,11 @@
         "base",
         "set-0",
         "set-0-1",
-        "set-1"
+        "set-0-1-2",
+        "set-0-2",
+        "set-1",
+        "set-1-2",
+        "set-2"
       ]
     }
   },
@@ -502,6 +686,11 @@
         "stream": 1,
         "kind": "toggle",
         "name": "Atari ST music"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "The Lost Levels"
       }
     ],
     "trainers": [
@@ -519,8 +708,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "2.1",
-    "patch_sha256": "606312d8aed23ec61654292d10801c525510f0a0d89dd31c218dc9012b3af2a7",
+    "patch_version": "2.2",
+    "patch_sha256": "d241006b4e82c6ce553f71c6a66184cea8c880e0f9bea063791c944e41990bee",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -542,25 +731,26 @@
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
       "colours_by": "Jon Attree",
-      "version": "2.1",
+      "version": "2.2",
       "build_screen": "nex",
       "nxb": "rainbow-islands-1990 rainbow-islands.levels.1 1 8:1024",
       "build": "rainbow_islands_sprites",
-      "nex_md5": "2422aff6c27d7ae11fb6539d2324bd3f",
+      "nex_md5": "ca9a8d0945ab398d948ee16974cd81d8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "The colour clash fix is Dean Woodyatt's build of 1.7; the random prizes are the original's. Painted scenery: all 28 rounds, the figures, the panel and every page in the Next's own colours, from the .nxb. Atari ST music: the ST version's tunes in place of the game's; the effects stay. Which tune plays on the title and the scores, on the map, on CONTINUE and when a life is lost is our own choice, not taken from the ST game. HURRY! has its siren over the round's tune. No tune on the ROUND page once the map's has ended, nor from GOAL IN to the next map, nor in the endings. Both lines turn the clash fix on. Rules and scores are the original's. Pace: with a line on, busy scenes and two bosses (rounds 16 and 24) run about a quarter faster than the original, which slows down there. If the .nxb is missing or damaged, the menu says so, or the original's picture shows. With the game file (128K).z80 and every line off, \"Press P for next level\" does nothing. Hold G and H together in play for the cheats.",
-      "changes": "2.1: new line Atari ST music | 2.0: new line Painted scenery; the random prizes are the original's again (the game reads them from the ROM, and 1.7 left it the Next's own); accepts the same 16 files as 1.7 | 1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps | 1.7: the G+H menu no longer uses memory the game needs.",
-      "tested": "In OverSpec, from the Next's Browser. The painting (2.0): the start of all 28 rounds, the seven bosses, every page and both endings, frame by frame; the picture pack missing or damaged. The music, with the clash fix and with the painting, loaders 26.12.29, 26.12.30 and 26.12.31: each frame's sound registers compared with the tune (title, map, rounds 1 to 5, lost lives, game over, CONTINUE, initials, HURRY!); silence in pause, in the menu and with S; most effects are a third to a quarter as strong as the tune, the loudest, for tenths of a second, as strong. Nobody has played it through yet: later rounds were reached with the next-level cheat or from states of a recorded game. NexClash: a whole recorded game (28 rounds, 195,356 frames) compared with the paintings and the game's memory; the music along 15 recordings. Tested with the memory above 768K filled with garbage, not on a 1 MB machine. 2.0 was played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
+      "notes": "The colour clash fix is Dean Woodyatt's build of 1.7; the random prizes are the original's. Painted scenery: everything in the Next's own colours, from the .nxb. If that is missing or damaged, the menu says so, or the original's picture shows. The Lost Levels: the three islands and the last boss of the arcade game, which the Spectrum version left out; painted new, with behaviour as near to the arcade's as we could get. The way opens behind round 28 with all seven big diamonds, or with \"Press P for next level\". The rounds play this game's own tunes: our choice. Atari ST music: the ST version's tunes; those for title, scores, map, CONTINUE and a lost life are our choice. The endings are silent. Each turns the clash fix on. Rounds 1 to 28 stay the original's. Pace: with a line on, busy scenes and two bosses run about a quarter faster than the original, which slows down there. With the game file (128K).z80 and every line off, \"Press P for next level\" does nothing. G and H together in play: the cheats.",
+      "changes": "2.2: new line The Lost Levels: the arcade game's last three islands and boss, painted new | 2.2: \"Press P for next level\" mended: from its 21st press, in round 22, it spoiled the directions figures fly in | 2.1: new line Atari ST music | 2.0: new line Painted scenery; the random prizes are the original's again (the game reads them from the ROM, and 1.7 left it the Next's own); accepts the same 16 files as 1.7 | 1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps | 1.7: the G+H menu no longer uses memory the game needs.",
+      "tested": "In OverSpec, from the Next's Browser, loaders 26.12.29, 26.12.30 and 26.12.31. The Lost Levels (2.2): the start of every new round, the three bosses, a life lost at three or four heights of each round, the last boss's end, the hall, both endings, the player put there by hand; the ways up and the fights were played by a program in a simulator, not by a person. Each cheat, alone and together, with the line on and off, before and behind round 28: a life lost by a figure, the water, a boss, the red water. The painting (2.0): the start of all 28 rounds, the seven bosses, every page; the pack missing or damaged. The music (2.1): each frame's sound registers against the tune. Nobody has played it through yet. NexClash: a whole recorded game (28 rounds, 195,356 frames) against the paintings and the game's memory; the music along 15 recordings. Tested with the memory above 768K filled with garbage, not on a 1 MB machine. 2.0 was played on a ZX Spectrum Next (KS3), 2026-12-30: good. 2.2 has not been played on one yet.",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (1-128) At Start (asks for a value), Lives (1-128) During Game (asks for a value), Merge the first basic and add the following s before RANDOMIZE USR 41850 (BASIC-merge instruction, a duplicate of Press P)",
-      "cheats_source": "The published POKEs for this release."
+      "cheats_source": "The published POKEs for this release; \"Press P for next level\" is mended (POP HL before its jump)."
     },
-    "patch_proof_sha256": "fc8f96e38a96b877e8f58f7f3f53b7b3e488d426130246876839743948632563",
+    "patch_proof_sha256": "c921417fe30f16dab9bb6cb30e9a7c781cd8e6f2c0005237f071082a2d829eb5",
     "patch_proof": {
-      "replay": "2.1 (2026-12-30), Atari ST music: along 15 recordings (all seven islands), 106,722 frames, the game's memory, registers and first AY behind every hook as the game has them, and 85,540 frames of the tunes register for register, two frames late at most; 20 planted faults, all found. 2.0 (2026-12-30): a recorded game through all 28 rounds, 195,356 frames, with Painted scenery: 55,735 pictures of play and 2,618 looks at the pages compared with the paintings and the game's memory, none wrong; 20 planted faults, all found. The random numbers: with the clash fix and with the painting, the bytes the game reads from the ROM, and its own routine run 2,048 times from each of its eight starts, are the 128K's; with the Next's own ROM there both checks fail, as they must; with every line off the bytes were read back in play. The clash fix's code in play is 1.7's, byte for byte. 1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette negatives 7 of 7, unit tests pass; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared.",
-      "replay_when": "2026-12-30",
+      "replay": "2.2 (2026-12-31), The Lost Levels, in a simulator of the game with the line's code: rounds 29 to 40 to the goal and the three bosses beaten, by kept keys, no life lost, 5,956 pictures, each dot as the paintings and the game's memory have it. Rounds 1 to 28 with the line on: a recorded game, 195,356 frames in one run, 55,608 pictures and 2,618 looks at the pages, none wrong. Twelve planted faults, all found. 2.1 (2026-12-30), Atari ST music: along 15 recordings (all seven islands), 106,722 frames, the game's memory, registers and first AY behind every hook as the game has them, and 85,540 frames of the tunes register for register, two frames late at most; 20 planted faults, all found. 2.0 (2026-12-30): a recorded game through all 28 rounds, 195,356 frames, with Painted scenery: 55,735 pictures of play and 2,618 looks at the pages compared with the paintings and the game's memory, none wrong; 20 planted faults, all found.",
+      "replay_when": "2026-12-31",
       "emulator": "OverSpec, from the Next's Browser on a virtual card: see tested",
-      "emulator_when": "2026-12-30",
-      "hardware": "2.0 played on a ZX Spectrum Next (KS3), 2026-12-30: good; 2.1 not yet"
+      "emulator_when": "2026-12-31",
+      "hardware": "2.0 played on a ZX Spectrum Next (KS3), 2026-12-30: good; 2.2 not yet",
+      "toggle_1": "It adds rounds 29 to 40 behind round 28. In rounds 1 to 28 each of its nine places in the game's code was run against the game's own instructions along a recorded game (28 rounds, 195,356 frames): the same memory and registers, the flags too where the game reads them, without the cheats and with them. A life lost in each of the 40 rounds, 490 ways: the game goes on as the original does. The new rounds: see replay."
     }
   },
   "checks": [],
@@ -589,8 +779,8 @@
   "packs": [
     {
       "file": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K)[a][a].nxb",
-      "size": 351209,
-      "sha256": "a2f6a9d55fe0ed9a7b78546b9b72b959932a730ba94d6bc868e2562546c05ae0",
+      "size": 589719,
+      "sha256": "ce183deb25129c81af52d631eb28903d298feaa8f8ff13e2a8d2a342def7d92c",
       "format": "NXBP 1.0",
       "game_id": "rainbow-islands-1990",
       "fits": "rainbow-islands.levels.1",
@@ -606,7 +796,7 @@
           "sources": [
             "island1/look/round_01.png"
           ],
-          "offset": 1200,
+          "offset": 1472,
           "length": 9883,
           "crc32": "24497F83"
         },
@@ -618,7 +808,7 @@
           "sources": [
             "island1/look/round_02.png"
           ],
-          "offset": 11083,
+          "offset": 11355,
           "length": 10636,
           "crc32": "A11F84D2"
         },
@@ -630,7 +820,7 @@
           "sources": [
             "island1/look/round_03.png"
           ],
-          "offset": 21719,
+          "offset": 21991,
           "length": 13024,
           "crc32": "AE470B35"
         },
@@ -642,7 +832,7 @@
           "sources": [
             "island1/look/round_04.png"
           ],
-          "offset": 34743,
+          "offset": 35015,
           "length": 9240,
           "crc32": "594656D0"
         },
@@ -654,7 +844,7 @@
           "sources": [
             "island2/look/round_05.png"
           ],
-          "offset": 43983,
+          "offset": 44255,
           "length": 7968,
           "crc32": "FA18E684"
         },
@@ -666,7 +856,7 @@
           "sources": [
             "island2/look/round_06.png"
           ],
-          "offset": 51951,
+          "offset": 52223,
           "length": 7956,
           "crc32": "341F3E9C"
         },
@@ -678,7 +868,7 @@
           "sources": [
             "island2/look/round_07.png"
           ],
-          "offset": 59907,
+          "offset": 60179,
           "length": 5870,
           "crc32": "A7DC8744"
         },
@@ -690,7 +880,7 @@
           "sources": [
             "island2/look/round_08.png"
           ],
-          "offset": 65777,
+          "offset": 66049,
           "length": 4703,
           "crc32": "1D5AAC11"
         },
@@ -702,7 +892,7 @@
           "sources": [
             "island3/look/round_09.png"
           ],
-          "offset": 70480,
+          "offset": 70752,
           "length": 10124,
           "crc32": "3D6DCD1D"
         },
@@ -714,7 +904,7 @@
           "sources": [
             "island3/look/round_10.png"
           ],
-          "offset": 80604,
+          "offset": 80876,
           "length": 10782,
           "crc32": "5F1BE0ED"
         },
@@ -726,7 +916,7 @@
           "sources": [
             "island3/look/round_11.png"
           ],
-          "offset": 91386,
+          "offset": 91658,
           "length": 8378,
           "crc32": "87DB9BF0"
         },
@@ -738,7 +928,7 @@
           "sources": [
             "island3/look/round_12.png"
           ],
-          "offset": 99764,
+          "offset": 100036,
           "length": 9567,
           "crc32": "FFA856ED"
         },
@@ -750,7 +940,7 @@
           "sources": [
             "island4/look/round_13.png"
           ],
-          "offset": 109331,
+          "offset": 109603,
           "length": 10782,
           "crc32": "53B27964"
         },
@@ -762,7 +952,7 @@
           "sources": [
             "island4/look/round_14.png"
           ],
-          "offset": 120113,
+          "offset": 120385,
           "length": 8932,
           "crc32": "05E16AD1"
         },
@@ -774,7 +964,7 @@
           "sources": [
             "island4/look/round_15.png"
           ],
-          "offset": 129045,
+          "offset": 129317,
           "length": 8642,
           "crc32": "E3AC2FC1"
         },
@@ -786,7 +976,7 @@
           "sources": [
             "island4/look/round_16.png"
           ],
-          "offset": 137687,
+          "offset": 137959,
           "length": 9241,
           "crc32": "37EE09EF"
         },
@@ -798,7 +988,7 @@
           "sources": [
             "island5/look/round_17.png"
           ],
-          "offset": 146928,
+          "offset": 147200,
           "length": 2340,
           "crc32": "CDC062F2"
         },
@@ -810,7 +1000,7 @@
           "sources": [
             "island5/look/round_18.png"
           ],
-          "offset": 149268,
+          "offset": 149540,
           "length": 1633,
           "crc32": "6B57668E"
         },
@@ -822,7 +1012,7 @@
           "sources": [
             "island5/look/round_19.png"
           ],
-          "offset": 150901,
+          "offset": 151173,
           "length": 3659,
           "crc32": "E46FE748"
         },
@@ -834,7 +1024,7 @@
           "sources": [
             "island5/look/round_20.png"
           ],
-          "offset": 154560,
+          "offset": 154832,
           "length": 7022,
           "crc32": "2909DABF"
         },
@@ -846,7 +1036,7 @@
           "sources": [
             "island6/look/round_21.png"
           ],
-          "offset": 161582,
+          "offset": 161854,
           "length": 9115,
           "crc32": "52D75756"
         },
@@ -858,7 +1048,7 @@
           "sources": [
             "island6/look/round_22.png"
           ],
-          "offset": 170697,
+          "offset": 170969,
           "length": 11256,
           "crc32": "BE9923A8"
         },
@@ -870,7 +1060,7 @@
           "sources": [
             "island6/look/round_23.png"
           ],
-          "offset": 181953,
+          "offset": 182225,
           "length": 9151,
           "crc32": "010C9076"
         },
@@ -882,7 +1072,7 @@
           "sources": [
             "island6/look/round_24.png"
           ],
-          "offset": 191104,
+          "offset": 191376,
           "length": 10041,
           "crc32": "80019D25"
         },
@@ -894,7 +1084,7 @@
           "sources": [
             "island7/look/round_25.png"
           ],
-          "offset": 201145,
+          "offset": 201417,
           "length": 12226,
           "crc32": "65CE4F53"
         },
@@ -906,7 +1096,7 @@
           "sources": [
             "island7/look/round_26.png"
           ],
-          "offset": 213371,
+          "offset": 213643,
           "length": 16249,
           "crc32": "874ABCCB"
         },
@@ -918,7 +1108,7 @@
           "sources": [
             "island7/look/round_27.png"
           ],
-          "offset": 229620,
+          "offset": 229892,
           "length": 17195,
           "crc32": "E3F0C766"
         },
@@ -930,9 +1120,153 @@
           "sources": [
             "island7/look/round_28.png"
           ],
-          "offset": 246815,
+          "offset": 247087,
           "length": 14860,
           "crc32": "CCD22D3D"
+        },
+        {
+          "key": "0x0000001C",
+          "kind": 0,
+          "number": 28,
+          "what": "round 29: the level",
+          "sources": [
+            "extra_islands/island8: round 29"
+          ],
+          "offset": 261947,
+          "length": 11930,
+          "crc32": "515137C8"
+        },
+        {
+          "key": "0x0000001D",
+          "kind": 0,
+          "number": 29,
+          "what": "round 30: the level",
+          "sources": [
+            "extra_islands/island8: round 30"
+          ],
+          "offset": 273877,
+          "length": 14063,
+          "crc32": "763521A9"
+        },
+        {
+          "key": "0x0000001E",
+          "kind": 0,
+          "number": 30,
+          "what": "round 31: the level",
+          "sources": [
+            "extra_islands/island8: round 31"
+          ],
+          "offset": 287940,
+          "length": 14388,
+          "crc32": "B2B45257"
+        },
+        {
+          "key": "0x0000001F",
+          "kind": 0,
+          "number": 31,
+          "what": "round 32: the level",
+          "sources": [
+            "extra_islands/island8: round 32"
+          ],
+          "offset": 302328,
+          "length": 19076,
+          "crc32": "20D53FBB"
+        },
+        {
+          "key": "0x00000020",
+          "kind": 0,
+          "number": 32,
+          "what": "round 33: the level",
+          "sources": [
+            "extra_islands/island9: round 33"
+          ],
+          "offset": 321404,
+          "length": 14766,
+          "crc32": "E75BF4FD"
+        },
+        {
+          "key": "0x00000021",
+          "kind": 0,
+          "number": 33,
+          "what": "round 34: the level",
+          "sources": [
+            "extra_islands/island9: round 34"
+          ],
+          "offset": 336170,
+          "length": 20496,
+          "crc32": "DD582BC6"
+        },
+        {
+          "key": "0x00000022",
+          "kind": 0,
+          "number": 34,
+          "what": "round 35: the level",
+          "sources": [
+            "extra_islands/island9: round 35"
+          ],
+          "offset": 356666,
+          "length": 15318,
+          "crc32": "EF3F930E"
+        },
+        {
+          "key": "0x00000023",
+          "kind": 0,
+          "number": 35,
+          "what": "round 36: the level",
+          "sources": [
+            "extra_islands/island9: round 36"
+          ],
+          "offset": 371984,
+          "length": 18672,
+          "crc32": "05DEE084"
+        },
+        {
+          "key": "0x00000024",
+          "kind": 0,
+          "number": 36,
+          "what": "round 37: the level",
+          "sources": [
+            "extra_islands/island10: round 37"
+          ],
+          "offset": 390656,
+          "length": 14607,
+          "crc32": "0AD0F995"
+        },
+        {
+          "key": "0x00000025",
+          "kind": 0,
+          "number": 37,
+          "what": "round 38: the level",
+          "sources": [
+            "extra_islands/island10: round 38"
+          ],
+          "offset": 405263,
+          "length": 16828,
+          "crc32": "2F6F2BF8"
+        },
+        {
+          "key": "0x00000026",
+          "kind": 0,
+          "number": 38,
+          "what": "round 39: the level",
+          "sources": [
+            "extra_islands/island10: round 39"
+          ],
+          "offset": 422091,
+          "length": 16207,
+          "crc32": "F113B130"
+        },
+        {
+          "key": "0x00000027",
+          "kind": 0,
+          "number": 39,
+          "what": "round 40: the level",
+          "sources": [
+            "extra_islands/island10: round 40"
+          ],
+          "offset": 438298,
+          "length": 28466,
+          "crc32": "5D3204DB"
         },
         {
           "key": "0x00010000",
@@ -944,7 +1278,7 @@
             "figures/returned/items.png",
             "figures/returned/island1.png"
           ],
-          "offset": 261675,
+          "offset": 466764,
           "length": 5751,
           "crc32": "CC4AA32B"
         },
@@ -958,7 +1292,7 @@
             "figures/returned/items.png",
             "figures/returned/island2.png"
           ],
-          "offset": 267426,
+          "offset": 472515,
           "length": 5556,
           "crc32": "CA45DB98"
         },
@@ -972,7 +1306,7 @@
             "figures/returned/items.png",
             "figures/returned/island3.png"
           ],
-          "offset": 272982,
+          "offset": 478071,
           "length": 5140,
           "crc32": "E1E3217A"
         },
@@ -986,7 +1320,7 @@
             "figures/returned/items.png",
             "figures/returned/island4.png"
           ],
-          "offset": 278122,
+          "offset": 483211,
           "length": 5218,
           "crc32": "0C949970"
         },
@@ -1000,7 +1334,7 @@
             "figures/returned/items.png",
             "figures/returned/island5.png"
           ],
-          "offset": 283340,
+          "offset": 488429,
           "length": 5168,
           "crc32": "AE9170D6"
         },
@@ -1014,7 +1348,7 @@
             "figures/returned/items.png",
             "figures/returned/island6.png"
           ],
-          "offset": 288508,
+          "offset": 493597,
           "length": 5159,
           "crc32": "8D61A8F1"
         },
@@ -1028,9 +1362,51 @@
             "figures/returned/items.png",
             "figures/returned/island7.png"
           ],
-          "offset": 293667,
+          "offset": 498756,
           "length": 5503,
           "crc32": "1E23F187"
+        },
+        {
+          "key": "0x00010007",
+          "kind": 1,
+          "number": 7,
+          "what": "island 8: figures and colours",
+          "sources": [
+            "figures/returned/player.png",
+            "figures/returned/items.png",
+            "extra_islands/figures8/returned"
+          ],
+          "offset": 504259,
+          "length": 6600,
+          "crc32": "D2D0315B"
+        },
+        {
+          "key": "0x00010008",
+          "kind": 1,
+          "number": 8,
+          "what": "island 9: figures and colours",
+          "sources": [
+            "figures/returned/player.png",
+            "figures/returned/items.png",
+            "extra_islands/figures9/returned"
+          ],
+          "offset": 510859,
+          "length": 5808,
+          "crc32": "8671284F"
+        },
+        {
+          "key": "0x00010009",
+          "kind": 1,
+          "number": 9,
+          "what": "island 10: figures and colours",
+          "sources": [
+            "figures/returned/player.png",
+            "figures/returned/items.png",
+            "extra_islands/figures10/returned"
+          ],
+          "offset": 516667,
+          "length": 6181,
+          "crc32": "173BA18F"
         },
         {
           "key": "0x00020000",
@@ -1043,7 +1419,7 @@
             "extras/returned/extras.png",
             "pages/returned"
           ],
-          "offset": 299170,
+          "offset": 522848,
           "length": 12277,
           "crc32": "288AFFF5"
         },
@@ -1055,7 +1431,7 @@
           "sources": [
             "pages/returned/title.png"
           ],
-          "offset": 311447,
+          "offset": 535125,
           "length": 14411,
           "crc32": "C87ECB6D"
         },
@@ -1067,9 +1443,9 @@
           "sources": [
             "pages/returned/credits.png"
           ],
-          "offset": 325858,
-          "length": 3215,
-          "crc32": "68D8AA1B"
+          "offset": 549536,
+          "length": 3214,
+          "crc32": "2630F28E"
         },
         {
           "key": "0x00030002",
@@ -1079,9 +1455,9 @@
           "sources": [
             "pages/returned/scores.png"
           ],
-          "offset": 329073,
+          "offset": 552750,
           "length": 4105,
-          "crc32": "3B0D9BE4"
+          "crc32": "A8A0636A"
         },
         {
           "key": "0x00030003",
@@ -1091,9 +1467,9 @@
           "sources": [
             "pages/returned/ready.png"
           ],
-          "offset": 333178,
-          "length": 4760,
-          "crc32": "121B1A39"
+          "offset": 556855,
+          "length": 5166,
+          "crc32": "50D2B0A2"
         },
         {
           "key": "0x00030004",
@@ -1103,9 +1479,9 @@
           "sources": [
             "pages/returned/map.png"
           ],
-          "offset": 337938,
-          "length": 4482,
-          "crc32": "3C6C3F86"
+          "offset": 562021,
+          "length": 5966,
+          "crc32": "29414B4F"
         },
         {
           "key": "0x00030005",
@@ -1115,7 +1491,7 @@
           "sources": [
             "pages/returned/ending.png"
           ],
-          "offset": 342420,
+          "offset": 567987,
           "length": 5710,
           "crc32": "D76E1604"
         },
@@ -1127,9 +1503,33 @@
           "sources": [
             "pages/returned/letter.png"
           ],
-          "offset": 348130,
+          "offset": 573697,
           "length": 3079,
           "crc32": "DDD578FC"
+        },
+        {
+          "key": "0x00030007",
+          "kind": 3,
+          "number": 7,
+          "what": "page: the last boss's hall",
+          "sources": [
+            "extra_islands/hallkit/returned"
+          ],
+          "offset": 576776,
+          "length": 8104,
+          "crc32": "C18358F6"
+        },
+        {
+          "key": "0x00030008",
+          "kind": 3,
+          "number": 8,
+          "what": "page: the last boss's hall: what changes",
+          "sources": [
+            "extra_islands/hallkit/returned"
+          ],
+          "offset": 584880,
+          "length": 4839,
+          "crc32": "CC7D2E51"
         }
       ],
       "rebuild": "NEXCLASH_PAINTINGS=<folder of the paintings> python nexclash.py auto <game>.z80 writes <game>.nxb beside the builds"
