@@ -281,7 +281,10 @@ class PlayMenu(unittest.TestCase):
         self.assertEqual(quiet, [])
         for o, code, seen in ((0x2000, b"\xc3" + struct.pack("<H", HOOK + 1), True), (0x2000, b"\xdc" + struct.pack("<H", HOOK + 2), True),
                               (0x2000, b"\xc3" + struct.pack("<H", HOOK), False), (0x2000, b"\xc3" + struct.pack("<H", HOOK + 3), False),
-                              (0x2000, b"\x21" + struct.pack("<H", HOOK + 1), False), (0x0FF0, b"\x18\x0f", True), (0x0FF0, b"\x18\x0e", False),
+                              (0x2000, b"\x21" + struct.pack("<H", HOOK + 1), True), (0x2000, b"\x01" + struct.pack("<H", HOOK), False),
+                              (0x2000, b"\x32" + struct.pack("<H", HOOK), True), (0x2000, b"\x32" + struct.pack("<H", HOOK - 1), False),
+                              (0x2000, b"\x22" + struct.pack("<H", HOOK - 1), True), (0x2000, b"\xed\x43" + struct.pack("<H", HOOK + len(WAS) - 1), True),
+                              (0x2000, b"\x32" + struct.pack("<H", HOOK + len(WAS)), False), (0x0FF0, b"\x18\x0f", True), (0x0FF0, b"\x18\x0e", False),
                               (0x1020, b"\x20\xdf", True), (0x1000 + len(WAS), WAS, len(WAS) <= 4)):
             with self.subTest(hex(o), code=code.hex()): self.assertEqual(bool(P.jumped_into(put(o, code), HOOK, WAS)), seen)
         row = put(0x1000, bytes.fromhex("298f298f298f298f"))

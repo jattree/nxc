@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.operation-wolf",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "operation-wolf",
     "title": "Operation Wolf"
@@ -351,7 +351,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "da7268295dee5afc88de9f9fb0e986426bf9f324aa487e3246ba854e9687b31b",
+      "banks_sha256": "1145a56c2cf5c2ae7b3b8758115e63190aaad1888a835a1927322a4a726869d9",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -392,7 +392,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "f16c772186edb36720c4ab3573c5268cdb9b7c6d377bfbd43a784262f7bd3a5c",
+      "banks_sha256": "a7ea7c404729365dfcf6aa09060531aae1b1ec5064cfeb34fd86a1b61e2984be",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -433,7 +433,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "90dcbbc8000351f08e7f86d0a207cad42674237babd880ed72f32cb4ce317a8f",
+      "banks_sha256": "3bfbdb12fef1efc58135d3a77e14d9657d3498caaae8ae0691234b39c1c1b84a",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -474,7 +474,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "051b4587e20cfb44f7ea3c5914b280da7002ee917b18cdd637edfa26e2619d84",
+      "banks_sha256": "fa8ea057cd41548b36b1485fa1b8a8e747e170a7471cd1199265ca640eaf8614",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -520,7 +520,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "1c907e18d49ef99ffcec4bdff1190ac28ef30d88ce536d315ee66dd74a5dccfe",
+      "banks_sha256": "f99734d9199e17ce913e27e77ca49b9a160318afacee320004e1e15d418af4f9",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -566,7 +566,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "c0f6c3365cc4e71b026118d1546b3a1a220adb2148eb89087ff1d0c12ed90a15",
+      "banks_sha256": "fd11e457f485ab869ddd68cfb20a46d6eb3eb1427e5af8a6d3c93a7f5b311400",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -612,7 +612,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "732dcc0408168d809f8e6dee8ed3651f50562c967c22eed468178231d15bb0d9",
+      "banks_sha256": "5314f668bafdb9aa6224165f4e8252a344834505c346b6f356c6349c0ce6579d",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -663,7 +663,7 @@
         "target-22"
       ],
       "mask": [],
-      "banks_sha256": "4cd5da12212166ab4ea1627f34b767c22fe936bd30b1acd0c130eb5325b3a327",
+      "banks_sha256": "b828fad5ca67264565fc408923b86ccc89b7cb9a81b3bb873b8c374f2a25e992",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -828,8 +828,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "b7b960da8c5537e60a4ca040fa0eeb8f69068c55c9a9f10c46ee666ff0d2137e",
+    "patch_version": "1.4",
+    "patch_sha256": "5a24ada0fcdbc472f49d7c3416d0394ef7846d938775e7ebb5610fc9a4817403",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -852,15 +852,15 @@
       "publisher": "Ocean, 1988",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.3",
+      "version": "1.4",
       "build": "operation_wolf_sprites",
-      "nex_md5": "5d321bbd68926f9c8db07bc1eb13350d",
+      "nex_md5": "9070a0b7ab7c0af2897a8a4d2aa802cb",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Every figure in a colour of its own kind; Black outline round every figure (option); Dots beside the view are cut off (option); Shooting the boss's gun flash no longer crashes; A soldier falling low no longer resets the game. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Stray dots at the edge: Figures at the right side leave a few dots elsewhere; Original look: The view in one colour, figures and landscape alike. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 12 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats."
+      "changes": "1.1: accepts 12 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: the mission texts are back, and the game no longer stops in the middle of play (both came with 1.3)"
     },
     "patch_proof_sha256": "5d45768b5e353ac5dda585a350943c2fea093aca49e2547d9761115e3af8cec6",
     "patch_proof": {

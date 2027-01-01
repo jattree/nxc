@@ -196,8 +196,13 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   and look at who touches the four bytes below SP next: they have to be written before they are read.
 - **Nothing may jump to the hook's second or third byte.** The tool names the jumps it finds in the build, and a hook in a
   run of like instructions. A jump the game works out as it plays is not in the file: Sir Fred changes the distance of a
-  `JR` into a row of `ADD HL,HL`, and a hook in that row ended the game a few seconds into play. Stop at both addresses,
-  in the patch without the menu, for some minutes of real play.
+  `JR` into a row of `ADD HL,HL`, and a hook in that row ended the game a few seconds into play. Operation Wolf keeps
+  the address to go on at in a variable, and lost its mission texts before it stopped. Stop at both addresses, in the patch
+  without the menu, for some minutes of real play.
+- **Nothing may write the instructions the hook takes the place of.** Many games change a number inside their own code:
+  Rod-Land writes the chosen pause key into the `LD A,n` that reads it, which was the hook, and after choosing keys the
+  menu no longer opened. The tool names the writes it finds. Choose the game's own keys once, and start a new level,
+  then look at the bytes at the hook.
 - **A few times a frame at most.** Each pass takes about 200 T-states with interrupts off. A hook in a loop that ran 31
   times a frame cost one game a tenth of its speed and one interrupt in seven.
 - **Look at what is at 0 there, many times:** a patch's colour engine may map its own pages at 0 while it draws, and an
