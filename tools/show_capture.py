@@ -177,8 +177,10 @@ def target_state(path):
 
 
 def frame_keys(reads):
-    """A frame's port reads -> (keys held, Kempston bits or None): each keyboard half-row as the game last read it."""
-    rows, j = {}, None
+    """A frame's port reads -> (keys held, Kempston bits or None): each keyboard half-row as the game last read it. A
+    read of several half-rows at once does not tell which of them the key is on: if no read of one of them alone shows
+    it, the first that was not read alone gets it, which that read cannot tell from the key that was held."""
+    rows, j, mixed = {}, None, []
     for p, v in reads:
         if p & 0xFF == 0x1F:
             j = v & 0x1F
@@ -187,9 +189,14 @@ def frame_keys(reads):
             pressed = ~v & 0x1F
             if len(sel) == 1:
                 rows[sel[0]] = pressed
-            elif pressed == 0:
-                for r in sel:
-                    rows.setdefault(r, 0)
+            elif pressed:
+                mixed.append((sel, pressed))
+    alone = set(rows)
+    for sel, pressed in mixed:
+        left = pressed & ~sum({1 << i for r in sel for i in range(5) if rows.get(r, 0) >> i & 1})
+        free = [r for r in sel if r not in alone]
+        if left and free:
+            rows[free[0]] = rows.get(free[0], 0) | left
     keys = sorted(ROWS[r][i] for r, bits in rows.items() for i in range(5) if bits >> i & 1)
     return keys, j
 
@@ -1055,21 +1062,22 @@ def cell_sigs(pic):
     return c.min(axis=(1, 3)), c.max(axis=(1, 3))
 
 
-def lively(pics, opics=None, loose=False):
+def lively(pics, opics=None, loose=False, black=0.92, calm=False):
     """Whether a reel shows play: its picture changes through it and never holds still long, it does not go black,
     and (opics: the original's pictures of the same frames, our build started at the same instant) it starts where the
-    recording is and has not left the recording's scene by its end (a game over or a title). -> (ok, why)."""
+    recording is and has not left the recording's scene by its end (a game over or a title). calm: a stretch someone
+    has looked at and passed as play may be slower, never frozen for two seconds. -> (ok, why)."""
     n = len(pics)
     moves = [bool((pics[i] != pics[i - 1]).any()) for i in range(1, n)]
     run = best = 0
     for m in moves:
         run = 0 if m else run + 1
         best = max(best, run)
-    if np.mean(moves) < 0.1:                        # a game may draw every fourth frame or less often
+    if np.mean(moves) < (0.03 if calm else 0.1):    # a game may draw every fourth frame or less often
         return False, 'the picture hardly changes'
-    if best >= STILL_MAX:
+    if best >= (100 if calm else STILL_MAX):
         return False, 'the picture holds still for %d frames' % best
-    if np.mean([(p == 0).mean() for p in pics[-50:]]) > 0.92:
+    if np.mean([(p == 0).mean() for p in pics[-50:]]) > black:
         return False, 'the picture goes black'
     if opics is not None:
         def same(a, b):                             # colour-blind: Enhanced builds paint scenery too
@@ -1307,14 +1315,16 @@ def in_play(sprites, start, length, dirs=None):
 
 
 def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), held=None, plays=(), sprites=None,
-                  dirs=None):
+                  dirs=None, least_held=0.25, black=0.92, avoid=()):
     """The busiest stretches (start frames, the busiest first) of a build's own pictures, sampled every SAMPLE
     frames: those where the picture keeps changing, never holds still a second and a half, is not dark, and does not
     look like the screens the build showed before play began (its title or menu, by 8x8 cell layout: the pictures
     before the recording's first key, before_play, and with no keys at all, menus), moves more than a few cells (a
-    blinking menu line does not), has keys held through a quarter of it (held: the player is being played), and looks
-    like the game's play half the time or more (plays: the original's busiest moments; a menu, a title or a score table
-    shares under half its drawn cells with them, play two thirds or more)."""
+    blinking menu line does not), has keys held through a quarter of it (held: the player is being played; least_held for
+    another share), looks like the game's play half the time or more (plays: the original's busiest moments; a menu, a
+    title or a score table shares under half its drawn cells with them, play two thirds or more), has no title in it (a
+    game begun again) and none of the frames somebody has ruled out (avoid: [first, last] pairs), and neither begins nor
+    ends in the dark or on a picture with far less drawn in it than the stretch has (half drawn, or the end)."""
     ks = sorted(sampled)
     if len(ks) < 3:
         return []
@@ -1324,7 +1334,7 @@ def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), 
         both = (x | y).sum()
         return both == 0 or (x & y).sum() / both >= 0.8
     opening += [layout(p) for p in menus]
-    title = {k: any(alike(lay[k], o) for o in opening) for k in ks}
+    title = {k: any(alike(lay[k], o) for o in opening) or any(a <= k <= b for a, b in avoid) for k in ks}
 
     def share(x, y):
         both = (x | y).sum()
@@ -1332,7 +1342,8 @@ def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), 
     plays = [layout(p) for p in plays]           # the original's play: its recording's busiest moments
     play = {k: not plays or any(share(lay[k], p) >= 0.5 for p in plays) for k in ks}
     moved = {k: (sampled[k] != sampled[p]).reshape(24, 8, 32, 8).any(axis=(1, 3)) for p, k in zip(ks, ks[1:])}
-    dark = {k: (sampled[k] == 0).mean() > 0.92 for k in ks}
+    dark = {k: (sampled[k] == 0).mean() > black for k in ks}
+    full = {k: int(lay[k].sum()) for k in ks}
     n = length // SAMPLE
     scored = []
     for i in range(1, len(ks) - n):
@@ -1345,15 +1356,17 @@ def drift_windows(sampled, length, count=CANDIDATES, before_play=250, menus=(), 
             run = 0 if c else run + 1
             best = max(best, run)
         if np.mean(changes) < 0.6 or best * SAMPLE >= STILL_MAX or sum(dark[k] for k in win) > n // 5 or \
-                sum(title[k] for k in win) > n // 5 or np.logical_or.reduce([moved[k] for k in win]).sum() < 20 or \
+                any(title[k] for k in win) or np.logical_or.reduce([moved[k] for k in win]).sum() < 20 or \
                 sum(play[k] for k in win) < n // 2:
             continue                                # (a blinking menu line moves the same few cells)
+        if any(title[k] or dark[k] or full[k] < 0.7 * np.median([full[q] for q in win]) for k in (win[0], win[-1])):
+            continue                                # it would begin or end on something that is not play
         if sprites is not None and not in_play(sprites, win[0], length, dirs)[0]:
             continue                                # not proven play by our build's own sprites
         busy = np.minimum(sum(moved[k].astype(int) for k in win), 0.6 * n).sum()
         if held is not None:                        # the player is being played: keys held through the stretch
             share = held[win[0]:win[0] + length].mean()
-            if share < 0.25:
+            if share < least_held:
                 continue
             busy *= 0.5 + share
         scored.append((win[0], float(busy)))
@@ -1407,6 +1420,7 @@ SETTLE = 300                # frames our build runs before the first key: its ti
 WALK = [('joy', ['right']), ('joy', ['right', 'fire']), ('keys', ['p']), ('joy', ['left']), ('keys', ['o']),
         ('joy', ['up']), ('joy', ['left', 'fire']), ('keys', ['q']), ('joy', ['down']), ('keys', ['a']),
         ('keys', ['space']), ('keys', ['m']), ('keys', ['0'])]
+JOY_WALK = [m for m in WALK if m[0] == 'joy']     # for a game whose letter keys pause or end it (show_picks.json walk)
 WALK_STEP = 40              # frames each move of the walk is held
 
 
@@ -1421,11 +1435,11 @@ def press(o, step):
         o.text('joystick', directions=list(what), frames=5)
 
 
-def walk_dirs(start, frames):
+def walk_dirs(start, frames, moves=WALK):
     """The directions the walk holds at each frame from `start` (the usual letters and the Kempston stick)."""
     out = {}
     for k in range(start, start + frames + 1):
-        kind, what = WALK[((k - start) // WALK_STEP) % len(WALK)]
+        kind, what = moves[((k - start) // WALK_STEP) % len(moves)]
         out[k] = dirs_of(what, None) if kind == 'keys' else {w for w in what if w != 'fire'}
     return out
 
@@ -1440,12 +1454,12 @@ def candidate_scripts():
     return out
 
 
-def walk(o, frames, sprites=None, pics=None, start=0, master=None):
-    """The scripted walk: each move of WALK held WALK_STEP frames in turn, for `frames` frames; sprites and pictures
+def walk(o, frames, sprites=None, pics=None, start=0, master=None, moves=WALK):
+    """The scripted walk: each of the moves held WALK_STEP frames in turn, for `frames` frames; sprites and pictures
     every SAMPLE frames into the dicts given (frame numbers from `start`), every frame into the master if given."""
     k = start
     while k < start + frames:
-        kind, what = WALK[((k - start) // WALK_STEP) % len(WALK)]
+        kind, what = moves[((k - start) // WALK_STEP) % len(moves)]
         if kind == 'keys':
             o.text('keys', keys=list(what), frames=1)
         else:
@@ -1489,7 +1503,7 @@ def find_start(os_bin, nex, scratch, frames=500):
         o.close()
 
 
-def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
+def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None, moves=WALK):
     """Our build from its own start, the start script, then the walk: the stretch of the walk with the busiest play
     that the play proof accepts; a second, identical run captures it frame by frame with its master. -> result."""
     nex = build(dict(cfg, toolkit=None), a.reference, scratch, need == 'enhanced')
@@ -1504,7 +1518,7 @@ def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
             o.text('run', frames=SETTLE)
             for step in script:
                 press(o, step)
-            walk(o, span, sprites=spr, pics=pics)
+            walk(o, span, sprites=spr, pics=pics, moves=moves)
         finally:
             o.close()
     if start:                                   # a stretch given by hand (show_picks.json reel.start)
@@ -1512,7 +1526,7 @@ def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
     else:
         pics, spr = {}, {}
         run(pics, spr)
-        wins = drift_windows(pics, length, before_play=0, sprites=spr, dirs=walk_dirs(0, span))
+        wins = drift_windows(pics, length, before_play=0, sprites=spr, dirs=walk_dirs(0, span, moves))
         if not wins:
             raise RuntimeError('the walk after the start keys shows no 5 seconds of proven play')
         s0 = wins[0]
@@ -1528,7 +1542,7 @@ def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
             press(o, step)
         k, m = 0, None
         while k < s0 + length:
-            kind, what = WALK[(k // WALK_STEP) % len(WALK)]
+            kind, what = moves[(k // WALK_STEP) % len(moves)]
             if k + 1 == s0:
                 m = Master(o, base, scratch)
             if kind == 'keys':
@@ -1549,8 +1563,8 @@ def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
         o.close()
     frames = list(range(s0, s0 + length))
     pics2 = [full[k] for k in frames]
-    ok, why = lively(pics2)
-    proof = in_play(spr2, s0, length, walk_dirs(0, s0 + length))
+    ok, why = lively(pics2, calm=bool(seen))
+    proof = in_play(spr2, s0, length, walk_dirs(0, s0 + length, moves))
     if seen:                                    # a stretch someone has looked at and passed as play (show_picks.json)
         proof = (True, dict(proof[1], why=None, seen_as_play=seen))
     if not ok or not proof[0]:
@@ -1558,11 +1572,213 @@ def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
     return pics2, frames, proof[1], base + '.mkv'
 
 
+# ---- our build led by a recording's pictures
+
+SYNC_EVENTS = 14            # presses before play that are led by the picture, at most
+SYNC_WAIT = 1500            # frames to wait for the recording's picture before the first press; later ones SYNC_LATER
+SYNC_LATER = 400
+SYNC_PLAY = 3000            # frames played on with the recording's keys after the last of them
+
+
+def edges(pic):
+    """Where a picture changes from dot to dot: its drawing, whatever its colours."""
+    return np.diff(pic.astype(np.int16), axis=1) != 0
+
+
+def same_drawing(x, y):
+    """Whether two pictures' edges are mostly the same ones (a menu with another line lit, or in other colours, is)."""
+    both = (x | y).sum()
+    return both > 0 and (x & y).sum() / both >= 0.7
+
+
+def same_scene(a, b):
+    """Whether two pictures draw in mostly the same cells: a game's panel and frame stay while its scenery scrolls."""
+    x, y = layout(a), layout(b)
+    both = (x | y).sum()
+    return both > 0 and (x & y).sum() / both >= 0.75
+
+
+def presses(scan, last):
+    """The recording's presses up to frame `last`: [first frame, last frame, keys, joystick bits], a key let go for up to
+    two frames and held again being one press."""
+    out = []
+    for k in range(1, min(last, scan.frames) + 1):
+        now = (list(scan.keys[k]), scan.joy[k] or 0)
+        if not now[0] and not now[1]:
+            continue
+        if out and out[-1][2:] == [now[0], now[1]] and k - out[-1][1] <= 3:
+            out[-1][1] = k
+        else:
+            out.append([k, k, now[0], now[1]])
+    return out
+
+
+def synced_reel(cfg, a, rzx, scratch, length, need, play_at=(), avoid=(), s0=None, seen=None):
+    """Our build from its own start, led into play by the recording's pictures, not by its clock: before each of the
+    recording's presses our build runs until it shows what the recording showed then (a title's tune with interrupts
+    off, a loading picture or a slower fade take another time in the two), and the press lasts four frames or more.
+    Once our build shows sprites, or the recording's play has begun, its keys follow frame by frame. A second,
+    identical run captures the stretch frame by frame with its master. play_at: frames of the recording that show play as
+    our build meets it, where its busiest moments are of later levels; avoid: see drift_windows. s0, seen: a stretch
+    somebody has looked at and passed as play, and who (show_picks.json reel.start, reel.seen_as_play). -> pictures,
+    frames, proof, master, misses."""
+    nex = build(dict(cfg, toolkit=None), a.reference, scratch, need == 'enhanced')
+    scan = Scan(rzx, stop=8000)
+    busiest = [b for b, _ in reel_windows(scan, length, 6) if np.mean(
+        [bool(scan.keys[k] or scan.joy[k]) for k in range(b, min(b + length, scan.frames + 1))]) >= 0.08]
+    if not busiest:
+        raise RuntimeError('the recording has no stretch played with keys held')
+    todo = presses(scan, min(busiest))[:SYNC_EVENTS] or presses(scan, scan.frames)[:1]
+    op, _ = capture_original(a.overspec, rzx, {max(1, e[0] - 1) for e in todo} |
+                             set(play_at) | {k for b in busiest[:3] for k in range(b, b + length, 25)}, scan, scratch)
+    plays = [op[k] for k in [*play_at, *(k for b in busiest[:3] for k in range(b, b + length, 25))] if k in op]
+    sched, pics, spr, missed = [], {}, {}, 0
+
+    def start():
+        o = OverSpec(a.overspec, scratch)
+        o.text('load', path=nex, stopped=1)
+        o.text('pause')
+        o.text('detach')
+        return o
+
+    def go(o, keys, joy, n=1):
+        for _ in range(n):
+            o.step(keys, joy)
+            sched.append((keys, joy))
+            if len(sched) % SAMPLE == 0:
+                pics[len(sched)] = next_screen(o.picture(True))
+                spr[len(sched)] = o.sprites()
+
+    def press_it(o, keys, joy, least):
+        """Held for `least` frames, and then until the picture changes, a second at most: a menu that plays its tune with
+        interrupts off reads its keys only now and then."""
+        before = next_screen(o.picture(True))
+        go(o, keys, joy, least)
+        for _ in range(50 // SAMPLE):
+            if (next_screen(o.picture(True)) != before).reshape(24, 8, 32, 8).any(axis=(1, 3)).sum() >= 4:
+                break
+            go(o, keys, joy, SAMPLE)
+    def in_sight():
+        """Whether our build shows play: our figures, or a picture laid out as the recording's play."""
+        n = max(pics)
+        return bool(n > first and spr[n]) or any(same_scene(pics[n], p) for p in plays)
+    o = start()
+    try:
+        at = first = 0                              # first: where our build's first press ends
+        for i, (k0, k1, keys, joy) in enumerate(todo):
+            over_time()
+            shown = op.get(max(1, k0 - 1))
+            if i and shown is not None and any(same_scene(shown, p) for p in plays):
+                for _ in range(3):                  # the recording is in play by now; ours may have missed the press
+                    go(o, None, None, 100)
+                    if in_sight():
+                        break
+                    go(o, *last, 25)
+                break
+            want = edges(shown) if shown is not None and edges(shown).any() else None
+            go(o, None, None, max(5, min(k0 - at, 50)))
+            hit = want is None
+            for turn in range(2 if i == 0 else 1):
+                left = (SYNC_WAIT if i == 0 else SYNC_LATER) // SAMPLE
+                while not hit and left:
+                    go(o, None, None, SAMPLE)
+                    left -= 1
+                    hit = same_drawing(edges(pics[max(pics)]), want)
+                if hit or i:
+                    break
+                press_it(o, ['space'], None, 4)     # a tune or a picture that waits for any key
+            if i and any(spr[n] for n in spr if n > first):
+                break                               # our figures are on the screen: play has begun
+            missed += not hit
+            press_it(o, keys or None, joy or None, max(4, min(k1 - k0 + 1, 50)))
+            at, last = k1, (keys or None, joy or None)
+            first = first or len(sched)
+        before = min([len(sched)] + [max(0, n - 50) for n in spr if n > first and (    # no figure of ours and nothing like
+            spr[n] or any(same_scene(pics[n], p) for p in plays))])                   # the recording's play: not play yet
+        for k in range(at + 1, min(at + SYNC_PLAY, scan.frames) + 1):
+            if k % 50 == 0:
+                over_time()
+            go(o, scan.keys[k], scan.joy[k])
+    finally:
+        o.close()
+    if any(same_scene(pics[k], p) for k in pics if k <= before for p in plays):
+        before = 0                                  # the game starts in play: nothing of it is a title
+    held = np.array([False] + [bool(k or j) for k, j in sched] + [False] * length)
+    dirs = {n + 1: dirs_of(k or [], j) for n, (k, j) in enumerate(sched)}
+    drawn = figures = not any(spr.values())     # no sprite in the whole run: the patch draws its figures on a layer
+    def windows(sprites):                       # some games are played in short taps
+        return drift_windows(pics, length, before_play=before, held=held, plays=plays, sprites=sprites, dirs=dirs,
+                             least_held=0.08, black=0.97, avoid=avoid)
+    wins = [s0] if seen else [] if drawn else windows(spr)
+    if not wins:                                # a patch may give its figures other sprites from frame to frame, or none
+        wins = [w for w in windows(None) if drawn or np.mean(
+            [bool(v) for n, v in spr.items() if w <= n < w + length] or [0]) >= 0.9]
+        drawn = True                            # proven by the keys, below
+    if not wins:
+        raise RuntimeError('no lively stretch: led by the recording\'s pictures (%d of %d not met), it %s' % (
+            missed, len(todo), drift_why(pics, length)))
+    def goes_on(w):
+        """Whether play still goes on two seconds after the stretch: otherwise the player has died in it or at its end."""
+        mid, later = [pics.get((w + n) // SAMPLE * SAMPLE) for n in (length // 2, length + 100)]
+        return mid is not None and later is not None and same_scene(mid, later) and (
+            figures or any(v for n, v in spr.items() if w + length + 50 <= n <= w + length + 100))
+    wins, spr2 = sorted(wins, key=lambda w: not goes_on(w)), {}
+    base = os.path.join(scratch, 'master-synced')
+
+    def again(s0, keyed):
+        """The same run up to the stretch, and the stretch with its keys (captured) or without them."""
+        o, m, seen = start(), None, {}
+        try:
+            for n, (keys, joy) in enumerate(sched[:s0 + length - 1], 1):
+                if keyed and n == s0:
+                    m = Master(o, base, scratch)
+                o.step(*((keys, joy) if keyed or n < s0 else (None, None)))
+                if n >= s0 and (keyed or n % SAMPLE == 0):
+                    pic = o.picture(True)
+                    seen[n] = next_screen(pic)
+                    if m:
+                        m.add(pic)
+                    if keyed and n % SAMPLE == 0:
+                        spr2[n] = o.sprites()
+            if m:
+                m.close()
+        finally:
+            o.close()
+        return seen
+    if seen:
+        full, proof = again(s0, True), (True, {'check': 'looked at', 'seen_as_play': seen})
+    elif drawn:                                 # proven by leaving the keys out: a menu or a demo goes on the same
+        for s0 in wins[:3]:
+            over_time()
+            idle = {n: p for n, p in again(s0, False).items() if n in pics}
+            other = int(sum((pics[n] != p).reshape(24, 8, 32, 8).any(axis=(1, 3)).sum() >= 4 for n, p in idle.items()))
+            proof = (other >= 0.3 * max(1, len(idle)), {
+                'check': 'keys: the same stretch without them looks different', 'differs_in': other,
+                'readings': len(idle), 'answers_keys': bool(other)})
+            if proof[0]:
+                break
+        else:
+            raise RuntimeError('led by the recording\'s pictures, the stretches from frames %s: the picture does not '
+                               'answer the keys (a menu\'s or a demo\'s, not play)' % ', '.join(map(str, wins[:3])))
+        full = again(s0, True)
+    else:
+        s0 = wins[0]
+        full = again(s0, True)
+        proof = in_play(spr2, s0, length, dirs)
+    frames = list(range(s0, s0 + length))
+    ok, why = lively([full[k] for k in frames], black=0.97, calm=bool(seen))      # proven play may be dark, as space is
+    if not ok or not proof[0]:
+        raise RuntimeError('led by the recording\'s pictures, the stretch from frame %d: %s' % (
+            s0, why if not ok else proof[1].get('why')))
+    return [full[k] for k in frames], frames, proof[1], base + '.mkv', missed
+
+
 def run_reel(cfg, pick, a, route):
     """One game's reel of our build (cfg['need']: 'enhanced' or 'default') by one route, the first lively one of the
     recording's busiest stretches -> result; RuntimeError naming why when none is. Routes: 'snapshot' builds the game
     with the toolkit from the recording's own state at the stretch's start (cfg['toolkit'], the record's recipe), so
-    the build starts at that very instant; 'patch' (the published patch) and 'record' (the toolkit's build from the
+    the build starts at that very instant; 'synced' leads the published patch into play by the recording's pictures
+    (synced_reel); 'patch' (the published patch) and 'record' (the toolkit's build from the
     record's start snapshot) play from their start to the stretch, however far they have drifted."""
     name, need = cfg['name'], cfg['need']
     scratch = tempfile.mkdtemp(prefix='show-', dir=a.work)
@@ -1575,9 +1791,11 @@ def run_reel(cfg, pick, a, route):
             say('%s: script route, %s build, keys %s' % (name, need, pick['keys']))
             pics, frames, proof, master = script_reel(cfg, a, [tuple(x) for x in pick['keys']], scratch, length, need,
                                                       (pick.get('reel') or {}).get('start'),
-                                                      (pick.get('reel') or {}).get('seen_as_play'))
+                                                      (pick.get('reel') or {}).get('seen_as_play'),
+                                                      JOY_WALK if pick.get('walk') == 'joy' else WALK)
+            keys = ' '.join(str(w) if k == 'wait' else '+'.join(w) for k, w in pick['keys'])
             info = write_reel(cfg, a, name, pics, frames, need, 'OverSpec, our build from its start, the start keys %s, '
-                              'then a scripted walk, frames %d-%d' % (pick['keys'], frames[0], frames[-1]))
+                              'then a scripted walk, frames %d-%d' % (keys[:90], frames[0], frames[-1]))
             keep_master(master, a, name)
             return dict(info, route=route, start=frames[0], build=need, tried=[], seconds=round(time.time() - t0),
                         fixed_check=proof)
@@ -1587,6 +1805,15 @@ def run_reel(cfg, pick, a, route):
             rzx = os.path.join(scratch, 'recording.rzx')
         length = int(pick.get('seconds', SECONDS) * 50)
         say('%s: %s route, %s build, %s' % (name, route, need, os.path.basename(cfg['rzx'])))
+        if route == 'synced':
+            pics, frames, proof, master, missed = synced_reel(cfg, a, rzx, scratch, length, need, pick.get('play_at', ()),
+                                                             pick.get('avoid', ()), (pick.get('reel') or {}).get('start'),
+                                                             (pick.get('reel') or {}).get('seen_as_play'))
+            info = write_reel(cfg, a, name, pics, frames, need, 'OverSpec, our build from its start, led into play by the '
+                              'pictures of %s, frames %d-%d' % (os.path.basename(cfg['rzx']), frames[0], frames[-1]))
+            keep_master(master, a, name)
+            return dict(info, route=route, start=frames[0], build=need, tried=[], seconds=round(time.time() - t0),
+                        fixed_check=proof)
         # every part of the recording: from its own state any part will do, and a build left to drift plays them all
         scan = Scan(rzx, stop=pick.get('stop', MAX_FRAMES), all_parts=True)
         if scan.frames < length + 50:
@@ -1690,7 +1917,7 @@ def run_reel(cfg, pick, a, route):
         held = np.array([bool(keys.keys[k] or keys.joy[k]) if k else False for k in range(last + 1)] + [False] * length)
         dirs = {k: dirs_of(keys.keys[k], keys.joy[k]) for k in range(1, last + 1)}
         wins = drift_windows(sampled, length, before_play=min(k0, 1500) if k0 > 25 else 0, menus=menus, held=held,
-                             plays=plays, sprites=spr, dirs=dirs)
+                             plays=plays, sprites=spr, dirs=dirs, avoid=pick.get('avoid', ()))
         if not wins:
             if not any(spr.values()):
                 raise RuntimeError('no lively stretch: played from its start, our build never shows a sprite, so play '

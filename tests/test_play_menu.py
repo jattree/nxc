@@ -282,6 +282,7 @@ class PlayMenu(unittest.TestCase):
         for o, code, seen in ((0x2000, b"\xc3" + struct.pack("<H", HOOK + 1), True), (0x2000, b"\xdc" + struct.pack("<H", HOOK + 2), True),
                               (0x2000, b"\xc3" + struct.pack("<H", HOOK), False), (0x2000, b"\xc3" + struct.pack("<H", HOOK + 3), False),
                               (0x2000, b"\x21" + struct.pack("<H", HOOK + 1), True), (0x2000, b"\x01" + struct.pack("<H", HOOK), False),
+                              (0x2000, b"\x11" + struct.pack("<H", HOOK + len(WAS) - 1), True), (0x2000, b"\x11" + struct.pack("<H", HOOK + len(WAS)), False),
                               (0x2000, b"\x32" + struct.pack("<H", HOOK), True), (0x2000, b"\x32" + struct.pack("<H", HOOK - 1), False),
                               (0x2000, b"\x22" + struct.pack("<H", HOOK - 1), True), (0x2000, b"\xed\x43" + struct.pack("<H", HOOK + len(WAS) - 1), True),
                               (0x2000, b"\x32" + struct.pack("<H", HOOK + len(WAS)), False), (0x0FF0, b"\x18\x0f", True), (0x0FF0, b"\x18\x0e", False),

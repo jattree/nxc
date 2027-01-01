@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Hand picks for tools/show_batch.py, keyed by the patch folder (or the batch's name for it). Anything left out is chosen automatically. reel: {start: a frame of the recording, 1 the first; crop: [x, y] of the 160x120 inside 256x192, else it follows the action}. rzx: the recording to use, under the reference folder. enhanced: the nxc.py options of the build to try first ([] for the patch's default build). skip_frames: frames at the recording's start never used. stop: frames of the recording read at most. skip: a reason, and the game is not tried. keys: a start script found by `show_batch.py --find-start` ([kind, what] steps: keys, joy or wait), with keys_proof, the play proof it passed; the game's reel is then our build from its start, those keys and a scripted walk. remake: a reason, and a held game is made again (its cause found and fixed). reel.seen_as_play: who looked at that stretch and passed it as play; the play proof is then recorded but not required.",
+ "about": "Hand picks for tools/show_batch.py, keyed by the patch folder (or the batch's name for it). Anything left out is chosen automatically. reel: {start: a frame of the recording, 1 the first; crop: [x, y] of the 160x120 inside 256x192, else it follows the action}. rzx: the recording to use, under the reference folder. enhanced: the nxc.py options of the build to try first ([] for the patch's default build). skip_frames: frames at the recording's start never used. stop: frames of the recording read at most. skip: a reason, and the game is not tried. keys: a start script found by `show_batch.py --find-start` ([kind, what] steps: keys, joy or wait), with keys_proof, the play proof it passed; the game's reel is then our build from its start, those keys and a scripted walk. walk: \"joy\" walks with the joystick alone, for a game whose letter keys pause or end it. remake: a reason, and a held game is made again (its cause found and fixed). avoid: [first, last] frames of our build's run never used in its reel (a game over, a half-drawn picture). play_at: frames of the recording that show play as our build meets it, where the recording's busiest moments are of later levels. reel.seen_as_play: who looked at that stretch and passed it as play; the play proof is then recorded but not required, and without start keys reel.start is a frame of our build's run led by the recording.",
  "games": {
   "Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K)": {
    "keys": [
@@ -169,6 +169,638 @@
   },
   "Super Tank Simulator (1989)(Codemasters)": {
    "remake": "its cause is fixed: Painted scenery was off"
+  },
+  "Dustin (1987)(Dinamic)(ES)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "0"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 4,
+    "player_seen": 1.0,
+    "player_travel_px": 303,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Light Force (1986)(Faster Than Light)": {
+   "reel": {
+    "start": 1480,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Terra Cresta (1986)(Imagine)(128K)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 1,
+    "player_seen": 1.0,
+    "player_travel_px": 196,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Espada Sagrada, La (1990)(Topo Soft)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 3,
+    "player_seen": 0.96,
+    "player_travel_px": 126,
+    "longest_without_sprites": 15,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Bounty Bob Strikes Back (1985)(US Gold)": {
+   "play_at": [
+    565,
+    1065,
+    1565,
+    2065
+   ]
+  },
+  "Freddy Hardest (1987)(Dinamic Software)": {
+   "avoid": [
+    [
+     3500,
+     3900
+    ]
+   ]
+  },
+  "Terramex (1987)(Grandslam Entertainments)(128K)": {
+   "avoid": [
+    [
+     0,
+     240
+    ]
+   ]
+  },
+  "H.A.T.E. (1989)(Gremlin Graphics)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "3"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "6"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ]
+   ],
+   "walk": "joy"
+  },
+  "Fred (1983)(Indescomp)(es)": {
+   "reel": {
+    "start": 5775,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Pinball Wizard (1983)(CP)(16K)": {
+   "reel": {
+    "start": 1530,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Hyper Sports (1985)(Imagine)": {
+   "reel": {
+    "start": 1790,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Trashman (1984)(New Generation)": {
+   "reel": {
+    "start": 2530,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Inside Outing (1988)(The Edge)": {
+   "reel": {
+    "start": 1320,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Frankie Goes to Hollywood (1985)(Ocean)[aka Frankie - The Computer Game]": {
+   "reel": {
+    "start": 1655,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Sentinel, The (1987)(Firebird)": {
+   "reel": {
+    "start": 4550,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Three Weeks in Paradise (1985)(Mikro-Gen)(48K)": {
+   "reel": {
+    "start": 4540,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the whole run"
+   }
+  },
+  "Pippo (1986)(Mastertronic)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "0"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ]
+  },
+  "Denizen (1988)(Players)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ]
+  },
+  "Power Drift (1989)(Activision)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ]
+  },
+  "International Karate (1985)(System 3)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "3"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "g"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ]
+  },
+  "Magnetron (1988)(Firebird)": {
+   "keys": [
+    [
+     "wait",
+     300
+    ],
+    [
+     "keys",
+     [
+      "4"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "walk": "joy",
+   "reel": {
+    "start": 430,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
+  },
+  "Battlecar Marauder (1988)(Hewson Consultants)(128K)": {
+   "keys": [
+    [
+     "wait",
+     1200
+    ],
+    [
+     "keys",
+     [
+      "j"
+     ]
+    ],
+    [
+     "wait",
+     30
+    ],
+    [
+     "keys",
+     [
+      "j"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "2"
+     ]
+    ],
+    [
+     "wait",
+     30
+    ],
+    [
+     "keys",
+     [
+      "2"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ],
+    [
+     "keys",
+     [
+      "g"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "g"
+     ]
+    ],
+    [
+     "wait",
+     200
+    ]
+   ],
+   "walk": "joy",
+   "reel": {
+    "start": 300,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
+  },
+  "Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES)": {
+   "keys": [
+    [
+     "wait",
+     300
+    ],
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ],
+    [
+     "keys",
+     [
+      "2"
+     ]
+    ],
+    [
+     "wait",
+     350
+    ]
+   ],
+   "reel": {
+    "start": 700,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
+  },
+  "WWF WrestleMania (1991)(Ocean)": {
+   "keys": [
+    [
+     "wait",
+     300
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ],
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     350
+    ],
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     1500
+    ]
+   ]
+  },
+  "Soldier of Fortune (1988)(Firebird)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ]
+   ],
+   "walk": "joy",
+   "reel": {
+    "start": 160,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
+  },
+  "Phantomas (1986)(Dinamic)(ES)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ]
+   ],
+   "reel": {
+    "start": 100,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
+  },
+  "Legend of Avalon, The (1984)(Hewson Consultants)": {
+   "keys": [
+    [
+     "wait",
+     300
+    ],
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     250
+    ],
+    [
+     "joy",
+     [
+      "fire"
+     ]
+    ],
+    [
+     "wait",
+     250
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "walk": "joy",
+   "reel": {
+    "start": 980,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
+  },
+  "Oddi The Viking (2010)(Digital Brains)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     150
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     350
+    ],
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     350
+    ]
+   ],
+   "reel": {
+    "start": 170,
+    "seen_as_play": "the coordinator, 2026-12-31: play, from a sheet of the walk"
+   }
   }
  }
 }

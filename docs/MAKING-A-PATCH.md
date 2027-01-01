@@ -201,8 +201,9 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   without the menu, for some minutes of real play.
 - **Nothing may write the instructions the hook takes the place of.** Many games change a number inside their own code:
   Rod-Land writes the chosen pause key into the `LD A,n` that reads it, which was the hook, and after choosing keys the
-  menu no longer opened. The tool names the writes it finds. Choose the game's own keys once, and start a new level,
-  then look at the bytes at the hook.
+  menu no longer opened. The tool names the writes it finds, and the addresses inside the hook that the game loads: some
+  write the keys through a pointer. Go through every choice of the game's own controls page, own keys included, start a
+  game and a new level, then look at the bytes at the hook and press G+H.
 - **A few times a frame at most.** Each pass takes about 200 T-states with interrupts off. A hook in a loop that ran 31
   times a frame cost one game a tenth of its speed and one interrupt in seven.
 - **Look at what is at 0 there, many times:** a patch's colour engine may map its own pages at 0 while it draws, and an
