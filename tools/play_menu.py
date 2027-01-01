@@ -65,6 +65,8 @@ DESC_MAX = 0x2000
 OUT_AT, OUT_MAX = 0x1FC0, 64                              # the way out of a hook with its way in in its own place
 FREE_MAX = 128                                            # the bytes --free may change, those between two keys' code included
 MARK = b'NXPM\x01'
+JUMPS = {0xC3, 0xCD} | {k | n for n in (0xC2, 0xC4) for k in range(0, 64, 8)}        # JP and CALL, and each with a condition
+LOADS = {0x01, 0x11, 0x21}                              # LD BC, DE, HL (and IX, IY) with a number, which may be an address
 
 
 def in_memory(address):
@@ -253,6 +255,38 @@ def started_inside(base, hook, end):
     offs = offsets(base); start = base[offs[base[139]]:][:nxc.BANK] if base[139] in offs else b''
     for to in range(hook + 1, end):
         if b'\xc3' + struct.pack('<H', to) in start: raise nxc.Wrong('the start-up code goes on at 0x%04X, inside the bytes the hook takes' % to)
+
+
+def jumped_into(base, hook, code, moved=()):
+    """What in the build may go on inside the three bytes the hook's JP takes, or may write the instructions the hook takes
+    the place of: [text]. Data can look like either, so this is for a person to judge. A jump whose distance or address the
+    game works out itself shows only as a run of like instructions, or as the address being loaded."""
+    offs = offsets(base); out = []; end = hook + 3
+    for b in sorted(offs):
+        d = base[offs[b]:offs[b] + nxc.BANK]
+        for to in range(hook + 1, end):
+            at = d.find(struct.pack('<H', to), 1)
+            while at > 0:
+                if d[at - 1] in JUMPS or d[at - 1] in LOADS and hook >= 0x4000:
+                    out.append('bank %d offset 0x%04X has %02X %04X%s' % (b, at - 1, d[at - 1], to, '' if d[at - 1] in JUMPS else ', which may be an address to go on at'))
+                at = d.find(struct.pack('<H', to), at + 1)
+        for to in range(hook - 1, hook + len(code)) if hook >= 0x4000 else ():
+            at = d.find(struct.pack('<H', to), 2)
+            while at > 0:
+                if d[at - 1] == 0x22 or d[at - 1] == 0x32 and to >= hook or d[at - 2] == 0xED and d[at - 1] in (0x43, 0x53, 0x73):
+                    out.append('bank %d offset 0x%04X has %02X %04X, which writes what the hook takes the place of' % (b, at - 1, d[at - 1], to))
+                at = d.find(struct.pack('<H', to), at + 1)
+    b, o = in_build(hook, moved)
+    if b not in offs: return out
+    d = base[offs[b]:offs[b] + nxc.BANK]
+    for i in range(max(0, o - 129), min(len(d) - 1, o + 127)):
+        if d[i] in (0x10, 0x18, 0x20, 0x28, 0x30, 0x38) and not o <= i < o + len(code):
+            to = i + 2 + (d[i + 1] ^ 0x80) - 0x80
+            if o < to < o + 3: out.append('0x%04X has %02X to 0x%04X' % (hook + i - o, d[i], hook + to - o))
+    for step in range(1, 5):
+        if d[max(0, o - step):o - step + len(code)] == code or d[o + step:o + step + len(code)] == code:
+            out.append('it is in a run of like instructions, which games enter at a place they work out'); break
+    return out
 
 
 def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), used=(), off=None, put=None):
@@ -603,6 +637,7 @@ def main(argv=None):
     except nxc.Wrong as e: sys.exit('Refused: %s' % e)
     with open(a.output, 'wb') as h: h.write(g)
     print(report)
+    for why in jumped_into(nxc.apply(f, game=nxc.game_arg(a.game, a.also)), a.hook, a.expect, a.moved) if a.move_way is None else (): print('Does the game jump into the hook, or write in it? %s. Stop at 0x%04X and 0x%04X in play, in the patch without the menu: nothing may run from there, and the bytes at the hook have to stay as they are.' % (why[0].upper() + why[1:], a.hook + 1, a.hook + 2))
     for i, j in clashes(f, a.leave) if a.move_way is None else (): print('Cheats %d and %d give one byte two values: in play only one of them can be on.' % (i, j))
     return 0
 
