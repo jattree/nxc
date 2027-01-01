@@ -279,15 +279,22 @@ d_same: ld      de,d_lineb
         inc     de
         jr      .c
 
-; The game d_lineb names (its folder, a tab, its patch), in DE; carry if GAMES.TXT has none. Its texts compared where
-; they are, so that a long list is soon gone through.
-d_find: ld      de,0
+; The game d_lineb names (its folder, a tab, its patch), in DE; carry if GAMES.TXT has none. A patch no longer there by
+; that name: the one game of its folder (an update may rename a patch, never its folder), none if the folder has more.
+; Its texts compared where they are, so that a long list is soon gone through.
+d_find: ld      de,$ffff
+        ld      (d_alone),de
+        inc     de
 .game:  ld      hl,(game_count)
         or      a
         sbc     hl,de
-        scf
-        jp      z,d_basic
-        push    de
+        jr      nz,.look
+        ld      de,(d_alone)
+        ld      a,d
+        cp      $ff
+        ccf                                 ; (carry: $FFFF none, $FFFE more than one)
+        jp      d_basic
+.look:  push    de
         call    d_line
         xor     a                           ; its folder: the second field
         ld      bc,0
@@ -299,9 +306,22 @@ d_find: ld      de,0
         inc     de
         call    .same                       ; its patch: the third
         or      a
-.no:    pop     de
+        pop     de
         jp      z,d_basic                   ; (NC)
-        inc     de
+        ld      hl,(d_alone)                ; another patch in that folder
+        ld      a,h
+        and     l
+        inc     a                           ; (0: none so far)
+        ld      hl,$fffe
+        jr      nz,.more
+        ex      de,hl
+        ld      (d_alone),hl
+        ex      de,hl
+        jr      .next
+.more:  ld      (d_alone),hl
+        jr      .next
+.no:    pop     de
+.next:  inc     de
         jr      .game
 .same:  ld      a,(hl)                      ; HL's text at DE: A what DE has after it, HL past its 0; else A 1
         inc     hl
@@ -2207,6 +2227,7 @@ t_set3:         db      "SET3"
 
 ; ---- this part's variables (kept while the launcher runs)
 
+d_alone:        dw      0                   ; d_find: the folder's one game
 rc_n:           db      0                   ; recently played: how many, newest first
 rc_list:        ds      RECENT_MAX * 2
 rd_fh:          db      0

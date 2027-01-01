@@ -257,6 +257,30 @@ class TestFavourites(Views):
         self.assertEqual(self.file(root, FAVS), L.favs_bytes(games, []))
         self.assertEqual(self.file(root, RECENT), L.recent_bytes(games, [], 2))      # the view, for the next run
 
+    def test_a_patch_renamed_by_an_update(self) -> None:
+        """A line whose patch is no longer there by that name: the one game of its folder, a favourite and recently
+        played as before; a folder with two patches, or none: passed over. The next write has the new names."""
+        titles = ("Alone", "Pair One", "Pair Two", "Other")
+        folders = ("Alone", "Pair", "Pair", "Other")
+        rows = [games_line(t, f, "g%d.z80*%d" % (i, 10 + i), name=t + ".nxc")
+                for i, (t, f) in enumerate(zip(titles, folders))]
+        root = self.card(rows, {"nxc/%s/g%d.z80" % (f, i): bytes(10 + i) for i, f in enumerate(folders)})
+        games = L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())
+        at = {g["title"]: i for i, g in enumerate(games)}
+        old = (b"Pair\tGone.nxc", b"Alone\tOld name.nxc", b"Pair\tPair Two.nxc", b"Nowhere\tOld name.nxc")
+        (root / FAVS).write_bytes(lines(L.FAVS_MAGIC, *old))
+        (root / RECENT).write_bytes(lines(L.RECENT_MAGIC, b"view 1", b"Other\tBefore.nxc", *old))
+        want = [at["Alone"], at["Pair Two"]]
+        self.assertEqual(L.read_list((root / FAVS).read_bytes(), L.FAVS_MAGIC, games), (want, 0))
+        self.assertEqual(L.read_list((root / RECENT).read_bytes(), L.RECENT_MAGIC, games, True),
+                         ([at["Other"]] + want, 1))
+        m = self.run_it(root, [("wait", 10), ("key", "0"), ("wait", 10), ("key", "0"), ("wait", 10), ("key", "0"),
+                               ("key", "space")])
+        self.assertEqual(self.favs_of(m, 1, 4), sorted(want))
+        self.assertEqual(self.view(m, 2), sorted(want))
+        self.assertEqual(self.view(m, 4), [at["Other"]] + want)
+        self.assertEqual(self.file(root, RECENT), L.recent_bytes(games, [at["Other"]] + want, 0))
+
     def test_a_damaged_or_missing_file_is_as_if_empty(self) -> None:
         """Not the magic, not a text, empty, cut short, LF alone, a line too long: as read_list reads them, and no
         error; FAVS.NEW alone (a cut between the swap's steps) read in its place; FAVS.TXT first if both are."""
@@ -419,11 +443,11 @@ class TestCard(TL.Base):
             "Bubble Bobble (an option ON)": PATCHES / "Bubble Bobble (1987)(Firebird Software)[48-128K]" /
             "Bubble Bobble (1987)(Firebird Software)[48-128K].nxc",
             "Abu Simbel (a language)": PATCHES / "Abu Simbel Profanation (1985)(Dinamic)(ES)" /
-            "Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].nxc",
+            "Abu Simbel Profanation (1985)(Dinamic)(ES).nxc",
             "Alien 8 (eight cheats)": PATCHES / "Alien 8 (1985)(Ultimate Play The Game)" /
             "Alien 8 (1985)(Ultimate Play The Game).nxc",
             "Head over Heels (no main line, eight cheats beside two options)": PATCHES /
-            "Head over Heels (1987)(Ocean)(128K)" / "Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth].nxc",
+            "Head over Heels (1987)(Ocean)(128K)" / "Head over Heels (1987)(Ocean)(128K).nxc",
             "Chase H.Q. (no main line, five options beside four cheats)": PATCHES / "Chase H.Q. (1989)(Ocean)(128K)" /
             "Chase H.Q. (1989)(Ocean)(128K).nxc",
         }

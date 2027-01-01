@@ -2,7 +2,8 @@
 """Add a released pair to the catalogue, or recount the catalogue's totals after a merge.
 
     catalogue_add.py add PATCH.nxc RECIPE.nxcr "Release (year)(publisher)" [--name NAME]
-        copies the pair to patches/RELEASE/NAME.nxc and .nxcr (NAME: the patch's INF1 title), and PATCH.nxb, its
+        copies the pair to patches/RELEASE/NAME.nxc and .nxcr (NAME: RELEASE, the folder's name; another only for
+        a folder of several patches), and PATCH.nxb, its
         picture pack, as NAME.nxb if its INF1 names one (checked as tools/make_release.py checks it), writes its .nfo
         (make_nfo), appends its patches/manifest.tsv row (with the pack's MD5 in its fifth column), puts its row in
         docs/NXCR-CATALOGUE.md's table, then recounts.
@@ -99,9 +100,7 @@ def recount():
 
 def add(patch, recipe, release, name=None):
     data = Path(patch).read_bytes()
-    name = name or nxc.text_fields(data, b'INF1').get('title')
-    if not name:
-        raise SystemExit('%s: no INF1 title; give --name' % patch)
+    name = name or release
     folder = ROOT / 'patches' / release
     if folder.exists():
         raise SystemExit('%s exists already' % folder.relative_to(ROOT))

@@ -43,10 +43,10 @@
   that exact dump, under that name or any other: anything else is refused,
   with a message naming the file it wants.
 
-  The menu's Painted scenery line also needs Barbarian - The Ultimate
-  Warrior.nxb, the patch's picture pack, in the same folder. Without it, or
-  with a pack for another build, that line reads N/A and the game keeps its
-  own scenery.
+  The menu's Painted scenery line also needs Barbarian - The Ultimate Warrior
+  (1987)(Palace).nxb, the patch's picture pack, in the same folder. Without
+  it, or with a pack for another build, that line reads N/A and the game keeps
+  its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours

@@ -57,9 +57,10 @@
   that exact dump, under that name or any other: anything else is refused,
   with a message naming the file it wants.
 
-  The menu's Painted scenery line also needs Enduro Racer.nxb, the patch's
-  picture pack, in the same folder. Without it, or with a pack for another
-  build, that line reads N/A and the game keeps its own scenery.
+  The menu's Painted scenery line also needs Enduro Racer
+  (1987)(Activision).nxb, the patch's picture pack, in the same folder.
+  Without it, or with a pack for another build, that line reads N/A and the
+  game keeps its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   The game's play area has no colour clash, so none is removed: the default

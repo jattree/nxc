@@ -63,7 +63,7 @@ class AddWithPack(unittest.TestCase):
         self.dir.cleanup()
 
     def add(self):
-        return ca.add(str(self.src / "Pack.nxc"), str(self.src / "Pack.nxcr"), "Pack Game (1986)(Z)", name="Pack Game")
+        return ca.add(str(self.src / "Pack.nxc"), str(self.src / "Pack.nxcr"), "Pack Game (1986)(Z)")
 
     def test_the_pack_comes_with_its_patch(self):
         pack = self.P.pack_bytes()
@@ -71,12 +71,12 @@ class AddWithPack(unittest.TestCase):
         self.add()
         folder = ca.ROOT / "patches" / "Pack Game (1986)(Z)"
         self.assertEqual(sorted(p.name for p in folder.iterdir()),
-                         ["Pack Game.nfo", "Pack Game.nxb", "Pack Game.nxc", "Pack Game.nxcr"])
-        self.assertEqual((folder / "Pack Game.nxb").read_bytes(), pack)
+                         ["Pack Game (1986)(Z).nfo", "Pack Game (1986)(Z).nxb", "Pack Game (1986)(Z).nxc", "Pack Game (1986)(Z).nxcr"])
+        self.assertEqual((folder / "Pack Game (1986)(Z).nxb").read_bytes(), pack)
         row = ca.MANIFEST.read_text().splitlines()[-1].split("\t")
-        self.assertEqual(row[0], "Pack Game (1986)(Z)/Pack Game.nxc")
+        self.assertEqual(row[0], "Pack Game (1986)(Z)/Pack Game (1986)(Z).nxc")
         self.assertEqual(row[3:], [self.md5(self.P.patch_with_pack()), self.md5(pack)])
-        self.assertIn(b"Pack Game.nxb", (folder / "Pack Game.nfo").read_bytes())
+        self.assertIn(b"Pack Game (1986)(Z).nxb", (folder / "Pack Game (1986)(Z).nfo").read_bytes())
 
     def test_nothing_is_added_without_the_right_pack(self):
         before = ca.MANIFEST.read_bytes()
