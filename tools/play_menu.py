@@ -548,6 +548,25 @@ def move_way(f, game, *to, code=None, ints=None):
     return g, 'the way in: from %s to %s, hook 0x%04X' % (' and '.join('0x%04X' % a for a, _ in had), ' and '.join('0x%04X' % a for a in to), hook)
 
 
+def renumber(f, game, version):
+    """The patch f with the version number version, also in the menu in play, whose text is part of the build and which
+    `nxc.py version` leaves as it was. A patch without that menu, or whose menu shows no number, gets the number alone.
+    -> (new patch, report)."""
+    opened = nxc.check_key(f, game); st, bl, crc, size = opened[:4]; old = nxc.apply(f, game=game); offs = offsets(old)
+    if zlib.crc32(old) != crc or len(old) != size: raise nxc.Wrong('the patch does not rebuild its own OUT1')
+    shown_now = versions_in_play(f, old); now = nxc.menu_text(version.encode('ascii'), nxc.VERSION_MAX)
+    if not shown_now - {version}: return nxc.set_version(f, game, version), 'version %s; %s' % (version, 'the menu in play has it already' if shown_now else 'no number in play')
+    bank = next((b for b, a in offs.items() if old[a:a + len(MARK)] == MARK), None)
+    if bank is None: raise nxc.Wrong('the number in play is not in a menu this tool knows')
+    M = bytearray(old[offs[bank]:offs[bank] + nxc.BANK]); texts = head(f); key = b''.join(texts); at = [i for i in ends(bytes(M), key)]
+    if len(at) != 1: raise nxc.Wrong('the menu in play does not have its title and author once')
+    was = bytes(M[at[0]:]).partition(b'\0')[0]
+    if was.decode('ascii', 'replace') not in shown_now or len(was) != len(now): raise nxc.Wrong('the number in play is %r: the new one must be as long' % was.decode('ascii', 'replace'))
+    M[at[0]:at[0] + len(now)] = now
+    g, _ = written(f, game, old, st, bl, None, (), bank, bytes(M), {}, {})
+    return nxc.set_version(g, game, version), 'version %s, in the menu in play too (it was %s)' % (version, was.decode())
+
+
 def written(f, game, old, st, bl, leave, live, bank, page, changes, kept):
     """The patch f, whose default build is old, with the menu's bank and the changes in every build. leave None: the
     menu's cheats are what they were."""
@@ -629,9 +648,16 @@ def main(argv=None):
     ap.add_argument('--late', metavar='BANK:OFFSET:HEX:GO', type=lambda s: (lambda b, o, h, g: (int(b), int(o, 16), bytes.fromhex(h), int(g, 16)))(*s.split(':')))
     ap.add_argument('--put', metavar='BANK:OFFSET:WAS:NOW', type=lambda s: (lambda b, o, w, v: (int(b), int(o, 16), bytes.fromhex(w), bytes.fromhex(v)))(*s.split(':')))
     ap.add_argument('--live', action='append', default=[], metavar='N:BANK:OFFSET:WAS:NOW', type=lambda s: (lambda n, b, o, w, v: (int(n), int(b), int(o, 16), bytes.fromhex(w), bytes.fromhex(v)))(*s.split(':')))
+    ap.add_argument('--version', metavar='V', help='the patch gets this version number, in the menu in play too if it has one; nothing else changes')
     ap.add_argument('-o', '--output', required=True)
     a = ap.parse_args(argv)
     with open(a.patch, 'rb') as g: f = g.read()
+    if a.version is not None:
+        try: g, report = renumber(f, nxc.game_arg(a.game, a.also), a.version)
+        except nxc.Wrong as e: sys.exit('Refused: %s' % e)
+        with open(a.output, 'wb') as h: h.write(g)
+        print(report)
+        return 0
     if a.move_way is None and (a.hook is None or a.expect is None): ap.error('--hook and --expect are needed')
     try: g, report = move_way(f, nxc.game_arg(a.game, a.also), *a.move_way, code=a.expect, ints=None if a.ints is None else a.ints == 'on') if a.move_way is not None else add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way, a.free, a.leave, a.moved, a.low, a.late, a.live, a.off, a.put)
     except nxc.Wrong as e: sys.exit('Refused: %s' % e)

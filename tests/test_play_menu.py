@@ -386,6 +386,46 @@ class PlayMenu(unittest.TestCase):
         self.assertEqual(nxcr_check_release.check_release(path, [folder / "game.z80"])["old_version"], [old] if old else [])
         self.assertTrue(old, "the test's patch has no version")
 
+    def test_a_new_number_is_shown_in_play_too(self) -> None:
+        got = self.menu(); new, report = P.renumber(got, self.game, "1.2")
+        before, after = nxc.apply(got, game=self.game), nxc.apply(new, game=self.game)
+        self.assertEqual((P.versions_in_play(got, before), P.versions_in_play(new, after)), ({"1.1"}, {"1.2"}))
+        self.assertEqual(nxc.inf1_value(new, "version"), b"1.2"); self.assertIn("it was 1.1", report)
+        self.assertEqual([(x, y) for x, y in zip(before, after) if x != y], [(ord("1"), ord("2"))])
+        both = [nxc.apply(f, game=self.game, colours="Enhanced") for f in (got, new)]
+        self.assertEqual(sum(x != y for x, y in zip(*both)), 1)
+        plain = P.renumber(self.patch, self.game, "1.2")[0]                       # no menu: the number alone
+        self.assertEqual(nxc.apply(plain, game=self.game), nxc.apply(self.patch, game=self.game))
+        self.assertEqual(nxc.inf1_value(plain, "version"), b"1.2")
+        with self.assertRaises(nxc.Wrong): P.renumber(got, self.game, "1.10")      # the texts behind it would move
+
+    def test_the_recipe_follows_new_rules(self) -> None:
+        try:
+            import nxcr_catalogue as catalogue
+            import nxcr_check_release
+            import nxcr_update as update
+        except ImportError:
+            self.skipTest("install jsonschema for the recipe's part")
+        folder = Path(self.tmp.name) / "rules"; folder.mkdir(); path = folder / "Synthetic.nxc"
+        part = lambda at: nex({**{b: self.built[a:a + nxc.BANK] for b, a in offsets(self.built).items()}, 2: bytes(self.built[offsets(self.built)[2]:][:at]) + b"\x66" + bytes(self.built[offsets(self.built)[2]:][at + 1:nxc.BANK])})
+        (folder / "a.nex").write_bytes(part(0x2000)); (folder / "b.nex").write_bytes(part(0x2100)); (folder / "game.z80").write_bytes(self.game)
+        was = nxc.make(str(folder / "game.z80"), str(Path(self.tmp.name) / "out.nex"), dict(title="Synthetic", file="game.z80", length=len(self.game)),
+                       dict(build="test", nex_md5=hashlib.md5(self.built).hexdigest(), publisher="Tester, 2026", version="1.1"),
+                       toggles={"First": (str(folder / "a.nex"), False), "Second": (str(folder / "b.nex"), False)})[0]
+        path.write_bytes(was); index = update.index_originals([folder], {len(self.game)})
+        recipe = catalogue.create(path, catalogue.index_originals([folder], {"game.z80"}))
+        together = [v for v, w in recipe["views"].items() if len(w["sets"]) == 2]; self.assertEqual(len(together), 1)
+        path.with_suffix(".nxcr").write_text(json.dumps(recipe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        now = nxc.set_rules(was, self.game, [(nxc.RULE_EXCLUDES, "First", "Second")]); path.write_bytes(now)
+        with self.assertRaises(ValueError): update.update(path, index)
+        data = update.update(path, index, was)[0]; got = json.loads(data)
+        self.assertEqual(got["catalogue"]["option_rules"], ["First excludes Second"])
+        self.assertEqual(set(recipe["views"]) - set(got["views"]), set(together))
+        self.assertFalse(any(together[0] in f.get("views", ()) for f in got.get("features", {}).values()))
+        path.with_suffix(".nxcr").write_bytes(data); nxcr_check_release.check_release(path, [folder / "game.z80"])
+        back = update.Update(was, data, index)                                     # a rule taken away is the author's to settle
+        with self.assertRaises(ValueError): back.take_rules(now)
+
     def test_refusals(self) -> None:
         got = self.menu()
         for why, call in (("no such bytes", lambda: self.menu(was=b"\1\2\3")), ("too short", lambda: self.menu(was=WAS[:2])),

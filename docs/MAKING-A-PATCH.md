@@ -223,9 +223,19 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   out a cheat like that.
 - **Add it last** but for the recipe: after cheats, colours, languages and help. It works out `PAK1` and `PKS1` again. A new
   cheat later means adding the menu again, to the patch as it was without it.
-- **`nxcr_update.py --was`** brings the recipe beside the new patch along when the patch's cheats change or it gains this
-  menu: it checks the recipe against the old patch first, and refuses any other change to the build, and a cheat changed or
+- **`nxcr_update.py --was`** brings the recipe beside the new patch along when the patch's cheats change, it gains this
+  menu, or `nxc.py rules` adds rules between its options (the views they keep apart go): it checks the recipe against the old patch first, and refuses any other change to the build, and a cheat changed or
   gone if the recipe describes the cheats.
+- **A new version number** goes in with `play_menu.py Game.nxc Game.z80 --version 1.5 -o Out.nxc`: the menu's text is part of
+  the build, so `nxc.py version` alone leaves the old number there. The new one has to be as long as the old.
+
+## Options that undo each other
+
+Where one option makes another do nothing (painted scenery that brings its own figures, and "No figure outlines"), the two are
+never on together: `nxc.py rules Game.nxc Game.z80 --excludes "Painted scenery=No figure outlines" -o Out.nxc`, and turning one
+on turns the other off. `rules` sets all of a patch's rules, so name the ones it has as well. The names do not settle it: start
+the game with neither, each and both, press the same keys, and compare the pictures. Both the same as one alone, and the other
+different from neither: that pair needs the rule.
 
 ## Backgrounds
 
