@@ -275,6 +275,18 @@ class PlayMenu(unittest.TestCase):
                 if wrong: self.assertRaises(nxc.Wrong, P.plan, self.patch, start, HOOK, WAS)
                 else: P.plan(self.patch, start, HOOK, WAS)
 
+    def test_what_may_jump_into_the_hook(self) -> None:
+        built = nxc.apply(self.patch, game=self.game); at = offsets(built)[2]; quiet = P.jumped_into(built, HOOK, WAS)
+        put = lambda o, code: built[:at + o] + code + built[at + o + len(code):]
+        self.assertEqual(quiet, [])
+        for o, code, seen in ((0x2000, b"\xc3" + struct.pack("<H", HOOK + 1), True), (0x2000, b"\xdc" + struct.pack("<H", HOOK + 2), True),
+                              (0x2000, b"\xc3" + struct.pack("<H", HOOK), False), (0x2000, b"\xc3" + struct.pack("<H", HOOK + 3), False),
+                              (0x2000, b"\x21" + struct.pack("<H", HOOK + 1), False), (0x0FF0, b"\x18\x0f", True), (0x0FF0, b"\x18\x0e", False),
+                              (0x1020, b"\x20\xdf", True), (0x1000 + len(WAS), WAS, len(WAS) <= 4)):
+            with self.subTest(hex(o), code=code.hex()): self.assertEqual(bool(P.jumped_into(put(o, code), HOOK, WAS)), seen)
+        row = put(0x1000, bytes.fromhex("298f298f298f298f"))
+        self.assertTrue(P.jumped_into(row, HOOK, bytes.fromhex("298f29")))
+
     def test_a_way_in_in_memory(self) -> None:
         for patch in (self.patch, self.norom):
             old = nxc.apply(patch, game=self.game); new = nxc.apply(self.menu(patch, way_at=0x5B80), game=self.game); a, b = offsets(old), offsets(new)
