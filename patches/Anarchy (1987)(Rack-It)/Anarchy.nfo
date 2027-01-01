@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Anarchy
   Publisher   Rack-It, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -42,6 +42,8 @@
 
   Changes     1.1: G and H held together in play open the cheats. New cheat:
               Infinite lives.
+              1.2: lines of the menu that undo each other are never on
+              together
 
   Note        New features: machines and tank keep their colours while the
               floor flashes. Options on the menu, all off by default: No

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cisco Heat
   Publisher   Image Works, 1991
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -40,6 +40,8 @@
               1.0: first NXC patch, from nexclash cisco_heat v1.2 with no
               loading-screen hold
               1.4: G and H held together in play open the cheats.
+              1.5: lines of the menu that undo each other are never on
+              together
 
   Note        Keys as the original. Smooth engine: the game's own update at
               the original pace, with up to 50 in-between pictures a second

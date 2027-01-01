@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.inside-outing",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "inside-outing",
     "title": "Inside Outing"
@@ -75,7 +75,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "fd176ebaa7284b4ac9199399dff752cdcbc7551c13d602356156c4da70a15b42",
+      "banks_sha256": "f7f7c146fdd42c55b8b3630451892ea4ff6b7671a3f13fdabccc6ea0b7663b72",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -96,7 +96,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "d3f420895f0fa7ce27e8cb1b40e1f1a28163d2f8d9a089510fd646487d107f7b",
+      "banks_sha256": "f5f5c22c058840aed90ce1fbaa11c648e8715056cb26700944f888566606c98c",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -117,33 +117,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "0928b844be4c4a1524d99d261b4c9df42e32815b549a2ab4976696a5ccaa74c2",
-      "coverage": {
-        "trainers": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "b47494656b75ad341be5c0899031180eb05a444779c0acb192a24686647c97e5",
+      "banks_sha256": "6b0b8a9819573b1e6f3ab1e75701c934bb8d3c9653513b77b654cce32d24a5bc",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -163,8 +137,7 @@
       "description": "figures without the 1-pixel outline round them; the default build has it",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-0",
-        "set-0-1"
+        "set-0"
       ]
     },
     "stream-1": {
@@ -179,8 +152,7 @@
       "description": "the original's own drawing on the screen, one ink a room",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-1",
-        "set-0-1"
+        "set-1"
       ]
     },
     "menu-in-play": {
@@ -195,7 +167,6 @@
       "views": [
         "base",
         "set-0",
-        "set-0-1",
         "set-1"
       ]
     }
@@ -220,9 +191,11 @@
         "name": "Infinite energy"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "bac369f2071202841b50ee69871a158b9edac5cfda194a82b3ddf1da209f8d68",
+    "option_rules": [
+      "Original look excludes No figure outlines"
+    ],
+    "patch_version": "1.2",
+    "patch_sha256": "39fc4ec0c5a352a07bbc91cebbfbc93dc513984244dac8a093cf6e6747c5c73c",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -245,15 +218,15 @@
       "publisher": "The Edge, 1988",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "inside_outing_sprites",
-      "nex_md5": "8454c6532f1181a871f1db161e8f0113",
+      "nex_md5": "762b99a883666c9a274bf6435ecc8916",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Played in an emulator with a recorded game, with and without it: the energy stays as it was after a knock that takes 8 of 191 without it. Off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "New features: People, animals and things in colours of their own; Thin black outline where a figure had none (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original look: The original's own drawing on the screen, one ink a room. Hold G and H together in play for the cheats.",
-      "changes": "1.1: G and H held together in play open the cheats."
+      "changes": "1.1: G and H held together in play open the cheats. | 1.2: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "578329b8bca7f52951c24e50297a98d7743fccb069d8aa2d0d69cdfd8aa5a12f",
     "patch_proof": {

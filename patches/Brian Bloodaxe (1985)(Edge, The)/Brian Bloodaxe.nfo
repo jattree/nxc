@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Brian Bloodaxe
   Publisher   The Edge, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,6 +49,8 @@
   Changes     1.4: accepts 3 more snapshots that differ in a few bytes of the
               start (python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: lines of the menu that undo each other are never on
+              together
 
   Note        New features: Any key or fire skips the long text screen; A
               killer stays whole while the helmet falls. Options on the menu,

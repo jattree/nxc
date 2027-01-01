@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       How to be a Complete Bastard
   Publisher   Virgin Games, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -43,6 +43,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.41% measured)
+
+  Changes     1.1: lines of the menu that undo each other are never on
+              together
 
   Note        New features: Every party guest in a colour of his own; Outline
               round everybody in the wall's colour (option). Options on the

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Bomb Jack
   Publisher   Elite, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -68,6 +68,8 @@
               plain menu no longer shows for a moment before the painted one.
               1.7: All lines of the menu can be on together; 1.6 refused a
               third one.
+              1.8: lines of the menu that undo each other are never on
+              together
 
   Note        Every line of the menu starts off: the game is then the
               original, its colours and its clash. Lines 5, 6 and 7 switch the

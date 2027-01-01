@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.how-to-be-a-complete-bastard",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "how-to-be-a-complete-bastard",
     "title": "How to be a Complete Bastard"
@@ -177,62 +177,6 @@
         "trainers": "not-applicable",
         "options": "unmapped"
       }
-    },
-    "set-0-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "15a9a4354acd74c73e5a1624344455b315940c364adc191ef26653e6ba482994",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
-    "set-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Guests in black"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "2385192f20938d0f8c19ac9a0cde5a01d7be9fa286a06b65aa94d7166bd2f538",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
     }
   },
   "features": {
@@ -248,8 +192,7 @@
       "description": "figures without the 1-pixel outline round them; the default build has it",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-0",
-        "set-0-2"
+        "set-0"
       ]
     },
     "stream-1": {
@@ -264,8 +207,7 @@
       "description": "all guests black like Adrian, with a line in the colour of the wall",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-1",
-        "set-1-2"
+        "set-1"
       ]
     },
     "stream-2": {
@@ -280,9 +222,7 @@
       "description": "people and rooms in one black, as the original shows them",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-2",
-        "set-0-2",
-        "set-1-2"
+        "set-2"
       ]
     }
   },
@@ -307,10 +247,12 @@
     ],
     "trainers": [],
     "option_rules": [
-      "No figure outlines excludes Guests in black"
+      "No figure outlines excludes Guests in black",
+      "Original look excludes No figure outlines",
+      "Original look excludes Guests in black"
     ],
-    "patch_version": "1.0",
-    "patch_sha256": "e315e142ddfe218ebb2c400e213e0629804b71821999665afc8ca79789e89a8c",
+    "patch_version": "1.1",
+    "patch_sha256": "af090b1d899366242d0240a2cb5b417b8bc32e5c7a70bf191bf1722f1e6570d5",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -332,13 +274,14 @@
     "patch_info": {
       "publisher": "Virgin Games, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "complete_bastard_sprites",
       "nex_md5": "cc364fbcff52835df38cec006a77fd76",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Every party guest in a colour of his own; Outline round everybody in the wall's colour (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Guests in black: All guests black like Adrian; Original look: People and rooms in one black, as the original shows them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "0cba2bb31d5ddbf8e3d4a56fc2782bb95d8008624fcd2763a44f90cea7773145",
     "patch_proof": {

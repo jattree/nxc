@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.battlecar-marauder",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "battlecar-marauder",
     "title": "Battlecar Marauder"
@@ -298,7 +298,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "3476b9fae09d0e2df4f60bf796c50ff8897c617c11c268d2788ce90ee455523d",
+      "banks_sha256": "bfc32d465fea5ee44b50d4ca650679c58026e2ca6350d8618d9b38df63c5b7c3",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -453,7 +453,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "40a35cd739a72f27a6051102a3a472192af3088b6bdefc9843763f535611436b",
+      "banks_sha256": "15af7e57683327348dfd491d59aaca290ee94a265d5d709890a4f84e21d0fa65",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -608,167 +608,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "9fb82f8ecc7acdb1e7eb2c30ccc49cb71962df9cd312a0eb13d28c19674cb759",
-      "coverage": {
-        "trainers": "unmapped",
-        "sprites": "partial",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "Original see-through"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8",
-        "target-0",
-        "target-9"
-      ],
-      "mask": [
-        {
-          "bank": 20,
-          "offset": 1920,
-          "length": 512
-        },
-        {
-          "bank": 20,
-          "offset": 3200,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 3328,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 3456,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 3584,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 3712,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 3840,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 3968,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4096,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4224,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4352,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4480,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4608,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4736,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4864,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 4992,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 5120,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 8192,
-          "length": 768
-        },
-        {
-          "bank": 20,
-          "offset": 8960,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 9600,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 9984,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 10496,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 10624,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 10752,
-          "length": 128
-        },
-        {
-          "bank": 20,
-          "offset": 10880,
-          "length": 128
-        }
-      ],
-      "banks_sha256": "c053c3c0ba33df0f812f7395058e6767a9a7ff4c6371cd38aa09502be1d41306",
+      "banks_sha256": "68b0cd1fc8be69f86062325063b0f3e8852f6ed91be4be238103853832e0e92c",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -801,8 +641,7 @@
       "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-0",
-        "set-0-1"
+        "set-0"
       ]
     },
     "stream-1": {
@@ -817,8 +656,7 @@
       "description": "figures without the 1-pixel outline round them; the default build has it",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-1",
-        "set-0-1"
+        "set-1"
       ]
     },
     "game-pictures": {
@@ -833,8 +671,7 @@
       "views": [
         "base",
         "set-0",
-        "set-1",
-        "set-0-1"
+        "set-1"
       ],
       "assets": [
         "car-1",
@@ -995,7 +832,6 @@
       "views": [
         "base",
         "set-0",
-        "set-0-1",
         "set-1"
       ]
     }
@@ -6640,9 +6476,11 @@
         "name": "One life only"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "6abfad278f97f1dbe51b4e4ec5953f7da2d0f09ae03f6fd1cd1c6e0a9faf8aba",
+    "option_rules": [
+      "Original see-through excludes No figure outlines"
+    ],
+    "patch_version": "1.3",
+    "patch_sha256": "f8c00ed666f907b1043335b24f13a715b8bdf065fbf9f5051e8f0c0d3400197d",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -6664,13 +6502,13 @@
       "publisher": "Hewson Consultants, 1988",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "marauder_sprites",
-      "nex_md5": "008341f4a3ba8738cf67609b004ce36a",
+      "nex_md5": "3c02c9a82c663fcfa03c6ebcee1aee4a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: Original see-through: The figures as in the original: the scenery shows through them; No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
-      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them. | 1.3: lines of the menu that undo each other are never on together",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new"
     },
     "patch_proof_sha256": "423782a2aec92676f52703dc9329c7cd791353029be156443016bab6be66a6c8",

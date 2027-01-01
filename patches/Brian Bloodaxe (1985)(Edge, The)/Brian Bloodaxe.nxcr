@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.brian-bloodaxe",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "brian-bloodaxe",
     "title": "Brian Bloodaxe"
@@ -128,7 +128,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "a4b8b5811a97d1e05dde2699b22a05cd8b6caa38137c8117e867e8f3711cdafd",
+      "banks_sha256": "00aa05705a0a51f3b642ec0bff7c5a6ea7e69d0052faa5aca696623c48160f25",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -153,7 +153,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "d325f15c041e8d733c597daf1a518c06bb3de66c99358c05d4b4ef183a0f0b76",
+      "banks_sha256": "8bbae5b8d88bd35358e90d3a5e517dad104ff77118f949c8c28cc94e19f48cc1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -178,7 +178,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "1e7de0b855fad277b74ccdc5e97452892ca20830cd7df6aa9f7a790373b7b2b3",
+      "banks_sha256": "14c9d337e1353e7557a06bc731bd0aaa24e683f1e4ee731661a02f313586076d",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -203,37 +203,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "8d5e35fc4851f025b6db2baf3d00207c0aa659d79666f8df5037be5f6e80d51f",
-      "coverage": {
-        "trainers": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Original see-through"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-0",
-        "target-4",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "bda9b803f775846ac6847ae24f15da8feb40ffaf44476d97da8de1054030ae1a",
+      "banks_sha256": "5088f69c136e107d832c803d2e5429406ae667c536cc24f66ae891c447cac6eb",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -263,7 +233,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "fc344d4269e42a185d3b5d3e2c4301e410d9a13bf5eb380d73e723a408e1eb5b",
+      "banks_sha256": "385ac0950a665df0367cf170c8978f52bbbe58e4fa3836010dc8a6f68180be47",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -293,42 +263,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "e8a4cc0e982edb55b9f3717a374b593df6a3a5689649c41f9ab609d62cd53e02",
-      "coverage": {
-        "trainers": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Original see-through"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Original cut killer"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-0",
-        "target-4",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "706fb2ca4aebdf6eae86a1ab51ae55bf545d812d56242fbcd1a12061628b3a7d",
+      "banks_sha256": "4784a005226e47af838ab8182931d5a6bd140bc6739f2113476a9eeb35c84504",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -385,9 +320,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
-        "set-0-1",
-        "set-0-2",
-        "set-0-1-2"
+        "set-0-2"
       ]
     },
     "stream-1": {
@@ -403,9 +336,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-1",
-        "set-0-1",
-        "set-1-2",
-        "set-0-1-2"
+        "set-1-2"
       ]
     },
     "stream-2": {
@@ -422,8 +353,7 @@
       "views": [
         "set-2",
         "set-0-2",
-        "set-1-2",
-        "set-0-1-2"
+        "set-1-2"
       ]
     },
     "menu-in-play": {
@@ -438,8 +368,6 @@
       "views": [
         "base",
         "set-0",
-        "set-0-1",
-        "set-0-1-2",
         "set-0-2",
         "set-1",
         "set-1-2",
@@ -472,9 +400,11 @@
         "name": "Immune after death"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.5",
-    "patch_sha256": "a744a5f4b5f6571a1b3fa7f3cbf9ed1eadb63d657fc9ab395347f3dc16bb063a",
+    "option_rules": [
+      "Original see-through excludes No figure outlines"
+    ],
+    "patch_version": "1.6",
+    "patch_sha256": "931114b95aa6a55d087074f9dcf020e328276243cb067c057a3fbd56ebc83751",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -497,15 +427,15 @@
       "publisher": "The Edge, 1985",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.5",
+      "version": "1.6",
       "build": "brian_bloodaxe_sprites",
-      "nex_md5": "8ad9baf8ed6f3766e08311e8946d5ba1",
+      "nex_md5": "168a639d3e416583c4f5ed9e646f5aa5",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Any key or fire skips the long text screen; A killer stays whole while the helmet falls. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them; Original cut killer. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.5: G and H held together in play open the cheats."
+      "changes": "1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "813adb1551e09fe274fcc48066db11b2f0f2ecfdca8047bd0431965b2eefd442",
     "patch_proof": {

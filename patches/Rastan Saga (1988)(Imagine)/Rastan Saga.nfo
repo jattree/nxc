@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rastan
   Publisher   Imagine, 1988
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -61,6 +61,9 @@
               set, colourist not named.
 
   Pace        original (+0.3% measured)
+
+  Changes     1.6: lines of the menu that undo each other are never on
+              together
 
   Note        New features: All twelve parts in memory, no tape prompts;
               Enhanced colours: figures in the arcade's, by round; Enhanced

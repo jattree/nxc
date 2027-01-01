@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pogo",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "pogo",
     "title": "Pogo"
@@ -169,7 +169,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "4f8e48375e48440a5134a6c88120b9fb8f2567b03e8c8c9e4a844a0900bd11f6",
+      "banks_sha256": "23a0f7a4349a98bcf2011f20239aa9776e11e134e8abbc1670fe64a01d2588b1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -197,7 +197,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "ca17ccbec729444ed5b32fd2c6f3bd353e51821dc45d9bdd38af9232def7b91b",
+      "banks_sha256": "a7ae6075ff2fd24cbf74f1f5f85f9cbce8a9fcaef997998baad7b2d26aa5fccb",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -225,7 +225,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "87166eca15a059a258b1946528f5c8a39d65d594e63e229a38c2e93e13667559",
+      "banks_sha256": "523124edfac4ba8619ae36847cd6444ed36d342e40a60a3a029f765a114715f0",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -253,7 +253,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "46803d7747b9d815e9bb0e9896d9654a8790e561922cb121ed49ba3e295ce143",
+      "banks_sha256": "44db342be07504a9cb23f16aee58e3d7f62f5509a513f57f79a336f10f386fee",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -286,7 +286,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "fd69e40c05e8ff42afdc072bfe06f6a6298a55071e1ba0aeed0729cd40d86ed8",
+      "banks_sha256": "274d87d30da9b974d88b786194761823bd1b11026ec770717767640a25d69a69",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -319,78 +319,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "12a6103940a4958092b8494be2ac90765268ad96d09ca723b130aa268fdb5d7d",
-      "coverage": {
-        "trainers": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Solid figures"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Solid, Pogo magenta"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-0",
-        "target-6",
-        "target-7",
-        "target-8",
-        "target-9"
-      ],
-      "mask": [],
-      "banks_sha256": "a4095efecb6324b94fced2790c8663568d24724ce1a34f43f58e138d4bd37c24",
-      "coverage": {
-        "trainers": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Solid figures"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Solid, Pogo magenta"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-0",
-        "target-6",
-        "target-7",
-        "target-8",
-        "target-9"
-      ],
-      "mask": [],
-      "banks_sha256": "85ddf95b7e6f42ef56f3b48790dcf6273fd822a78f06e5919a3a5925f4b0cd34",
+      "banks_sha256": "3bd334ff6978df0fc612702d398b8c9def90467933d2df4c1e66135e6db46b0f",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -460,8 +389,7 @@
       "views": [
         "set-0",
         "set-0-1",
-        "set-0-2",
-        "set-0-1-2"
+        "set-0-2"
       ]
     },
     "stream-1": {
@@ -477,9 +405,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-1",
-        "set-0-1",
-        "set-1-2",
-        "set-0-1-2"
+        "set-0-1"
       ]
     },
     "stream-2": {
@@ -495,9 +421,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-2",
-        "set-0-2",
-        "set-1-2",
-        "set-0-1-2"
+        "set-0-2"
       ]
     },
     "menu-in-play": {
@@ -513,10 +437,8 @@
         "base",
         "set-0",
         "set-0-1",
-        "set-0-1-2",
         "set-0-2",
         "set-1",
-        "set-1-2",
         "set-2"
       ]
     }
@@ -550,9 +472,11 @@
         "name": "One life only"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.4",
-    "patch_sha256": "d6e99ee1549b3b6ae577db70ea576444bb261b985a7392442c872d46292bf0b6",
+    "option_rules": [
+      "Solid, Pogo magenta excludes Solid figures"
+    ],
+    "patch_version": "1.5",
+    "patch_sha256": "93353dff9bb7a2883bc6b7bebc620c67569f64f1d0d5c99f5012b99ad418e167",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -575,13 +499,13 @@
       "publisher": "Ocean Software, 1984",
       "patch_by": "Bleugh",
       "mark": "bronze",
-      "version": "1.4",
+      "version": "1.5",
       "build": "pogo_sprites",
-      "nex_md5": "811ace434c4377bb86561c088e2ed700",
+      "nex_md5": "dc78e198fb96dc56ba439c7c87da2636",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Lost life: a solid speech bubble, Pogo whole; The goal cube no longer flashes black marks. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Solid figures: Solid figures: nothing shows through them; Solid, Pogo magenta: The solid figures. Hold G and H together in play for the cheats.",
       "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24; this version has not been yet.",
-      "changes": "1.3: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.4: cheats added; G and H held together in play open them.",
+      "changes": "1.3: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.4: cheats added; G and H held together in play open them. | 1.5: lines of the menu that undo each other are never on together",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new"
     },
     "patch_proof_sha256": "cfafaf91f2abaf42201cbccae82b4a39d39e8b9cceb545875dafc13c7a5a2b60",
