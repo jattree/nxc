@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.lemmings",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "lemmings",
     "title": "Lemmings"
@@ -37,7 +37,7 @@
       "mask": [],
       "banks_sha256": "e222a6e7f0362d3dc76332aeb5e6914e4439746f873c3bc737e81056c44a2efd",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -47,9 +47,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "568eb66ab2fcd9e64dbe96c10736145acf9f66270b332f0c6def3b7962e7f499",
+      "banks_sha256": "81acf75bbba22f2545e6f53f3b672b43ae46803b5ef7dd0de9ccf306f36deba4",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -68,9 +68,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "a702238bcc3d7a2fadd09c7fe772f3350ab3d641fb006aadb789f5d9b849c2a0",
+      "banks_sha256": "a2ca414622b00b0e107a0caa4ee8faf5255aadb736eb37e7795a019f35624ca3",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -110,6 +110,20 @@
       "assets": [
         "sprite-patterns",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -180,10 +194,15 @@
         "name": "No figure outlines"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "8da46d7041dd5e702041fc96c59427cfa8603d5d0594871d9d51791dacefb50e",
+    "patch_version": "1.1",
+    "patch_sha256": "377bcd769e37bde217daa7fe5f2a1af68b3bb022592bda67654e1e04dbff86d1",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -203,13 +222,15 @@
     "patch_info": {
       "publisher": "Psygnosis, 1991",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "lemmings_sprites",
-      "nex_md5": "e24928d70e06fb0644cd1cf9b797829c",
+      "nex_md5": "6e53f1a4431c58038d176f36b51cdbef",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Lemmings in colour: green hair, blue clothes, umbrellas; Thin outline round figures (option to switch off); The cursor and the bombers' numbers in light grey. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "notes": "New features: Lemmings in colour: green hair, blue clothes, umbrellas; Thin outline round figures (option to switch off); The cursor and the bombers' numbers in light grey. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: G and H held together in play open the cheats. New cheat: Infinite time.",
+      "trainers_played": "Played in an emulator with a recorded game, with and without it: the clock stays at 4:59, without it 4:20. Off by default."
     },
     "patch_proof_sha256": "262a91195f2a73de767833342c39c6a6bdb754b536e8a8952fb9f8d3da438585",
     "patch_proof": {

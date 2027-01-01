@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.strike-force-cobra",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "strike-force-cobra",
     "title": "Strike Force Cobra"
@@ -73,7 +73,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "d1106fd573b984864e4ad7dac02c994e17fffe4ef099da34a9e73bf2fb314694",
+      "banks_sha256": "4179c928d7a67683ae955508f7d76f1d061672f45641efc97edfd067b4d2ac45",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -94,7 +94,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "c4b7404464f415844192a63cc05c584642244a97acc9064a50f74abdf993fb5d",
+      "banks_sha256": "f332be066703e29e48888c6664895b0b8bb05b90e5b151b10f026246e9bed00f",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -115,7 +115,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "9d0cbcd59a28b6147537c1ba5eefb8ba130af9ee6da9fa10bfdee4dbbef479ee",
+      "banks_sha256": "28518eaf4942ff32dd7ff7c9db21d4e5ae047377aff3fc493b95301048e3cc46",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -141,7 +141,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "12123858aad7e3f21e135529e92fd33a7282132656de709a48cd8e51f654483f",
+      "banks_sha256": "5462aef9df510a13aa4672326a26708371aa3d9d63d7acaf931cf0360194afda",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -204,6 +204,22 @@
         "set-1",
         "set-0-1"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {},
@@ -231,8 +247,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "a34ae8e2b9def6b5237b5e9fe52fdb06366f97fa398f759344dca3050cf2e077",
+    "patch_version": "1.2",
+    "patch_sha256": "c9600789186627dd8b76ee6598956f0573f681e43970565a91439caa87a8c71a",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -254,15 +270,16 @@
     "patch_info": {
       "publisher": "Piranha, 1986",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "strike_force_cobra_sprites",
-      "nex_md5": "07162c37c33f5557b8bd153c2b1195ac",
+      "nex_md5": "66274737f146bd8ee5cddc28fb28e583",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "trainers_played": "Infinite time was played in an emulator with a recorded game: the clock stays at 999, without it 865. Infinite energy was checked by its bytes only. Both off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them. Hold G and H together in play for the cheats.",
+      "changes": "1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "8cc19199ffefd724b5bb7fae7bb7894d687b3728cfd4e8a26537b41e1eea71a4",
     "patch_proof": {

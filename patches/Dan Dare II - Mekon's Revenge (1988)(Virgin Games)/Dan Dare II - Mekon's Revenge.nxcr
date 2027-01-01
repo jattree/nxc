@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dan-dare-ii-mekon-s-revenge",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "dan-dare-ii-mekon-s-revenge",
     "title": "Dan Dare II - Mekon's Revenge"
@@ -75,7 +75,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "99ceb5b354ebf85a43c634e0555ad6cc76c98460038069059e3d634bdd973c3c",
+      "banks_sha256": "7586e033650a7d3fab2854882a6fd82412a8dc23d6243300d78c040686ccaeda",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -97,7 +97,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "a2a98b00b47e36761598e556e5853a7f1ba27b0bcb4dc06795b8677de02a074f",
+      "banks_sha256": "f8c811e6f9e50db78f983b28cc892a25418372d4ae808c0e010e88e1ff0eef20",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -119,7 +119,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "8b7ee3053950fbd4a4fe0542e813a81ac56565e73d884d555891b3e1b2bb0adc",
+      "banks_sha256": "1d986c471977ecff4051d5fb2c3501fd299cd237df18404043ab97d2da4b7918",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -146,7 +146,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "044ca8056ea5377d6958e9e610f0791bca41ba18f5f2a50a2095d567a3d0214b",
+      "banks_sha256": "96c9276bb86ed1e8f799f449d74f0fe0f6df9a92b9fff468187d9177295264fa",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -265,6 +265,22 @@
         "p-59",
         "p-60",
         "p-61"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -2658,8 +2674,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "bbc1e2e44f96133f1a01a19ee425d5232a37086d3ed136730c2274752b7ab293",
+    "patch_version": "1.1",
+    "patch_sha256": "77a1261cdb556b5aa3bd56b782e9310be939ed751c28e91d865b18830f8465da",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2680,15 +2696,16 @@
     "patch_info": {
       "publisher": "Virgin Games, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "dan_dare_ii_mekon_s_revenge_sprites",
-      "nex_md5": "0b0e48d860dd049bd78d37015ac20746",
+      "nex_md5": "a8434425fc18996f9b2e41d320645808",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Figures stay whole when a shot crosses them; Figures keep one colour each, with no colour clash; No flicker where figures overlap; Thin black outline round figures (option to switch off). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Shot lines cut figures: A shot line cuts the figures it crosses, as in the original.",
+      "notes": "New features: Figures stay whole when a shot crosses them; Figures keep one colour each, with no colour clash; No flicker where figures overlap; Thin black outline round figures (option to switch off). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Shot lines cut figures: A shot line cuts the figures it crosses, as in the original. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "trainers_played": "Each played in an emulator with a recorded game, with and without it. Infinite energy: the bar stays full. Infinite time: the clock stays at 12:30. Infinite lives: still 6, without it 4. Immunity: one life lost in place of two, but some dangers still take energy. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "f4d597becb93488fc635b44957528de69a9d0351cbfc8689caf651c136c780d8",
     "patch_proof": {

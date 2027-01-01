@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Preliminary Monty
   Publisher   Andrew Zhiglov, 2009
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,10 +31,15 @@
 
   Pace        original (+0.00% measured)
 
-  Note        Carries 2048 bytes made from the game.
+  Changes     1.1: G and H held together in play open the cheats. New cheat:
+              Infinite lives.
+
+  Note        Carries 2048 bytes made from the game. Hold G and H together in
+              play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity to chain
+   2  Infinite lives
 
   published POKEs for this game, each checked against its code
 

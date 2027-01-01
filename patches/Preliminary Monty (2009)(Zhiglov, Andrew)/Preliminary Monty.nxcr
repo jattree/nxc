@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.preliminary-monty",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "preliminary-monty",
     "title": "Preliminary Monty"
@@ -61,13 +61,27 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "cc4ad9ce937950f96ad3c71487534df0ff838c5597a20c85930f5672f5e4cb6f",
+      "banks_sha256": "2253b3da2019d8411d78e10c6ddf01e117926a86837a51c46b2bfd990eb4c180",
       "coverage": {
         "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -75,11 +89,15 @@
       {
         "number": 1,
         "name": "Immunity to chain"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "2b45c9f7a03f1062ae480d36d0eb02c4782f870fd6ac298109f4b7671f2e7f98",
+    "patch_version": "1.1",
+    "patch_sha256": "e69ce97bebc1b674135ce79e71f74e6e8ee7d7d71b5ba3ee5235a514748f0ba0",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -102,15 +120,16 @@
     "patch_info": {
       "publisher": "Andrew Zhiglov, 2009",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "bronze",
+      "version": "1.1",
       "build": "preliminary_monty_sprites",
-      "nex_md5": "1e12ae9db3d141e3a7d17943b1301884",
+      "nex_md5": "3ef980460da6d1b26d11758988bacb7e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Carries 2048 bytes made from the game.",
+      "notes": "Carries 2048 bytes made from the game. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
-      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version."
+      "trainers_played": "Infinite lives was played in an emulator with a recorded game: still 6 after every accident, without it 1. Immunity to chain was checked by its bytes only. Both off by default.",
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version.",
+      "changes": "1.1: G and H held together in play open the cheats. New cheat: Infinite lives."
     },
     "patch_proof_sha256": "728addfa737ccbb23de8b69b250be4d3d9e86baaba0626021cea5544c0ae0810",
     "patch_proof": {

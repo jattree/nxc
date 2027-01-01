@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Untouchables
   Publisher   Ocean, 1989
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -75,11 +75,16 @@
 
   Pace        original (+0.00% measured)
 
+  Changes     1.1: G and H held together in play open the cheats. Pause is on
+              S in place of H.
+
   Note        New features: Figures in their own colours in all five parts;
               Parts 4 and 5 start with no wait for the tape; Light ring round
               figures (option to switch off). Options on the menu, all off by
               default: No figure outlines: The figures without the thin line
-              round them.
+              round them. Hold G and H together in play for the cheats. The
+              pause key is S in place of H; if you define your own keys, take
+              neither G nor H for the pause.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

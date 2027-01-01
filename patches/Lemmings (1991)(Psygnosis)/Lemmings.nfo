@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Lemmings
   Publisher   Psygnosis, 1991
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -27,15 +27,21 @@
 
   Pace        original (+0.28% measured)
 
+  Changes     1.1: G and H held together in play open the cheats. New cheat:
+              Infinite time.
+
   Note        New features: Lemmings in colour: green hair, blue clothes,
               umbrellas; Thin outline round figures (option to switch off);
               The cursor and the bombers' numbers in light grey. Pictures:
               made from your own copy of the game when it starts. Options on
               the menu, all off by default: No figure outlines: The figures
-              without the thin line round them.
+              without the thin line round them. Hold G and H together in play
+              for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite time
+
+  Cheats come from the archive's POKEs for this release.
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

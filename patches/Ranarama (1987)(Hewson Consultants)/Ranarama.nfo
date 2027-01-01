@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ranarama
   Publisher   Hewson Consultants, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,12 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: G and H held together in play open the cheats. The two
+              cheats had each other's name. The one that is Immunity now no
+              longer writes two bytes that are pictures once the game runs.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

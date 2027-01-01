@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rampage
   Publisher   Activision, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -59,13 +59,16 @@
 
   Pace        original (+1.64% measured)
 
+  Changes     1.1: G and H held together in play open the cheats.
+
   Note        New features: Each monster in its own colour on every building;
               Ralph's knee without the square beside it (option); Optional: no
               outline dots added by the build. Pictures: made from your own
               copy of the game when it starts. Options on the menu, all off by
               default: No figure outlines: The figures without the thin line
               round them; Original Ralph leg: The plain square beside one of
-              Ralph's knees stays.
+              Ralph's knees stays. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy
