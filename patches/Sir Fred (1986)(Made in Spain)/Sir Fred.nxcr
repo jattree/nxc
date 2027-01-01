@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.sir-fred",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "sir-fred",
     "title": "Sir Fred"
@@ -240,7 +240,7 @@
         "target-14"
       ],
       "mask": [],
-      "banks_sha256": "1f5fafcd4a11278dda9808f35d526fd7079685536d82c7234f77e3ba8d597f5c",
+      "banks_sha256": "303bad2235592048686a932d2fd725fe139d57259e7de230ff873e61018212c1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -273,7 +273,7 @@
         "target-14"
       ],
       "mask": [],
-      "banks_sha256": "795e260c24ec71dae11a41d55d8c01191f91205b8b7ea95a4000dac710ba241e",
+      "banks_sha256": "27e39de19d06d150c8cc4bfa6681cf12d682c014e351183733a1f14015b8a4f6",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -371,8 +371,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "3458ac6fa57cd2c38db2ddfa67856fd8bad9209f35600ed3c5153b391c94e315",
+    "patch_version": "1.8",
+    "patch_sha256": "d3c0c32f6af6949e6f57f756dc42b6836a760f94d3f5914af71a53ee5f80bf1d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -395,15 +395,15 @@
       "publisher": "Made in Spain, 1986",
       "patch_by": "Bleugh",
       "mark": "bronze",
-      "version": "1.7",
+      "version": "1.8",
       "build": "sir_fred_sprites",
-      "nex_md5": "daca77872f49571693490889a9f5ca8e",
+      "nex_md5": "c5b1cf47be7d792331b874dfa32a8246",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24; this version has not been yet.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
-      "changes": "1.6: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.7: G and H held together in play open the cheats."
+      "changes": "1.6: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.7: G and H held together in play open the cheats. | 1.8: the game no longer ends in the 48K start screen in the middle of play, as 1.7 could."
     },
     "patch_proof_sha256": "b80686f56798b7692cac76b67d90cd7e85e18f7ea0923153ee028084b8fa0b66",
     "patch_proof": {

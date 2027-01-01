@@ -194,6 +194,10 @@ python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
   draw with SP as a pointer into their pictures, and a hook in such a routine writes over the picture just read, for good:
   the game plays on, with a spoilt font or figure. Stop at the hook many times in real play, in the patch without the menu,
   and look at who touches the four bytes below SP next: they have to be written before they are read.
+- **Nothing may jump to the hook's second or third byte.** The tool names the jumps it finds in the build, and a hook in a
+  run of like instructions. A jump the game works out as it plays is not in the file: Sir Fred changes the distance of a
+  `JR` into a row of `ADD HL,HL`, and a hook in that row ended the game a few seconds into play. Stop at both addresses,
+  in the patch without the menu, for some minutes of real play.
 - **A few times a frame at most.** Each pass takes about 200 T-states with interrupts off. A hook in a loop that ran 31
   times a frame cost one game a tenth of its speed and one interrupt in seven.
 - **Look at what is at 0 there, many times:** a patch's colour engine may map its own pages at 0 while it draws, and an
