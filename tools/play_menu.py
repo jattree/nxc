@@ -264,11 +264,11 @@ def jumped_into(base, hook, code, moved=()):
     offs = offsets(base); out = []; end = hook + 3
     for b in sorted(offs):
         d = base[offs[b]:offs[b] + nxc.BANK]
-        for to in range(hook + 1, end):
+        for to in range(hook + 1, hook + len(code)):
             at = d.find(struct.pack('<H', to), 1)
             while at > 0:
-                if d[at - 1] in JUMPS or d[at - 1] in LOADS and hook >= 0x4000:
-                    out.append('bank %d offset 0x%04X has %02X %04X%s' % (b, at - 1, d[at - 1], to, '' if d[at - 1] in JUMPS else ', which may be an address to go on at'))
+                if d[at - 1] in JUMPS and to < end or d[at - 1] in LOADS and hook >= 0x4000:
+                    out.append('bank %d offset 0x%04X has %02X %04X%s' % (b, at - 1, d[at - 1], to, '' if d[at - 1] in JUMPS else ', which may be an address to go on at or to write to'))
                 at = d.find(struct.pack('<H', to), at + 1)
         for to in range(hook - 1, hook + len(code)) if hook >= 0x4000 else ():
             at = d.find(struct.pack('<H', to), 2)
