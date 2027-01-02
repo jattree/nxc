@@ -2,7 +2,6 @@
  "about": "Published patches allowed, for now, to fall short of the clip rule (tools/show_batch.py, tests/test_show_rule.py): by patch folder (or patch file), with the reason. The coverage table counts them; a patch not named here that falls short fails the batch and the test.",
  "patches": {
   "Elite (1985)(Firebird)[ELITE128].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
-  "Elite (1985)(Firebird)[ELITEJCV].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
   "Lemmings (tape).nxc": "another release of Lemmings (2.0, 2027-01-01): it plays the clips of Lemmings.nxc (show/same-video.json), made without its Enhanced colours",
   "Rod-Land (1991)(Storm)": "1.4 (2027-01-01) has Painted scenery and Atari ST music; its reel is of the build without them, until a new take is made",
   "Chase H.Q. (1989)(Ocean)(128K)": "2.1 (2026-12-31) has Painted scenery; its reel is of the build without it, until a new take is made",

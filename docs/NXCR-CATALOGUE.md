@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 300 released patches against 2,390 supported original file sets. It reconstructed 9,122 target and view combinations. The 7,294 asset entries include 2,292 with verified edit footprints. The other 5,002 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 299 released patches against 2,385 supported original file sets. It reconstructed 9,102 target and view combinations. The 7,293 asset entries include 2,292 with verified edit footprints. The other 5,001 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-110 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+110 games have mapped gameplay art, a title, a menu, a palette or audio. The other 189 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -118,7 +118,6 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | 15 | 16 | 7 | 0 | — | Yes | Yes |
 | Elevator Action (1987)(Quicksilva) | 12 | 3 | 1 | 0 | sprites | — | — |
 | Elite (1985)(Firebird) | 4 | 2 | 1 | 0 | — | Yes | — |
-| Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 6 | 7 | 1 | 0 | — | Yes | — |
 | Enduro Racer (1987)(Activision) | 9 | 17 | 0 | 0 | — | — | — |
 | Enigma Force (1985)(Beyond) | 7 | 11 | 0 | 0 | — | — | — |

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.elite-1985-firebird-a",
-  "revision": 6,
+  "revision": 8,
   "game": {
     "id": "elite",
     "title": "Elite"
@@ -115,7 +115,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "c2ddb53f99239c4a525a682cd4b87edd352458f12914195b283c826673defebf",
+      "banks_sha256": "7020a2d8ab4ad9400da9f8d8f48ee1f45f8eed70f4e21af1b74a25a0fab468f6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -140,7 +140,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "c60721efe0720b397809da81feec5522b26aed00c2de48abfd89e2bbf0e385e0",
+      "banks_sha256": "0545d2bc4d9f91dc426e79eb36f0504f6aeaccdbe0ca31dc9ddc3652fe7a8698",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -164,7 +164,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "9e7c3449cf5859160679f326c7981de73219ab9e2c8c06921db45597c518d9ce",
+      "banks_sha256": "87a285647534b760d218e8b640da84793bde5471a954fb8b436eedf6af375829",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -285,8 +285,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "fe34e80dd027822b48e377fc863337c45fcb560abd066277cb4b509ad2ceafa8",
-    "patch_version": "1.4",
+    "patch_sha256": "48441aec4a909cdb5c95854fcf50e08faeb8503fe68f1ac07671a4bfba978929",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -332,12 +332,12 @@
       "patch_by": "Dean Woodyatt",
       "fix_label": "Next build",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "Elite_t1_loading",
-      "nex_md5": "370bf621c4bb8bd28a6b58634ebf3ebd",
+      "nex_md5": "9c23e5bffb8d5e00d41cd12f2db7e5d3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: cheats added; G and H held together in play open them. | 1.3: accepts 2 more known dumps | 1.4: accepts 1 more known dump (same game memory, tested with the python tool only)",
-      "notes": "The \"[a]\" tape: the Lenslok check is skipped (the build starts at the game's entry after it, at the title with \"Load New Commander (Y/N)?\"). Original look and 3.5 MHz. Changes: the IM 2 interrupt works whatever the Next puts on the bus, and the title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Toggles, off by default, one at a time: \"Bigger pirate packs\" (3-6 a pack, not 3-4) and \"Russian hack gameplay\" (the Russian 128K hack's code and data: its ships, fonts, stars, fills; disk save / load off). Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested; the hack toggle's own logic is not verified. Hold G and H together in play for the cheats.",
+      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: cheats added; G and H held together in play open them. | 1.3: accepts 2 more known dumps | 1.4: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.5: one patch for the \"[a]\" and the Joystick Club tapes; the Joystick Club patch of its own is gone. With that tape the game now starts at the title, not with its commander MILICEVIC.",
+      "notes": "For the \"[a]\" and the Joystick Club tapes: the Lenslok check is skipped; the game starts at the title with \"Load New Commander (Y/N)?\" (N = a new game). Original look and 3.5 MHz. Changes: the IM 2 interrupt works whatever the Next puts on the bus, and the title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Toggles, off by default, one at a time: \"Bigger pirate packs\" (3-6 a pack, not 3-4) and \"Russian hack gameplay\" (the Russian 128K hack's code and data: its ships, fonts, stars, fills; disk save / load off). Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested; the hack toggle's own logic is not verified. Hold G and H together in play for the cheats.",
       "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },

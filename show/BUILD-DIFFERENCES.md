@@ -34,7 +34,6 @@ Made 2026-12-01 for the launcher clips (tools/show_batch.py uses a record's own 
 | Dynamite Dan (1985)(Mirrorsoft) | dynamite_dan | dynamite_dan_sprites (NexClash refactor-final f6b8ac0 + dynamite_dan e5f00b4) + the v1.1 d | dynamite_dan_sprites.nex | another commit: 246 bytes differ, in banks 2 of 7 |
 | Elite (1985)(Firebird) | elite | Elite_t1_loading | elite_sprites.nex | different size: 6 banks published, 12 from the record (105728 and 197120 bytes) |
 | Elite (1985)(Firebird) | elite | Elite_e128_loading | elite_sprites.nex | different size: 6 banks published, 12 from the record (105728 and 197120 bytes) |
-| Elite (1985)(Firebird) | elite | Elite_t8_loading | elite_sprites.nex | different size: 6 banks published, 12 from the record (105728 and 197120 bytes) |
 | Everyone's a Wally (1985)(Mikro-Gen) | everyones_a_wally_updated | everyones_a_wally_updated_sprites (pace limiter on the pixel copy, nexclash branch nexttan | everyones_a_wally_updated_sprites.nex | different size: 25 banks published, 24 from the record (417024 and 393728 bytes) |
 | Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | finders_keepers | finders_keepers_sprites | finders_keepers_sprites.nex | only the loading screen (105728 and 98816 bytes) |
 | Flying Shark (1987)(Firebird) | flying_shark | flying_shark v1.0 (NexClash main c086e2b + engine flying_shark, private clone) | flying_shark_sprites.nex | only the loading screen (122112 and 115200 bytes) |
