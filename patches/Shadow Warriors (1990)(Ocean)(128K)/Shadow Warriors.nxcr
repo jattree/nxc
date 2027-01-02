@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.shadow-warriors",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "shadow-warriors",
     "title": "Shadow Warriors"
@@ -89,7 +89,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "6d5d839655f2d59eeeab68ee105d65c05d8603e327faf0982ad033188bf24a60",
+      "banks_sha256": "bcd31ad1652f43b9fd9e92f5aaa94b52bda67eb2fc1abbba868d7427c23a6338",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -111,7 +111,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "dd42a91cc52050058cbcd86c59ddf44fc3c7fdeafe2f38e95c7ac5214bea9f6b",
+      "banks_sha256": "75d79e075518973ed26ae233b93601f39607cd5e46da17f76a72cdb0aaa7088f",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -133,7 +133,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "b0219d474bf3ba4e49bd9229675de664bdbc8938a38ab0e7894dbaa8d3aff4bc",
+      "banks_sha256": "e567e02ce646b27db085001c9f143d644ed06b6611e3cb6c0f9d8318c8ed580c",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -155,37 +155,10 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "42591bc52b8fb5f4d4eac43d6db2fa671561569bc12dce7bc11b2c52c83ffe34",
+      "banks_sha256": "ca896914633d9f8f9d24c0eb9e3626053ea4c3a2805b5eefe37996d6f6d4440f",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3"
-      ],
-      "mask": [],
-      "banks_sha256": "35eb20f4a55e1d705254028dcf2df58f4f25d2482889a7f49c1080c056f277ee",
-      "coverage": {
-        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -210,7 +183,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "8e510cd66319b6f3cd8d03d63dc0d67fdcf75d0c5a12233a952143d978b48b4f",
+      "banks_sha256": "e48402b841f42dc433e689d466ff14274eb1e083a3a742e9211c1b9c4654050d",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -238,40 +211,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "b936f2e896909922ee8663c448e435bcea4353b8e31041e9d021f84a302f69ad",
-      "coverage": {
-        "trainers": "unmapped",
-        "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Atari ST music"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3"
-      ],
-      "mask": [],
-      "banks_sha256": "83d6ecf072df80d1d615ad4c2307b0b87909e27a7f74f8da30ceff3daaa5cc7b",
+      "banks_sha256": "c24645e974630e53a10b12f5d75b026a2eae1146c1db6558200e156857bf3016",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -293,9 +233,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
-        "set-0-1",
-        "set-0-2",
-        "set-0-1-2"
+        "set-0-2"
       ]
     },
     "stream-1": {
@@ -311,9 +249,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-1",
-        "set-0-1",
-        "set-1-2",
-        "set-0-1-2"
+        "set-1-2"
       ]
     },
     "stream-2": {
@@ -332,8 +268,7 @@
       "views": [
         "set-2",
         "set-0-2",
-        "set-1-2",
-        "set-0-1-2"
+        "set-1-2"
       ]
     },
     "menu-in-play": {
@@ -348,8 +283,6 @@
       "views": [
         "base",
         "set-0",
-        "set-0-1",
-        "set-0-1-2",
         "set-0-2",
         "set-1",
         "set-1-2",
@@ -402,9 +335,11 @@
         "name": "Harder: one life"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "588cce59f112ef1055ce91ad6017b1b3eda36f0580c5c23ffa1ae6f24caff475",
+    "option_rules": [
+      "Painted scenery excludes No figure outlines"
+    ],
+    "patch_version": "1.1",
+    "patch_sha256": "3b720b1e5f520c38e29cdf5fc460f422182d501a859a86cf5e9837c3ac65bb64",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -425,15 +360,16 @@
     "patch_info": {
       "publisher": "Ocean, 1990",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "nxb": "shadow-warriors-1990 shadow-warriors.streets.2 2 8:1024",
       "build": "shadow_warriors_sprites",
-      "nex_md5": "960dea78a1753b2d77f7448aae33c147",
+      "nex_md5": "00cdf5deb4a4dd132317d59d203002f5",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "The original draws its fighters on whole character cells, so black squares follow them. Here all that moves is hardware sprites in the original's colours, and the scenery comes up to each figure's outline. Kempston pad in play and on the title, together with whichever of the game's three key sets is chosen; every button is fire. No tape. Hold G and H together in play for the cheats. Painted scenery: the title, the streets, everything that moves, the panel and a picture behind every text, in the Next's own colours, from the .nxb; its figures have outlines of their own, so No figure outlines changes nothing there. Atari ST music: the ST version's tunes by Matt Furniss on the Next's second sound chip, with the game's own effects; in the pause (H) it stands still. All option lines can be on together. The game underneath is the same, in moves and pace. With every line off it is the original.",
+      "notes": "The original draws its fighters on whole character cells, so black squares follow them. Here all that moves is hardware sprites in the original's colours, and the scenery comes up to each figure's outline. Kempston pad in play and on the title, together with whichever of the game's three key sets is chosen; every button is fire. No tape. Hold G and H together in play for the cheats. Painted scenery: the title, the streets, everything that moves, the panel and a picture behind every text, in the Next's own colours, from the .nxb; its figures have outlines of their own, so it turns No figure outlines off. Atari ST music: the ST version's tunes by Matt Furniss on the Next's second sound chip, with the game's own effects; in the pause (H) it stands still. All option lines can be on together. The game underneath is the same, in moves and pace. With every line off it is the original.",
       "tested": "In OverSpec from the Next's Browser. With Painted scenery: rounds 1 to 6 one after the other with their real loads, each last enemy, continue in the street and at a last enemy, game over, a new game, the ending, every page with its picture, pause and the G+H menu; rounds 1 and 2 on a Next with 1 MB, too. Each round's end was reached with a change in memory. With the clash fix alone: all six rounds; in each the view changes in one frame, as in the original (300 frames looked at). With No figure outlines, Painted scenery and Atari ST music on together: all six rounds and the same tunes. With every line off and without the .nxb: the title and round 1. With Atari ST music: the same way round, and the right tune on every page, in every street and at every last enemy, with Painted scenery, with the clash fix only and on a Next with 1 MB. NexClash: the pictures and the music of a whole recorded game compared one by one. Played on a ZX Spectrum Next (KS3), 2026-12-30: good.",
-      "cheats_source": "Infinite lives, Immunity and the first byte of Infinite credits: the published POKEs for Shadow Warriors in the Super Collection .pok file. Its second byte, Infinite energy with a full bar and the two harder options were found in the game's code for this patch."
+      "cheats_source": "Infinite lives, Immunity and the first byte of Infinite credits: the published POKEs for Shadow Warriors in the Super Collection .pok file. Its second byte, Infinite energy with a full bar and the two harder options were found in the game's code for this patch.",
+      "changes": "1.1: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "1667a4494f170e6a0c2fa4a8acbe69c26ed5a4f0e44d3927ee916ea73b571389",
     "patch_proof": {

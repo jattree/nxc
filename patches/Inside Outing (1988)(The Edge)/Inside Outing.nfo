@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Inside Outing
   Publisher   The Edge, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,6 +35,8 @@
   Pace        original (-3.98% measured)
 
   Changes     1.1: G and H held together in play open the cheats.
+              1.2: lines of the menu that undo each other are never on
+              together
 
   Note        New features: People, animals and things in colours of their
               own; Thin black outline where a figure had none (option).

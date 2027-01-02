@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Shadow Warriors
   Publisher   Ocean, 1990
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -45,6 +45,9 @@
   and no longer take on the scenery's (colour clash). The rules and the pace
   of the game are unchanged. The patch adds the pad and the cheats.
 
+  Changes     1.1: lines of the menu that undo each other are never on
+              together
+
   Note        The original draws its fighters on whole character cells, so
               black squares follow them. Here all that moves is hardware
               sprites in the original's colours, and the scenery comes up to
@@ -54,10 +57,10 @@
               the cheats. Painted scenery: the title, the streets, everything
               that moves, the panel and a picture behind every text, in the
               Next's own colours, from the .nxb; its figures have outlines of
-              their own, so No figure outlines changes nothing there. Atari ST
-              music: the ST version's tunes by Matt Furniss on the Next's
-              second sound chip, with the game's own effects; in the pause (H)
-              it stands still. All option lines can be on together. The game
+              their own, so it turns No figure outlines off. Atari ST music:
+              the ST version's tunes by Matt Furniss on the Next's second
+              sound chip, with the game's own effects; in the pause (H) it
+              stands still. All option lines can be on together. The game
               underneath is the same, in moves and pace. With every line off
               it is the original.
 

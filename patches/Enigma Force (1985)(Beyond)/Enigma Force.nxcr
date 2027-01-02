@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.enigma-force",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "enigma-force",
     "title": "Enigma Force"
@@ -296,36 +296,6 @@
         "options": "unmapped"
       }
     },
-    "set-0-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "46a24ec9ac357b943a8fa0942686f3dc1ff7c76a39fd0650854042b3d4d88499",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
     "set-1-2": {
       "base": "enhanced",
       "sets": [
@@ -351,66 +321,6 @@
       ],
       "mask": [],
       "banks_sha256": "835af08651b451a18edf1daf9cde9f4be531bd15dda967fd4eb33f952fc8a519",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
-    "set-1-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Steered hero white"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "5f7cb72a9db9cf45d41c4104bb927e09c86b7594ecaf5916b9f93a96a2858f71",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
-    "set-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Black box figures"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "9ab5e2a6e345c3deba50ac8ed1030f955c4a50ddcdb359a75001cba35c64fd70",
       "coverage": {
         "trainers": "not-applicable",
         "options": "unmapped"
@@ -451,151 +361,6 @@
         "options": "unmapped"
       }
     },
-    "set-0-1-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Steered hero white"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "38e3ea5ba6ed5bfe5d3c23e43d6e6c7a78d5160150ec33b4f064ceca6fdc9f7b",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
-    "set-0-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Black box figures"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "3de48fa8b9263c0613ef84e367996e9691f7ca84952d4c0a1260c91228dc2d67",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
-    "set-1-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Steered hero white"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Black box figures"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "ea03b0f45fa7f2f674c5c3bdf7525cd3f7c25cd870ee285854006cc6f1c2194c",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Steered hero white"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Black box figures"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Original look"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-0",
-        "target-5",
-        "target-6"
-      ],
-      "mask": [],
-      "banks_sha256": "b3cd8d91029a624288e88b8bb711ff841adce8656f66ea725830cd1b48b8d4a6",
-      "coverage": {
-        "trainers": "not-applicable",
-        "options": "unmapped"
-      }
-    },
     "plain-target-6": {
       "base": "plain",
       "sets": [],
@@ -625,11 +390,7 @@
         "set-0",
         "set-0-1",
         "set-0-2",
-        "set-0-3",
-        "set-0-1-2",
-        "set-0-1-3",
-        "set-0-2-3",
-        "set-0-1-2-3"
+        "set-0-1-2"
       ]
     },
     "stream-1": {
@@ -647,11 +408,7 @@
         "set-1",
         "set-0-1",
         "set-1-2",
-        "set-1-3",
-        "set-0-1-2",
-        "set-0-1-3",
-        "set-1-2-3",
-        "set-0-1-2-3"
+        "set-0-1-2"
       ]
     },
     "stream-2": {
@@ -669,11 +426,7 @@
         "set-2",
         "set-0-2",
         "set-1-2",
-        "set-2-3",
-        "set-0-1-2",
-        "set-0-2-3",
-        "set-1-2-3",
-        "set-0-1-2-3"
+        "set-0-1-2"
       ]
     },
     "stream-3": {
@@ -688,14 +441,7 @@
       "description": "the view in one colour, people and room alike, as the original shows it",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-3",
-        "set-0-3",
-        "set-1-3",
-        "set-2-3",
-        "set-0-1-3",
-        "set-0-2-3",
-        "set-1-2-3",
-        "set-0-1-2-3"
+        "set-3"
       ]
     }
   },
@@ -724,9 +470,13 @@
       }
     ],
     "trainers": [],
-    "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "d152262c12d7d997a4f90cac22a11e11aff0081a430632836327815c777e6dca",
+    "option_rules": [
+      "Original look excludes No figure outlines",
+      "Original look excludes Steered hero white",
+      "Original look excludes Black box figures"
+    ],
+    "patch_version": "1.3",
+    "patch_sha256": "4380a2c12afe432f20bd687d3735e6f46400183c7bc015a8d53a135a35290b42",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -749,13 +499,13 @@
       "publisher": "Beyond, 1985",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "Enigma Force_sprites",
       "nex_md5": "56f8bdc62ee8d52db197340445912d36",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Every person and shot in a colour of its own; Black outline round people and shots (option); Two pictures without a mask get a proper one. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Steered hero white: The hero you steer is dark whiteinstead of his own colour; Black box figures; Original look: The view in one colour, people and room alike.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.3: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "72ba6dbb056076bd4ed7114b043dab2f48e79198fdf3157261ff0ac29864f3f0",
     "patch_proof": {

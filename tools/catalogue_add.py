@@ -103,8 +103,9 @@ def add(patch, recipe, release, name=None):
     if not name:
         raise SystemExit('%s: no INF1 title; give --name' % patch)
     folder = ROOT / 'patches' / release
-    if folder.exists():
-        raise SystemExit('%s exists already' % folder.relative_to(ROOT))
+    dst = folder / (name + '.nxc')
+    if dst.exists():                            # a folder may hold patches for several releases of its game, each under its own name
+        raise SystemExit('%s exists already' % dst.relative_to(ROOT))
     pack = Path(patch).with_suffix(make_release.PACK_TYPE)
     pack_md5 = hashlib.md5(pack.read_bytes()).hexdigest() if pack.is_file() else ''
     try:
@@ -112,8 +113,7 @@ def add(patch, recipe, release, name=None):
             pack_md5 = ''
     except make_release.Refused as e:
         raise SystemExit(str(e)) from None
-    folder.mkdir(parents=True)
-    dst = folder / (name + '.nxc')
+    folder.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(patch, dst)
     shutil.copyfile(recipe, folder / (name + '.nxcr'))
     if pack_md5:

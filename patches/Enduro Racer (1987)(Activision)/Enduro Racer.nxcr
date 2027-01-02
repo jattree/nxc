@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.enduro-racer",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "enduro-racer",
     "title": "Enduro Racer"
@@ -159,7 +159,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "8ae65009a7787db99b30a09b8fbdef9bd5bda3eb04e54f6ffc6e43d333a1a140",
+      "banks_sha256": "70f4ddbe60cf94d26956d5caf0c9f079be35e97966224ee5bb03325e61784054",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -186,7 +186,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "b2bc6050d94b863d9eadd87c962648f90e3b84d55fbcac0249eab7c1df9bfccc",
+      "banks_sha256": "f9f368c593883a9e4aeaba6e4dcbbb3848aafbf2cdbceffd2f68ad27eed52eca",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -213,7 +213,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "fa2010f891bed78633ebd302db735ba203adb3870939d9940610cc69b28bb5ce",
+      "banks_sha256": "3ba4cbff3837cb8385c2942a726db2958fdb2cb28ccf6675089b8e2b1daa4190",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -240,7 +240,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "0660782daa789ac599000392f167e4477eb749659762f14321e8bd4e0b51bf5f",
+      "banks_sha256": "8e80cafe0be6c4bfaef0069f7a4478c24810866cf6afc3480b6f99d6741effa8",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -273,7 +273,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "7befd0b36f6bb83067b2d50141279c05d38a0bc2ac19a69aef30838c38fb915b",
+      "banks_sha256": "7599b79119c1d38cc77fb801920aa429e7fc268b2363a53c2a9d8c74b325b341",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -305,7 +305,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "73425bd6cc8d64b768b96de09f8c83dbba29cd0f5c0d38481f874a84b47d352b",
+      "banks_sha256": "5d2ba76d6f7a74ae305b2a0b37e4b66df6f4884c281aa53f7465235e62f6812a",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -338,7 +338,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "274ad1d138b6e681ceac0768836b89c25461ffa32da02fcd9ef41ed79cc5cb52",
+      "banks_sha256": "96f5095d7d4ec5a524ecf67a65c08eb0dab4e7ec72e196cac778ea72376b6af7",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -371,7 +371,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "52c5a60f06104ca3b5fed4797769f537efd0603299d0e67a76974597b978b4ff",
+      "banks_sha256": "bd054eaa7a3abddafda763d0d5ba3b359f6880c80caeaa510df7821fa56cb830",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -408,7 +408,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "4ceb074cb68ba63f101e0b1409287b8044492d39a247f78e5065e3afae69f2eb",
+      "banks_sha256": "0b0bb30255175effaeb8bc101afb90b9afb7d12e73ff7271008f2e1898019c16",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -446,7 +446,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "8d368a9c4de2507d8f8df5c8d9ba0151597d02611e3768ca2fe708fbc20fa71d",
+      "banks_sha256": "4868be492bafdec9a1f5426c67afd9c41c9017190781f96e05da6080972823bf",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -483,7 +483,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "643d4d69c396fda63d9881ccfd5e0905a5fac2ea63f64152e9c33dce2dbea091",
+      "banks_sha256": "55af9a184ae55f2560d4b852fa3bbf0a053460dae283413222378589414a667c",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -526,7 +526,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "855944907a7fea1ff7c92c0a063ac9f6377a9171e731a8833a50f735b0044b4e",
+      "banks_sha256": "76d06cba8000618f93a14f256d205d063b72bde5592518e7fbdcaabd5ee61e71",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -554,7 +554,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "1ef94949639abd9421e3e8eb6f908d1c9de42bbf6c800795cb0fa06be5528445",
+      "banks_sha256": "83af11d77c1fa5df1528c26f47f0744521696926cf8e3fe4e4ca62e8b031fc86",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -587,40 +587,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "4e9bf7dbc821968164178c0b308a18f089bd35e0deaf940714f1b65d143948cb",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "2c11ab252ff607375aa4df45aa3d38bc89d8aba388779c8ebe4153e3f5daee17",
+      "banks_sha256": "ea4ecc77e1d775a3c497d5874cad48ed00ace941f899914ffaec70da8259de5e",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -653,49 +620,11 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "34cd35d730c6382b028a5870e26db709757a28bb73baf4e7d70001e9029c9e43",
+      "banks_sha256": "a605b86bf1baf455054c8592e55c8a4dc1234cdf8d8a32c673274fdde99cda1d",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
         "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "AY sound"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "a88b00e0605232b043ef087a0e0111fa4e28926a1c6fb992d297adf36e2ba35b",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
         "options": "unmapped"
       }
     },
@@ -730,264 +659,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "ad87200126966faecee1b57ceae0e0ed3b7762082636cd5bbc6b8d7c523fe860",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Atari ST music"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "079e97eaeef970989dd9acae5655f1730d3625b07b19810c59ebbb88f2badef4",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-2-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle",
-          "name": "Enhanced movement"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "206df82eae00d5441186d8adc1c1b3eab4d2b6076dee2b83d846f0418eb13b19",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "AY sound"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Atari ST music"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "745e42ff56dfdfbd22f37c88e9e663f90815e5d56c96b245897eda1071788768",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "AY sound"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle",
-          "name": "Enhanced movement"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "fbf64d0ccf7eeb3e32c409aaed80a94873787a6d81cdfe09b293360e0ee1c739",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-2-3-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Atari ST music"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle",
-          "name": "Enhanced movement"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "935d38497838cddb593aad484f31775aaa26dab83633e106cc51c057a7549ec1",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2-3-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "AY sound"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle",
-          "name": "Atari ST music"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle",
-          "name": "Enhanced movement"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4",
-        "target-5",
-        "target-6",
-        "target-7",
-        "target-8"
-      ],
-      "mask": [],
-      "banks_sha256": "025ded97760d1df2556b6672296582cd8d1f7ae690193bf0f5ffc7890eb382f3",
+      "banks_sha256": "16c6d5f5aa636c195f3e05a6a3b55b0c64ea4129f059d33f06eaaeb7b78cc953",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -1013,16 +685,8 @@
       "views": [
         "set-0",
         "set-0-1",
-        "set-0-2",
         "set-0-3",
-        "set-0-1-2",
-        "set-0-1-3",
-        "set-0-2-3",
-        "set-0-2-4",
-        "set-0-1-2-3",
-        "set-0-1-2-4",
-        "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-0-1-3"
       ]
     },
     "stream-1": {
@@ -1044,11 +708,7 @@
         "set-1-2-4",
         "set-1-2-3-4",
         "set-0-1",
-        "set-0-1-2",
-        "set-0-1-3",
-        "set-0-1-2-3",
-        "set-0-1-2-4",
-        "set-0-1-2-3-4"
+        "set-0-1-3"
       ]
     },
     "stream-2": {
@@ -1070,15 +730,7 @@
         "set-1-2-3",
         "set-1-2-4",
         "set-2-3-4",
-        "set-1-2-3-4",
-        "set-0-2",
-        "set-0-1-2",
-        "set-0-2-3",
-        "set-0-2-4",
-        "set-0-1-2-3",
-        "set-0-1-2-4",
-        "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-1-2-3-4"
       ]
     },
     "stream-3": {
@@ -1102,11 +754,7 @@
         "set-2-3-4",
         "set-1-2-3-4",
         "set-0-3",
-        "set-0-1-3",
-        "set-0-2-3",
-        "set-0-1-2-3",
-        "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-0-1-3"
       ]
     },
     "stream-4": {
@@ -1124,11 +772,7 @@
         "set-2-4",
         "set-1-2-4",
         "set-2-3-4",
-        "set-1-2-3-4",
-        "set-0-2-4",
-        "set-0-1-2-4",
-        "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-1-2-3-4"
       ]
     },
     "menu-in-play": {
@@ -1144,15 +788,7 @@
         "base",
         "set-0",
         "set-0-1",
-        "set-0-1-2",
-        "set-0-1-2-3",
-        "set-0-1-2-3-4",
-        "set-0-1-2-4",
         "set-0-1-3",
-        "set-0-2",
-        "set-0-2-3",
-        "set-0-2-3-4",
-        "set-0-2-4",
         "set-0-3",
         "set-1",
         "set-1-2",
@@ -1216,10 +852,11 @@
       }
     ],
     "option_rules": [
+      "Painted scenery excludes Enhanced colours",
       "Enhanced movement needs Painted scenery"
     ],
-    "patch_version": "1.6",
-    "patch_sha256": "791e9e6b26149e1eba2c1689868504e2b53d3129b145e5c260474fb4fce72ddd",
+    "patch_version": "1.7",
+    "patch_sha256": "c004b48a7ed0dd6d9a0b8401496645c795c9ec3eb03f08775869522b4e37cedb",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -1241,16 +878,17 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "main_line": "none",
-      "version": "1.6",
       "build_screen": "nex",
+      "version": "1.7",
       "nxb": "enduro-racer-1987 enduro-racer.race.1 2 8:1024",
       "build": "enduro_racer_original_colours",
-      "nex_md5": "6fc8b45517834f5876693da172939dcf",
+      "nex_md5": "a3fbab668b8f2313525a16870fcd2049",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: A pad works from the title on, whichever controls are chosen; Enhanced colours: riders stand out from the mountains; Enhanced colours: nearer trees and rocks cover the riders. Every line of the menu starts off: that is the original in its one colour. Painted scenery paints the whole game as in the arcade; it needs the .nxb file beside the patch. If PAINTED SCENERY NOT LOADED and a number show, please tell us the number. Enhanced movement, with Painted scenery, shows 23 to 24 pictures a second, not 6: all come 1/50 s later, the keys, the speed and the crashes are the original's. It wants core 3.03, else it does nothing; with 2 MB things grow in finer steps. At a touch the picture stops a moment, as in the original. Atari ST music plays David Whittaker's three tunes, the engine quietly behind. Enhanced colours gives riders, vehicles and your bike their own. AY sound is a 128K's; the game runs a little faster. H or a pad's Start pauses, R ends the game; hold G and H together in play for the cheats.",
       "tested": "NexClash: a recorded game over all five stages, every picture compared with the original. With Painted scenery every picture of it, and of the pages before and behind the race, against a second drawing made apart from the patch. With Atari ST music the sound chips at every interrupt of the race and the pages looked at, and the game's own sound. With Enhanced movement runs from places all over that game: every picture, also the ones in between, against a second drawing made from the original's steps alone, with keys changing at any moment; the game's memory, registers and sound chip after every step. Simulated boot. OverSpec, from the Browser, with every line on, with none, and without the .nxb file. Version 1.5 was played on a ZX Spectrum Next (KS3), 2026-12-30: good. 1.6 differs from it only in how the panel's digits are drawn with Enhanced movement, and has not been played on a Next yet.",
       "cheats_source": "Infinite time and Nothing slows you down: the published POKEs for Enduro Racer, as collected in the Super Collection 2011 .pok files (43649,58; and 41457,58 43033,58 43622,58 43177,0 42971,1 43151,1). New here, both harder: the clock counts every 8 pictures, not 10; a lap adds 40 to the time, not 50.",
-      "enhanced_1": "Your bike in red, the other riders in magenta, the vehicles in bright blue, over the game's unchanged scenery; without it all are black, as in the original. For a painted game choose Painted scenery."
+      "enhanced_1": "Your bike in red, the other riders in magenta, the vehicles in bright blue, over the game's unchanged scenery; without it all are black, as in the original. For a painted game choose Painted scenery.",
+      "changes": "1.7: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "08aa5b7027008952fcd5111db309d40861ae9b7109fc23d7b23cbb6616e97a57",
     "patch_proof": {

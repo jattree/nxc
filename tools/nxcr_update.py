@@ -10,8 +10,9 @@ once a file joins that has it elsewhere, or has another. A file that is not amon
 recipe's assets, views and guards are otherwise as they were. Every file the recipe lists already is checked against its
 views if it is among ORIGINALS, and one must be; a patch whose options, cheats or banks are not the ones the recipe
 describes is refused, as that recipe needs its author, unless --was gives the patch as it was (a .nxc, or a folder with
-one of the same name) and what changed is its cheats, or the menu in play that tools/play_menu.py adds: then each view is
-proved with the old patch and takes the new one's banks, and nothing else in it may differ. It does not take the assets out: nxcr_check_release.py does, with
+one of the same name) and what changed is its cheats, the menu in play that tools/play_menu.py adds, or rules between
+options that were added: then a view the rules keep out goes, each other one is proved with the old patch and takes the
+new one's banks, and nothing else in it may differ. It does not take the assets out: nxcr_check_release.py does, with
 each file, and is the check to run after it."""
 import argparse
 import copy
@@ -142,6 +143,7 @@ class Update:
         old.same_options()
         if [(t["files"], md5s(t)) for t in old.targets] != [(t["files"], md5s(t)) for t in self.targets]:
             raise ValueError("The patch's files changed with its cheats: do one at a time.")
+        self.take_rules(was)
         enhanced = {vid: view for vid, view in self.doc["views"].items() if view["base"] != "plain"}
         for vid, view in enhanced.items():
             if self.unknown(view):
@@ -189,6 +191,31 @@ class Update:
         if menu & set(catalogue.get("nexclash_builds") or ()):
             for part in self.doc.get("engine", {}).get("components", {}).values():
                 part.update({"evidence": UPSTREAM_BUT_MENU} if part.get("evidence") == UPSTREAM else {})
+
+    def take_rules(self, was):
+        """The recipe with the patch's rules between options, where rules were added to those it had: a view of options the
+        new ones keep apart goes. ValueError if an old rule is gone, or if the recipe says more of such a view than its name."""
+        text = lambda patch: [nxc.rule_text(patch, r) for r in nxc.rules_of(patch) or []]
+        before, now = text(was), text(self.patch)
+        if now == before:
+            return
+        if set(before) - set(now):
+            raise ValueError("A rule between options is changed or gone: the recipe needs its author.")
+        rules = nxc.rules_of(self.patch)
+        key = {e["stream"]: (e["kind"], e["choice"]) for e in nxc.sets(self.patch) + nxc.big_sets(self.patch)}
+        gone = {vid for vid, view in self.doc["views"].items()
+                if view["sets"] and nxc.broken_rules(rules, {key[s["stream"]] for s in view["sets"]})}
+        self.doc["views"] = {vid: view for vid, view in self.doc["views"].items() if vid not in gone}
+        for feature in self.doc.get("features", {}).values():
+            if "views" in feature:
+                feature["views"] = [vid for vid in feature["views"] if vid not in gone]
+        builds = self.doc.get("catalogue", {}).get("nexclash_builds") or {}
+        for vid in gone & set(builds):
+            del builds[vid]
+        named = gone & set(re.findall(r'"([^"\\]+)"', json.dumps({k: v for k, v in self.doc.items() if k != "catalogue"})))
+        if named:
+            raise ValueError(f"The recipe describes view {sorted(named)[0]}, which the rules now keep out: it needs its author.")
+        self.doc.setdefault("catalogue", {})["option_rules"] = now
 
     def files(self, target):
         """[(name, kind, bytes)] of a target, or None if one is not among the originals."""
