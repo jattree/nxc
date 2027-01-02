@@ -42,6 +42,17 @@ class Setter(unittest.TestCase):
         removed = nxc.set_field(f, GAME, "notes", "")
         self.assertNotIn("notes", nxc.text_fields(removed, b"INF1"))
 
+    def test_the_nfo_lists_the_faults_mended(self) -> None:
+        self.assertNotIn("FIXED IN THE GAME ITSELF", make_nfo.nfo(PATCH, "X"))
+        f = nxc.set_field(PATCH, GAME, "fixes", "The game stands still under the stone roof: no more. | A lost stage is found again.")
+        self.assertEqual(nxc.fix_entries("one | two"), ["one", "two"])
+        text = make_nfo.nfo(f, "X").replace("\r\n", "\n")
+        self.assertIn("\n  * The game stands still under the stone roof: no more.\n\n  * A lost stage is found again.\n", text)
+        self.assertLess(text.index("-- WHAT IT DOES"), text.index("-- FIXED IN THE GAME ITSELF"))
+        self.assertLess(text.index("-- FIXED IN THE GAME ITSELF"), text.index("-- MENU"))
+        self.assertEqual(nxc.apply(f, game=GAME), nxc.apply(PATCH, game=GAME))
+        self.assertEqual(nxc.menu_description(f), nxc.menu_description(PATCH))
+
     def test_the_nfo_names_the_colourist(self) -> None:
         f = nxc.set_field(PATCH, GAME, "enhanced", "Painted all over.")
         def look(patch: bytes) -> str:
@@ -64,7 +75,7 @@ class Setter(unittest.TestCase):
     def test_refusals(self) -> None:
         for k, v in (("nonsense", "x"), ("credit", ""), ("version", "v1"), ("fix_label", "x" * 26), ("enhanced_9", "x"),
                      ("notes", "x" * 1025), ("notes", "two\nlines"), ("notes", "café"), ("changes", "no version here"),
-                     ("changes", "v1: bad version"), ("pace", "FAST"), ("pace_measured", "room 2 0.9%"), ("nex_md5", "ABC"),
+                     ("changes", "v1: bad version"), ("fixes", "one |  | three"), ("pace", "FAST"), ("pace_measured", "room 2 0.9%"), ("nex_md5", "ABC"),
                      ("publisher", "x" * 260), ("game_language", "English")):
             with self.subTest(k=k, v=v[:20]):
                 with self.assertRaises(nxc.Wrong):
