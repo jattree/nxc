@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hero Quest
   Publisher   Gremlin Graphics, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,19 @@
   File        Hero Quest (1991)(Gremlin Graphics Software Ltd).tap
   MD5         0560abbd923460842e3b9296ac8d9037
 
+  File        Hero Quest (1991)(Gremlin Graphics)(128K)[a].z80
+  MD5         ac8408c6ff110d6e155d46a23948f27d
+
+  File        Hero Quest (1991)(Gremlin Graphics)(128k)[a].tzx
+  MD5         33bfcef8497faf0096f1550d38c7e6d4
+
+  File        Hero Quest (1991)(GBH Gold)(48K-128K)[re-release].tzx
+  MD5         1fafa7e2585326ec4b59905e90b2ff8c
+
+  File        Hero Quest (1991)(Gremlin Graphics)(128K)(Tape 1 of 2 Side A)[m
+              tzxtools].tap
+  MD5         ff4a822c7137ca5672f38c54064be5d6
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -31,6 +44,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.3: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Solid figures in one colour each; Thin figure
               outlines (option: No figure outlines); saves go to the SD card

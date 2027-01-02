@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.zombie-calavera-prologue",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "zombie-calavera-prologue",
     "title": "Zombie Calavera Prologue"
@@ -61,6 +61,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Ubhres Productions, 2010",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Zombie Calavera Prologue (2010)(Ubhres Productions).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "c72e9e9eaa3c556fcf2ea07eb3689ff23de04c1457469fb875b24495fbc00665"
+        }
+      ]
     }
   },
   "views": {
@@ -85,7 +97,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "c26a9c9f87e166811d65022165cf57ac76e7b850bd597b3151867f1ff067d11b",
@@ -108,7 +121,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "600adeccd12a338a9aa25893971f7474215359ec9506875f903350a3335f5713",
@@ -132,7 +146,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "e08567e7b6b3413c1e7d86ffa8bcd83c73c2879461061122678be428d59c9f18",
@@ -151,6 +166,18 @@
       ],
       "mask": [],
       "banks_sha256": "3ea482b0f997d39bf066a9aeb4698bbb4e72c1918d63a097d7a918e2a8a75eda",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "c1cef07c889e27abd35a24bd0b7f0483fcf562ffc400043ad0314806960e9957",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -385,8 +412,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "eaea36b4bb218836cce5e313e52cb937288f40b9d2e2b280e418dff9dff4f3d0",
+    "patch_version": "1.2",
+    "patch_sha256": "837b8ecd016be253e44764ff641951e5b6b14bb4045d6055642fc915ba020496",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -407,15 +434,16 @@
       "publisher": "Ubhres Productions, 2010",
       "patch_by": "Bleugh",
       "colours_label": "Coloured figures",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "zombie_calavera_prologue_sprites",
       "nex_md5": "fb5c4dd927da3ace7c2fdd94d90830da",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Pictures: made from your own copy of the game when it starts.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "enhanced_1": "Coloured figures: one fixed colour a figure, with a black edge or without; off, every figure is black, as in the original.",
-      "enhanced_2": "Coloured figures: one fixed colour a figure, with a black edge or without; off, every figure is black, as in the original."
+      "enhanced_2": "Coloured figures: one fixed colour a figure, with a black edge or without; off, every figure is black, as in the original.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "0304a00cd53b4f478d1dacdb97a674b0f4a62c1516182ffc6a38b18d63f962c7",
     "patch_proof": {

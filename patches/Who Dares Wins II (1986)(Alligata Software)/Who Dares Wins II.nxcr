@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.who-dares-wins-ii",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "who-dares-wins-ii",
     "title": "Who Dares Wins II"
@@ -121,6 +121,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Alligata Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata Software Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "381e66ee4cf09b7399400ea664b7dbc1b4648bea39f5c40583de70c71c770e79"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Alligata, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata)[a].z80",
+          "kind": "z80",
+          "size": 38531,
+          "sha256": "f0e354056119b5707cf8acb6893164a0c219d4778d4ce04244c11a44073b2684"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Alligata, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata)[a2].z80",
+          "kind": "z80",
+          "size": 38561,
+          "sha256": "272ec3d8b39089861e17c0caeeefcbe9d987e305ca2fbc99fd12b4cdf3d61e7d"
+        }
+      ]
     }
   },
   "views": {
@@ -156,10 +192,49 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "8dc39f689dfe50ce9bb29d9f45d6c9af83999fde60a9a5cd9606072c17b8b2eb",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "82554d3d19fcc81d147fec7375398a485392f9ee671ae78689fc40de1290c5f3",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "16dbb7b801d2a987da9a6f8d757a27c36699df6f0e1d9b555b94be17e9914e8e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "6bb3b14f05cae67e3a0a623bc31bc0c82cdbe40230ad886558663a300712eee4",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -190,8 +265,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "6ea9d01ff615df0c0a6fb8e7387b45e3a8bf030747213cebacb3188f5e7ce2c2",
+    "patch_version": "1.2",
+    "patch_sha256": "892b7486f16c3b59bb5c2889fa0e653641165c8d17e365d9321e07aa97e228c5",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -215,14 +290,14 @@
       "publisher": "Alligata Software, 1986",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "who_dares_wins_ii_sprites",
       "nex_md5": "9522c5ad078277faadc00ae7f8778835",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: G and H held together in play open the cheats.",
+      "changes": "1.1: G and H held together in play open the cheats. | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "7422009cdde7ab2fcfed5464f031e1454f7a08b345b42148277f9f932c0b7ac3",

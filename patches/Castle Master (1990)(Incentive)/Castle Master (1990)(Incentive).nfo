@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Castle Master
   Publisher   Incentive, 1990
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -39,6 +39,9 @@
   File        Castle Master (1990)(Domark).z80
   MD5         3cfa5b3d762ebe35e6a8f53c5bca0116
 
+  File        Castle Master (1990)(Domark).sna
+  MD5         5646f5a414be1040810c933ca4c2616b
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -61,6 +64,8 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 1 more known dumps
+              1.6: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Not a sprite build: the 3D view is redrawn by a Next renderer on
               Layer 2, each surface in its own colour with the original's

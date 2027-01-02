@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Technician Ted
   Publisher   Hewson Consultants, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,9 @@
               Consultants)[a3].z80
   MD5         e3c89038fa87edf827deea869ad56fee
 
+  File        Technician Ted (1984)(Hewson Consultants).sna
+  MD5         8ba173b75475d0660f0f5fcfadba0429
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -42,6 +45,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.01% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Figures keep their own colours over the scenery.
               Pictures: made from your own copy of the game when it starts.

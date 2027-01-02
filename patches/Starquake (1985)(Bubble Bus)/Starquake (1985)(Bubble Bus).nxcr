@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.starquake-1985-bubble-bus",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "starquake",
     "title": "Starquake"
@@ -205,6 +205,18 @@
           "sha256": "2622e25e4103319de40f02fa79cf54f590c449d4f13a239eb4b14f8278700da9"
         }
       ]
+    },
+    "target-16": {
+      "release": "Bubble Bus, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Starquake (1985)(Bubble Bus).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "f3867e44fd66a3ed18cc60c88bc53e42543a1c0ae5c0c27b2fa4e3da2d4b163e"
+        }
+      ]
     }
   },
   "views": {
@@ -249,7 +261,8 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-15"
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "b7d1587ac362a4e915096721b934340d9802de22992780e52901058c821957e0",
@@ -336,6 +349,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "d9cc6e6693ae99c7b86a6cdd923de2b59cdba98cf6a091ca93d0adc464888a82",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -364,7 +390,8 @@
           "target-12": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712",
           "target-13": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712",
           "target-14": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712",
-          "target-15": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712"
+          "target-15": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712",
+          "target-16": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712"
         }
       },
       "spans": []
@@ -404,8 +431,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cdb8f66965d96127b0e235aff5cf2581362fbfdcc21d5d486e76bfee787d4617",
-    "patch_version": "1.4",
+    "patch_sha256": "52e8ea79b28777ebc8810ca40475a816a447470bacc20723ba96f20b42c7b79c",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -449,14 +476,14 @@
       "publisher": "Bubble Bus Software, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "starquake_sprites_loading (NexClash branch nexttang/starquake-pace)",
       "nex_md5": "4bf31ad9284d61462625fdd60a0640e1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "game_language": "en",
       "notes": "No outline on the figures: the owner chose that for this mostly black game. The patch writes the whole alt ROM image, which fixed a crash on the define-keys screen. Plays at the original's pace, measured with the same input and enemy seeds in 6 runs of 590 to 1,000 game updates in JNext: overall -0.12 to +0.00%, quiet scenes -0.06 to +0.03%, busy scenes -0.23 to +0.02%, slowest stretch of 20 updates +0.5%; faster stretches down to -4.9% are single updates where the original itself lags. A lost life takes the original's 249 frames (1.0: up to 292). Known issues: the same keys can give different enemies from the unpatched game's, because the game seeds its random numbers from the frame counter; beeper notes get 3 to 8% more edges a second than the original's, counted, not listened to. Missing: no Enhanced colour set (rated moderate); cheats unplayed by a person; not reached in testing: high-score name entry, the core assembly and the ending; hardware untested. Hold G and H together in play for the cheats.",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-04; 1.1 through the real loader in JNext; 1.1 not yet played by the owner; published at his request",
-      "changes": "1.1: the game holds the original's pace: 1.0 lost single frames in busy rooms and up to 44 frames in a lost life. Half of the figures' plot now runs at 28 MHz, and the game's own frame sync gives back what is over. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats. | 1.4: accepts 15 more known dumps"
+      "changes": "1.1: the game holds the original's pace: 1.0 lost single frames in busy rooms and up to 44 frames in a lost life. Half of the figures' plot now runs at 28 MHz, and the game's own frame sync gives back what is over. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats. | 1.4: accepts 15 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "1.1 (NexClash branch nexttang/starquake-pace b501ea9, selftest --game starquake --verify --stamp): all 9 recordings IDENTICAL, 40,884 frames, as below; caller speeds 1, 2, 3 IDENTICAL on t1, 1,500 frames; 15 of 15 negatives detected, new: the plot stretch never opened, never closed, at the wrong object; ROM paths pass. R not compared: the game has no LD A,R or LD R,A. Earlier: IDENTICAL on 9 recordings, 40884 frames (t1 2563 from the snapshot; b1-b3 8001/8001/8062 random play from an in-play state with infinite lives, energy and immunity poked; new from the snapshot: m1 4851 define keys, options 1-5, play with the new keys and pause, game over, define keys again from the post-game menu, play; m2-m4 3469/2457/2495 Kempston, cursor and Sinclair play with pause; m5 985 quit prompt N, define keys, quit Y to the goodbye screen and reset); three simulators in lockstep, hook fetches not counted, the patched machine's alt ROM built the way the Next's stub fills it, from NextZXOS ROM3: all memory but the screen against the original, and everything against the original with each frame's paint undone; sprite layer against an independent model every plot; hooks e_pl 28780, e_un 28780, e_rc 218, e_cls 27, none never ran; 118383 figure plots, 17457337 sprite pixels compared, 245 hides checked; 12 negatives each detected on a recording that exercises it, among them the 30763c45 build's alt ROM (NextZXOS ROM3 code left round the hooks) and the old white outline; census over all 196 images: no outline pixel, no see-through hole, nothing at the canvas edge",

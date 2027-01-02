@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.light-force",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "light-force",
     "title": "Light Force"
@@ -205,6 +205,18 @@
           "sha256": "8b7610638f50d8187982c1dd173db3feed26339062cd8aa51d77823f1eecf811"
         }
       ]
+    },
+    "target-16": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Lightforce (1986)(Faster Than Light).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4edd9fb20e20561555889f7f0dde1501acb2d39a56b1a126ad682d519894849a"
+        }
+      ]
     }
   },
   "views": {
@@ -227,7 +239,8 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-15"
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
@@ -273,7 +286,8 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-15"
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "c3d91989327e3cfe64dad945f91465492facdf61521d2116283f02d39df89760",
@@ -320,7 +334,8 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-15"
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "485ce4571f156c783b1ccaa0921ffabe318bd08e4152eabe304ed5d60f895487",
@@ -372,7 +387,8 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-15"
+        "target-15",
+        "target-16"
       ],
       "mask": [],
       "banks_sha256": "80d04588c692219e3a9e95d8958513ebfab4ae0179fbacde474ab203e8e97608",
@@ -3391,8 +3407,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "6b184375519d3d40a2ef4ec758e843cdbbec06be1056e8249dee2ccc2fec8910",
+    "patch_version": "1.3",
+    "patch_sha256": "21b682569c366cf571bc4a1b3c0f8006274c27f8ed8e4b1c421a511258f47e46",
     "unassessed_categories": [
       "inventory",
       "title",
@@ -3403,7 +3419,7 @@
       "patch_by": "Jon Attree",
       "game_language_name": "English",
       "stock_graphics": "Original graphics",
-      "version": "1.2",
+      "version": "1.3",
       "build": "lightforce_sprites",
       "nex_md5": "353b79a714f4b9d50651451dd2d629c4",
       "game_language": "en",
@@ -3414,7 +3430,7 @@
       "notes": "Keys: K, your five keys (left, right, up, down, fire), ENTER, then fire. In play G and H together open the in-game menu: ENTER resumes, 2 Options (the two trainers, live). Turn Colour clash fix off for original graphics. English and Spanish work with the fix on or off. Spanish is this patch's own wording, in the game's own font (upper case, no accents); the score line and the joystick names stay English.",
       "enhanced_1": "The game's own graphics, with its colour clash.",
       "tested": "A 45,275-frame replay checked 40,479 moving figures and 12,949 screen updates against the original, and all nine accepted files rebuilt every graphics, language and trainer combination. Not yet played on a physical Next.",
-      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 6 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "3732f386a24025347d5d573ba4506170fc0586d0f3b2b154234b5d95d2f89e70",
     "patch_proof": {

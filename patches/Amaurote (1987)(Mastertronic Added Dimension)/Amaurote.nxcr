@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.amaurote",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "amaurote",
     "title": "Amaurote"
@@ -73,6 +73,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Amaurote (1987)(Mastertronic Added Dimension)(128K) [2].z80",
+          "kind": "z80",
+          "size": 74144,
+          "sha256": "cc09f66f02cf09d06e695fcdc45900bbcd7a81f5603f8290394b1965058927ab"
+        }
+      ]
     }
   },
   "views": {
@@ -100,7 +112,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "de4b43eec6c55b5673f592222a65cd2572a762aca61ecff01a9ddefa28e60b8a",
@@ -124,7 +137,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "01addef656068bc614ffc830cfc557d9b9ee6ed2b66fb55793dda0454a4f0f62",
@@ -132,6 +146,18 @@
         "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "8aa7203f92afe4f262c440cb177f18f61d526a3c17fd6d45d7444892e20636e7",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -1121,8 +1147,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "8f591031aad505011117b7f6048e02b9778ca1a0d930fc7b7ded2c9348bedceb",
+    "patch_version": "1.2",
+    "patch_sha256": "3b930d6177c89e765e286528f640c03ac79cfb19040e69c0c3b6fae224c17205",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1143,15 +1169,16 @@
     "patch_info": {
       "publisher": "Mastertronic Added Dimension, 1987",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "amaurote_sprites",
       "nex_md5": "30eb241cd5433db335128a808dfd5321",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Every kind of figure keeps its own colour; Outline round each figure, can be switched off. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "3ab3764b43c003ee92a286207c58c46f86a7e09f367787f904be441c7eb2e903",
     "patch_proof": {

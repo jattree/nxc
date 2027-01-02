@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Bounder
   Publisher   Gremlin Graphics, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,12 @@
   File        Bounder (1986)(Gremlin Graphics Software Ltd).z80
   MD5         61486d15c9dcce6cf348543ceb6cde8c
 
+  File        Bounder (1986)(Gremlin Graphics).tap
+  MD5         93cbf526085f95c0b274709507492794
+
+  File        Bounder (1986)(Gremlin Graphics).tzx
+  MD5         3519d0788ae2abf512b092ac01214671
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -49,6 +55,8 @@
   Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
               start (python tool only)
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them. Hold G and H together

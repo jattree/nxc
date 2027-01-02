@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Legend of Avalon
   Publisher   Hewson Consultants, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,9 @@
   File        Legend of Avalon, The (1984)(Hewson Consultants)[a4].z80
   MD5         d2113832f4f5ae519d3a58d916fe11bd
 
+  File        Avalon (1984)(Hewson Consultants)[Hacked].sna
+  MD5         bd80f675e97ad38aca3edd36a2339d38
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -45,6 +48,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.34% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: figures move as sprites, without colour squares;
               paintable figures; figure outlines can be switched off.

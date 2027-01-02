@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nodes of Yesod
   Publisher   Odin Computer Graphics, 1985
-  Version     1.11
+  Version     1.12
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,9 @@
 
   File        Nodes of Yesod (1985)(Odin Computer Graphics)(128K).sna
   MD5         fd9ea90a5adf72d80bebe51632791321
+
+  File        Nodes of Yesod (1985)(Odin Computer Graphics)(128K) [2].z80
+  MD5         093e5578f1689283e4933e1b1b21d1b4
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -74,6 +77,8 @@
               the python tool only)
               1.10: G and H held together in play open the cheats.
               1.11: accepts 1 more known dumps
+              1.12: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and
               Painted scenery are independent and off by default. Painted

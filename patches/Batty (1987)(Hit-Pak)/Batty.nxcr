@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.batty",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "batty",
     "title": "Batty"
@@ -61,6 +61,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Hit-Pak, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Batty (1987)(Hit-Pak).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "8ac937f5d2981875faa4dd6b2bb7c4c4b84e34da2a94dd355321c58a7d855e99"
+        }
+      ]
     }
   },
   "views": {
@@ -83,7 +95,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "6469c733d91e27567bc651f4574c33729102722963f2ad47c6f4b9d3998274b7",
@@ -106,7 +119,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "04537b715fd99f4af5a106d34ad3aa06e7ed90871eb3fda6a379348a63e90348",
@@ -148,6 +162,18 @@
       ],
       "mask": [],
       "banks_sha256": "e3dadab3f3f392b85f10daa74e221068373d588b500c50d4400481ec50be5859",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "b18d1c7ffd0784f29119ea0e780d24b4b9445d568d9834996cef06063a92ca7e",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -2661,8 +2687,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "87046a0a6709baa2a981b65a97e3172a5e302f38decb166bc52001a48226fce3",
+    "patch_version": "1.1",
+    "patch_sha256": "399efeea4652206a6e2cc44bc7d0229efea575e796d9447feed435444f3dbd57",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2683,13 +2709,14 @@
     "patch_info": {
       "publisher": "Hit-Pak, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "batty_sprites",
       "nex_md5": "30dc88bf6072f9df76f1f90a13284894",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "New features: Figures keep their own colours over the bricks. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "New features: Figures keep their own colours over the bricks. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "d145923e3f3f6196f40b1c25c634048bc1a88b16bbc85d1e158e8ea4fdeb05a0",
     "patch_proof": {

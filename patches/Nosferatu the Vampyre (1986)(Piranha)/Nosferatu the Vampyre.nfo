@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nosferatu the Vampyre
   Publisher   Piranha, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,32 @@
 
   File        Nosferatu the Vampyre (1986)(Piranha).tzx
   MD5         2c798f453fb273f6def81f26bf4fd398
+
+  File        Nosferatu the Vampyre (1986)(Piranha).tap
+  MD5         91153c39891c27b9f65d0c071c3e7c08
+
+  File        Nosferatu The Vampyre (1986)(Piranha)[a].tzx
+  MD5         8bb30654cf8940a6b125a6ed8223d708
+
+  File        Nosferatu the Vampyre (1986)(Piranha)[a].tap
+  MD5         209cad208b7676013c2bd7cc1aff972a
+
+  File        Nosferatu The Vampyre (1986)(Piranha)[a2].tzx
+  MD5         f47401caf7b6e34f4018580cbac739ab
+
+  File        Nosferatu the Vampyre (1987)(Alternative)[re-release].tzx
+  MD5         2616b6dce4f436dd0f5408bb3620c945
+
+  File        Nosferatu el Vampiro (1987)(Z Cobra)(ES)(en)[aka Nosferatu the
+              Vampyre][re-release].tzx
+  MD5         9ae2734d835b4fa4825e3a9fd49b6eb4
+
+  File        Nosferatu the Vampyre (1988)(System 4)(ES)(en).tzx
+  MD5         7f515cc6084794977923c542b1ca0ba7
+
+  File        Nosferatu el Vampiro (1987)(Z Cobra)(ES)(en)[a][aka Nosferatu
+              the Vampyre][re-release].tzx
+  MD5         16c5543b0355215dc00b604a1d767ae2
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -32,6 +58,8 @@
   Pace        original (+1.72% measured)
 
   Changes     1.1: G and H held together in play open the cheats.
+              1.2: accepts 8 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: people, beasts and things each have their own
               colour. Carries 1289 bytes made from the game. Options on the

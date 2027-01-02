@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.marsport",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "marsport",
     "title": "Marsport"
@@ -121,6 +121,30 @@
           "sha256": "08bb78f24ef5579b01eee12e892dab6ed81d8803a0df3ab6fbfef5eca2f7a217"
         }
       ]
+    },
+    "target-9": {
+      "release": "Gargoyle Games, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games) [2].z80",
+          "kind": "z80",
+          "size": 42008,
+          "sha256": "644014da54f43f43f2bc80256bbb428f561caa2f85fd6d4e3448d2195fe0a7fa"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Gargoyle Games, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "1306766e2a6223edc1d19c9245b85349319ecc60d9c9a0c72c6cbb146454fe65"
+        }
+      ]
     }
   },
   "views": {
@@ -155,7 +179,9 @@
         "target-6",
         "target-7",
         "target-0",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "51a1066011c93f7ec4eef5c880475360aad321ec45c035d7bb5d9c6fab6f6372",
@@ -182,7 +208,9 @@
         "target-6",
         "target-7",
         "target-0",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "bfcd6692662eb78331984b88227be1e1425bfb9e5ea88ce3525f5234af3d2674",
@@ -199,6 +227,30 @@
       ],
       "mask": [],
       "banks_sha256": "8e3e75d25f588d14d1ba8901530fbcd66edc8c59c6bc837e7482fc5691b74126",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "7c63a1f82e7e9c2c7d6173577db94006ccb53fd7450717c1e62af925b553e411",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "e858b41fa564b755f3a440e022f2389ca169483eb667d2498f3660be6aad8090",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -232,8 +284,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "66e62b0a4e7af5a5d4d1f4f64be692a1d0556d04d0a1dd754fde9aff08be8ec4",
+    "patch_version": "1.4",
+    "patch_sha256": "1028ef2dae0993bea2d43338a3278d3b323c2f92b87cfb4d40db013944c292e2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -256,13 +308,13 @@
       "publisher": "Gargoyle Games, 1985",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.3",
+      "version": "1.4",
       "build": "marsport_sprites",
       "nex_md5": "2ba0920827cb24c1348dd848b3a08e9c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: Outline off: The outline round each figure removed.",
-      "changes": "1.3: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "changes": "1.3: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "bdc048c64f8303dcde511d27bc7d176f8adda93d40ef8cd343f7a5676bb1f26a",
     "patch_proof": {

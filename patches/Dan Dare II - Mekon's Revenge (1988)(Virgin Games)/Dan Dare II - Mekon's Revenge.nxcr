@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dan-dare-ii-mekon-s-revenge",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "dan-dare-ii-mekon-s-revenge",
     "title": "Dan Dare II - Mekon's Revenge"
@@ -49,6 +49,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Virgin Games, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare II - Mekon's Revenge (1988)(Virgin Games)[a4].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "a32a91a6ffdd717086886c362fba3e0649b64d76bde45c9cacee67ac1015d882"
+        }
+      ]
     }
   },
   "views": {
@@ -72,7 +84,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "7586e033650a7d3fab2854882a6fd82412a8dc23d6243300d78c040686ccaeda",
@@ -94,7 +107,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "f8c811e6f9e50db78f983b28cc892a25418372d4ae808c0e010e88e1ff0eef20",
@@ -116,7 +130,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "1d986c471977ecff4051d5fb2c3501fd299cd237df18404043ab97d2da4b7918",
@@ -143,7 +158,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "96c9276bb86ed1e8f799f449d74f0fe0f6df9a92b9fff468187d9177295264fa",
@@ -151,6 +167,18 @@
         "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "be4f86aaba802167522640583e711e3c9ce1ba4d551d6120cdb302c3662a9835",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -2674,8 +2702,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "77a1261cdb556b5aa3bd56b782e9310be939ed751c28e91d865b18830f8465da",
+    "patch_version": "1.2",
+    "patch_sha256": "01d10e3bbc1c4028cf1be0389b511e7bcf2e0302fd6dda8ddee103f2cdf3c1ae",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2697,7 +2725,7 @@
       "publisher": "Virgin Games, 1988",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "dan_dare_ii_mekon_s_revenge_sprites",
       "nex_md5": "a8434425fc18996f9b2e41d320645808",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -2705,7 +2733,7 @@
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Each played in an emulator with a recorded game, with and without it. Infinite energy: the bar stays full. Infinite time: the clock stays at 12:30. Infinite lives: still 6, without it 4. Immunity: one life lost in place of two, but some dangers still take energy. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: G and H held together in play open the cheats."
+      "changes": "1.1: G and H held together in play open the cheats. | 1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "f4d597becb93488fc635b44957528de69a9d0351cbfc8689caf651c136c780d8",
     "patch_proof": {

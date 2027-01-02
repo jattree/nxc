@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.r-type-1988-electric-dreams-software",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "r-type",
     "title": "R-Type"
@@ -122,6 +122,18 @@
           "sha256": "b4cfdab19aba60b44982d41947f26de12939d769db2e9e462258ebc45f14a781"
         }
       ]
+    },
+    "target-7": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a4].tzx",
+          "kind": "tzx",
+          "size": 138996,
+          "sha256": "f8e26a5624f44424225efa4955b7465da2b9ac388378e1b98d9a51bfdde41bb4"
+        }
+      ]
     }
   },
   "views": {
@@ -135,7 +147,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "9f1a13ebffb9c4b1fa91d074047294b0d6157fbd8d3443af8e8e023b7c45374a",
@@ -161,7 +174,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "0226c8e4684e7d220b0b3b0506b1ae6c3ae4d4417cf12bd8a34af0766c207e35",
@@ -186,7 +200,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "23242afd1f6508f2cd62b7efdc92ae919990d39d9d5aa8d6994cc786bc547bed",
@@ -212,7 +227,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "e9b38e0d06e27273dfec02f2f74ad39adf7e9104870d3b786247a41619ff09fb",
@@ -238,7 +254,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "9296440c5e250eca8fae85463e698c5144d5698417ce8d024a6fd19fe78cc5e9",
@@ -268,7 +285,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "60ca35f761ee3ebd0da68a28ade904a20887cd651dd65c6631f24c5c7f744c11",
@@ -299,7 +317,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "f2130c247d3b2fe425707277f5fb87eb2826b5d25cad0b88645d0d50ad4ad0fe",
@@ -330,7 +349,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "95cf239833739a031c55fc3e3633ab1cdd2e53895440d6bb593447d9f2e497d2",
@@ -360,7 +380,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "10b8a0028e71d913ba341f3993c432d19c146581ddf712743fadd9af7d651020",
@@ -391,7 +412,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "92fe0b486fb896dd5123ad58da95ca778805b5e962065f87ad4941ca9cfd5823",
@@ -427,7 +449,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "503212c2f078c73f6a869729647fa034b6eb813e085213c6a3710bb6fec17d37",
@@ -463,7 +486,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "12d1fc125dbcf0c10f05347db8c0e6f96a33ad4bfa32422d96ecd561e3523e1d",
@@ -491,7 +515,8 @@
           "target-3": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
           "target-4": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
           "target-5": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
-          "target-6": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590"
+          "target-6": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-7": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590"
         }
       },
       "spans": []
@@ -620,8 +645,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a3da23fcaceada931a8c8c6836aa22835cae4b4739b7eed83d11a8d3db619ebe",
-    "patch_version": "1.4",
+    "patch_sha256": "8c3e6fbade0f8f7a8c30d54f4449ab91eda6f0781ae38f4bfdb37992201125e2",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -686,12 +711,12 @@
       "publisher": "Electric Dreams, 1988",
       "patch_by": "Bleugh",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "r_type_tape_sprites_loading",
       "nex_md5": "89df77631d292402a2c40a06fa1124dc",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Music, AY sound effects and Kempston mouse from Goodboy & Tiboh's R-Type GT mod (2019), their own code and data, with their permission",
       "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide; the original code runs as the logic. 1.2 adds three options from Goodboy & Tiboh's R-Type GT mod (2019), with their permission: Music (16 AY tunes: each level, title, boss, level done, mission over, continue, with the music's own AY sound effects), AY effects, no music (the mod's other AY effects in place of the beeper) and Kempston mouse (the ship follows the mouse; start and fire with its buttons). Music and AY effects, no music are never on together; both off is the original beeper sound. The mod's cheat is trainer 1. Left out of the mod: its longer mission-over wait, music during the pause, its title wait and its level 8 edit. The game file is the tape: plain, MCM, +D or the Speedlock releases (those need the NXC loader with byte maps). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. The 1.0 snapshot patch is kept beside this one as [RZX snapshot]. In play G+H: cheats.",
-      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER. | 1.1: accepts the tape dumps (plain, MCM, +D, Speedlock); known-bad dumps are refused with the reason. | 1.2: Music, AY effects, no music and Kempston mouse options from Goodboy & Tiboh's R-Type GT mod (2019). | 1.3: G and H held together in play open the cheats. | 1.4: the G+H menu no longer uses memory the game needs.",
+      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER. | 1.1: accepts the tape dumps (plain, MCM, +D, Speedlock); known-bad dumps are refused with the reason. | 1.2: Music, AY effects, no music and Kempston mouse options from Goodboy & Tiboh's R-Type GT mod (2019). | 1.3: G and H held together in play open the cheats. | 1.4: the G+H menu no longer uses memory the game needs. | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "1.0 run on a Spectrum Next through the NXC loader by the owner, 2026-11-22 (works); 1.2 played by the owner with Music on a Spectrum Next (KS3), 2026-12-01: the music fine, first start 40.2 s; 1.1 and 1.2's other options in emulators and on the loader's Z80 harness only; not played through every level by hand. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.2 good.",
       "nexclash": "bleughb/nexclash 86c9b347 (R-Type tape route), unchanged; the three options are laid over its build by jattree/nxc tools/mods/rtype_gt.py"
     },

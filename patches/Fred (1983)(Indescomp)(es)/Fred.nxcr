@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.fred",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "fred",
     "title": "Fred"
@@ -169,6 +169,18 @@
           "sha256": "c306633b07107b809efb13dcf4b7a694b1cdd005274e51784e1237a303f9a941"
         }
       ]
+    },
+    "target-13": {
+      "release": "Quicksilva, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Quicksilva)[re-release][a3].z80",
+          "kind": "z80",
+          "size": 23967,
+          "sha256": "7f0ec835873b223712408cac825d952b9396efc23d6aa2efb0ed4abe00215bfe"
+        }
+      ]
     }
   },
   "views": {
@@ -187,7 +199,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
@@ -231,7 +244,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "1dbab03e0a19cad8c3bd9bc9a13f55b4159c585e245ddd5ea03dd815b2a10398",
@@ -264,7 +278,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "10b517596a0e209c2412a6352319f8277388f63d58cbe20b3528e769997a374f",
@@ -302,7 +317,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "8285b41b7d17a8fa8d31b3a378a62c2c8bdf4b7c058832759a1899f7d80f8160",
@@ -2026,8 +2042,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3732c248973b9ba6b7e986b710639fb4d47b3ef2322d6809becd45adbab2c05b",
-    "patch_version": "1.4",
+    "patch_sha256": "a4edda0b81c0edd830d25987dc91709e3195a34e0f598f0f958f58d9d2dade23",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

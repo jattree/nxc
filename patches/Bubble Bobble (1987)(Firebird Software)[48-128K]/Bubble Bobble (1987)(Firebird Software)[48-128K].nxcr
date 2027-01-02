@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bubble-bobble-1987-firebird-software-48-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "bubble-bobble",
     "title": "Bubble Bobble"
@@ -37,6 +37,18 @@
           "sha256": "89ff5e4fc03d34bd104abb767625e96c3edf490c0ca0e536858e73614287c186"
         }
       ]
+    },
+    "target-2": {
+      "release": "Firebird, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bubble Bobble (1987)(Firebird)(48K-128K)[BleepLoad].tzx",
+          "kind": "tzx",
+          "size": 55769,
+          "sha256": "79c8ebf2b40af41423e0d3303e416eb232f911d790a15b4a1c65c0d754a39c1c"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +57,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "62975df814bef610dd88afa5f4f3aec121df85dc9566930689f256414d4da311",
@@ -67,7 +80,8 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "4edc264997715f027af4908869c51b529bcf7e22454085ed87c80fe9a7fdc692",
@@ -90,7 +104,8 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "fe95bfa75d620ad5115d119f2b502785be93036bd25264e706f22d17b8424f8c",
-          "target-1": "fe95bfa75d620ad5115d119f2b502785be93036bd25264e706f22d17b8424f8c"
+          "target-1": "fe95bfa75d620ad5115d119f2b502785be93036bd25264e706f22d17b8424f8c",
+          "target-2": "fe95bfa75d620ad5115d119f2b502785be93036bd25264e706f22d17b8424f8c"
         }
       },
       "spans": []
@@ -263,8 +278,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a68b99a1845acf326076d2717972e96581ce09d87fc7c76b2bd238f15a6efc35",
-    "patch_version": "1.2",
+    "patch_sha256": "1f03c209259b0ce50a7470680a5b8778bc57fb6549e96eb33a5a22fee996aba2",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -327,13 +342,13 @@
       "colours_label": "One colour",
       "build_screen": "nex",
       "colours_on": "Enhanced colours",
-      "version": "1.2",
+      "version": "1.3",
       "build": "bubble_bobble_tape_enhanced_loading",
       "nex_md5": "6ca6d05e75efd9f51ec6412eb1615a60",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "nexclash": "bleughb/nexclash main d35f6bdc (#417): the bubble_bobble engine with its tape feeder (nexclash/bubble_bobble.py, bubble_bobble_art.py, bubble_bobble_tape.py); record bubble_bobble, verified 2026-11-30",
       "notes": "Bub, Bob, the enemies, the bubbles and letters, the fruit and power-ups, the rocks, fireballs and bottles, the giant bonus items and the round 80 boss are Next hardware sprites painted in full colour. One colour gives each kind of figure a single colour instead. The patch starts from the original Firebird tape: its loader is handed each block from memory filled from your tape, with the clash fix on or off. Hold G and H together in play for the cheats.",
-      "changes": "1.0: first release. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.0: first release. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "NexClash differential verification on three recordings in both looks; every controls path played to round 1 with one and two players, the clash fix on and off, in OverSpec and JNext. Checked by the owner in OverSpec, 2026-11-30: good. Not yet played on a Next.",
       "cheats_source": "the archive .pok (Spectrum Computing); Pause skips the round is its PAUSE for next level made safe (the stack kept); Continue on same round is new",
       "trainers_played": "each played on the original; Pause skips the round three times and Continue on same round over four game overs, the stack and the round checked",

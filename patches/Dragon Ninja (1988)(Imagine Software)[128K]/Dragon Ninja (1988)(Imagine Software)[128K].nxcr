@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dragon-ninja-1988-imagine-software-128k",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "dragon-ninja",
     "title": "Dragon Ninja"
@@ -145,6 +145,18 @@
           "sha256": "0f6af00937b9f08b0ee00c66c2c82e94896c32d054d66f82bd3a21faef78d38b"
         }
       ]
+    },
+    "target-11": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K).tzx",
+          "kind": "tzx",
+          "size": 123098,
+          "sha256": "be0e998ff1b38ee040fb4ef4fba9ad486c7e1c63b5f6069dbd53491da065cb99"
+        }
+      ]
     }
   },
   "views": {
@@ -182,7 +194,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "55d4cffadc6436dab72e5dbacd2869fd8100d829a371ed791832bf9490b56691",
@@ -212,7 +225,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "81426e4bc918185f6c2aecb988317c594b5c872ee18d026a2e200de9511ac75b",
@@ -242,7 +256,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "7e1d385278d32f54ba9cdfb7cfa09b3fbca031d40e3648a599e4b61808586f75",
@@ -277,7 +292,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "e31071432f6e070db1da1c42ccc3279ddcef10d3198c38c1a537c3c00207a3e4",
@@ -292,7 +308,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-8"
+        "target-8",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "e5b9f1aaf4c97102da4e29b1bf65479672ebb4615ffb35507d52e6d10b4cde11",
@@ -349,7 +366,8 @@
           "target-7": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
           "target-8": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
           "target-9": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
-          "target-10": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
+          "target-10": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-11": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
         }
       },
       "spans": []
@@ -510,8 +528,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e1052fc72f28d467cc982accc5b41a36aff802bd5d132f601b199a52f95cf58b",
-    "patch_version": "1.4",
+    "patch_sha256": "3250131c02f258a0a180e076eaadc8ac486f47309f1be76acbe90eaa3309404d",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -560,13 +578,13 @@
       "publisher": "Imagine Software, 1988",
       "fix_label": "Full game",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "title": "Dragon Ninja",
       "description": "All seven stages from the original game menu. Optional enhanced scenery, fighters and Atari ST music.",
       "tested": "Full-game emulator replay and separate stage-transition checks.",
       "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF. Hold G and H together in play for the cheats.",
       "enhanced_1": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
-      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: cheats added; G and H held together in play open them. | 1.4: accepts 5 more known dumps",
+      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: cheats added; G and H held together in play open them. | 1.4: accepts 5 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },

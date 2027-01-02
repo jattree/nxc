@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.where-time-stood-still",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "where-time-stood-still",
     "title": "Where Time Stood Still"
@@ -169,6 +169,18 @@
           "sha256": "158a61b51e0abf04f85f813a53662f4555151e78684c50345ec86632d96bf378"
         }
       ]
+    },
+    "target-13": {
+      "release": "Ocean Software, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean Software)(128K).z80",
+          "kind": "z80",
+          "size": 106472,
+          "sha256": "9aeed3548b9c50273fa227b3c0f0086d2aa056b076ebf37d34a881994a5b7ff5"
+        }
+      ]
     }
   },
   "views": {
@@ -206,7 +218,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "483d2b8a93cff10d76077bacb2ce0ac9c4c1db28a41c193d02e97761033a7cf9",
@@ -348,6 +361,18 @@
       ],
       "mask": [],
       "banks_sha256": "cadd1a64511ef7e453be4921aacb0e0ceff9905e131df77fb0eb0a730431b895",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "fd28b4c3ded4027f3ee87d1da4ec674d94e9f0f26718734d5017c2d49d3052c6",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -50860,8 +50885,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "5db4e9823fa0646e8430d603124a7f6d2b3ec602a4317f300f27120e3c8c8262",
+    "patch_version": "1.3",
+    "patch_sha256": "0530a5e38cb66b1700d6121978d7b4b7eeb13fae77d5970afc6a243f52ccd38c",
     "unassessed_categories": [
       "palettes",
       "translations",
@@ -50870,7 +50895,7 @@
     "patch_info": {
       "publisher": "Ocean, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.2",
+      "version": "1.3",
       "build": "where_time_stood_still_sprites",
       "nex_md5": "12c88f57c0798655fde5821f03f26ac1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -50878,7 +50903,7 @@
       "trainers_played": "Each read in the game's code. In the recording's replay (probes in the work folder) the strength instruction runs 4,500 times on bytes 1-3 and 6 of the members' records and the ammo instruction 5 times on byte 4; the food instruction is never reached (no meal in the recording). The strength POKE replayed: the members' bytes stay 255 where the original's fall. Chosen on the patch menu: the POKE's byte in bank 3, checked in both builds with every accepted file. Switched in the in-game menu (G and H, Options): the same bytes, put back when switched off. All start off.",
       "tested": "Verified against its recording (the whole replay identical, NextZXOS ROM modelled); played headless in OverSpec through the NXC menu (G+H menu, trainers), 2026-12-08; not yet played on a ZX Spectrum Next.",
       "notes": "In play G and H together open the in-game menu: ENTER resumes, 2 Options (the three trainers, live). The figures are hardware sprites.",
-      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 6 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "f75473b5e37ecdd4ed0ef884944ef77f62b31eb5fce1a4ade749d42853d7ee5a",
     "patch_proof": {

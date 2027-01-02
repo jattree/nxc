@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Halls of the Things
   Publisher   Crystal Computing, 1983
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,6 +29,9 @@
               Covertape].tzx
   MD5         4ce4c20c562382beedc6caf07e80e6a2
 
+  File        Halls of the Things (1983)(Crystal Computing).z80
+  MD5         e0d1cac19602822a975538887b228a02
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -43,6 +46,8 @@
 
   Changes     1.2: G and H held together in play open the cheats. New cheat:
               Infinite magic.
+              1.3: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Figures are solid, with an outline, over the
               walls. Pictures: made from your own copy of the game when it

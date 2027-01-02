@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.midnight-resistance-1990-ocean-128k",
-  "revision": 7,
+  "revision": 8,
   "game": {
     "id": "midnight-resistance",
     "title": "Midnight Resistance"
@@ -97,6 +97,18 @@
           "sha256": "eac175d4ba3181209638536fee1972d72e4f6d94d4d6467e979adc494e6ef8a4"
         }
       ]
+    },
+    "target-7": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Ocean)(128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 131656,
+          "sha256": "44dba5fb72e0ca8bac73beed5ccdac905171ae4538d33102818b6017128af845"
+        }
+      ]
     }
   },
   "views": {
@@ -109,7 +121,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "137eb72a909226a615cf652e24ab40bb86af8e6187031ef34975f0ea50078f1c",
@@ -128,7 +141,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "127a45042b6e11d1af953e8ac2fd371ec983d4b1835550d0fc2bc84a27b6867f",
@@ -169,7 +183,8 @@
           "target-3": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
           "target-4": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
           "target-5": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
-          "target-6": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
+          "target-6": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-7": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
         }
       },
       "spans": []
@@ -209,8 +224,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c3fc8109893f06a40404dfadebba6f9863eca987f9d3532f722da227231a3a74",
-    "patch_version": "1.7",
+    "patch_sha256": "b029d84645f29bb687cfcb45025e08f6ef1ee32ab708a56ab29a7e117c482412",
+    "patch_version": "1.8",
     "sets": [],
     "trainers": [
       {
@@ -258,7 +273,7 @@
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "build": "midnight_resistance_sprites (NexClash main ce4b083)",
       "nex_md5": "67a807c594ba7678fcc55c15b29881f4",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
@@ -266,7 +281,7 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext, 2026-11-08: approved; through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "notes": "Known issues: pace against the original in JNext, 6 runs of 600 updates with the same input: overall -0.81 to +0.35%, quiet scenes -1.59 to +0.73%, busy scenes -0.70 to +0.95% (1.1: quiet -9.3 to +1.1%, busy -1.1 to +5.8%); the game waits for a whole TV frame each update, so where it is close to a frame boundary one update can take a frame more or less than the original, and a stretch of 20 game frames can read up to 7% slow or 5% fast. Missing: no Enhanced colour set; an earlier build ran on a real Next for Dean (2026-10-14), but this one, with the loading screen, has not. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
-      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 4 more known dumps | 1.7: the G+H menu no longer uses memory the game needs."
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 4 more known dumps | 1.7: the G+H menu no longer uses memory the game needs. | 1.8: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter): 2 RZX identical, unit, interrupt, level / shop exit, map and limiter checks pass; game state equal at every update against the plain build in JNext, 6 runs of 600 updates. R is not compared at each hook: the game reads it only for its random seed (interrupts off, no hook in between), its frame sync (sign only) and its sound, and no hook writes it.",

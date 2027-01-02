@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Starquake
   Publisher   Bubble Bus Software, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -61,6 +61,9 @@
   File        Halley's Comet (1985)(Special Playgames)(it).z80
   MD5         53d8905a3622f606ad1b688625d044d2
 
+  File        Starquake (1985)(Bubble Bus).sna
+  MD5         e0fa575dd543c058c79dba07ff593ad2
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -87,6 +90,8 @@
               1.2: the loading picture shows while the patch applies
               1.3: G and H held together in play open the cheats.
               1.4: accepts 15 more known dumps
+              1.5: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        No outline on the figures: the owner chose that for this mostly
               black game. The patch writes the whole alt ROM image, which

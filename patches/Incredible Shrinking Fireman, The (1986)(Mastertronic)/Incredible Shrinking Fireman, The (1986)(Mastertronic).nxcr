@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "incredible-shrinking-fireman",
     "title": "Incredible Shrinking Fireman"
@@ -145,6 +145,30 @@
           "sha256": "97ade93992f78bab14759dbd63b5298a009d81b13844a94ffeacf9569ed02a0f"
         }
       ]
+    },
+    "target-11": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "ce818c033c350fe521eec38812deac567b82d4e270c95ccee6b46ea324cbf21e"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic).tap",
+          "kind": "tap",
+          "size": 46523,
+          "sha256": "ed6f810a2bf335589da7cfc4bdf104092e0047aee353a8d6a11f0c8655f9fb82"
+        }
+      ]
     }
   },
   "views": {
@@ -157,7 +181,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "dba967eaaf21a906be34598b23c6b853c985ea3d5cb33f4a0565080b367973e3",
@@ -180,7 +205,9 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "64d8c15acaf43e792755f4e2a25ae585b1a325d4755b65cdd44d42217608b790",
@@ -254,6 +281,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "c2ef0f12fa444fa8492840eba7c8342eb008fcf4baf351a9a7cb4346b140aee4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -277,7 +317,9 @@
           "target-7": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
           "target-8": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
           "target-9": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
-          "target-10": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
+          "target-10": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-11": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-12": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
         }
       },
       "spans": []
@@ -317,8 +359,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "064f7fc7602d33ba16dd991b377a3a287237e9d7fd798ecdc9f815f190ec02fe",
-    "patch_version": "1.6",
+    "patch_sha256": "05d15673905d36ee961e55f146030d1dbcb5dadfc1e2f3a14f7767939b1a2189",
+    "patch_version": "1.7",
     "sets": [],
     "trainers": [
       {
@@ -358,14 +400,14 @@
       "publisher": "Mastertronic",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "incredible_shrinking_fireman-add-OPUS_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
       "nex_md5": "f074aaf716ac062e228970018823ee6d",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (asks the player for a value)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 5 more known dumps",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 5 more known dumps | 1.7: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Works on NextZXOS v2.10 from 1.1. Plays at the original's pace: +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to +1.2%, busy thirds up to +0.2%), in JNext, 2026-11-07. Known issues: none found in testing; over 20-update stretches the build was at most about 6% behind the original. Missing: no Enhanced colour set; the pace runs could not be checked for lockstep (no state addresses); earlier builds ran on a real Next for Dean, and the faults he found were fixed. Hold G and H together in play for the cheats."
     },
     "patch_proof": {

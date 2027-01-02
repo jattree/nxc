@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Chase H.Q.
   Publisher   Ocean, 1989
-  Version     2.1
+  Version     2.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -113,6 +113,10 @@
   File        chasehqnew.z80
   MD5         f5e98b09d700b2b438bb318df4d5e6e6
 
+  Set 20
+  File        chasehqnew[a].z80
+  MD5         9f370aeacc416a93bc02f28732f2495e
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -152,6 +156,8 @@
               speed (a fifth faster) and Arcade speech; all of them can be on
               together. The painted title shows a bar while the .nxb is read;
               ENTER pressed then counts. A pad works beside the keys
+              2.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Every line of the menu starts off: ENTER alone is the original,
               its colours, clash and pace, with a pad beside the keys. Painted

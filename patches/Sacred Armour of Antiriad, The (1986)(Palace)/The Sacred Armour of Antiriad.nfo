@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Sacred Armour of Antiriad
   Publisher   Palace, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,6 +35,27 @@
               Armour of Antiriad, The][re-release].tzx
   MD5         734085bf5d108979fcf879b3a2d97941
 
+  File        The Sacred Armour of Antiriad (1986)(Palace Software).z80
+  MD5         86b2fc23f415b4e85462b4ed3c1e5a79
+
+  File        The Sacred Armour of Antiriad (1986)(Palace Software).sna
+  MD5         429f75601bad187251492e5219934ee8
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace)(Side A).tzx
+  MD5         c51676794d1902a731e1cb3abb143ae3
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace)(Side B).tzx
+  MD5         b810ad0cefa603b5c52319775dcfcd96
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace)[a].z80
+  MD5         612f0cb047708f3d43b228e2f451d250
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace)[a3].z80
+  MD5         882ee60eb774fb9302757813a5111d9c
+
+  File        Sacred Armour of Antiriad, The (1986)(Palace)[a6].z80
+  MD5         c58545c4eb542463f155c68504c5ac6a
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -47,6 +68,8 @@
 
   Changes     1.2: G and H held together in play open the cheats. The three
               energy cheats, which changed the same place, are one now.
+              1.3: accepts 7 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Carries 1212 bytes made from the game. Hold G and H together in
               play for the cheats.

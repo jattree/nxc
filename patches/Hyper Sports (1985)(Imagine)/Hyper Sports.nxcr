@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hyper-sports",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "hyper-sports",
     "title": "Hyper Sports"
@@ -121,6 +121,78 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Imagine Software Ltd, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine Software Ltd).z80",
+          "kind": "z80",
+          "size": 42869,
+          "sha256": "077b263dd3ba04da244f946a98816226caf307944a92e2b68e845115cfc00699"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine Software).z80",
+          "kind": "z80",
+          "size": 42785,
+          "sha256": "4ec7d6ae010d7c866fdef823274025cb2d77e340e98773b6faedc6ac64e1259f"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Imagine Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "22a4c8315e821cdda1e01783f61cac273cdd472f9a6e8e5f6eccb614effc2243"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Imagine, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine).tap",
+          "kind": "tap",
+          "size": 48751,
+          "sha256": "9c5ac642632c1577a8d4cb22f41ff3a2b6782687e8e32aea657b9cf7eaa80893"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Imagine, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50281,
+          "sha256": "49804ca93651f2fbcef22e49055c9aabd3ca47358a4c384ba4a068a7d656719b"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Imagine, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hyper Sports (1985)(Imagine)[b][SpeedLock 4].tzx",
+          "kind": "tzx",
+          "size": 62454,
+          "sha256": "bfe9ec74645dd337ab7b3bb538db69996fe3de051741858a828ea47eae52fbbe"
+        }
+      ]
     }
   },
   "views": {
@@ -136,7 +208,10 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "55f5fa65aaed2738e3e07136173181bcdf6907dff3bd56c06aea7c965f0895ec",
@@ -156,7 +231,13 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "d39c80ed0535c8f4b777631bf622b03efeae68dd100cdd6d1374a2f288a8c741",
@@ -185,7 +266,13 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "cd1a2de38346a7a1b3cfbc869dc89610359f76c3137dc211a7afdab9870f4df5",
@@ -194,6 +281,42 @@
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "ff53e382150cecc60c694d1254205d0c51b7d353213897658f4aead2807ff80e",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "b663c9c4939fab8a33a75a01816d48e8eec959d2d2c88974217c5fb0c849fb09",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "7ffd110e80702a73981d6c5e1af3713809bc79ebf4c6292485e7cbd8b1330ca6",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -8520,8 +8643,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "b1b4498fc15f31515cd3c5804dae2b997ad50ed11fd6f4986d7fae2b8a8d1732",
+    "patch_version": "1.2",
+    "patch_sha256": "ff6798173b2e6e51e72e3560017bd5d0d4c1cee055337f37c57c4e5eab5d5b4a",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8541,13 +8664,14 @@
     "patch_info": {
       "publisher": "Imagine, 1985",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "hyper_sports_sprites",
       "nex_md5": "52b90786ed38038622f23bffa845c3d7",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Solid figures without colour clash in all six events. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: accepts 6 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "9821970ec087a18a9582ba2c49e57687a99e9ea44c54ed670fd79a7eb30c4d01",
     "patch_proof": {

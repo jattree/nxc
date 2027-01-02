@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jet Set Willy II
   Publisher   Software Projects, 1985
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -72,6 +72,10 @@
               Frontier!][end].z80
   MD5         9844544b887d7de4b8909a360a358b64
 
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[aka Jet Set Willy - The Final Frontier!].sna
+  MD5         972f102ec24dee31f1e9c774f618d638
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -89,6 +93,8 @@
               1.2: accepts 4 more snapshots that differ in a few bytes of the
               start (python tool only)
               1.3: cheats added; G and H held together in play open them.
+              1.4: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Hold G and H together in play for the cheats. A to F pause the
               game; G no longer does.

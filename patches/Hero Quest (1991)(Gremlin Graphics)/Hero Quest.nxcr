@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hero-quest",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "hero-quest",
     "title": "Hero Quest"
@@ -49,6 +49,54 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hero Quest (1991)(Gremlin Graphics)(128K)[a].z80",
+          "kind": "z80",
+          "size": 90706,
+          "sha256": "79dd23df4882cb64a976c9cd3c34620352922fa4813b2dc58de880e69d13323a"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gremlin Graphics, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hero Quest (1991)(Gremlin Graphics)(128k)[a].tzx",
+          "kind": "tzx",
+          "size": 111913,
+          "sha256": "6026a6e564661456cfdfb7e1adb201345dd236c047707e61fcba09e41971f054"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "GBH Gold, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hero Quest (1991)(GBH Gold)(48K-128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 111943,
+          "sha256": "7731ba22cea820c15440498afb39a79ec84025019feefed67f802f92c65f9a57"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Gremlin Graphics, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hero Quest (1991)(Gremlin Graphics)(128K)(Tape 1 of 2 Side A)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 111870,
+          "sha256": "c4f7805160f2874179643f28b81bef599b9f8fa3cb8d1230c8852f2d7ee76083"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +106,10 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "c2581ee32142db3dd7f9cdc0527f573977761d54e4ea39ccdfe6bad086b52545",
@@ -72,7 +123,11 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "ba15096f83dcd2d88323e825c75502c0e5fcdc858de6bcc1cb4a89a63e6ad93e",
@@ -95,7 +150,11 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "32ef301aa80b3e746bb49ff99ff6431a55963ac1b79ead04f862ee4f26233049",
@@ -104,6 +163,18 @@
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "992dc6a016e82385b6b722fd1c3184accbcd7b01439b4dbaae0a0466462009bc",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -2401,8 +2472,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "56619925207c7358d53f0a23d32962507db9419ef01a0b3ca82bc08049ce8fbb",
+    "patch_version": "1.3",
+    "patch_sha256": "e1236586b439e4707e95489288c0bb04ce67dfeacf15298a59221e09abd395c5",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2422,15 +2493,16 @@
     "patch_info": {
       "publisher": "Gremlin Graphics, 1991",
       "patch_by": "Bleugh",
-      "version": "1.2",
       "mark": "beta",
+      "version": "1.3",
       "build": "hero_quest_sprites",
       "nex_md5": "6aead35ec25f853d19a352c0094102b4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Solid figures in one colour each; Thin figure outlines (option: No figure outlines); saves go to the SD card (SIGMAR-1.TAP and so on). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.3: accepts 4 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "ae2f3fbfa8e11975587547d1443e08a9dc7ac4e39daad9481a56e619c9e39f7b",
     "patch_proof": {

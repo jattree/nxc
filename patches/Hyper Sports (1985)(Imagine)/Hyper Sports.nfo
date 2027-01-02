@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hyper Sports
   Publisher   Imagine, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -41,6 +41,24 @@
               The)[SpeedLock 7].tzx
   MD5         26440f70ea26427407b64c6f47778abb
 
+  File        Hyper Sports (1985)(Imagine Software Ltd).z80
+  MD5         c6ee8fd3e698642c54fefc37cc2ec4f7
+
+  File        Hyper Sports (1985)(Imagine Software).z80
+  MD5         b4397fa7a33ba67f89e032a4856f23d5
+
+  File        Hyper Sports (1985)(Imagine Software).sna
+  MD5         031cd647c114e3a9edcf8247a677a1f7
+
+  File        Hyper Sports (1985)(Imagine).tap
+  MD5         c01c156e07cdfdf20262c8bf60447797
+
+  File        Hyper Sports (1985)(Imagine)[SpeedLock 1].tzx
+  MD5         2c3049f6412b787fdc31d897b2cc9de0
+
+  File        Hyper Sports (1985)(Imagine)[b][SpeedLock 4].tzx
+  MD5         0b6e6d8bb6bb91f96e3a68b5cbdb4528
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -52,6 +70,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.17% measured)
+
+  Changes     1.2: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Solid figures without colour clash in all six
               events. Pictures: made from your own copy of the game when it

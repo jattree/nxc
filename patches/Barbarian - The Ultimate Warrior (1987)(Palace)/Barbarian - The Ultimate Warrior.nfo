@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Barbarian: The Ultimate Warrior
   Publisher   Palace Software
-  Version     2.0
+  Version     2.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,12 @@
   MD5         4ae1f571e69e9c3836b24aa3ab5f8c49
   Source      TOSEC, ZXDB
 
+  File        Barbarian - The Ultimate Warrior (1987)(Palace)(Tape 1 of 2).tap
+  MD5         ff847853289ad780b6ab03b66f74eed8
+
+  File        Barbarian - The Ultimate Warrior (1987)(Palace)(Tape 2 of 2).tzx
+  MD5         b787c66b98e3d06decd4b673866dcc63
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -59,6 +65,8 @@
               line of its own now, off at the start, and the fights with it
               have the original's pace: in 1.0 they ran too fast. Two Spanish
               tapes are accepted too. 1.0, by Bleugh: First version
+              2.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        For the "1 Player" tape: demo, one player, eight opponents, the
               sorcerer and the princess. The "2 Players" tape is another

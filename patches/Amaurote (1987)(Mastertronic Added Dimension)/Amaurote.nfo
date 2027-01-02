@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Amaurote
   Publisher   Mastertronic Added Dimension, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,9 @@
   File        Amaurote (1987)(Dro Soft)(48K-128K)(ES)(en)[re-release].tzx
   MD5         6dbca082aac0aadf65f9e260fdef2212
 
+  File        Amaurote (1987)(Mastertronic Added Dimension)(128K) [2].z80
+  MD5         e601737955d9875add4f0c2c8d65a688
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -39,6 +42,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+1.32% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Every kind of figure keeps its own colour; Outline
               round each figure, can be switched off. Pictures: made from your

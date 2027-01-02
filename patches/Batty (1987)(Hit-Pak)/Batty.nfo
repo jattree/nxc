@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Batty
   Publisher   Hit-Pak, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,6 +25,9 @@
   File        Batty (1987)(Hit-Pak)[a3].z80
   MD5         8b1e3a38a62b54d2cdad5a08c1cdef9d
 
+  File        Batty (1987)(Hit-Pak).sna
+  MD5         132d34f3c25c253eef1bee1cf2630f96
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -36,6 +39,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.09% measured)
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Figures keep their own colours over the bricks.
               Options on the menu, all off by default: No figure outlines: The

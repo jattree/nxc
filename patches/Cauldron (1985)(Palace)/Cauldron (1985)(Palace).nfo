@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cauldron
   Publisher   Palace Software, 1985
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -42,6 +42,9 @@
 
   File        Cauldron (1985)(Palace Software).sna
   MD5         16a9938ccaf11bfcff14aa8f3a5bcf02
+
+  File        Cauldron (1985)(Palace Software)[a].sna
+  MD5         b22b1b84ad6275d42f9ca276a472f275
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any

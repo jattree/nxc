@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nosferatu-the-vampyre",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "nosferatu-the-vampyre",
     "title": "Nosferatu the Vampyre"
@@ -37,6 +37,102 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Piranha, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu the Vampyre (1986)(Piranha).tap",
+          "kind": "tap",
+          "size": 62850,
+          "sha256": "d24fd2ae1e3ce87cf47fb78654ab996e256b1019567fc2bccabc6e2947974532"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Piranha, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu The Vampyre (1986)(Piranha)[a].tzx",
+          "kind": "tzx",
+          "size": 56291,
+          "sha256": "70bdef518ca22767cef4c800dda1b3682b9d5c998fc69d42e222dec68f55cce2"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Piranha, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu the Vampyre (1986)(Piranha)[a].tap",
+          "kind": "tap",
+          "size": 56251,
+          "sha256": "cfc51f7dd4b31184d84afe1b47a542884edc476dea0309538fe4bcc7966b65ea"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Piranha, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu The Vampyre (1986)(Piranha)[a2].tzx",
+          "kind": "tzx",
+          "size": 62993,
+          "sha256": "4cd90a5ce37f7c980fb1bd295ff91a29e00c62ea0d464f51fd02fb8d0b22379f"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Alternative, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu the Vampyre (1987)(Alternative)[re-release].tzx",
+          "kind": "tzx",
+          "size": 62912,
+          "sha256": "cb3c1ade9ef822632361608775cd30aaba6ecad65348853ccccc08cc643ec82d"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Z Cobra, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu el Vampiro (1987)(Z Cobra)(ES)(en)[aka Nosferatu the Vampyre][re-release].tzx",
+          "kind": "tzx",
+          "size": 63173,
+          "sha256": "65799b0215040e01aa1925afdf991320f3dca611cb457e691a51adb0e0527532"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "System 4, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu the Vampyre (1988)(System 4)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 63018,
+          "sha256": "3f72f3d0200e34c2c5fd64a0d20015c40594c5fe761f10b9739f66c922209d9b"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Z Cobra, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nosferatu el Vampiro (1987)(Z Cobra)(ES)(en)[a][aka Nosferatu the Vampyre][re-release].tzx",
+          "kind": "tzx",
+          "size": 62881,
+          "sha256": "378d5a2e885c558d943e20d48c9cdf0a7f996415d74a70cfe40c5b0b1afc83c0"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +141,15 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "3f6af71eac09fe73b2b2d7c987ff4eaf25b910b1db192bdb32494497e5c76d0c",
@@ -58,7 +162,15 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "686a126a557bbcc2ba40d9456952102472ba71ac4eb0e1a3ec39d4c64645faf2",
@@ -78,7 +190,15 @@
       ],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "db17bbbdbf14b5b2a39f75e1b5a38e9f19ef2396220a9ee287922fc76a7827f2",
@@ -139,8 +259,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "a3c12ac1881be9e23ec92df2838a306e6d4924f19b088a47c73fdfae458583e2",
+    "patch_version": "1.2",
+    "patch_sha256": "49c789180da359b5d81fe9085857487ca30c58a9563607b1c53845d7ef364c15",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -163,7 +283,7 @@
       "publisher": "Piranha, 1986",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "nosferatu_the_vampyre_sprites",
       "nex_md5": "308c4a3bffd3e6ce9e9f7a0e1f52d270",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -171,7 +291,7 @@
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Both were played in an emulator, with and without the cheat. Infinite time: the sundial stands still. Infinite energy: nothing is lost at any of six bites, without it 4 or 8 each time. Both off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: G and H held together in play open the cheats."
+      "changes": "1.1: G and H held together in play open the cheats. | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "8978b27d1886fad20af89dfed7c31571eda3909dbe13ec89a265b1db85a5e31e",
     "patch_proof": {

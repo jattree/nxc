@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Everyone's a Wally
   Publisher   Mikro-Gen, 1985
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,6 +38,9 @@
 
   File        Banda, La (1985)(Stars)(es).z80
   MD5         b01791974894b64a94fe88f25d40a30f
+
+  File        Everyone's a Wally (1985)(Mikro-Gen) [2].z80
+  MD5         04306e6d853d4eb8a27aa8ca5275aadb
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -79,6 +82,8 @@
               the python tool only)
               1.6: G and H held together in play open the cheats.
               1.7: accepts 6 more known dumps
+              1.8: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Known issues: pace against the original in JNext, 2026-11-08, 8
               runs with the same input and game state equal at every update,

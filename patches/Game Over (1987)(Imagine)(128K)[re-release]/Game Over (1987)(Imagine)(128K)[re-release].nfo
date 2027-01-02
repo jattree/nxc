@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Game Over
   Publisher   Imagine / Dinamic, 1987
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,9 @@
 
   File        Game Over (1987)(Imagine)(128K)[a][re-release].z80
   MD5         0b9f530ce1b60de78c712d6e05182138
+
+  File        Game Over (1987)(Imagine)(48K-128K)(Side B)[re-release].tzx
+  MD5         a5ca1e96244303196f8a9885082eaac8
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -69,6 +72,8 @@
               scenery
               1.5: G and H held together in play open the cheats.
               1.6: accepts 2 more known dumps
+              1.7: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the game's menu 1 keyboard (it asks for each key), 2
               joystick, 3 play, 4 the other world; world 2 asks for the access

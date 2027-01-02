@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Outcast
   Publisher   CRL Group, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,9 @@
   File        Outcast (1987)(CRL Group) [2].z80
   MD5         09e8c231be273d0cbcb9f5fbaf260940
 
+  File        Outcast (1987)(CRL Group).sna
+  MD5         53dec42c9985023078532444a9a5307d
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -42,6 +45,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.40% measured)
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: You and enemies keep their colour rising and
               sinking; No smeared second arrow or old figure image; No old

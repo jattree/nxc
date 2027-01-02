@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Teenage Mutant Hero Turtles
   Publisher   Image Works, 1990
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,6 +38,12 @@
   File        Teenage Mutant Hero Turtles (1990)(Image Works)(128K).z80
   MD5         c18ef22780190f7a78c491e7b574866c
 
+  File        Teenage Mutant Hero Turtles (1990)(Image Works)[Cracked].z80
+  MD5         4fd944c9176ec29892ee2769b2da3dde
+
+  File        Teenage Mutant Hero Turtles (1990)(Image Works)[Cracked].sna
+  MD5         108e126a99561224fa8be303847f07a8
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -50,6 +56,8 @@
 
   Changes     1.2: G and H held together in play open the cheats. Pause is on
               S in place of H.
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Figures keep their own colours, no colour clash;
               Figures are solid, with an outline. Pictures: made from your own

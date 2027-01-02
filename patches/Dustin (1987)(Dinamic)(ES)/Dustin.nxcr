@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dustin",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "dustin",
     "title": "Dustin"
@@ -229,6 +229,18 @@
           "sha256": "2295116312602185ca1864fb2cb1ef7f1e6d71ecd8e2e18b906e68ed390f7a47"
         }
       ]
+    },
+    "target-18": {
+      "release": "Hewson Consultants, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dustin (1988)(Hewson Consultants)[re-release].z80",
+          "kind": "z80",
+          "size": 41240,
+          "sha256": "4f048a0764123fb6caf5ce5f176b6faff84a62771f211fceda9271a0b5a17d4b"
+        }
+      ]
     }
   },
   "views": {
@@ -280,7 +292,8 @@
         "target-14",
         "target-15",
         "target-16",
-        "target-17"
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "d8af5d5214e63a6a83ac7e014635d0958da9ab49f3758c45ef335ddecd194b3d",
@@ -317,7 +330,8 @@
         "target-14",
         "target-15",
         "target-16",
-        "target-17"
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "7edf706ec5e0915edbb5b098099671ce47991bfaae94ebbe1be71b6c5d3eaf95",
@@ -347,6 +361,18 @@
       ],
       "mask": [],
       "banks_sha256": "5a3f6ca9f6a6e09a732d7a3e420cf17ece54abdbaa0daf72a613aa9b424c3dc1",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-18": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-18"
+      ],
+      "mask": [],
+      "banks_sha256": "c35ef32736296ba879443a94cc4fab3276f6cc72809af98a20e7041d839b88fe",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -440,8 +466,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "b8820c06d4abb40e2c844257a2473bf08c7585a717f2a743a5d1b9bb7689a780",
+    "patch_version": "1.4",
+    "patch_sha256": "1df5f4cbbf44a52f38cc3b35ff4767378768e7dfa994ecfadb957221f6bb4896",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -463,7 +489,7 @@
       "publisher": "Dinamic, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.3",
+      "version": "1.4",
       "build": "dustin_sprites",
       "nex_md5": "fa2cf9e27c10f19b9ea295f55a290a81",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -471,7 +497,7 @@
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
-      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats."
+      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "873079d288644c7d37a185950d0fc5bbd5515d94964d9ad3417075aab71d49ed",
     "patch_proof": {

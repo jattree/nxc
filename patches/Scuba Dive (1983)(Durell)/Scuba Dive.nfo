@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Scuba Dive
   Publisher   Durell, 1983
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,6 +49,9 @@
   File        Scuba Dive (1983)(Durell)[a].z80
   MD5         2cc2c0b66daf6c96030054c39bb80757
 
+  File        Scuba Dive (1983)(Durell Software).sna
+  MD5         73e7b79217e117847b683836d4934436
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -58,6 +61,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.3: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Diver and creatures are solid, each in one colour;
               The octopus stands in front of the rock. Pictures: made from

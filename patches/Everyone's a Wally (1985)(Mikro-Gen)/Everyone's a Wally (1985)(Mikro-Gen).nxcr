@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.everyone-s-a-wally-1985-mikro-gen",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "everyone-s-a-wally",
     "title": "Everyone's a Wally"
@@ -109,6 +109,18 @@
           "sha256": "33311d75cbd2013a10f46858621ece65ce10513eb9c64309d315c03dbd5dacd7"
         }
       ]
+    },
+    "target-8": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Everyone's a Wally (1985)(Mikro-Gen) [2].z80",
+          "kind": "z80",
+          "size": 36570,
+          "sha256": "03983bc4141ee316ce49f4eb6ead4c90b4597cb9c04933aee175a65bc27c4975"
+        }
+      ]
     }
   },
   "views": {
@@ -138,7 +150,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "d1c5760c2a3ed957c8e18b3e174b4621881d6ea57c28624c474d2f1b762cb9bd",
@@ -165,7 +178,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "a12b24b81fddfe90c44164a88aa04ac6bc5dc0b9e93e92e58bb4d6b2ba0a2a4c",
@@ -238,6 +252,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "cce0310792c949a57f21637134433504bb093f72a1f425b43c22f6edbc96ad77",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -258,7 +285,8 @@
           "target-4": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
           "target-5": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
           "target-6": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
-          "target-7": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
+          "target-7": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-8": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
         }
       },
       "spans": []
@@ -313,8 +341,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "33802c16363660c6785b4ee78f16b2e342191c17776a13b07bd91e1cf7156131",
-    "patch_version": "1.7",
+    "patch_sha256": "ef0ca2eb27b9411c988ceb5c752237feb2a3e041e175e3445194cef830753ea1",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -360,7 +388,7 @@
       "publisher": "Mikro-Gen, 1985",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "build": "everyones_a_wally_updated_sprites (pace limiter on the pixel copy, nexclash branch nexttang/everyones_a_wally-pace; alt ROM rom3 fill with the v2.10 fix-ups; loading screen; Enhanced patterns carried over from 1.0)",
       "nex_md5": "bb6e3ae4b5a9c5ee55866cb06f36c41a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the EmuZWin games package), painter not established",
@@ -368,7 +396,7 @@
       "tested": "1.4: Tang FPGA board: loads and plays; Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "enhanced_1": "Characters painted as people: Wally in a light-blue jacket and blue trousers with a grey cap and pink face, others with their own hair, skin and clothes colours.",
       "notes": "Known issues: pace against the original in JNext, 2026-11-08, 8 runs with the same input and game state equal at every update, default and Enhanced: overall -0.20 to -0.10%, quiet scenes -0.22 to -0.11%, busy scenes -0.15 to -0.05%, stretches of 20 updates -0.6 to +0.2% (1.1: overall +0.3 to +2.2%, quiet up to +3.9%, slowest stretch +5.5%). A yellow figure stays on the TOUGH LUCK game over screen and the control menu after it (not in the plain build). The game's random numbers come from R and differ from the original's with the same keys, as in 1.0 and 1.1. Missing: the Enhanced set was carried over from Dean's build and not replayed on its own (its bytes are 1.0's, on the new hooks); puzzles not reached in testing (few rooms walked). Hold G and H together in play for the cheats.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game now holds the original's pace; 1.1 ran up to 4% slow in quiet rooms. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.4: the loading picture shows while the patch applies | 1.5: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 6 more known dumps"
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game now holds the original's pace; 1.1 ran up to 4% slow in quiet rooms. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.4: the loading picture shows while the patch applies | 1.5: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 6 more known dumps | 1.8: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter on the pixel copy): 2 bot recordings from the start state, 16002 frames, 12770 plots converted, 4800 commits, IDENTICAL; Dean's recording from its own snapshot, 15225 frames, 8360 plots converted, 3938 commits, IDENTICAL; unit tests pass; 4 of 4 limiter negatives detected; R not compared (the hooks replace whole plotters; the game's R reads are random numbers). 1.1 (NexClash main 102091f): selftest --game everyones_a_wally_updated --verify: 1 recording IDENTICAL (15,225 frames), unit PASS, negative control 3/3; from this release's start state: 2 bot recordings IDENTICAL (16,002 frames, 4,800 commits, 2,885,156 Layer 2 pixels), negative control 3/3; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes. The Enhanced set is 1.0's bytes on the rebuilt build: no byte it changes is one the rebuild changed. 2 bot recordings, 16000 frames: IDENTICAL, 12770 plots, 2885156 Layer 2 pixels. Dean's recording from its own snapshot: IDENTICAL. Negative controls 3/3 detected",

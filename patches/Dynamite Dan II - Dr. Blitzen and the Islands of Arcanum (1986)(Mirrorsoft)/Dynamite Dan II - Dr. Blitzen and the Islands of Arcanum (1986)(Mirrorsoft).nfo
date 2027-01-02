@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dynamite Dan II
   Publisher   Mirrorsoft, 1986
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -64,6 +64,14 @@
               (1986)(Mirrorsoft).z80
   MD5         ecfbbe342bb79abefbdeb0e2c3ddfdbc
 
+  File        Dynamite Dan II - Dr Blitzen and the Islands of Arcanum
+              (1986)(Mirrorsoft).sna
+  MD5         35b2abfb14fd8eda5f4962e731dd9f6a
+
+  File        Dynamite Dan II - Dr Blitzen and the Islands of Arcanum
+              (1986)(Mirrorsoft)[a].sna
+  MD5         4c6e528c6b47b1fa23a35e0d73256ecc
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -104,6 +112,8 @@
               unchanged, byte for byte 1.0
               1.2: G and H held together in play open the cheats.
               1.3: accepts 12 more known dumps
+              1.4: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: ENTER on the menu (0: Enhanced colours), then any key at
               the title. In play Sinclair keys 6 left, 7 right, 9 up, 8 down,

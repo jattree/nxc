@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.tir-na-nog",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "tir-na-nog",
     "title": "Tir Na Nog"
@@ -121,6 +121,30 @@
           "sha256": "7459a0cd55261c85ad4b0eec181583b9cf541e8330cb1b20de74d65886b7b955"
         }
       ]
+    },
+    "target-9": {
+      "release": "Gargoyle Games, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tir Na Nog (1984)(Gargoyle Games)[aka Arabesque].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "091c70fe0d643f2f3b8b9a848df57f236eebc5221836ef8d7530820889ed6e5a"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Gargoyle Games, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tir Na Nog (1984)(Gargoyle Games)[aka Arabesque].tzx",
+          "kind": "tzx",
+          "size": 46758,
+          "sha256": "dfe80290bcd8ff3788e06632f3ca823582ee89e22a0f3f8da6dd1c66d874f89c"
+        }
+      ]
     }
   },
   "views": {
@@ -133,7 +157,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "9f9fdba9a0a5c5b36816e6a54ad77e760a2290375efdd8252677ccf8b69ee59b",
@@ -153,7 +179,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -1053,7 +1081,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -1953,7 +1983,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -2853,7 +2885,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -3758,7 +3792,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -4663,7 +4699,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -5568,7 +5606,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -6478,7 +6518,9 @@
         "target-0",
         "target-6",
         "target-7",
-        "target-8"
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -14713,8 +14755,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "588e5573654e821cb24d34a1704f37d2e366baf938921e325ebaa67369279aec",
+    "patch_version": "1.3",
+    "patch_sha256": "87261378b64049c8b84edb6bd29466cbd0840b2277698b3afd028c8005730217",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -14735,13 +14777,13 @@
       "publisher": "Gargoyle Games, 1984",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "tir_na_nog_sprites",
       "nex_md5": "95c915e3b25e7a6889f80eaff12e3e60",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Joystick plays the game's keys (option). Options on the menu, all off by default: Original see-through: The figures as in the original: the scenery shows through them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+; No figure outlines: The figures without the thin line round them.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "be69f126d6babccd1a9e8a84bb00720dcecc3803dd7a9df012f868e4bb72a0ee",
     "patch_proof": {

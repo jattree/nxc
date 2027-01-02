@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "trantor",
     "title": "Trantor"
@@ -92,6 +92,18 @@
           "sha256": "4fcd1bfe63fbdd2e243b405d81000383d4361ee4436a05972d0d727c5500e9d5"
         }
       ]
+    },
+    "target-6": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "9877a069e9527134d8e4e07c26b1171a35189e772e400056ec3b6084e330bede"
+        }
+      ]
     }
   },
   "views": {
@@ -104,7 +116,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "303ea964d8f2effaaa0ba5292085ba937a6eddc1d6b634a8a3b2f4f8b000888d",
@@ -122,7 +135,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "396436a8fd5334ea193f5623a78485d482c9d98f4bde2af409965229b9aa7514",
@@ -149,7 +163,8 @@
           "target-2": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
           "target-3": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
           "target-4": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
-          "target-5": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
+          "target-5": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-6": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
         }
       },
       "spans": []
@@ -189,8 +204,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2fa6fdfe4d1dd00ba0db891a9388d26e26213d12ce4ac8b1961de66f83cddb10",
-    "patch_version": "1.4",
+    "patch_sha256": "f5e7fe289850509a8574cff5e98ca4af64a46676d79746d7c2b32a2469275cf0",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -243,12 +258,12 @@
       "patch_by": "Jon Attree",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
       "nex_md5": "4ca65bfafb91befca77834dd7fd96271",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.4: the NexClash replays run again in full, all passed; not yet played on a ZX Spectrum Next.",
-      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dumps | 1.4: repaired a rare fault that could leave the game's interrupts switched off (found by checking the code, not seen in play)",
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dumps | 1.4: repaired a rare fault that could leave the game's interrupts switched off (found by checking the code, not seen in play) | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default.",
       "notes": "Hold G and H together in play for the cheats."
     },

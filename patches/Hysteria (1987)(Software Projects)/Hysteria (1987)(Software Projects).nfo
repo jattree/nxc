@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hysteria
   Publisher   Software Projects, 1987
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -77,6 +77,12 @@
   File        Hysteria - A Year After Mix (1987)(Alternative Software)[re-
               release].sna
   MD5         f76dee5f50789d3f52540327528bcbbe
+
+  File        Hysteria (1987)(Software Projects).tap
+  MD5         5bfc406a05c0c1ef2d92e7f0c123eec5
+
+  File        Hysteria (1987)(Software Projects)[SpeedLock 5].tzx
+  MD5         2f4485c0d0e98758f7da09b322ca0a0c
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any

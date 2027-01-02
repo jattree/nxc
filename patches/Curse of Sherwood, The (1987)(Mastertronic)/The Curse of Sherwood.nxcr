@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-curse-of-sherwood",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-curse-of-sherwood",
     "title": "The Curse of Sherwood"
@@ -85,6 +85,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Mastertronic, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "The Curse of Sherwood (1987)(Mastertronic).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "35d6224d7bd2638919c8aa4774fd3b85a944a1402ef416b3b91bd934f1387a2f"
+        }
+      ]
     }
   },
   "views": {
@@ -111,7 +123,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "4354a165c6ca7edc7753bd9f262682833fc34de15762ae7dd78ca25974094b2c",
@@ -136,7 +149,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "1fab13ba86f3456665550e879dd9787a63251ad5f6507850fd416e42abc554ec",
@@ -178,6 +192,18 @@
       ],
       "mask": [],
       "banks_sha256": "abcccf2049b75ef1736ebe9f66bf0a433ed095ad39c67ea6aa30d020c1546000",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "b179342ca0c877b7b9ec8642b2462239ed59b6e029722d0c18301e8f1eb5092e",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -7166,8 +7192,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "71d70a620fe11e4d38533c6204df49168a627b7c33bf2c0c9f11a7e9b5464686",
+    "patch_version": "1.3",
+    "patch_sha256": "f9bf589c14fc40f824fed4479b05590020fc59568d5a6159caddd18ce5485b88",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -7188,13 +7214,14 @@
     "patch_info": {
       "publisher": "Mastertronic, 1987",
       "patch_by": "Bleugh",
-      "version": "1.2",
       "mark": "beta",
+      "version": "1.3",
       "build": "the_curse_of_sherwood_sprites",
       "nex_md5": "117cd029f2693abf6b8aa56b539d6ce1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Figures keep their own colours over the scenery; Outline round each figure, can be switched off. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.3: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "722d2bead91819253aa8dc1f6fc3411c3d755a45ab236dd2dfb915ccd13ab11a",
     "patch_proof": {

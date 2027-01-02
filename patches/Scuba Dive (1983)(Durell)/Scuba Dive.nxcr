@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.scuba-dive",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "scuba-dive",
     "title": "Scuba Dive"
@@ -157,6 +157,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-12": {
+      "release": "Durell Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scuba Dive (1983)(Durell Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "8d5a17942a3bbfb78b3ff88a7caf8aeb0500f618e8d624f29277104984cf41d1"
+        }
+      ]
     }
   },
   "views": {
@@ -195,7 +207,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-0"
+        "target-0",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "3b53bfc5d1272e9f490e3cda663764e2c93da4ddced774667a1b42b4b3a4bd9a",
@@ -226,7 +239,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-0"
+        "target-0",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "22230c26c820e921985f1924f3267ab8caac7be8ed6aec710c5dd46b8aa363e3",
@@ -268,6 +282,18 @@
       ],
       "mask": [],
       "banks_sha256": "c2a55c763658bfd8f2b16e89a2a83f44a99d4fa2deea6e5887add8d425dffb2e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "665f6c7cb4f2d7ae6d25db36ff298c0df03a5e266149212f5a8203ed62b2bcda",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -11399,8 +11425,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "898ef7dc6ee7aead506c4574f898c0e1125ecc6b62e1febbc2ed9fcd67207062",
+    "patch_version": "1.3",
+    "patch_sha256": "42a2f0b7bac3bf42a048bfc4efe13f06ca79ebfb6842a9fd97a854b987d99378",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -11421,15 +11447,16 @@
     "patch_info": {
       "publisher": "Durell, 1983",
       "patch_by": "Bleugh",
-      "version": "1.2",
       "mark": "beta",
+      "version": "1.3",
       "build": "scuba_dive_sprites",
       "nex_md5": "901113124cdd493253d764a7e827aafe",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Diver and creatures are solid, each in one colour; The octopus stands in front of the rock. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.3: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "f09af752c7067919e652097d475a9e374c6b48f007fdb00cd6e33e365144d3fa",
     "patch_proof": {

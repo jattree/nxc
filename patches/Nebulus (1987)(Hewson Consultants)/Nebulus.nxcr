@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nebulus",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "nebulus",
     "title": "Nebulus"
@@ -133,6 +133,18 @@
           "sha256": "b4e95944082c950a3a41be56954a82873c7cfe4e8d38e38895ba42f82b602b1a"
         }
       ]
+    },
+    "target-10": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nebulus (1987)(Hewson Consultants).tap",
+          "kind": "tap",
+          "size": 44437,
+          "sha256": "440cfe607c145d63069bb0b64674a211273d642b43e21aa49121f2b6a6872a5b"
+        }
+      ]
     }
   },
   "views": {
@@ -145,7 +157,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "6a685637b4c34838d7a1f278f27723d138596a277e36bc2d1b858ed8d6e2b154",
@@ -166,7 +179,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "cd6fd89a6c235225df6eb16b77f1b06fc117f71546f2f62a1f22c3885336cccd",
@@ -194,7 +208,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "7fc9445af734970b83794840cd9d1d8ffcd43999f983ad927d4198cc24f56841",
@@ -303,8 +318,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "218951b4d81a421c8bb4b84c4adf7ccccc70e9e93becf96e4815797f94e741c1",
+    "patch_version": "1.3",
+    "patch_sha256": "c2a98756e3502baa29c7b92d35a4c077589492f3bfe7a7fb0636e5b097ea4bcd",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -327,7 +342,7 @@
       "publisher": "Hewson Consultants, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "nebulus_sprites",
       "nex_md5": "47906b2660c2fa41465c8d47e7462a84",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -335,7 +350,7 @@
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
-      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats."
+      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "3d5291a5a77ac0082b9ea070686628b00d1f9f4f1b851d334607876acc35e846",
     "patch_proof": {

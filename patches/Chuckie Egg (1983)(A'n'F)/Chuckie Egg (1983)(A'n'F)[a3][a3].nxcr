@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chuckie-egg-1983-a-n-f-a3-a3",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "chuckie-egg",
     "title": "Chuckie Egg"
@@ -181,6 +181,30 @@
           "sha256": "0c8bedc99b4bd5f1d55d7f697214bdf87e71cc4ca1252d526179fa589469b970"
         }
       ]
+    },
+    "target-14": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "562accef3555770add9be91f285d1416bf92fc5c30531a031be9cf9c8cca1b9e"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a].tap",
+          "kind": "tap",
+          "size": 19767,
+          "sha256": "689f34fcd04330d0921f38ad193fcea1ce89db5c0507a15a0fd287bcdde76d74"
+        }
+      ]
     }
   },
   "views": {
@@ -197,7 +221,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-15"
       ],
       "mask": [],
       "banks_sha256": "b7d6af7c207c7ff6fb9ff5fa42f9253d05e6b213361a3b982a46dc4af8c98b97",
@@ -223,7 +248,9 @@
         "target-10",
         "target-11",
         "target-12",
-        "target-13"
+        "target-13",
+        "target-14",
+        "target-15"
       ],
       "mask": [
         {
@@ -264,7 +291,9 @@
         "target-10",
         "target-11",
         "target-12",
-        "target-13"
+        "target-13",
+        "target-14",
+        "target-15"
       ],
       "mask": [
         {
@@ -332,6 +361,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "171873aa59da044b2d1348ae196773af0588e62f257b10c2f6a8343a1f24a2e1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -358,7 +400,9 @@
           "target-10": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
           "target-11": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
           "target-12": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
-          "target-13": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b"
+          "target-13": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-14": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-15": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b"
         }
       },
       "spans": []
@@ -540,8 +584,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e11498f285b3d1b3da5c7bf2af200b60dc73e1cbee35c75f773a9fa66e9469ca",
-    "patch_version": "1.5",
+    "patch_sha256": "f1dcb1d047e4cdf83a7b49e5256456a44dd9bd38837c15101daa98797a338558",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -601,14 +645,14 @@
       "publisher": "A'n'F, 1983",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "chuckie_egg_sprites_rom3fix",
       "nex_md5": "82f92099c5d762d0c66581b7fbade84a",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Pass level instead of dying (in the published patch; it does pass the level at a death (simulator: level 1->2 at frame 4971, lives held), but it swaps JP NZ for JP Z at A672, so a level finished by collecting all eggs (6EE6=0, exit at 9A10-9A16) takes the death path instead: harmful in normal play), Return to BASIC (junk), Infinite Lives (alt) (alt duplicate), Infinite Lives (alt) (alt) (alt duplicate), [P1]Lives .. [P4]Lives, Starting lives (all players) (ask for a value), No Sound after death, No Sound after death (alt) (not a cheat)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the MVV package), painter not established",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "enhanced_1": "Harry gets a brown hat, skin and a blue-and-white outfit; the hens and the caged duck turn bright yellow.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps | 1.6: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: pace not measured against the original; the Enhanced colours (from the Spec256 version) were judged by eye in one room only; the archive's Pass level cheat is left out (a level finished by collecting the eggs would take the death path). Hold G and H together in play for the cheats."
     },
     "patch_proof": {

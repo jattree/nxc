@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Throne of Fire
   Publisher   Melbourne House, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,9 @@
   File        Throne of Fire (1987)(IBSA)(ES)(en)[re-release].tzx
   MD5         96184377dd9ececf2fa484ccb8360f85
 
+  File        Throne Of Fire (1987)(Melbourne House)[a].sna
+  MD5         d2bae8527284e1022748417da47c6cf3
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -31,6 +34,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Each prince's men in his own colour; Weapons in
               hand in white; Figure outlines can be switched off; Option:

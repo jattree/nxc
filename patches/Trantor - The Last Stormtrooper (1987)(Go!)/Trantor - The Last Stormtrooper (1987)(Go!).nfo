@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Trantor
   Publisher   Go!, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,6 +32,9 @@
               Covertape].tzx
   MD5         452dfa2a12a7963a926746ab4dc4e2d7
 
+  File        Trantor - The Last Stormtrooper (1987)(Go!)[a].sna
+  MD5         33c6f7172235f756964f98510d2eba51
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -54,6 +57,8 @@
               1.4: repaired a rare fault that could leave the game's
               interrupts switched off (found by checking the code, not seen in
               play)
+              1.5: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Hold G and H together in play for the cheats.
 

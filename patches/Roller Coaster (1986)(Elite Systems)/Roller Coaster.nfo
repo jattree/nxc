@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Roller Coaster
   Publisher   Elite Systems, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,6 +49,12 @@
   File        Roller Coaster (1986)(Elite Systems)[a3].z80
   MD5         6988079ec4e388c1713641893b34dd57
 
+  File        Roller Coaster (1985)(Elite Systems).sna
+  MD5         9c54e05a801e5d8ed898684fd7d27365
+
+  File        Roller Coaster (1986)(Elite Systems).sna
+  MD5         393eec9f9f782ef3ea6143802e9abbd5
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -58,6 +64,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Solid figures over the scenery, no colour clash;
               Figure outlines (option: none). Options on the menu, all off by

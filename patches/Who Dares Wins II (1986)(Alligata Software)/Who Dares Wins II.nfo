@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Who Dares Wins II
   Publisher   Alligata Software, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -41,6 +41,15 @@
               release].tzx
   MD5         6f7097d8211721dde2cf9b7c4498b7bb
 
+  File        Who Dares Wins II (1986)(Alligata Software Ltd).sna
+  MD5         0959d18eaa796b786b489a46c9238013
+
+  File        Who Dares Wins II (1986)(Alligata)[a].z80
+  MD5         9298506a792a3dd0454a199f72b692d3
+
+  File        Who Dares Wins II (1986)(Alligata)[a2].z80
+  MD5         613c2952093cc216361562ed03f7dfb5
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -52,6 +61,8 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Changes     1.1: G and H held together in play open the cheats.
+              1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Hold G and H together in play for the cheats.
 

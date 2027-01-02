@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Zombie Calavera Prologue
   Publisher   Ubhres Productions, 2010
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,9 @@
 
   File        Zombie Calavera Prologue (2010)(Ubhres Productions).z80
   MD5         420ec2cd9f1568c30942e1ba04fe80a5
+
+  File        Zombie Calavera Prologue (2010)(Ubhres Productions).sna
+  MD5         7651e6ea87eff712d6bbbcf49407fbbc
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -45,6 +48,9 @@
               painted set, colourist not named.
 
   Pace        original (+4.11% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Pictures: made from your own copy of the game when it starts.
 
