@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Enduro Racer
   Publisher   Activision, 1987
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -75,6 +75,9 @@
               scenery. Colours by Jon Attree.
 
   Pace        original (-0.11% measured)
+
+  Changes     1.7: lines of the menu that undo each other are never on
+              together
 
   Note        New features: A pad works from the title on, whichever controls
               are chosen; Enhanced colours: riders stand out from the

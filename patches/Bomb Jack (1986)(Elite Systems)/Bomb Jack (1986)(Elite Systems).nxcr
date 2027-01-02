@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bomb-jack",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -101,7 +101,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "cc7bf060c93b0ecac245528e736d23c8d073e819103f61aa455e5ce02afb5f75",
+      "banks_sha256": "097571c38c911472fea4532472c1c75fa36b904b77578db39e63a55bcb8af87e",
       "coverage": {
         "trainers": "partial",
         "options": "unmapped",
@@ -125,7 +125,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "5a055d9704e7932a281e3b46d52e5a664f7cab67fcb82f6f02b2806f8a39747d",
+      "banks_sha256": "d88116e6cd2a9e8adc84270aae794c30bcae38bfcaec1e939988cbc747474074",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -148,7 +148,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "a21dfd3cc30682e2c689a57c82745ee6c14b816570ceb5fb5467db5a9cc47a44",
+      "banks_sha256": "40d3f1460f21006c8ad5e93b7eb38ba12f86e6e1589579f9e57a1792e01af071",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -177,7 +177,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "16d86733afbb83bb813635182c530819169fcfb24c85c0b63a2b33078e354fdc",
+      "banks_sha256": "a35dc70a50c8fd25fa267ebf4666f2e8848cfd73bb6324dc089d6a7fe4d4b254",
       "coverage": {
         "trainers": "unmapped",
         "music": "unmapped",
@@ -201,36 +201,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "85baed99eff84fec10c39a9ec2ece0787e6f3ae0a14ec079741b4ad0d25bab1d",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4"
-      ],
-      "mask": [],
-      "banks_sha256": "20f2969cf67ec712ec01c38bbbb71561ad7377537f889acf3fc6ad51303ddfa7",
+      "banks_sha256": "0b2582105c88d5d87d5ca49148f8c99453aa2343df861eecea84b8983f1deac7",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -259,42 +230,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "7e75aa40ec5f65b4f46b41a3ecfdd0333f1508b3f2bfa6cc4e4983ff8214e3d2",
-      "coverage": {
-        "trainers": "unmapped",
-        "palettes": "unmapped",
-        "music": "unmapped",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle",
-          "name": "Atari ST music"
-        }
-      ],
-      "targets": [
-        "target-0",
-        "target-1",
-        "target-2",
-        "target-3",
-        "target-4"
-      ],
-      "mask": [],
-      "banks_sha256": "a61e142aa1669faab791fd5f7b2a119d98b6eb835002aabf37ad50a0254044f9",
+      "banks_sha256": "5db752119bc2f5591a1125b98cbe5fbf9487207a69caefee9053d42278544f11",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -343,9 +279,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
-        "set-0-1",
-        "set-0-2",
-        "set-0-1-2"
+        "set-0-2"
       ]
     },
     "stream-1": {
@@ -361,9 +295,7 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-1",
-        "set-1-2",
-        "set-0-1",
-        "set-0-1-2"
+        "set-1-2"
       ]
     },
     "stream-2": {
@@ -382,8 +314,7 @@
       "views": [
         "set-2",
         "set-1-2",
-        "set-0-2",
-        "set-0-1-2"
+        "set-0-2"
       ]
     },
     "menu-in-play": {
@@ -398,8 +329,6 @@
       "views": [
         "base",
         "set-0",
-        "set-0-1",
-        "set-0-1-2",
         "set-0-2",
         "set-1",
         "set-1-2",
@@ -471,9 +400,11 @@
         "name": "No enemies"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "9e6db885298ab7bb7ea3fa259c86f4842399a5c6ddaa8eb256fe62838c5c5cf8",
+    "option_rules": [
+      "Painted scenery excludes Enhanced"
+    ],
+    "patch_version": "1.8",
+    "patch_sha256": "813a05e1bd144cb8ef0bc86992fbbbfca6b896dee6352955accd4e17818f1421",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -493,16 +424,16 @@
     "patch_info": {
       "publisher": "Elite, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.7",
       "build_screen": "nex",
+      "version": "1.8",
       "nxb": "bomb-jack-1986 bombjack.places.1 1 13:1024",
       "build": "bomb_jack_sprites",
-      "nex_md5": "88ca214b39666968bfa4b73a62f79457",
+      "nex_md5": "8f5b39278f7f8ea6ac088e40e5a92170",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted from the arcade",
       "notes": "Every line of the menu starts off: the game is then the original, its colours and its clash. Lines 5, 6 and 7 switch the clash fix (4) on; 4 off switches them off. Painted scenery (6), painted from the arcade: the opening picture, five places, platforms, figures, panel, menu, high scores, name entry, bonus and GAME OVER on Layer 2; the game goes on drawing its own picture underneath. Atari ST music (7), tunes by Janko Mrsic Flogel: the game has no music; its effects stay on with the tunes. Which tune plays where is our own choice, not the ST game's: pyramids 2, temple 3, castle 4, city by day 5, city at night 7; menu, high scores, names and bonus 1; GAME OVER 6. The opening picture is silent. With the line off nothing changes. A level starts about 1/25 of a second later with 6 or 7, 1/12 with both. 8K pages used: 26, 27, 48 to 89 for the painting, 28 and 29 for the music; 1 MB is enough. Hold G and H together in play for the cheats.",
       "tested": "NexClash: each of sixteen recordings (52,185 frames) and further scenes beside the original, frame by frame, with the clash fix, with Painted scenery, and with that and the music together; every note sent to the sound chip against the ST's; simulated boot. OverSpec, from the Next's Browser: with every line off the memory and the picture of the untouched game, dot for dot; every line alone and together, the twelve layouts, one and two players, GAME OVER, the names, the high scores, the cheats, no pack, 1 MB and 2 MB. The recordings were made by a program, not by a person. A test copy of 1.7 was played on a ZX Spectrum Next (KS3), 2026-12-30: good; since then only the speed chosen with F8 is given back.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps | 1.5: Painted scenery, from the .nxb beside the patch; Enhanced colours has the painted figures. | 1.6: New line Atari ST music (key 7). The opening picture is painted too: the .nxb is a new one. With Painted scenery the plain menu no longer shows for a moment before the painted one. | 1.7: All lines of the menu can be on together; 1.6 refused a third one.",
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps | 1.5: Painted scenery, from the .nxb beside the patch; Enhanced colours has the painted figures. | 1.6: New line Atari ST music (key 7). The opening picture is painted too: the .nxb is a new one. With Painted scenery the plain menu no longer shows for a moment before the painted one. | 1.7: All lines of the menu can be on together; 1.6 refused a third one. | 1.8: lines of the menu that undo each other are never on together",
       "enhanced_1": "Jack, the enemies, the balls, coins, bombs and platforms in full colour. Only sprite colours change."
     },
     "patch_proof_sha256": "11be3b14746d9901380bd527cd702763b60e9337ef2994842bb52eb9b4aecc8c",

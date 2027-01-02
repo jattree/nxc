@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       H.A.T.E.
   Publisher   Gremlin Graphics, 1989
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,6 +35,8 @@
   Pace        original (+0.75% measured)
 
   Changes     1.1: cheats added; G and H held together in play open them.
+              1.2: lines of the menu that undo each other are never on
+              together
 
   Note        New features: No tearing: ground and figures change together.
               Options on the menu, all off by default: Original look: The

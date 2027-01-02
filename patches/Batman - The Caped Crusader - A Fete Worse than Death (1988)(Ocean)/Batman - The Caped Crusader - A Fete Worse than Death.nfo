@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Batman - The Caped Crusader - A Fete Worse than Death
   Publisher   Ocean, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -40,6 +40,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.00% measured)
+
+  Changes     1.2: lines of the menu that undo each other are never on
+              together
 
   Note        Options on the menu, all off by default: Original see-through:
               The figures as in the original: the scenery shows through them;

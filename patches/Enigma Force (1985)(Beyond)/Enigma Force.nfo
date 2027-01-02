@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Enigma Force
   Publisher   Beyond, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -50,6 +50,8 @@
               the python tool only)
               1.2: accepts 1 more snapshot that differs in a few bytes of the
               start (python tool only)
+              1.3: lines of the menu that undo each other are never on
+              together
 
   Note        New features: Every person and shot in a colour of its own;
               Black outline round people and shots (option); Two pictures

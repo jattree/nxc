@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.quadrax",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "quadrax",
     "title": "Quadrax"
@@ -130,32 +130,6 @@
         "options": "unmapped"
       }
     },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "No figure outlines"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Original see-through"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "de7b6f25122697d66ef8e659970bbc6c549259a9512b1f2cadfc1681b7dceb06",
-      "coverage": {
-        "trainers": "not-applicable",
-        "palettes": "partial",
-        "options": "unmapped"
-      }
-    },
     "set-0-2": {
       "base": "enhanced",
       "sets": [
@@ -209,7 +183,6 @@
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
-        "set-0-1",
         "set-0-2"
       ]
     },
@@ -225,8 +198,7 @@
       "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-1",
-        "set-0-1"
+        "set-1"
       ]
     },
     "stream-2": {
@@ -259,7 +231,6 @@
         "set-0",
         "set-1",
         "set-2",
-        "set-0-1",
         "set-0-2"
       ],
       "assets": [
@@ -308,10 +279,11 @@
     ],
     "trainers": [],
     "option_rules": [
-      "Original see-through excludes Joystick: keys"
+      "Original see-through excludes Joystick: keys",
+      "Original see-through excludes No figure outlines"
     ],
-    "patch_version": "1.1",
-    "patch_sha256": "67dc1341f9ec3ad14eee2bf3286c75ca08c8474eb92d06def3bda84df44f891d",
+    "patch_version": "1.2",
+    "patch_sha256": "6b0d15217f20aa2a1e5664b220ea4af8c58b22bd18e59d9f7cb1c66ed5064f1b",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -332,13 +304,14 @@
     "patch_info": {
       "publisher": "Ultrasoft, 1994",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "Quadrax (1994)(Ultrasoft)(SK)_sprites",
       "nex_md5": "265b38e594dc6cf24bf69fab3aa9420f",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Joystick plays the game's keys (option). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "a666d17427268c0c7930d48f705b1bb1c58675ca91362cb34d1e4b58baad70b1",
     "patch_proof": {

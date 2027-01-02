@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pang
   Publisher   Ocean, 1990
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,6 +49,8 @@
               that of 1.2
               1.2: The opening picture is painted too
               1.1: New line Painted scenery
+              1.4: lines of the menu that undo each other are never on
+              together
 
   Note        The 128K version, one or two players, no tape or prompts. Hold G
               and H together in play for the cheats. Keys: 6 Ball colour, 7 No

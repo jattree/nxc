@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.h-a-t-e",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "h-a-t-e",
     "title": "H.A.T.E."
@@ -316,7 +316,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "b5a362ac859ea3fb81430e3d2d88e00428cadb908485a3ed4cb40aff2a466c83",
+      "banks_sha256": "5a4ff48a7dab17c0b2770867b65ecf359b50a6a7ab39b8dd4b5a753f665da268",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -579,7 +579,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "1a89bd89610fb5ba57b0189954fcf0142a3fc981a2810f0f681665d35b86ad74",
+      "banks_sha256": "1eac3227d64202d3bee98133c638f72a61c0fb2211fc40426d0d3c8fd454fbf4",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -842,275 +842,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "04567ea7b28ec2ec3c5089715cea237450f0e345cfc677a8b32d683952cecba3",
-      "coverage": {
-        "trainers": "unmapped",
-        "sprites": "partial",
-        "options": "unmapped"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "toggle",
-          "name": "Original look"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Figure outlines"
-        }
-      ],
-      "targets": [
-        "target-1",
-        "target-2",
-        "target-0"
-      ],
-      "mask": [
-        {
-          "bank": 14,
-          "offset": 512,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 1024,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 1536,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 2048,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 2560,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 3072,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 3584,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 4096,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 4608,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 5120,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 5632,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 6144,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 6656,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 7168,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 7680,
-          "length": 512
-        },
-        {
-          "bank": 14,
-          "offset": 9728,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 10240,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 10368,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 10496,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 11136,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 11392,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 13184,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 13440,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 13696,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 13952,
-          "length": 256
-        },
-        {
-          "bank": 14,
-          "offset": 14208,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 14336,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 14464,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 14592,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 14720,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 14848,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 14976,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15104,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15232,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15360,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15488,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15616,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15744,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 15872,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 16000,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 16128,
-          "length": 128
-        },
-        {
-          "bank": 14,
-          "offset": 16256,
-          "length": 128
-        },
-        {
-          "bank": 15,
-          "offset": 0,
-          "length": 384
-        },
-        {
-          "bank": 15,
-          "offset": 384,
-          "length": 512
-        },
-        {
-          "bank": 15,
-          "offset": 896,
-          "length": 512
-        },
-        {
-          "bank": 15,
-          "offset": 1408,
-          "length": 512
-        },
-        {
-          "bank": 15,
-          "offset": 1920,
-          "length": 256
-        },
-        {
-          "bank": 15,
-          "offset": 2176,
-          "length": 128
-        }
-      ],
-      "banks_sha256": "00ae9ad51803a05d0bd88d7ce81a1d3640002c04d7d12828565cfab8c3bd7fc6",
+      "banks_sha256": "d44b66c09c86517acbbb2a5ff64c2523a9564af68a15dfe6242d839193c1c54d",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -1131,8 +863,7 @@
       "description": "the figures drawn by the game itself, in the ground's colour; off by default",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-0",
-        "set-0-1"
+        "set-0"
       ]
     },
     "stream-1": {
@@ -1147,8 +878,7 @@
       "description": "a 1-pixel dark white line all round each figure, outside its black one; off by default",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
-        "set-1",
-        "set-0-1"
+        "set-1"
       ]
     },
     "game-pictures": {
@@ -1163,8 +893,7 @@
       "views": [
         "base",
         "set-0",
-        "set-1",
-        "set-0-1"
+        "set-1"
       ],
       "assets": [
         "plane-0",
@@ -1239,7 +968,6 @@
       "views": [
         "base",
         "set-0",
-        "set-0-1",
         "set-1"
       ]
     }
@@ -3571,9 +3299,11 @@
         "name": "Infinite lives"
       }
     ],
-    "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "16ac08782f7ee64c7678943529d8219a8091911b5fa137b9591ebde96000d3d5",
+    "option_rules": [
+      "Original look excludes Figure outlines"
+    ],
+    "patch_version": "1.2",
+    "patch_sha256": "502630e66c202e9033c26c240027c4463943f5726d7346fcd36e1644c00d8c01",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3595,14 +3325,14 @@
       "publisher": "Gremlin Graphics, 1989",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "h_a_t_e_1989_gremlin_graphics_sprites",
-      "nex_md5": "a2dd330203971fb8e3d59e59d0e8b19c",
+      "nex_md5": "af0b1a74640c0f67e7e0daf5c1a7b3e8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: No tearing: ground and figures change together. Options on the menu, all off by default: Original look: The figures drawn by the game itself, in the ground's colour; Figure outlines: A 1-pixel dark white line all round each figure. Hold G and H together in play for the cheats.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator",
-      "changes": "1.1: cheats added; G and H held together in play open them."
+      "changes": "1.1: cheats added; G and H held together in play open them. | 1.2: lines of the menu that undo each other are never on together"
     },
     "patch_proof_sha256": "64dd77497f7ef0d198eb82a0204a813dc91c9c131cf4e9429897ad0a525952ed",
     "patch_proof": {
