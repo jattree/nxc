@@ -833,10 +833,12 @@ class Split(Case):
         sizes.append(self.symbols["ci_size"])                                               # then the cache's check, in the menu
         sizes.append(self.symbols["look_size"])                                             # then the patching look's, into a page of its own
         sizes.append(self.symbols["nb_size"])                                               # then the pack's check, in the menu's page
+        sizes.append(self.symbols["unp_size"])                                              # then the packed game file's, into a page of its own
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
         tail = (self.symbols["pak_size"] + self.symbols["PAKSTUB_LEN"] + 4 + self.symbols["ci_size"] + self.symbols["look_size"] +
-                self.symbols["nb_size"])
-        self.assertEqual(self.symbols["FILE_NXB_AT"], len(self.binary) - self.symbols["nb_size"])
+                self.symbols["nb_size"] + self.symbols["unp_size"])
+        self.assertEqual(self.symbols["FILE_UNP_AT"], len(self.binary) - self.symbols["unp_size"])
+        self.assertEqual(self.symbols["FILE_NXB_AT"], len(self.binary) - self.symbols["nb_size"] - self.symbols["unp_size"])
         self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"] - self.symbols["cache_size"] - tail)
         self.assertEqual(self.symbols["FILE_CACHE_AT"], len(self.binary) - self.symbols["cache_size"] - tail)
         self.assertEqual(self.symbols["FILE_PAK_AT"], len(self.binary) - tail)

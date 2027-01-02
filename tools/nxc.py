@@ -32,16 +32,18 @@ WRAP_CHECK = b'NXC1-KEY'; WRAP_SIZE = 24; TARGET_FIXED = 30; KEY_ROUNDS = 16
 KIND_Z80 = 1; KIND_SNA = 2; KIND_TAP = 3; KIND_TZX = 4
 KIND_NAMES = {KIND_Z80: 'z80', KIND_SNA: 'sna', KIND_TAP: 'tap', KIND_TZX: 'tzx'}
 SNAPSHOT_KINDS = (KIND_Z80, KIND_SNA); TAPE_KINDS = (KIND_TAP, KIND_TZX)
+KIND_FILE = 5                                      # any other file, which the patch's UNP1 unpacks into a plain .tap (proposed)
+FROM_TAPE = TAPE_KINDS + (KIND_FILE,)              # the kinds whose banks come from a tape table
 LOADER_LEVEL = 3                                   # this tool does all there is; the Z80 loader is level 2
 DOT_LEVEL = 2                                      # the level of that loader, firmware/nexclash.asm
 SNA_ALONE = 'with a .sna as its only snapshot, the loader on the Next would refuse this patch, its tapes too: add a .z80 before it, or add it with add-dump --pc-only'
-OPT_TAPE = 1; OPT_TAPE_SET = 2; OPT_RULES = 4; OPT_TAPE_MAPS = 8   # OPT1 byte 1: what a patch needs besides its level
-LOADER_FLAGS = OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS   # this tool reads tapes and sets of them, keeps to OPR1, and reads byte maps
+OPT_TAPE = 1; OPT_TAPE_SET = 2; OPT_RULES = 4; OPT_TAPE_MAPS = 8; OPT_UNPACK = 16   # OPT1 byte 1: what a patch needs besides its level
+LOADER_FLAGS = OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS | OPT_UNPACK   # this tool reads tapes and sets of them, keeps to OPR1, and reads byte maps
 MAP_XOR = 1; MAP_ADD = 2; MAP_ROTATE = 3; MAP_STEPS_MAX = 8      # a byte map's steps: XOR, ADD, rotate left; at most 8 of them
 MAP_NAMES = {MAP_XOR: 'xor', MAP_ADD: 'add', MAP_ROTATE: 'rol'}
 KIND_SET = 0x80; SET_FILES_MAX = 8; FILE_SHIFT = 12; BLOCK_MASK = 0x03FF   # a target of several tape files; a copy's file index, above its block
 FIX_ONLY = 'that cheat needs the colour clash fix: it POKEs a bank the game itself does not have'
-TAPE_TAG = b'TAP1'; TAPE_TABLE_MAX = 24576; RESIDUAL_MAX = 8192; TAPE_BLOCKS_MAX = 1024   # a tape table, and the data blocks it may name
+TAPE_TAG = b'TAP1'; UNPACK_TAG = b'UNP1'; UNPACKED_TAG = b'TAP2'; TAPE_TABLE_MAX = 24576; RESIDUAL_MAX = 8192; TAPE_BLOCKS_MAX = 1024   # a tape table, and the data blocks it may name
 START_SIZE = 55; COPY_SIZE = 10; TAPE_FIXED = 2; MIN_RUN = 16        # a .z80 v2 header; one copy; a TAP1's clear head
 SCREEN_SIZES = ((1, 49152), (2, 6912), (4, 12288), (8, 12288), (16, 12288)); SCREEN_MAX = 92928; SCREEN_CHUNK = BANK
 TARGETS_MAX = 32; FILE_NAME_MAX = 127
@@ -283,6 +285,22 @@ def kind_of_name(name):
     for kind, n in KIND_NAMES.items():
         if ext == '.' + n: return kind
     raise Wrong('%s: a game file is .z80, .sna, .tap or .tzx' % name)
+
+def unpack_step():
+    """tools/unpack_step.py, loaded only for a patch or a file that needs it."""
+    import importlib.util, sys
+    if 'nxc_unpack_step' not in sys.modules:
+        spec = importlib.util.spec_from_file_location('nxc_unpack_step', os.path.join(HERE, 'unpack_step.py'))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); sys.modules['nxc_unpack_step'] = m
+    return sys.modules['nxc_unpack_step']
+
+def unpacked(recipe, game):
+    """The plain .tap a recipe makes of a game file, or Wrong."""
+    u = unpack_step()
+    try:
+        return u.unpack(recipe, game)
+    except u.Bad as e:
+        raise Wrong(str(e))
 
 def snapshot_of(game, kind):
     """The snapshot object for a dump's bytes, of the kind its target entry names."""
@@ -912,7 +930,7 @@ def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None,
     if (not chosen and not checked and not isinstance(game, FileSet) and any(matches(t, game) for t in ts)
             and not any(is_tape(t) and matches(t, game) for t in ts)): return game
     opened = check_key(f, game); kind = opened.target['kind'] & ~KIND_SET
-    if kind in TAPE_KINDS:
+    if kind in FROM_TAPE:
         snap = game_snapshot(opened, game)
         if snap.is128 and any(b > 7 for b in snap.banks) and plain_room(snap.header, snap.banks, chosen_pokes(f, chosen)):
             out = plain_nex(snap.header, snap.banks, chosen_pokes(f, chosen), dict(opened[1])[b'OPT1'][2])
@@ -990,7 +1008,7 @@ def check_file_name(name):
 def target_block(index, kind, game, nonce, master, fields):
     """One TGT1 block's data for one accepted dump, or for a FileSet, one accepted set of tape files: fields['file'] is then
     a list of their names, in order."""
-    if kind not in KIND_NAMES: raise ValueError('unknown container kind')
+    if kind not in KIND_NAMES and kind != KIND_FILE: raise ValueError('unknown container kind')
     names = fields.get('file'); names = list(names) if isinstance(names, (list, tuple)) else [str(names or '')]
     files = files_of(game, kind)
     if len(names) != len(files): raise Wrong('a set of files needs a name for each')
@@ -1040,10 +1058,10 @@ def parse_target(d):
 
 def readable(e):
     """Whether this tool reads a target entry of that kind: a single game file, or a set of tapes."""
-    return e['kind'] in KIND_NAMES or (e['kind'] & KIND_SET and e['kind'] & ~KIND_SET in TAPE_KINDS)
+    return e['kind'] in KIND_NAMES or e['kind'] == KIND_FILE or (e['kind'] & KIND_SET and e['kind'] & ~KIND_SET in TAPE_KINDS)
 
 def is_tape(e):
-    return (e['kind'] & ~KIND_SET) in TAPE_KINDS
+    return (e['kind'] & ~KIND_SET) in TAPE_KINDS or e['kind'] == KIND_FILE
 
 def matches(e, game):
     """Whether a game's file, or set of files, has the kinds' count and lengths a target entry names."""
@@ -1320,17 +1338,21 @@ def options_for(kinds, screen=False):
     """OPT1's level and flags. The level is worked out from the snapshot targets alone; with none, the tape flag is set, and
     with only sets of tape files (a kind with KIND_SET), the sets' flag too."""
     snaps = [k for k in kinds if k in SNAPSHOT_KINDS]
-    flags = (0 if snaps else OPT_TAPE) | (OPT_TAPE_SET if all(k & KIND_SET for k in kinds) else 0)
+    plain = [k for k in kinds if k != KIND_FILE]       # with no other target, only a loader that unpacks can play it
+    flags = (0 if snaps else OPT_TAPE) | (OPT_TAPE_SET if plain and all(k & KIND_SET for k in plain) else 0) | (0 if plain else OPT_UNPACK)
     return (3 if snaps and KIND_Z80 not in snaps else 2 if screen else 1), flags
 
-def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_maps=None, pc_only=False):
+def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_maps=None, pc_only=False, recipe=None):
     """The patch accepting one more dump. known_game unlocks it. Refused unless the new dump rebuilds the same .nex, byte
     for byte; only the banks matter, as the .nex carries its own start-up state.
     A tape joins the TAP1 of a tape it rebuilds the same banks with, which changes only that block's clear head. Otherwise
     it gets a TAP1 of its own, under the next stream index, made from the known dump's banks and start state: its extra
     banks must be wholly on the new tape. tape_maps: the new tape's byte maps, as make takes them; a table that uses one
     sets OPT1's byte-map flag, which stays set. Refused too if the loader on the Next takes the patch and would no longer:
-    one .sna beside tapes alone makes it level 3, and that loader then refuses its tapes as well; pc_only allows it."""
+    one .sna beside tapes alone makes it level 3, and that loader then refuses its tapes as well; pc_only allows it.
+    recipe: for a KIND_FILE dump, the plain bytes of its unpack recipe (unpack_step.recipe): it joins as a tape does, by the
+    .tap the recipe makes of it, its table in a TAP2 and its recipe in a UNP1 of the same stream index."""
+    if (recipe is not None) != (kind == KIND_FILE): raise Wrong('an unpack recipe is for a file of no other kind, which needs one')
     opened = check_key(f, known_game); st, bl = opened[:2]
     have = targets(f)
     if len(have) >= TARGETS_MAX: raise Wrong('a patch can accept at most %d dumps' % TARGETS_MAX)
@@ -1365,6 +1387,7 @@ def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_ma
         if i == last: out.append([b'TGT1', entry])
     mapped = False
     if kind in TAPE_KINDS: out, mapped = add_tape_table(out, st, opened, known_game, new_game, kind, len(have), residual_max, tape_maps)
+    elif kind == KIND_FILE: out, mapped = add_tape_table(out, st, opened, known_game, unpacked(recipe, new_game), KIND_TAP, len(have), residual_max, tape_maps, recipe)
     elif tape_maps: raise Wrong('tape maps are for a tape target')
     kinds = [t['kind'] for t in have] + [kind | (KIND_SET if isinstance(new_game, FileSet) else 0)]
     for e in out:
@@ -1383,12 +1406,12 @@ def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_ma
     if not same: raise Wrong('that dump does not rebuild the same banks')
     return made
 
-def add_tape_table(out, st, opened, known_game, new_game, kind, index, residual_max=None, maps=None):
+def add_tape_table(out, st, opened, known_game, new_game, kind, index, residual_max=None, maps=None, recipe=None):
     """(the blocks, whether a table it made has byte maps), with tape target index given a TAP1: a place in one that
-    rebuilds the known dump's banks, or a new one."""
-    known = game_snapshot(opened, known_game)
+    rebuilds the known dump's banks, or a new one. recipe: new_game is what it made, and the table a TAP2 with its UNP1."""
+    known = game_snapshot(opened, known_game); tag = TAPE_TAG if recipe is None else UNPACKED_TAG
     for n, (t, d) in enumerate(out):
-        if t != TAPE_TAG: continue
+        if t != TAPE_TAG or recipe is not None: continue
         e = parse_tap1(d)
         try:
             fits = len(e['targets']) < TARGETS_MAX and TapeSnapshot(new_game, kind, tape_table_of(st, e)).banks == known.banks
@@ -1407,11 +1430,12 @@ def add_tape_table(out, st, opened, known_game, new_game, kind, index, residual_
         raise Wrong('%d bytes of the start state are not on that tape' % made['residual'])
     if len(table) > TAPE_TABLE_MAX or TapeSnapshot(new_game, kind, table).banks != known.banks:
         raise Wrong('that tape does not hold what the patch takes from tape')
-    streams = [parse_tap1(d)['stream'] for t, d in out if t == TAPE_TAG]
+    streams = [parse_tap1(d)['stream'] for t, d in out if t == tag]
     stream = max(streams) + 1 if streams else 0
     if stream > 255: raise Wrong('a patch can have at most 256 tape tables')
-    at = max(n for n, (t, _) in enumerate(out) if t in (TAPE_TAG, b'SIT1')) + 1
-    out.insert(at, [TAPE_TAG, bytes((stream, 1, index)) + st.block(TAPE_TAG, stream)(zx0(table))])
+    at = max(n for n, (t, _) in enumerate(out) if t in (TAPE_TAG, UNPACKED_TAG, b'SIT1')) + 1
+    out.insert(at, [tag, bytes((stream, 1, index)) + st.block(tag, stream)(zx0(table))])
+    if recipe is not None: out.insert(at, [UNPACK_TAG, bytes((stream, 1, index)) + st.block(UNPACK_TAG, stream)(zx0(recipe))])
     return out, made['maps'] > 0
 
 def parse_tap1(d):
@@ -1419,19 +1443,22 @@ def parse_tap1(d):
     if len(d) < TAPE_FIXED or not 1 <= d[1] <= TARGETS_MAX or len(d) <= TAPE_FIXED + d[1]: raise Wrong('a tape block is damaged')
     return dict(stream=d[0], targets=list(d[TAPE_FIXED:TAPE_FIXED + d[1]]), data=d[TAPE_FIXED + d[1]:])
 
-def tape_table_of(st, e):
-    """A parsed TAP1 block's table, decrypted and decoded."""
-    return unzx0(st.block(TAPE_TAG, e['stream'])(e['data']), TAPE_TABLE_MAX)
+def tape_table_of(st, e, tag=TAPE_TAG):
+    """A parsed TAP1 block's table, decrypted and decoded; or a TAP2's, or a UNP1's recipe."""
+    return unzx0(st.block(tag, e['stream'])(e['data']), TAPE_TABLE_MAX)
 
 def game_snapshot(opened, game):
     """The banks and paging of the game opened, as a snapshot object: from its TAP1 for a tape."""
     kind = opened.target['kind'] & ~KIND_SET
-    if kind not in TAPE_KINDS: return snapshot_of(game, kind)
-    for t, d in opened[1]:
-        if t == TAPE_TAG:
-            e = parse_tap1(d)
-            if opened.target['index'] in e['targets']: return TapeSnapshot(game, kind, tape_table_of(opened[0], e))
-    raise Wrong('this patch file is damaged')
+    if kind not in FROM_TAPE: return snapshot_of(game, kind)
+    def mine(tag):
+        for t, d in opened[1]:
+            if t == tag:
+                e = parse_tap1(d)
+                if opened.target['index'] in e['targets']: return tape_table_of(opened[0], e, tag)
+        raise Wrong('this patch file is damaged')
+    if kind == KIND_FILE: return TapeSnapshot(unpacked(mine(UNPACK_TAG), game), KIND_TAP, mine(UNPACKED_TAG))
+    return TapeSnapshot(game, kind, mine(TAPE_TAG))
 
 def blocks(f):
     """The nonce and blocks, or Wrong: every length is checked against the file."""
@@ -1786,12 +1813,14 @@ def check_structure(bl):
     if opt[0] > LOADER_LEVEL or opt[1] & ~LOADER_FLAGS: raise Wrong('this patch needs a newer loader')
     if len(d[b'OUT1']) != 8: raise Wrong('the output block has the wrong length')
     count = kinds = snaps = singles = 0; tapes = set(); served = []; streams = set()
+    packed = set(); unpacks = {UNPACK_TAG: ([], set()), UNPACKED_TAG: ([], set())}
     for t, data in bl:
         if t == b'TGT1':
             e = parse_target(data)
             if e['index'] != count or count >= TARGETS_MAX: raise Wrong('a target block is out of place')
-            count += 1; kinds += readable(e); snaps += e['kind'] in SNAPSHOT_KINDS; singles += e['kind'] in KIND_NAMES
-            if is_tape(e) and readable(e): tapes.add(e['index'])
+            count += 1; kinds += readable(e); snaps += e['kind'] in SNAPSHOT_KINDS; singles += e['kind'] in KIND_NAMES or e['kind'] == KIND_FILE
+            if e['kind'] == KIND_FILE: packed.add(e['index'])
+            elif is_tape(e) and readable(e): tapes.add(e['index'])
         elif t == b'TRN1': parse_trn1(data)
         elif t in (SET_TAG, BIG_TAG):
             index = parse_set(data, t == BIG_TAG)['stream']
@@ -1801,9 +1830,16 @@ def check_structure(bl):
             e = parse_tap1(data)
             if e['stream'] in streams: raise Wrong('a tape block repeats a stream index')
             streams.add(e['stream']); served += e['targets']
+        elif t in unpacks:
+            e = parse_tap1(data); named, used = unpacks[t]
+            if e['stream'] in used: raise Wrong('an unpack block repeats a stream index')
+            used.add(e['stream']); named += e['targets']
     if not kinds: raise Wrong('this patch needs a newer loader' if count else 'a required block is missing or repeated')
     if b'SCR1' in tags and opt[0] < 2: raise Wrong('a patch with a loading screen must say level 2 or above')
     if len(served) != len(set(served)) or set(served) != tapes: raise Wrong('a tape block does not match the tape targets')
+    if any(len(x) != len(set(x)) or set(x) != packed for x, _ in unpacks.values()): raise Wrong('an unpack block does not match the packed targets')
+    if packed and len(packed) == count and not opt[1] & OPT_UNPACK: raise Wrong('a patch with only packed targets must say so in its options block')
+    if opt[1] & OPT_UNPACK and len(packed) != count: raise Wrong('the options block says every target is packed, and not every one is')
     if tapes and not snaps and not opt[1] & OPT_TAPE: raise Wrong('a patch with only tape targets must say so in its options block')
     if kinds and not singles and not opt[1] & OPT_TAPE_SET: raise Wrong('a patch with only sets of tape files must say so in its options block')
     if tags.count(RULES_TAG) > 1: raise Wrong('the option rules block is repeated')
@@ -3308,6 +3344,7 @@ def run(argv):
         ap.add_argument('--zxdb', help='its ZXDB entry'); ap.add_argument('--title')
         ap.add_argument('--source', help='as for make')
         ap.add_argument('--residual-max', type=int, help='for a tape: as for make')
+        ap.add_argument('--unpack', metavar='RECIPE', help='for a packed file of any kind: the unpack recipe that makes a plain tape of it (tools/unpack_step.py)')
         ap.add_argument('--known-also', action='append', default=[], metavar='TAPE', help='a further file of the known release; repeatable, in order')
         ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the new release; repeatable, in order')
         ap.add_argument('--tape-map', action='append', default=[], metavar='BLOCK=STEPS', help='for a tape: as for make')
@@ -3316,8 +3353,9 @@ def run(argv):
         refuse_same(a.output, a.known, a.new, *a.known_also, *a.also)
         fields = dict(file=a.file or os.path.basename(a.new), zxdb_entry=a.zxdb, title=a.title, source=a.source)
         if a.also: fields['file'] = [fields['file']] + [os.path.basename(x) for x in a.also]
-        f = add_target(read_file(a.patch), game_arg(a.known, a.known_also), game_arg(a.new, a.also), kind_of_name(a.new), fields, a.residual_max,
-                       tape_maps_of(a.tape_map) or None, a.pc_only)
+        recipe = read_file(a.unpack) if a.unpack else None
+        f = add_target(read_file(a.patch), game_arg(a.known, a.known_also), game_arg(a.new, a.also), KIND_FILE if recipe is not None else kind_of_name(a.new), fields, a.residual_max,
+                       tape_maps_of(a.tape_map) or None, a.pc_only, recipe)
         with open(a.output, 'wb') as g: g.write(f)
         print('accepts', len(targets(f)), 'dumps; wrote', a.output, len(f), 'bytes')
         return
@@ -3349,7 +3387,7 @@ def run(argv):
     print('needs', memory_text(dict(blocks(f)[1]).get(b'OPT1', bytes(3))[2:3][0] if len(dict(blocks(f)[1]).get(b'OPT1', b'')) == 3 else 0))
     print_rejects(f)
     for t in targets(f):
-        print('accepts ' + ' + '.join('%s, %s, %d bytes' % (nm, KIND_NAMES.get(k_, 'unknown kind'), n_) for nm, k_, n_ in t['files']))
+        print('accepts ' + ' + '.join('%s, %s, %d bytes' % (nm, 'packed file' if k_ == KIND_FILE else KIND_NAMES.get(k_, 'unknown kind'), n_) for nm, k_, n_ in t['files']))
     for t, d in blocks(f)[1]:
         if t in (b'INF1', b'PRF1'): print(d.decode(errors='replace'), end='')
     if a.game or a.output:

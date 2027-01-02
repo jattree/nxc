@@ -130,7 +130,7 @@ class BuildCache(unittest.TestCase):
         self.assertEqual(card[NEX], self.want("", patch=patch2, game=self.tzx))
         _, card = self.start(card, built=False)
         date = next(l for l in (T.ROOT / "firmware" / "nexclash.asm").read_text().splitlines() if "define  LOADER_DATE" in l)
-        binary, symbols = H.assemble([(date, date.replace('"26.', '"27.'))])
+        binary, symbols = H.assemble([(date, date.replace('LOADER_DATE "2', 'LOADER_DATE "9'))])
         _, card = self.start(card, binary=binary, symbols=symbols, built=True)
         _, card = self.start(card, binary=binary, symbols=symbols, built=False)
         _, card = self.start(card, built=True)              # and back

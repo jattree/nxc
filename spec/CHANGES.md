@@ -6,6 +6,15 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## Proposed: a packed game file (`TGT1` kind 5, `UNP1`, `TAP2`)
+
+- **What:** a target that is any single file, which the patch's own small unpacker turns into a plain tape
+  ([NXC-FORMAT.md](NXC-FORMAT.md), "UNP1 and TAP2").
+- **Reader needs:** `OPT1` bit 4, set only when every target is a packed file. In any other patch, a loader that does not
+  know the blocks skips them and takes the other targets.
+- **The dot command, `tools/nxc.py`:** both do it (`nxc.py add-dump --unpack RECIPE`).
+- **Stubs, vectors:** none changed. `tests/test_nexclash_unpack.py` has a made-up packed game.
+
 ## 26.12.xx: the check mark (`INF1` `mark`)
 
 - **What:** one optional `INF1` key ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1"), `mark=beta|bronze|silver|gold`: how well

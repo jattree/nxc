@@ -85,6 +85,8 @@ An extra block must never be required to play. A patch that truly needs more tha
 | `SET2` | no, zero or more | yes, after its name and the heads of its chunks | One choice of a kind: a colour set, a language |
 | `TRN1` | no, zero or more | no | One trainer: its name and its POKEs |
 | `TAP1` | one for each group of tape targets | yes, after its first 2 + n bytes | How one or more tapes become the game's banks |
+| `UNP1` | one for each `TAP2` (proposed) | yes, after its first 2 + n bytes | How a packed game file is unpacked into a plain tape |
+| `TAP2` | one for each group of packed files (proposed) | yes, after its first 2 + n bytes | As `TAP1`, for the tape an `UNP1` makes |
 | `HLP1` | no, once | no | Help for the menu's lines |
 | `OPR1` | no, once | no | Which options go together; it also lifts the limit of two at once of a loader before 26.12.31 |
 | `SET3` | no, zero or more, all of one kind | yes, after its name, its banks, its table's indices and the heads of its chunks | A choice that needs more memory than the base: banks of its own, and the most memory the game needs with it |
@@ -111,7 +113,7 @@ These names and their rules are reserved. They are not defined further, and no t
 
 Also reserved: `SET2` kind 5, a game speed, with rules below. It is a kind of an existing block, not a block of its own.
 
-Custom loaders are not part of this standard. A game that needs one is out of scope, and a per-game adapter belongs in the engine that made the build.
+Custom loaders are not part of this standard. A game that needs one is out of scope, and a per-game adapter belongs in the engine that made the build. The one exception, proposed below, is a packed game file, whose unpacker the patch brings itself: see "UNP1 and TAP2".
 
 ### OPT1
 
@@ -123,7 +125,8 @@ Exactly 3 bytes. Byte 0: the loader level this patch needs. Byte 1: flags, each 
 | Bit 1 | Read targets of several tape files, below | Every target it has is a set of files |
 | Bit 2 | Keep to `OPR1`'s rules | A reader without `OPR1` could make a combination its rules forbid that it would not refuse: see "OPR1" |
 | Bit 3 | Read byte maps in a `TAP1` table, below | A `TAP1` table it has holds byte maps |
-| Bits 4 to 7 | Reserved, 0 | |
+| Bit 4 | Unpack packed game files, with `UNP1` and `TAP2`, below (proposed) | Every target it has is a packed file |
+| Bits 5 to 7 | Reserved, 0 | |
 
 A patch with only tape targets that does not set bit 0 is damage, and so is one whose targets are all sets of files that does not set bit 1. A patch that also accepts the game in one file leaves bit 1 clear, since a loader without sets can use that entry. Tapes are a flag and not a level because levels are a ladder, each including those below, and a loader that reads tapes need not read `.sna` or write snapshots. A loader older than this flag sees it set and refuses, as it should; one that skipped it would find no target it could read, and say the same.
 
@@ -159,7 +162,7 @@ One block per accepted dump, at least 1 and at most 32. The most was set by meas
 | Offset | Size | Field |
 |---|---|---|
 | 0 | 1 | Index: its place among the file's `TGT1` blocks, from 0 |
-| 1 | 1 | Kind: 1 `.z80`, 2 `.sna`, 3 `.tap`, 4 `.tzx` |
+| 1 | 1 | Kind: 1 `.z80`, 2 `.sna`, 3 `.tap`, 4 `.tzx`; proposed, 5, any other single file, which an `UNP1` unpacks |
 | 2 | 4 | The file's length in bytes |
 | 6 | 24 | Key wrap, encrypted: the ASCII text `NXC1-KEY`, then the 16-byte master key |
 | 30 | | Text, or for a set of files the fields below, then text |
@@ -771,6 +774,31 @@ The tail's bytes stay in the game's memory, so a writer checks the start leaves 
 | `tools/nxc.py` | Yes: `--original`, refused with `--ram 1mb` for a bank above 47 |
 | `firmware/nexclash.asm` | Yes: `/tmp/NEXCLASH.NEX`, `%x` 1; refused as `Needs more RAM` on a machine without its highest bank |
 
+### UNP1 and TAP2: a packed game file (proposed)
+
+For a dump whose bytes are the game's, but packed by a program no byte map covers, such as a loose disk file that unpacks itself. Its target is `TGT1` kind 5: a single file of any format, found and keyed by its length and the key wrap as any target is, never by its format. The patch carries a **recipe** with a small unpacker of its own. A reader lays parts of the player's file out in memory, runs the unpacker, and has a plain `.tap`; from there on everything is as `TAP1` says, with a table kept in a `TAP2`.
+
+`UNP1` and `TAP2` each have `TAP1`'s clear head (stream index, n, n target indices), then ZX0-compressed data encrypted under their own tag with the stream index. Every kind 5 target is in exactly one `UNP1` and one `TAP2`, and neither names any other target; anything else is damage. An `UNP1` and a `TAP2` that serve one target need not have one stream index, though `tools/nxc.py` writes them so. `TAP2`'s data is a `TAP1` table. `UNP1`'s is the recipe, at most 8,192 bytes once decompressed:
+
+| Size | Field |
+|---|---|
+| 1 | Method: 1. Any other needs a newer loader |
+| 1 | The number of 8K work pages, 1 to 24. They start as zeros |
+| 1, then 8 each | Placements: 3 bytes offset in the player's file, 2 bytes length, 1 byte page, 2 bytes offset in the page |
+| 1, then 5 + length each | Pieces: 1 byte page, 2 bytes offset, 2 bytes length, then the patch's own bytes: the unpacker |
+| 1, then 16 each | Runs: 6 bytes, the pages at 0x4000, 0x6000, 0x8000, 0xA000, 0xC000 and 0xE000 (255 for none), then AF, BC, DE, HL and the address to call |
+| 1, then 5 each | Outputs: 1 byte page, 2 bytes offset, 2 bytes length. Each is one data block of the plain tape, in order |
+
+Each list starts with its count. No part crosses a page's end. The placements are made, then the pieces, then the runs in order, each ending in `RET`.
+
+**What the unpacker may do.** It uses A, F, BC, DE and HL, the pages its run maps, and 32 bytes of stack. It touches no other register, no port, no ROM and no interrupt. `tools/unpack_step.py` runs every recipe on a small Z80 model that refuses anything else, and stops at 40 million instructions, so a writer meets a fault before a player does. A loader on the Next does not police it: the code is the patch author's, as a build's own code is, it is covered by the keyed check, and it runs only after that check.
+
+**What a patch may carry.** The unpacker is the patch author's own code, never the game's or the packer's. What the unpacked tape does not hold is carried in the `TAP2`'s sites, under the same 8,192-byte rule as a tape's.
+
+**Older loaders** skip kind 5, `UNP1` and `TAP2`, and take the patch's other targets as before, so a patch sets bit 4 only when it has no other kind of target. A bit 4 on any other patch is damage to `tools/nxc.py`.
+
+**`firmware/nexclash.asm`** does this in a part of its own, 956 bytes at the file's end, read only for such a target. It takes the work pages and one more from NextZXOS, writes the plain tape as `/tmp/NXCUNP.TAP`, gives the pages back, goes on with that file as the game, and deletes it at the end.
+
 ## The keys and streams
 
 Every patch has a fresh random 16-byte master key and a fresh random 16-byte nonce. This block is the definition, and `tests/test_vectors.py` runs it as written against the vectors in `tests/vectors/`:
@@ -1178,7 +1206,7 @@ written whole. The stub itself checks nothing, as `.nexload` does not.
 ## Limits of version 1
 
 - **Listed files only.** A dump is found under any name, but one byte different from every listed dump is refused. Accepting another dump means adding an entry for it, with its bytes in hand.
-- **Snapshots, and plain tapes.** `.z80`, `.sna` for tools, and `.tap` and `.tzx` whose game is in data blocks as it runs. A tape that decrypts or unpacks its game as it loads has no start a copy table can make from it, and is refused by the 8,192-byte rule. Other snapshot formats, `.szx` among them, are not targets.
+- **Snapshots, and plain tapes.** `.z80`, `.sna` for tools, and `.tap` and `.tzx` whose game is in data blocks as it runs. A tape that decrypts or unpacks its game as it loads has no start a copy table can make from it, and is refused by the 8,192-byte rule, unless the patch brings an unpacker for it ("UNP1 and TAP2", proposed). Other snapshot formats, `.szx` among them, are not targets.
 - **Rebuilding is not proof of playing.** An exact rebuild shows the file is identical to the original build. It says nothing that the build's own testing did not.
 - **Multi-load games** are the engine's to hook. `TAP1` can place every block of a tape in memory for a build, and that is all it does.
 
