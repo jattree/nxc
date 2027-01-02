@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Harrier Attack!
   Publisher   Durell, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,21 @@
   File        Harrier Attack! (1983)(Durell)(16K)[cr].tap
   MD5         f2848396924e097a22f418c22e3e11f8
 
+  File        Harrier Attack! (1983)(Durell)(16K).z80
+  MD5         cb801f48c9ce049274685b6d0d7f7be0
+
+  File        Harrier Attack! (1983)(Durell Software)(16K).z80
+  MD5         1fcc66319e2d8a24f8e04e2a63d30aa1
+
+  File        Harrier Attack! (1983)(Durell Software)(16K).sna
+  MD5         72f7074679d8706a49a1a42f47d6819b
+
+  File        Harrier Attack! (1983)(Durell)(16K)[a].z80
+  MD5         b81475a06dd75b9c48eea8c88e74741d
+
+  File        Harrier Attack! (1983)(Durell Software)(16K)[a].sna
+  MD5         52dfa02f6d96665289db02fb9de050ca
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -45,6 +60,8 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Changes     1.1: cheats added; G and H held together in play open them.
+              1.2: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Planes pass behind the clouds and show through
               gaps; The Harrier no longer flickers as the land scrolls; Crash

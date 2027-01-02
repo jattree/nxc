@@ -7,14 +7,24 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pippo
   Publisher   Mastertronic, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Pippo (1986)(Mastertronic).z80
   MD5         ba013e4dd402d3c216aecc90811252e9
   Source      TOSEC, ZXDB
+
+  File        Pippo (1986)(Mastertronic) [2].z80
+  MD5         996f773cd886ed666352cea463628383
+
+  File        Pippo (1986)(Mastertronic).sna
+  MD5         0de8f3a5aa368cd1d8b200dd4d8e30ca
+
+  File        Pippo (1986)(Mastertronic)[a].z80
+  MD5         e11074fbbe12423f03136c239407257c
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -25,6 +35,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Smooth movement, one pixel a frame. Pippo and the
               things on the board are hardware sprites in fixed colours; the

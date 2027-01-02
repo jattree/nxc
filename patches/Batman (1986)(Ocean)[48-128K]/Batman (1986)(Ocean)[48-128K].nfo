@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Batman
   Publisher   Ocean, 1986
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -65,6 +65,9 @@
   File        Batman (1986)(Ocean Software Ltd)(48K-128K).sna
   MD5         07ffc27b692efc700c2ced36a8505d5a
 
+  File        Bat Man (1986)(Ocean)(48K-128K)[a].tap
+  MD5         aa056d0cd4f890bcae83089420d804a0
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -92,6 +95,8 @@
               the python tool only)
               1.5: G and H held together in play open the cheats.
               1.6: accepts 7 more known dumps
+              1.7: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Batman draws each room in a single ink, so the original display
               has no colour clash and the default keeps it. Enhanced draws the

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormlord
   Publisher   Hewson Consultants, 1989
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,9 @@
   File        Stormlord (1989)(Hewson Consultants)(48K-128K)(Side A)[SpeedLock
               7].tzx
   MD5         3db5ea7f0f78f47a138d62b1483651fd
+
+  File        Stormlord (1989)(Hewson Consultants)(48K-128K)[a2].tzx
+  MD5         249a93a5803dd41182d5cc1a885a1867
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -60,6 +63,8 @@
               the python tool only)
               1.3: G and H held together in play open the cheats.
               1.4: accepts 3 more known dumps
+              1.5: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Keys: at the title 1 keyboard (then press the keys you want for
               each move), 2 Interface II, 3 Kempston; fire starts. Everything

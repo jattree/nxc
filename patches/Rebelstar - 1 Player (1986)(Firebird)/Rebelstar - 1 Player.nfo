@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rebelstar - 1 Player
   Publisher   Firebird, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,9 @@
   File        Rebelstar - 1 Player (1986)(Firebird)[a].z80
   MD5         49f4216327d7d6effbcfccad54197413
 
+  File        Rebelstar - 1 Player (1986)(Firebird)[a2].z80
+  MD5         681df4510729f2956a79c85bff5393cb
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -52,6 +55,8 @@
   Changes     1.1: accepts 3 more snapshots that differ in a few bytes of the
               start (python tool only)
               1.2: cheats added; G and H held together in play open them.
+              1.3: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Faster computer turns (option). Hold G and H
               together in play for the cheats.

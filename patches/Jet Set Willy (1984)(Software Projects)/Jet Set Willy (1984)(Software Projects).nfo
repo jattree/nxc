@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jet Set Willy
   Publisher   Software Projects, 1984
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -61,6 +61,21 @@
   File        Jet Set Willy (1984)(Software Projects Ltd).z80
   MD5         9b26990fa230e4b91da17814f5d3d710
 
+  File        Jet Set Willy (1984)(Software Projects Ltd)(John Elliott).z80
+  MD5         6274a391af916238c00d67732d6d1d34
+
+  File        Jet Set Willy (1984)(Software Projects)[a2].tap
+  MD5         9ee33beba03f5a93a5c06fa80700db9e
+
+  File        Jet Set Willy (1984)(Software Projects)[cr][a].z80
+  MD5         055abea9705feb430e9d5832336905c7
+
+  File        Jet Set Willy (1984)(Software Projects)[cr][a2].z80
+  MD5         b187c18751cc896f145d7fdb6607d854
+
+  File        Jet Set Willy (1984)(Software Projects)[f].sna
+  MD5         b79697876df0d2afde92979fea40ecf9
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -81,6 +96,8 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 8 more known dumps
+              1.6: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: Q and W (and the top row) left and right, SPACE jumps,
               ENTER starts. Starts at the title with no colour code to type.

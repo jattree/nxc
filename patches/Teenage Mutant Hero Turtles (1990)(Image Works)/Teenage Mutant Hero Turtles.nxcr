@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.teenage-mutant-hero-turtles",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "teenage-mutant-hero-turtles",
     "title": "Teenage Mutant Hero Turtles"
@@ -97,6 +97,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Image Works, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Teenage Mutant Hero Turtles (1990)(Image Works)[Cracked].z80",
+          "kind": "z80",
+          "size": 41784,
+          "sha256": "dc5e8673747bdf3b656a13271ac512532d25463ac38711c8501742b6279158cb"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Image Works, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Teenage Mutant Hero Turtles (1990)(Image Works)[Cracked].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "ed4eeb2d52098802895ff2a68c03df38b6aa71950f790d44bd876bd92a8b1bab"
+        }
+      ]
     }
   },
   "views": {
@@ -127,7 +151,9 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "e476a9b889f32e228f70d6395afe56becf86881d32fa60f5e1eb9e154c9d0ddb",
@@ -154,7 +180,9 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "551248b37e2ee9714636f56c5f48db3ee802303edd127a5a37828b3e118d39e4",
@@ -173,6 +201,30 @@
       ],
       "mask": [],
       "banks_sha256": "cf16184646a01adbb2c1cf4c86e416929565c8772e9314b31aabcb1adaaf2ce9",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "f4912bb3679d5e24d2a24359206274174247ba516ecef08327dcc117faa58708",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "110504c2247755e86e5dc135ebf0738299d7d5e2d891a1c53f9499e57b2249d7",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -3081,8 +3133,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "fbc749a889ed861cf9539b340d78deffa81714ce0dd414603a11b329618f3d25",
+    "patch_version": "1.3",
+    "patch_sha256": "824039c7f992c208a67f92b516c8bffa7eec0f545547218f079c48c741160238",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3103,7 +3155,7 @@
       "publisher": "Image Works, 1990",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "teenage_mutant_hero_turtles_sprites",
       "nex_md5": "67fb750ed40b622c0125fd365ba83b02",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -3111,7 +3163,7 @@
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Played in an emulator with a recorded game, with and without it: the bar stays full, without it one block is left. Off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.2: G and H held together in play open the cheats. Pause is on S in place of H."
+      "changes": "1.2: G and H held together in play open the cheats. Pause is on S in place of H. | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "7be4baabe2515936d637ef2cfcfddc42d910eda87a58b79251a7693dcb4c6603",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Denizen
   Publisher   Players, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,9 @@
   File        Denizen (1988)(Players)(128K)[a].tzx
   MD5         cd28849c5919d3778fa1a03cd36a3d7f
 
+  File        Denizen (1988)(Players)(48K-128K).tap
+  MD5         53f5bacdd7a02fc82a55d58fedcca6ca
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -33,6 +36,8 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Changes     1.1: cheats added; G and H held together in play open them.
+              1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Aliens magenta, explosions and gun flame red;
               Aliens and robot lose their colours in dark rooms. Pictures:

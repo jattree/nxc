@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Green Beret
   Publisher   Imagine, 1986
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -50,6 +50,9 @@
 
   File        Green Beret (1986)(Imagine)(128K).z80
   MD5         b742f799582afea8c1a7574c80daed50
+
+  File        Green Beret (1986)(Imagine).sna
+  MD5         740b3b0209a45660e5bd64975f36e003
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any

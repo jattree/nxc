@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ikari Warriors
   Publisher   Elite Systems, 1988
-  Version     1.10
+  Version     1.11
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -50,6 +50,9 @@
   File        Ikari Warriors (1988)(Elite Systems)(48K-128K)[a].z80
   MD5         c22bb34cc99a37027f93bdcb592fcb2b
 
+  File        Ikari Warriors (1988)(Elite Systems)(48K-128K).sna
+  MD5         ca30939ec5d443b12edb62183072ce18
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -84,6 +87,8 @@
               1.8: G and H held together in play open the cheats.
               1.9: accepts 4 more known dumps
               1.10: the G+H menu no longer uses memory the game needs.
+              1.11: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Figures keep the original silhouettes, with no added outline.
               The supported 48K snapshot has no AY music. The game reads a few

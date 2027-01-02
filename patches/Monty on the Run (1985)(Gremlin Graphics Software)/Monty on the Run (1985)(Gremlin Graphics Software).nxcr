@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.monty-on-the-run-1985-gremlin-graphics-software",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "monty-on-the-run",
     "title": "Monty on the Run"
@@ -145,6 +145,54 @@
           "sha256": "a16244b14841361521c587e2dcc2f66870983b0404f7bd78b4bd1f0993976c89"
         }
       ]
+    },
+    "target-11": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty on the Run (1985)(Gremlin Graphics)(Side A).tzx",
+          "kind": "tzx",
+          "size": 56726,
+          "sha256": "d8f594a21fad9e712cd351cf57ea59de6d31282099bc09508087d3bed1720950"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty on the Run (1985)(Gremlin Graphics)(Side B).tzx",
+          "kind": "tzx",
+          "size": 56726,
+          "sha256": "476d56e90b13b16086e21198393678cc8bc6a036602c9ad512909184983a9e4c"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Kixx, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty on the Run (1985)(Kixx)[re-release].tzx",
+          "kind": "tzx",
+          "size": 56593,
+          "sha256": "0b54e64fb2d9e1b60847f82a3f00efb2aa4006cc56eb1133bccc676401a3b05e"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty On The Run (1985)(Gremlin Graphics)[a4].tzx",
+          "kind": "tzx",
+          "size": 56713,
+          "sha256": "acb875c7a10192eeb2c914a79f26f9e9a536df45c454b89f74142e708b0b1d2f"
+        }
+      ]
     }
   },
   "views": {
@@ -158,7 +206,11 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "e3e390e428e6c165684c13b016663cb23cc163b2ca21f889b4cfadb06b04e085",
@@ -181,7 +233,11 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "f16d670bf4840f2ded26d44e1646cdda175171c03ebcc307c020db84b9c1acd6",
@@ -265,7 +321,11 @@
           "target-7": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
           "target-8": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
           "target-9": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
-          "target-10": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1"
+          "target-10": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-11": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-12": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-13": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-14": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1"
         }
       },
       "spans": []
@@ -305,8 +365,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "996b179deb84d94262b109ab8301fc9c1f1c76668f3e9597c83752396dfcf7ea",
-    "patch_version": "1.5",
+    "patch_sha256": "bf1708caa653f5a8d92613afa0c0e3a6187312d76ba31ff994c3aa6e1d2053bc",
+    "patch_version": "1.6",
     "sets": [],
     "trainers": [
       {
@@ -349,14 +409,14 @@
     "patch_info": {
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "Monty on the Run 1.1 with startup, menu and platform repairs",
       "nex_md5": "9e3c221c5322cafe4f5f6d6f62bf68d8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Use joystick down to select Play The Game, then fire. Monty and the four creatures use hardware sprites. Hold G and H together in play for the cheats.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives counter's JR NZ made JR, the monster collision test's first byte made RET, the water tile range test's CP 215 made CP 0, the crusher routine's RET Z made RET. The archive's Infinite Shields pokes a data byte that could not be tied to the shields and is left out.",
       "tested": "Cold boot into The House in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good.",
-      "changes": "1.3: Restores the bit-shifted end of the target snapshot, including the player drawing buffers and room font. Menus read short presses. Monty draws in front of the cyan checkerboard steps. | 1.4: G and H held together in play open the cheats. | 1.5: accepts 7 more known dumps"
+      "changes": "1.3: Restores the bit-shifted end of the target snapshot, including the player drawing buffers and room font. Menus read short presses. Monty draws in front of the cyan checkerboard steps. | 1.4: G and H held together in play open the cheats. | 1.5: accepts 7 more known dumps | 1.6: accepts 4 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "emulator": "Cold start from the game menu into The House in OverSpec.",

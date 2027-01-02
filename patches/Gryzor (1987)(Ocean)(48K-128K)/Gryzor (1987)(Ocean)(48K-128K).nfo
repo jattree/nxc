@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gryzor
   Publisher   Ocean, 1987
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,15 @@
 
   File        Gryzor (1987)(Ocean)(48K-128K)[a].z80
   MD5         fde9d5029573d4eef50fafc8784e94b7
+
+  File        Gryzor (1987)(Ocean)(48K-128K).sna
+  MD5         9b2ff86ac100e9e8fa5f3f1f30cebcb7
+
+  File        Gryzor (1987)(Ocean)(48K-128K)(Side A)[SpeedLock 5].tzx
+  MD5         93d5cd59d56a4158db09e58c8590bc1a
+
+  File        Gryzor (1987)(Ocean)(48K-128K)[a3].tzx
+  MD5         eb2ae25c16b3f9081443488c646a0b28
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.throne-of-fire",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "throne-of-fire",
     "title": "Throne of Fire"
@@ -49,6 +49,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Melbourne House, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Throne Of Fire (1987)(Melbourne House)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4c633ca308bb998928a5531ce19e78c1f5c5753fed05813f527a7ce3ddb634ea"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +70,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "a1cc926330dd3507effb7644d8e3ece76c6e9d13ccabe85db86a4f2643942327",
@@ -72,7 +85,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "9836d65aab47d4911da7bd87491541c2495f1849ef019d9ef4be5ba46c0657ef",
@@ -94,7 +108,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "5a8840dcc0409125a3e35df9fde470b60f0a1ec6a63bdd10c7d4c8fdb2f36985",
@@ -116,7 +131,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "50313cd6e403ecb6a07687c78d6fee561ba391a8fcf34870cdc85d2707d7a6bb",
@@ -143,7 +159,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "82fab781786a0a3b416a445ae1522abd9094fac9548d532ec9b2d97cc4f3a5fe",
@@ -4418,8 +4435,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "da8f75151f58a6b845c3cd654bba9749eab98d67d4880c567c28a9d3ac9f58c2",
+    "patch_version": "1.2",
+    "patch_sha256": "cd3fca57e0b96e9a5fa0e278d6c490ca9573439b36175ea175f032b83890569a",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -4440,13 +4457,14 @@
     "patch_info": {
       "publisher": "Melbourne House, 1987",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "Throne Of Fire (1987)(Melbourne House)[a]_sprites",
       "nex_md5": "852172abef60c66c0e2aa17e0b8d2852",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Each prince's men in his own colour; Weapons in hand in white; Figure outlines can be switched off; Option: bright side colours. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Bright side colours: Karag, Alorn and Cordrin and their men in bright colours.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "3f59956ba518a560680858b421a1b0966ccda82b912b4e7170d393108b1cf028",
     "patch_proof": {

@@ -7,41 +7,70 @@
 -- GAME ----------------------------------------------------------------------
   Title       Way of the Tiger
   Publisher   Kixx, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        way_of_the_tiger_1986_kixx.z80
   MD5         a933d0af2c9fc8ff18bf087a4db9ad54
 
+  Set 2
   File        Way of the Tiger, The (1986)(Gremlin Graphics).tap
   MD5         53066cf59a36ec5d7480738b733a438d
 
+  Set 3
   File        Way of the Tiger, The (1986)(Gremlin Graphics).tzx
   MD5         2077c8b1841d2951521d0b8dc71ad36a
 
+  Set 4
   File        Way of the Tiger, The (1986)(Kixx)[re-release].tzx
   MD5         c3f6eb72fea744cb0308f0bba5c64ae6
 
+  Set 5
   File        Way of the Tiger, The (1986)(Gremlin Graphics)[h].tzx
   MD5         9388e781e8031b35ad1e9dfc8ff0ff3d
 
+  Set 6
   File        Way of the Tiger, The (1986)(Boots)(Side A)[re-release].tzx
   MD5         e52bae1d57bf962c1de8eca7d617b863
 
+  Set 7
   File        Star Games One - Way of the Tiger, The (1987)(Gremlin
               Graphics)(Tape 1 of 2 Side A).tzx
   MD5         a1628f94a9801059f8e66c2e5c740781
 
+  Set 8
   File        Way of the Tiger, The (1986)(Gremlin Graphics)[level 1 - Unarmed
               Combat].z80
   MD5         4665f2d1efe4548dfeaedd7e495609d7
 
+  Set 9
   File        Way of the Tiger, The (1986)(Gremlin Graphics)[a][level 1 -
               Unarmed Combat].z80
   MD5         dc142467d6844fe260d7de569d8bc960
+
+  Set 10
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)(Tape 1 of 2 Side
+              A).tzx
+  MD5         14ea89c8372c1eda7f1a01dbd0954079
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)(Tape 1 of 2 Side
+              B).tzx
+  MD5         83e3a5228e0ef6d7559b2ecd1ecb1020
+
+  Set 11
+  File        Way of the Tiger, The (1986)(Kixx)(Side A)[re-release].tzx
+  MD5         48ac5cea469ac7eb5fd8bffc625eeedd
+
+  Set 12
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)(Tape 1 of 2 Side
+              A)[a].tzx
+  MD5         d1a034f439fe96c061c44dbd079f1c2f
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)(Tape 1 of 2 Side
+              B).tzx
+  MD5         83e3a5228e0ef6d7559b2ecd1ecb1020
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -56,6 +85,8 @@
   Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
               start (python tool only)
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Hold G and H together in play for the cheats.
 

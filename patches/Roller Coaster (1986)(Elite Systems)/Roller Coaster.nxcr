@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.roller-coaster",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "roller-coaster",
     "title": "Roller Coaster"
@@ -145,6 +145,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-11": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Roller Coaster (1985)(Elite Systems).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "a6183c262d78bfb19fcd159e68c9e996df376e02869be85905c02b1f542655fe"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Roller Coaster (1986)(Elite Systems).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "385e4773bf8551e1c836ccf4701f6162af39dbc23c2a9f48268a18552e4e44fd"
+        }
+      ]
     }
   },
   "views": {
@@ -181,7 +205,9 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "f39c466c3e6a2ea97253bf3bd9ec2f0913adff4d7c0d475e8ef1d40051346bc9",
@@ -211,7 +237,9 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "f89adf32ee24a44a2595f328ebfd5772d56cecd66e0e695cea796f42b096664e",
@@ -237,7 +265,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-9"
+        "target-9",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "b1c5d22f280d83d0b506a575127f5137aa30384f40ea399cc2e0a40b1c4589fb",
@@ -253,6 +282,18 @@
       ],
       "mask": [],
       "banks_sha256": "1c58acb656d2d0374366a5b0fc25d94066e36e26240bed50a8120bd95d23afae",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "28b5b326ab8c78bf60f8bf08818cc25e98fae324d8731532cccaa4bab298e860",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -7716,8 +7757,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "38c21eef1dd5d53f302fba5a045b0c43368878b7c94824e267b0780d873490cc",
+    "patch_version": "1.1",
+    "patch_sha256": "5db11576b66ba5b0e63f4280bee73851071cb809b9863b71d69e15455f302540",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -7738,13 +7779,14 @@
     "patch_info": {
       "publisher": "Elite Systems, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "roller_coaster_sprites",
       "nex_md5": "2cb0b77451fd17bb608dfc0703b47698",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "New features: Solid figures over the scenery, no colour clash; Figure outlines (option: none). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "New features: Solid figures over the scenery, no colour clash; Figure outlines (option: none). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "145d21a832d5e9a6964400d5c1b81d62f1358a7147e6498838c0848996533371",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.match-day-ii-1987-ocean",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "match-day-ii",
     "title": "Match Day II"
@@ -176,6 +176,18 @@
           "sha256": "b4b188edc2c5b03aef01bd593721f8807aa403510c439df14d66dcd4e5820c86"
         }
       ]
+    },
+    "target-13": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day II (1987)(Ocean)[a2].tzx",
+          "kind": "tzx",
+          "size": 51039,
+          "sha256": "ce8b523f23358cc5c70aad728eeb8ce64a374d57f937574bb9063cd628029a12"
+        }
+      ]
     }
   },
   "views": {
@@ -219,7 +231,8 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
@@ -339,7 +352,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-12"
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "ea529a20bc443dc7a63ca389cbf07ccc390eed71c0f573b7849099a419197ba3",
@@ -586,8 +600,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2d3c62653d50a6c8892b69155e6ee8608409fd6bd1c11eb65684947213bb4a0c",
-    "patch_version": "1.4",
+    "patch_sha256": "eb33e70a1b20accde329eca89dcacd20f9e6b906961eed3e5ef569f63ba2fa69",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -626,11 +640,11 @@
       "publisher": "Ocean, 1987",
       "patch_by": "Jon Attree",
       "build_screen": "194",
-      "version": "1.4",
+      "version": "1.5",
       "build": "match_day_2_sprites",
       "nex_md5": "7859f5518a6a864abbee0cf68543ec06",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: players solid: the pitch colour fills each player's body and head, so pitch lines no longer show through him; the gap between the legs stays open | 1.0: every figure as Next sprites in its team's colours from the game's own colour scheme, the original's pace kept | 1.2: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps",
+      "changes": "1.1: players solid: the pitch colour fills each player's body and head, so pitch lines no longer show through him; the gap between the legs stays open | 1.0: every figure as Next sprites in its team's colours from the game's own colour scheme, the original's pace kept | 1.2: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "notes": "Keys: ENTER on the menu; at SELECT JOYSTICK move the cursor with any key and choose with ENTER, then ENTER for 1 PLAYER MATCHDAY and ENTER to kick off. In play Q, A, O, P and the bottom row (kick), H the pause menu. Players, keepers, the ball, its shadow and the kickometer markers are Next sprites: each player in his team's colour (team 1 the pitch's line colour, team 2 the scheme's second colour), solid (the pitch colour fills his body and head, so no line shows through him; the gap between the legs stays open), nearer players in front; the ball, shadow and markers in the line colour. The pitch, lines, goals, crowd, score and menus are the original's, with no clash. Colour schemes keep working. Fixed cheats: the archive's two goal POKEs only showed as 61 and were reset at kick-off; they now start the match on 90 goals. Clock stopped is new. Missing: hardware untested. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "tested": "NexClash differential verification on four recordings (57,063 frames, every player's fill checked against the rule); pace within 0.25% of the original. 1.0 checked by the owner in OverSpec, 2026-11-30: fine. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
       "trainers_played": "The archive .pok (2 entries) read and run: both poked the score byte, which the game zeroes at kick-off and keeps in BCD (90 showed as 61); both fixed to start the match on 90; Clock stopped found in the game's code (the clock's tick counter)",

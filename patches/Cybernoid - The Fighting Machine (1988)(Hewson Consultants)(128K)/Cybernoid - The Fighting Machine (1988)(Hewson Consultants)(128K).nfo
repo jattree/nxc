@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cybernoid - The Fighting Machine
   Publisher   Hewson Consultants, 1988
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -41,6 +41,10 @@
               Consultants)(48K-128K)[t].tzx
   MD5         5d29549bfb760de39f95b07fec7c8e3e
 
+  File        Cybernoid - The Fighting Machine (1988)(Hewson
+              Consultants)(48K-128K).tap
+  MD5         968bce1650a8369e51cd2f02ff7e80fd
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -70,6 +74,8 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 5 more known dumps
+              1.6: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        128K release with AY sound. Original colours with clash removed
               by default; approved Enhanced colours optional and off by

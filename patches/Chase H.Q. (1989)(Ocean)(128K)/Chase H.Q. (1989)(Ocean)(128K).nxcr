@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
-  "revision": 7,
+  "revision": 8,
   "game": {
     "id": "chase-h-q",
     "title": "Chase H.Q."
@@ -247,6 +247,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-19": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "chasehqnew[a].z80",
+          "kind": "z80",
+          "size": 114765,
+          "sha256": "e09c913661d75a90fca2e55c91a9f2ad71b17f6432398d2dceb086f2b9599ca0"
+        }
+      ]
     }
   },
   "views": {
@@ -300,7 +312,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "57db71a7e63c4e71d605ae5f4137b28d5401d60fc604345871b8b6dc897c433e",
@@ -338,7 +351,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "19d99f2992afae1211008a661352b3706848c0c9ef4e672715702eaabe5d9d67",
@@ -375,7 +389,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "ac828a82e03a21f3e8550f1b652fbbcaac7b054b4e27bb9bf5346dd62df0b131",
@@ -413,7 +428,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "c667d3a3edab890ebcfe6e5aab2907351e6433c101a736022e5c5ac476794556",
@@ -450,7 +466,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "116e593ece3fc72221f44434c2535a44142b8bc5e2b88242c606c71d85f85fc7",
@@ -492,7 +509,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "c63afa9837ef6f5c954b90ba2b9a7570eed593373e039761ebd1adc13117ceb2",
@@ -534,7 +552,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "f3ac19e51b66e32075059afd324feba940548527b82334de0f7b7bbcba90a31e",
@@ -577,7 +596,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "b3846eeefdc3b847f0fa161efb934a952ba95b87d1fe562dcff0ddce69bd8e33",
@@ -619,7 +639,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "c795de567380674f6c739631e450516672cdaaacaf2c491040d91b35b24806a9",
@@ -661,7 +682,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "54dc0bb2d8d598ea44fa946cecbc0ed50f45b94e9d3ad5b1754a49183255e948",
@@ -704,7 +726,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "ff4b6dbeaab238da129a8392ea3ac9af72581ce52ac3a75766a7a3b769899742",
@@ -747,7 +770,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "fee235d1ffbcee4d570a380957f2efe1d905ec0fae73c6a77f0165ebe299fd64",
@@ -794,7 +818,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "1569154fe4e770ee74c954dcd188eb82508fce72c017f8c101f93d4f32da8e63",
@@ -842,7 +867,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "f1d5ffb6d1a9d477ca206b73ff8a0b07a62147f842a235613c5806c80ca084ad",
@@ -889,7 +915,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "c806b373192541eb9fdf3ade4ae0d33e375c1b3234e85e895268b07b18c202da",
@@ -936,7 +963,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "b956a1ca673afc1fc95ceff48e277e40ef2fa2be3232a6854ade93b3452ad68b",
@@ -984,7 +1012,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "53735d5dd76963fedb3e7c6f2d81f3ace1cb8d0dc8e4a1724cedd2ad05c5b3a1",
@@ -1032,7 +1061,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "c64b4dc83d795936c36122433cbd0c6da0cd5a018a5d8001b5eba64a3ad0751f",
@@ -1079,7 +1109,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "8a0eed5f03de0fe01c76c07da9a14204628afedfa9e8c767b6ec7efd8d363965",
@@ -1132,7 +1163,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "5a331c5540af8378e9d01c1636ca2f84b27f028c7576e75ba00993ceed28854c",
@@ -1185,7 +1217,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "2cf8cec46fc11a6a10e9b244607a95ee258063a04741de25c3e6ff50eab64105",
@@ -1238,7 +1271,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "ca14570d8f144ef1e1a2bd014bbd4f205ffc131d438a35b8457c0a5b4f9df2d6",
@@ -1290,7 +1324,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "1a7387155f82a43a9d42eb5b1f76ad06527f29380b1655cd173d52ba94454bc2",
@@ -1348,7 +1383,8 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19"
       ],
       "mask": [],
       "banks_sha256": "806d36edb7315f87ad487afeeae72c6f26cf5bdf75e8373eed628f50bb37614b",
@@ -1378,6 +1414,18 @@
       ],
       "mask": [],
       "banks_sha256": "c2c4b0d03dd75d168e2c454cc68586b1ac764cf59bacf96b508754beb4c4f1ef",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-19": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-19"
+      ],
+      "mask": [],
+      "banks_sha256": "907564ea25f5264853a49433ebcece0180bb8638d8912e87c0433519cf954478",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -1582,7 +1630,8 @@
           "target-15": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
           "target-16": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
           "target-17": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
-          "target-18": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
+          "target-18": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-19": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
         }
       },
       "spans": []
@@ -1648,8 +1697,8 @@
     "option_rules": [
       "Enhanced movement implies Painted scenery"
     ],
-    "patch_version": "2.1",
-    "patch_sha256": "ff403190bb5425a45644c0288a8eab1ef1eead120addc5faa42809f1c9dc1315",
+    "patch_version": "2.2",
+    "patch_sha256": "17fa8c9926ab8e00c33e68c73fab162eb7f3bbec2d9143ec928bcf7495f80899",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -1672,13 +1721,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "main_line": "none",
-      "version": "2.1",
       "build_screen": "nex",
+      "version": "2.2",
       "nxb": "chase-h-q-1989 chase-h-q.play.1 1 8:7680",
       "build": "chase_hq",
       "nex_md5": "29eea26b0d09cbd7fe42216ec72cd54e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Atari ST music: Ben Daglish; Arcade speech and the look of Painted scenery: the arcade version by Taito",
-      "changes": "1.0: road, scenery and screen copy drawn at 28 MHz | 1.1: Enhanced colours, off by default, at the Speed pace or the original pace; a crash at the tunnel mouth fixed | 1.2: Orig. pace follows the time of each update | 1.3: two interrupt-safe reads | 1.4: starts with the DivMMC automap off | 1.5: Enhanced colours hide all sprites at the start | 1.7: G and H held together in play open the cheats | 1.8: accepts 6 more known dumps | 2.1: made anew. With every line off it is now the untouched original at its own pace; the lines Speed and Enhanced colours are gone. New lines: Painted scenery (road, sky, cars, signs, panel and every page, from the .nxb), Enhanced movement (up to 50 views a second instead of about 9), Atari ST music, Enhanced speed (a fifth faster) and Arcade speech; all of them can be on together. The painted title shows a bar while the .nxb is read; ENTER pressed then counts. A pad works beside the keys",
+      "changes": "1.0: road, scenery and screen copy drawn at 28 MHz | 1.1: Enhanced colours, off by default, at the Speed pace or the original pace; a crash at the tunnel mouth fixed | 1.2: Orig. pace follows the time of each update | 1.3: two interrupt-safe reads | 1.4: starts with the DivMMC automap off | 1.5: Enhanced colours hide all sprites at the start | 1.7: G and H held together in play open the cheats | 1.8: accepts 6 more known dumps | 2.1: made anew. With every line off it is now the untouched original at its own pace; the lines Speed and Enhanced colours are gone. New lines: Painted scenery (road, sky, cars, signs, panel and every page, from the .nxb), Enhanced movement (up to 50 views a second instead of about 9), Atari ST music, Enhanced speed (a fifth faster) and Arcade speech; all of them can be on together. The painted title shows a bar while the .nxb is read; ENTER pressed then counts. A pad works beside the keys | 2.2: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "notes": "Every line of the menu starts off: ENTER alone is the original, its colours, clash and pace, with a pad beside the keys. Painted scenery, as in the arcade version: road, sky, cars, signs, panel and every page. It needs the .nxb and 2 MB; without them the original is shown. Enhanced movement: up to 50 views of the road a second instead of about 9, at the pace of the original; it switches Painted scenery on. Enhanced speed: the whole race runs a fifth faster than the original, in busy places more, and TIME runs down faster with it. Atari ST music: tunes by Ben Daglish; which plays where is our choice; engine and siren are quieter than the tune. Arcade speech: the arcade version's voices, with Painted scenery on; it needs 2 MB and loader 26.12.31 or later. The voices at the arrest, at a used credit and at a stage's end are placed by their words. With 1 MB: the music, Enhanced speed, the cheats and the pad. Pad: first button gear, the others turbo, Start pauses. Hold G and H together in play for the cheats.",
       "tested": "In the emulator OverSpec, 2026-12-31: a recorded game through all five stages (9,440 updates) played beside the original with every line off, with Painted scenery alone, with lines 5, 6, 7 and 9, and with 5 to 9: the game's memory equal at all 159 looks of each. 14,220 single frames from 158 places: no view goes back, panel and road always there. All five lines switched on in the menu in two orders; each cheat and the pad in the race. ENTER alone: the original's title, memory and registers but for the pad and the G+H menu. No, a damaged and a cut .nxb, and 1 MB: the original's pictures. Loaders 26.12.29 to 26.12.31, cores 3.02.05 and 3.03.03. 19 of 19 known dumps give the same game. Two test copies of the painted engine were played on a ZX Spectrum Next (KS3), 2026-12-31: good. This version itself has not run on a real Next",
       "cheats_source": "The archive's POKEs for this release; 1Hit to capture and Infinite turbos are written to their source copies in bank 3."

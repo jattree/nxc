@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.outcast",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "outcast",
     "title": "Outcast"
@@ -85,6 +85,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "CRL Group, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Outcast (1987)(CRL Group).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "df0598349d3af701f9afe702ae72099ba26186449f0d13c66f5e747b9e816d12"
+        }
+      ]
     }
   },
   "views": {
@@ -112,7 +124,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "911747f8dbf12b29b50246104a0139d1c2021063e0ce9c26bbb3a67b2807b97f",
@@ -138,7 +151,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "2000b927af413fb1f6e6685d5cc3008b1f4fee1fad08f4e5eda112cbb5f0cd4e",
@@ -169,6 +183,18 @@
       ],
       "mask": [],
       "banks_sha256": "ba0c9526e9504e542c35476c2b6883efd67d99714f7c85cf6a7a1d16b2dfd99b",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "4a37aebedf5b75b1ba8cd67ff98fd50fff6d6d2212575abb3d03dff7a6fa9000",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -2522,8 +2548,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "193bb662debd8865a5e1ca7a6990e49bf9cecffef8c534eaf1997cfcb88a6e71",
+    "patch_version": "1.1",
+    "patch_sha256": "c1a44e3925806777dc875e597dc95c921603b80d2c7abef4d2f7242faeca970d",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2543,13 +2569,14 @@
     "patch_info": {
       "publisher": "CRL Group, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "outcast_sprites",
       "nex_md5": "7f7416d4f970194f668f5d9784d68456",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: You and enemies keep their colour rising and sinking; No smeared second arrow or old figure image; No old picture for a frame while you turn; End-of-game text is never covered by a bird. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "2cfee440ab9df8c18217d78251efb0cef35227e91e3310a8b040d89e2e75bca6",
     "patch_proof": {

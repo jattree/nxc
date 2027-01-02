@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.manic-miner-1983-bug-byte-software",
-  "revision": 7,
+  "revision": 8,
   "game": {
     "id": "manic-miner",
     "title": "Manic Miner"
@@ -320,6 +320,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-25": {
+      "release": "Bug-Byte Software Ltd, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte Software Ltd)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0749ea9fc9961b1a890a95f31e42e7452aded9bd83f3cdd702f4c9f787924550"
+        }
+      ]
     }
   },
   "views": {
@@ -379,7 +391,8 @@
         "target-21",
         "target-22",
         "target-23",
-        "target-24"
+        "target-24",
+        "target-25"
       ],
       "mask": [],
       "banks_sha256": "e775d927389f2573ed0c18a7563b0785f91d3870906680d368a78e1277e916f3",
@@ -423,7 +436,8 @@
         "target-21",
         "target-22",
         "target-23",
-        "target-24"
+        "target-24",
+        "target-25"
       ],
       "mask": [],
       "banks_sha256": "3b188d5c1145f683502284b38b34a022d6c8bd98839e90beb69a1d5100628827",
@@ -549,6 +563,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-25": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-25"
+      ],
+      "mask": [],
+      "banks_sha256": "9c6e12c9b117e4e5760c41046a9c7bb648f4cb36d948549ef0c0370629329e79",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -660,8 +687,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.4",
-    "patch_sha256": "97408af8010d6ead358c78476f73ad8ad717d816d0adb40d685be58ab559efff",
+    "patch_version": "1.5",
+    "patch_sha256": "0f3af17f97cb0a50a2fa43a765163a4b03f21de5d71c84a435efbf694bd86c8c",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -682,12 +709,12 @@
     "patch_info": {
       "publisher": "Bug-Byte, 1983",
       "patch_by": "Jon Attree",
-      "version": "1.4",
+      "version": "1.5",
       "build": "manic_miner_sprites",
       "nex_md5": "68ff6c5f9fef136b9db2adddbcabdf12",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later). Enhanced movement: the idea and the first version, for the 48K Spectrum, are Jason Godwin's (github.com/jasongodwin/manic-miner-smooth), used with thanks and with Jason Godwin's permission.",
       "notes": "Enhanced movement is an option, off at the start. The game takes about 11 steps a second, and in each a figure jumps 2 pixels across or up to 4 up or down. With the option on, figures glide between those steps a pixel at a time; the game is the same, step for step. They are then seen about 30 ms later, 45 in a fast fall. It needs the main line on. Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape. Hold G and H together in play for the cheats; Enhanced movement is chosen before the start. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do).",
-      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 16 more known dumps | 1.4: the option Enhanced movement: figures glide between the steps of the game.",
+      "changes": "1.1: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 16 more known dumps | 1.4: the option Enhanced movement: figures glide between the steps of the game. | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec. 1.4, with the option Enhanced movement, played by the owner on a ZX Spectrum Next (KS3), 2026-12-29: good. Without the option also: Tang FPGA board, loads and plays; played by the owner on the same Next, 2026-11-27: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the air-out jump, the dying flag's store, the fall counter and the two guardian routines. Its lines for other releases are left out."
     },

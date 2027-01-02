@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.barbarian-the-ultimate-warrior",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "barbarian-the-ultimate-warrior",
     "title": "Barbarian - The Ultimate Warrior"
@@ -73,6 +73,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Palace, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior (1987)(Palace)(Tape 1 of 2).tap",
+          "kind": "tap",
+          "size": 56407,
+          "sha256": "17a1d3ce14bac3ab855448a20f6066d1ca10039b51b32e8662cb7a6ee3913531"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Palace, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Barbarian - The Ultimate Warrior (1987)(Palace)(Tape 2 of 2).tzx",
+          "kind": "tzx",
+          "size": 49649,
+          "sha256": "18c97f6d9e53780b9717853f93353c470e94d145fd0d2410b3b344a864f3cd79"
+        }
+      ]
     }
   },
   "views": {
@@ -84,7 +108,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "c01ee7a5166f0c11eca2bf42efbf1ddec76d27a1b2f87f85923549ab9873ef62",
@@ -100,7 +126,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "38d033d3d0ec402e25ae96aea1cf879bcb8cc4bcf32bfcee6ade8540131f3a13",
@@ -123,7 +151,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "d0c5dfa842520ddf8e91b453afbf6acaf843f0ce823ca82a2128b1a9cad75119",
@@ -146,7 +176,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "21b71f46ab505318065d20df48b5d00fbc96c491da310226588fd5293ccc8a28",
@@ -175,7 +207,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "45abd26cc2eba4093742b10afa1b28d9c124b6a39cfeea9859023e62658cdb5a",
@@ -203,7 +237,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "87cd14fbac6968c67618bdd334f5695d2a6899123ed0abcba125a5a53ef1f5ca",
@@ -237,7 +273,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "cfd882d81973f3046d0b5a732c8bee318ee1add2e33a1370cc1e574ff9da3d19",
@@ -365,8 +403,8 @@
     "option_rules": [
       "Painted scenery needs Enhanced colours"
     ],
-    "patch_version": "2.0",
-    "patch_sha256": "001e4a5d00e9fda914f406d9d534145987c805fe01d033ff54973457fb03b1c8",
+    "patch_version": "2.1",
+    "patch_sha256": "ae200581f15df2f4ae64861183bb48e8924bcf519f2370ad36f2e5365a98c4e7",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -387,14 +425,14 @@
     "patch_info": {
       "publisher": "Palace Software",
       "patch_by": "Jon Attree",
-      "version": "2.0",
       "build_screen": "nex",
+      "version": "2.1",
       "nxb": "barbarian-the-ultimate-warrior-1987 barbarian.scenery.1 2 13:1024",
       "build": "barbarian_the_ultimate_warrior_sprites",
       "nex_md5": "4137d4d2206410a8ef8968db61977d75",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "For the \"1 Player\" tape: demo, one player, eight opponents, the sorcerer and the princess. The \"2 Players\" tape is another program and is refused (one .tap named \"2 Players [a]\" holds this one, and is taken). No tape to wait for. Hold G and H together in a fight for the cheats. Enhanced colours: both fighters, the goblin, the sorcerer, the princess, heads and weapons painted, over the game's own scenery. Painted scenery adds the throne room, the arena, the panel, the opening picture and all pages, from the .nxb, and switches Enhanced colours on. Atari ST music (by Richard Joseph) on the Next's second sound chip: one tune on the pages, one in the fights; the game's beeper tune is silent then, its effects stay. A third, very short tune is not used. Where the menu's tune begins again is our choice. The fight's moves, rules, energy, score and pace are the original's. With every line off it is the original.",
-      "changes": "2.0: New lines Enhanced colours, Painted scenery (from the .nxb) and Atari ST music; five cheats, three easier and two harder, and the menu in play (G and H together). Colour clash fix is a line of its own now, off at the start, and the fights with it have the original's pace: in 1.0 they ran too fast. Two Spanish tapes are accepted too. 1.0, by Bleugh: First version",
+      "changes": "2.0: New lines Enhanced colours, Painted scenery (from the .nxb) and Atari ST music; five cheats, three easier and two harder, and the menu in play (G and H together). Colour clash fix is a line of its own now, off at the start, and the fights with it have the original's pace: in 1.0 they ran too fast. Two Spanish tapes are accepted too. 1.0, by Bleugh: First version | 2.1: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "tested": "NexClash: a recorded game of 28,340 frames beside the original with the clash fix, Enhanced colours, Painted scenery, and that with Atari ST music; scenes no recording has, with every line: all pages, pause, the way out, any move of both fighters at any place, heads off, the goblin, the sorcerer lost to and beaten, the princess, the end; every note sent to the sound chip against the ST's; simulated boot. OverSpec, from the Next's Browser: every line alone and together in more than one order, all eight fights to the end, the cheats and the menu in play (G+H), no pack, 1 MB and 2 MB, three versions of the loader, all five dumps. On a loader older than 26.12.30 the Colour clash fix line starts on.",
       "cheats_source": "All five were found in the game's code for this patch. Infinite energy is the player's alone, and the sorcerer's fire does nothing either; a blow to the neck still kills, unless No beheading is on, which is for both fighters. Start at level 6: two fights, then the sorcerer. Harder, best opponents: every opponent fights as well as the eighth. Harder, hits cost double: for both fighters."
     },

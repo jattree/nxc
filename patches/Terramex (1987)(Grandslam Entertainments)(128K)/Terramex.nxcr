@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.terramex",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "terramex",
     "title": "Terramex"
@@ -133,6 +133,18 @@
           "sha256": "f1cd2312b051ea2026faec2fbe5081270973ef7b5fa2b263ef511b7213691de8"
         }
       ]
+    },
+    "target-10": {
+      "release": "Grandslam Entertainments, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Terramex (1988)(Grandslam Entertainments)(128K).z80",
+          "kind": "z80",
+          "size": 69265,
+          "sha256": "16c138101d05dbcd74b959f80565841c35da0223b6bdd52d0969f420adc455bc"
+        }
+      ]
     }
   },
   "views": {
@@ -167,7 +179,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "6e2b4bba3e25c5f19a9ef892245c39102f243df9ab546cc3361829761218d307",
@@ -195,7 +208,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "e66eb42f40940c7aa738b27000b3aacaa5ef668b4d726b4245e930022a0a92d4",
@@ -223,7 +237,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "05ba4fb5eb2c69c7461a18f3b0261e40063c80302c0448ceb60269bc44a6abfb",
@@ -257,7 +272,8 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "6128de938d218b9c0a33692162dd567822b11e29d4cc5810fd27101cb5cb4e19",
@@ -299,6 +315,18 @@
       ],
       "mask": [],
       "banks_sha256": "5b6f16f722c24e4a93921abfbea609cd477d780b04afced5ee80990fcc5e9e79",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "f238ef92f448e71bcb24bd90bd787d9894e874f1dc9983df6c47dee35e254f09",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -377,8 +405,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "83b4420ed9f3bab6c4482a73acbdddc6d78bde54e3c2fcab0e419c2be9d2eff1",
+    "patch_version": "1.4",
+    "patch_sha256": "05158ec5b77eb47bdd18086b06e8e2ad51004feb047358e3d8f8e8897f96a965",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -400,7 +428,7 @@
       "publisher": "Grandslam Entertainments, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.3",
+      "version": "1.4",
       "build": "terramex_sprites",
       "nex_md5": "15678b6df953b2d7ec7e3711a7805d7d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -408,7 +436,7 @@
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
-      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats."
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "ab9dd621792a99d6704a809b5b83d93944079fd8174904100a877715df18f04a",
     "patch_proof": {

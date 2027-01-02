@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.m-o-v-i-e-1986-imagine-a-a",
-  "revision": 7,
+  "revision": 8,
   "game": {
     "id": "movie",
     "title": "Movie"
@@ -200,6 +200,18 @@
           "sha256": "c6d150b395b538a1e87834fab37b1c6697d81c9893d7d91a0b51c34ebc125f06"
         }
       ]
+    },
+    "target-15": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Movie (1986)(Imagine Software)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "d03af51a8991cdcc8fab69ddc2fba4b78d563340ed8530e5cca64592dea10ef0"
+        }
+      ]
     }
   },
   "views": {
@@ -245,7 +257,8 @@
         "target-11",
         "target-12",
         "target-13",
-        "target-14"
+        "target-14",
+        "target-15"
       ],
       "mask": [],
       "banks_sha256": "ef9ac1adeb5c2b10222dab31f86b3e8f8f10ec9b79651c6b78a090ef2e005198",
@@ -279,7 +292,8 @@
         "target-11",
         "target-12",
         "target-13",
-        "target-14"
+        "target-14",
+        "target-15"
       ],
       "mask": [],
       "banks_sha256": "b6e10eadaceaebda0ba3aa3458fded8af4079b869355835e8062cd0e4b1360dd",
@@ -312,7 +326,8 @@
         "target-11",
         "target-12",
         "target-13",
-        "target-14"
+        "target-14",
+        "target-15"
       ],
       "mask": [],
       "banks_sha256": "8ad968f75d00e1a620a9d26bcb58ae5e1b086bcf11358b0dc6ace45114db0952",
@@ -350,7 +365,8 @@
         "target-11",
         "target-12",
         "target-13",
-        "target-14"
+        "target-14",
+        "target-15"
       ],
       "mask": [],
       "banks_sha256": "5b692c91663114e5bc23f1f55ac70a0e79ceff3f4cbccae9d3d26cb593e1bb7a",
@@ -397,6 +413,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "88da12d274243b5de11b91a1c49f4fbbd9c03ebfbdd7c51b99cffb1dc5ea2828",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -424,7 +453,8 @@
           "target-11": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
           "target-12": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
           "target-13": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
-          "target-14": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd"
+          "target-14": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd",
+          "target-15": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd"
         }
       },
       "spans": []
@@ -501,8 +531,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "33474b85584b7ef10cf41510bbdf945143dd8b73f213a7d76e15dd4032747952",
-    "patch_version": "1.5",
+    "patch_sha256": "558cfc3871ca0bb00850be1427cc84b73c21f04a1d2bba3afaf394199b35f33c",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -563,14 +593,14 @@
       "colours_by": "Jon Attree",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "title": "Movie",
       "build": "movie_v1.0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "nex_md5": "0dafff2b1dd08613f2530b66435ea4b8",
       "notes": "48K release with its beeper sound and the original loading screen. Default keeps the original monochrome look; no colour-clash-removal claim. Enhanced, off by default: painted 1930s noir colours for the figures, rooms and the icon panel; the moving selector keeps its original yellow. Disable DMA is a CPU-copy fallback. Fits a 1MB Next. Known issues: the female character's Enhanced sprite still needs work. In JNext, Enhanced is up to 1.75 percent slower than the original in sampled windows, within the 2 percent target. Missing: natural play to the end. Hold G and H together in play for the cheats.",
       "enhanced_1": "Painted 1930s noir colours: the hero, the other characters, furniture, walls and floors, and the icon panel with metal frames, ivory symbols and a wood-gripped pistol; the moving selector keeps its original yellow.",
-      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps | 1.5: the G+H menu no longer uses memory the game needs.",
+      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps | 1.5: the G+H menu no longer uses memory the game needs. | 1.6: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "Recorded-input checks of registers with R, game memory and pixels against an independent painted model, deliberate faults, interrupt and speed injection, and native pace trials. Real-loader runs on disposable NextZXOS 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good (DMA left on).",
       "cheats_source": "Archive Movie POK (MD5 7955ff07). Shooting and final-film entries translated to verified sites; the archive's broad return and film edits were unsafe. The film options are helpers, not instant completion.",
       "trainers_played": "Five options, all off by default; each checked natively on and off and through the real loader."

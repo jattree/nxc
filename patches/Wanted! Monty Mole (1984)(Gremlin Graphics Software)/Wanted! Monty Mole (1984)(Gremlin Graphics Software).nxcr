@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.wanted-monty-mole-1984-gremlin-graphics-software",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "wanted-monty-mole",
     "title": "Wanted! Monty Mole"
@@ -157,6 +157,18 @@
           "sha256": "08f1eb380cd62780cee7da145c059530ee27c2f8d9c5f1ab5cb301c8c00154d0"
         }
       ]
+    },
+    "target-12": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "8a23c263c4cff9ec2a89e2419eff336841733cc1d53c866ab030464f5bdafd64"
+        }
+      ]
     }
   },
   "views": {
@@ -196,7 +208,8 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-11"
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "7b667532d2ede46b595746b93c1ed7821cd8858b9f6f6350dc07f190da060d82",
@@ -309,7 +322,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-9"
+        "target-9",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "7b667532d2ede46b595746b93c1ed7821cd8858b9f6f6350dc07f190da060d82",
@@ -336,7 +350,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-10"
+        "target-10",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "05831b37fdc141fcc04c362a4ba14f13bca04a9c1bfae01bc0fd7174e0221fa1",
@@ -494,7 +509,8 @@
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-9": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+          "target-9": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25",
+          "target-12": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
         },
         "offset": 27
       },
@@ -527,8 +543,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e7d21c242592c4b0008e7e019044f7355d7105ed944ce70486b538b59b209965",
-    "patch_version": "1.4",
+    "patch_sha256": "4f90c855c75c99f372e64a8af04b931118f4c47f6788fef1c6d669e383e1494d",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -575,7 +591,7 @@
     "patch_info": {
       "publisher": "Gremlin Graphics, 1984",
       "build_screen": "258",
-      "version": "1.4",
+      "version": "1.5",
       "build": "wanted_monty_mole_sprites",
       "nex_md5": "6b4361251ece9a1ee84ca70347f26467",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -583,7 +599,7 @@
       "cheats_source": "Infinite lives, Safe to fall, Stop crushers and Enemy contact immunity are the archive POKEs for this release (duplicates and an alternate immunity encoding left out). Freeze moving floors was found in the game's code. All 32 combinations checked; all five off by default.",
       "trainers_played": "All 32 combinations checked, including all five off. Three duplicate archive entries and an alternate immunity encoding were omitted.",
       "tested": "1.1: outdoor movement and mine entry checked in OverSpec. 1.0: played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Monty and the moving figures are Next hardware sprites; Monty is bright white with his black detail, so he no longer takes on the scenery's colours. Scenery and collision reads are the original's; option 6 shows the original view. | 1.1: the outdoor player uses the original black silhouette. The mine retains the white sprite. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps"
+      "changes": "1.0: Monty and the moving figures are Next hardware sprites; Monty is bright white with his black detail, so he no longer takes on the scenery's colours. Scenery and collision reads are the original's; option 6 shows the original view. | 1.1: the outdoor player uses the original black silhouette. The mine retains the white sprite. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "Version 1.0: five recordings, 79,244 frames.",

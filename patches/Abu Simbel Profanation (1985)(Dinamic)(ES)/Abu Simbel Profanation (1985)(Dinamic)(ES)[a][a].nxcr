@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.abu-simbel-profanation-1985-dinamic-es-a-a",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "abu-simbel-profanation",
     "title": "Abu Simbel Profanation"
@@ -241,6 +241,42 @@
           "sha256": "7aa9191bf3c9b57a35ffdabfecb1e57eb168116c30b60901c216fbf2d9b750d8"
         }
       ]
+    },
+    "target-19": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[re-release].tap",
+          "kind": "tap",
+          "size": 47312,
+          "sha256": "7d10a7641a56bf66ac5926cc3bf50c1666766fb37cbbb026f9b7b378e2daae63"
+        }
+      ]
+    },
+    "target-20": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47438,
+          "sha256": "0d1ed8c28ee4934f73a9e902d28b6784f793424a7d30b52e0ca6bce8482d1088"
+        }
+      ]
+    },
+    "target-21": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Gremlin Graphics)[t][re-release].z80",
+          "kind": "z80",
+          "size": 36215,
+          "sha256": "a36204ccb7f03d8f2feec93b0e52899cd21ff1878893fb80241431da4cd0d920"
+        }
+      ]
     }
   },
   "views": {
@@ -262,7 +298,9 @@
         "target-11",
         "target-12",
         "target-13",
-        "target-14"
+        "target-14",
+        "target-19",
+        "target-20"
       ],
       "mask": [],
       "banks_sha256": "63222c471870d5f0643f839c8f9eab46250ea1032f90d241dd35e0583f8cf5cf",
@@ -294,7 +332,10 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21"
       ],
       "mask": [],
       "banks_sha256": "c630dc7dfcbb61a58117bbf83827664243d47b99837d7ed280a644cf7b531054",
@@ -333,7 +374,10 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21"
       ],
       "mask": [],
       "banks_sha256": "a6ab9eb84fa70bd497abf5c001391472c463aa4099b243541caf9a74a2836627",
@@ -371,7 +415,10 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21"
       ],
       "mask": [],
       "banks_sha256": "aa5b5860bb0156063d20137951b542ffe967f8d2c632d6f44989112ff3a44d9d",
@@ -414,7 +461,10 @@
         "target-15",
         "target-16",
         "target-17",
-        "target-18"
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21"
       ],
       "mask": [],
       "banks_sha256": "bcb65870587ad940c7c43c639dca0ee937b167c0a592bf89aaea6a072d7e7040",
@@ -479,6 +529,20 @@
         "trainers": "unmapped",
         "translations": "unmapped"
       }
+    },
+    "plain-target-21": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-21"
+      ],
+      "mask": [],
+      "banks_sha256": "f6e51b2e17de13952239f2e2e523749af341dec4bb004d68923c1e1fca1aa946",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
     }
   },
   "assets": {
@@ -510,7 +574,10 @@
           "target-15": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
           "target-16": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
           "target-17": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
-          "target-18": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04"
+          "target-18": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-19": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-20": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04",
+          "target-21": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04"
         }
       },
       "spans": []
@@ -586,8 +653,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "739c05c0f755837d3376e51582608b54d6815820810515a212e8a128871bfb62",
-    "patch_version": "1.4",
+    "patch_sha256": "4fc6c817c2dc43ed6dc30e40f6198ce0cbe0417a12b051a70a46cab11ac061a9",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -638,12 +705,12 @@
       "patch_by": "Jon Attree",
       "game_language_name": "Spanish",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "abu_simbel v1.0 (NexClash main 102091f + engine abu_simbel, private clone runs/abu_simbel/nexclash fa8016c)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: from Spectrum Magic's older Spec256 conversion, painter not established",
       "nex_md5": "9eeda0e43096a53be0ab65a4b8b423f2",
       "notes": "Keys: on the menu hold 3 for the keys or 2 for a Kempston joystick (the tune reads its keys between notes; there is no option 1, as in the original). In play O left, P right, Q to T a low jump, A to G a high jump, CAPS SHIFT+SPACE quits. Every figure, Johny Jones and the temple's creatures, is a Next sprite in the game's own colours, so the rooms keep theirs; figures still sink behind water and ice as in the original. Enhanced colours (off by default): the Spec256 conversion's colours on the figures. Language: Spanish, as the game is, or English text. Known issues: in JNext it runs 0.7-1.7% faster than the original by scene; quiet stretches of one room up to 2.1% faster, and one attract-mode stretch 0.2% slower. Missing: hardware testing; the tape's loading screen; a natural playthrough to the ending; the archive's Lives (0-255) cheat (it asks for a number), Invulnerability (hangs in water) and Transform yourself (unclear in testing). Hold G and H together in play for the cheats.",
-      "changes": "1.0: figures as Next sprites; the game's plotter runs whole at 28 MHz with its screen writes kept off the shown screen, and a pace window keeps every plot a little under the original's time, so the game is never slower; Sinclair's 48K ROM as the whole alt ROM (no dependence on NextZXOS's ROM3, 26.11 included); the game's speed restored after every hook; R kept as the original's; the Spec256 Enhanced colours approved on 2026-11-03, unchanged; the English text set; three tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: the English text's credit corrected | 1.3: G and H held together in play open the cheats. | 1.4: accepts 18 more known dumps",
+      "changes": "1.0: figures as Next sprites; the game's plotter runs whole at 28 MHz with its screen writes kept off the shown screen, and a pace window keeps every plot a little under the original's time, so the game is never slower; Sinclair's 48K ROM as the whole alt ROM (no dependence on NextZXOS's ROM3, 26.11 included); the game's speed restored after every hook; R kept as the original's; the Spec256 Enhanced colours approved on 2026-11-03, unchanged; the English text set; three tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: the English text's credit corrected | 1.3: G and H held together in play open the cheats. | 1.4: accepts 18 more known dumps | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "tested": "The look approved by the owner in JNext 2026-11-03 ('game is good'); v1.0 played by the owner in JNext 2026-11-07: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: fine.",
       "enhanced_1": "The Spec256 conversion's colours on every figure: Johny Jones and the temple's creatures in their own colours over the game's unchanged rooms; the colour table of the build approved on 2026-11-03, byte for byte.",
       "cheats_source": "The archive's POKEs for this release, each tested alone in the simulator, same keys with and without it: Immunity (no deaths), Infinite lives (lives never fall), No enemies (the archive's 'Transform objects': the moving enemies are neither moved nor drawn). Left out: a second infinite lives (the same effect), Lives (0-255) (asks for a number), Invulnerability (hangs in water), Transform yourself (more deaths in one test).",

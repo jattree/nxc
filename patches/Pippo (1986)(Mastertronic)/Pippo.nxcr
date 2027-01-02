@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pippo",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "pippo",
     "title": "Pippo"
@@ -25,6 +25,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pippo (1986)(Mastertronic) [2].z80",
+          "kind": "z80",
+          "size": 45118,
+          "sha256": "46f159391f1a88b14d6c6009e7f32863a7ba5e9a28c3b5151a94d95f7cd97a1b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pippo (1986)(Mastertronic).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "c54b003429858161c3bba19cb2948c87437eb588fc003d134e5428c3d801f5fe"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pippo (1986)(Mastertronic)[a].z80",
+          "kind": "z80",
+          "size": 45092,
+          "sha256": "28509a974c75a661f9b553ee832009dd303307d1630ec82812db9b9b033a84f2"
+        }
+      ]
     }
   },
   "views": {
@@ -44,7 +80,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "708f240b29fe56073fb181bcba2b55f49c6a6ca06e6c41534cde66a5d21ce94b",
@@ -63,7 +102,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "26380cd0353595659a9c45978307301fb649d3659c30d98aa805b8266b6a8779",
@@ -82,7 +124,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "64e28599beccb39b2227b7a36b1a08e53dd6d2c5bffca4cd0990933bc0aa8d46",
@@ -101,7 +146,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "300d98d89ba6131a5d249f12b51bce85eb86b6e3089e29e4c20c1171b7ed16d3",
@@ -125,7 +173,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "bbd3e2b6ebb2cdb2c3ebb23751b6b004cbb8ede0cf12d6da3bc9abcad7c326ef",
@@ -149,7 +200,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "1cf462bd73ed3f09563e24045e73d80b0df627b94cb4a628d2c19de2dfed2303",
@@ -173,7 +227,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "a604eb05ce40ed4a13fdf140b1129833d9f04536e2dba3be751f7d67668fe12d",
@@ -202,13 +259,52 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "11c863655b0a792f0080368c08e8c6d9c134115f7a03f69ae59762eeda94393f",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "659431af42df145d4ada37b546d52fef80f08d315c66d0bbee0a3ed947ac9b46",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "11368527dcfa73b61e9dc4edb0c7df770584759ce15d009620d875528169e0a4",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "b1536e70a27a9eca0dc5e857314c4052e0476d289bebed30c97105ac5335e2b9",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -318,8 +414,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "27f7bcac3f28eec709301f379baf063282a59a7cd057f1faa10b7f1695d1da83",
+    "patch_version": "1.1",
+    "patch_sha256": "f6ee032a313b856e41abfaefa237efeca0856918943a42142a9b05b79ac82d3a",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -341,14 +437,15 @@
     "patch_info": {
       "publisher": "Mastertronic, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "pippo",
       "nex_md5": "1cc617001a10866075d42ec7256db4f4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Smooth movement, one pixel a frame. Pippo and the things on the board are hardware sprites in fixed colours; the board, panel and text stay as the game draws them. Enhanced movement, off at the start, lets the figures glide where the game moves them 4 pixels at a time. Keys: S past the pictures, 0 starts, Q, A, O and P move, or a joystick from the menu. Hold G and H together in play for the cheats.",
       "tested": "NexClash: the hooks compared with the original over a recorded game; simulated boot. Played on a ZX Spectrum Next (KS3), 2026-12-30: good; since then only the springs that follow a burst have a colour of their own.",
-      "cheats_source": "The published POKE for Pippo, as collected in the Tipshop and the Super Collection .pok files. New here: One life only."
+      "cheats_source": "The published POKE for Pippo, as collected in the Tipshop and the Super Collection .pok files. New here: One life only.",
+      "changes": "1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "dbe4fae890ea8bc03ecc0e2ec39efe57017c01c42e6e73a336b4bb8dffc114e5",
     "patch_proof": {

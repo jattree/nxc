@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Finders Keepers
   Publisher   Mastertronic, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -52,6 +52,12 @@
   File        Finders Keepers (1985)(Mastertronic)[a2][Magic Knight 1].z80
   MD5         312117792bb0b7e7e279af4a00df7bd2
 
+  File        Finders Keepers (1985)(Mastertronic)[Magic Knight 1].sna
+  MD5         4a5eb56bbb33e63681235f1c70b3d390
+
+  File        Finders Keepers (1985)(Mastertronic)[a].z80
+  MD5         b4fa5ef0d1b03f0fe1aa774ddcb1bbf4
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -72,6 +78,8 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 6 more known dumps
+              1.6: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: 8 on the menu to play; M right, N left, SPACE to jump, X
               and the other keys the game lists for its commands. The Magic

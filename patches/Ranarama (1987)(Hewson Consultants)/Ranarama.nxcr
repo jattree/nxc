@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ranarama",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "ranarama",
     "title": "Ranarama"
@@ -37,6 +37,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rana Rama (1987)(Hewson Consultants).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4434d400cba266c21c62ad3020d3469f3d7bcae8ece792a823faafce90015da7"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rana Rama (1988)(Erbe Software)[re-release].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "ca9a296c08ab5d2e418bf94a792e35b9e6abc9457b43ad3310921b3a1ed3c196"
+        }
+      ]
     }
   },
   "views": {
@@ -44,7 +68,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "76dedfba88ff046bafc83e7fd9fbbd33a551008c2fc44d991599eb6e721a9867",
@@ -57,7 +82,9 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "3878b04aa9ccee7c2a219271f71751135ef4d49de9f793d23cb42a88e8e2c25a",
@@ -74,6 +101,18 @@
       ],
       "mask": [],
       "banks_sha256": "7f6ca93dae2111e7a46c7bbb63a57641dc04705398430cec5bdb450cad309f93",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "29e4a3773ab6dc47766ecff63d7633fb28ac5b701d31ec9e6429b12cf07d5a4b",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -144,8 +183,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "fe7b06a3be6f2062a74dac8235bb1624a518d8c0f98f1ca26a1421038befdd65",
+    "patch_version": "1.2",
+    "patch_sha256": "033d66d58949a287f7f2bce60229ef7a086bd8959cb98734b381eca0d13ee5ca",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -168,7 +207,7 @@
       "publisher": "Hewson Consultants, 1987",
       "patch_by": "Bleugh",
       "mark": "silver",
-      "version": "1.1",
+      "version": "1.2",
       "build": "ranarama_sprites",
       "nex_md5": "421f7f649723c588697552ef0a55e38e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -176,7 +215,7 @@
       "trainers_played": "Each played in an emulator, with and without it, the energy run down to nothing: without a cheat the game is over. Infinite lives: the energy is filled again and play goes on. Immunity: play goes on with no energy. Both off by default.",
       "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next.",
       "notes": "Hold G and H together in play for the cheats.",
-      "changes": "1.1: G and H held together in play open the cheats. The two cheats had each other's name. The one that is Immunity now no longer writes two bytes that are pictures once the game runs."
+      "changes": "1.1: G and H held together in play open the cheats. The two cheats had each other's name. The one that is Immunity now no longer writes two bytes that are pictures once the game runs. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "8e535891610a64b72be37db522954574caa439ba39f0b70925e8de5d1dd8f4d6",
     "patch_proof": {

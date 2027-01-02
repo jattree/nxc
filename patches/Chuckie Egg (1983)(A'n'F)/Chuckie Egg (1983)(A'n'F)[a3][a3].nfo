@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Chuckie Egg
   Publisher   A'n'F, 1983
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -55,6 +55,12 @@
   File        Chuckie Egg (1983)(A'n'F).z80
   MD5         591665e558e3a74bcc615762e2940d38
 
+  File        Chuckie Egg (1983)(A'n'F).sna
+  MD5         810c8ffb1aea067fb6e09bc9a56f77c2
+
+  File        Chuckie Egg (1983)(A'n'F)[a].tap
+  MD5         a302f64926a35446e46827d5b672c1ee
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -81,6 +87,8 @@
               the python tool only)
               1.4: G and H held together in play open the cheats.
               1.5: accepts 6 more known dumps
+              1.6: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a
               few ROM bytes as data and gets the Next ROM's values, not the

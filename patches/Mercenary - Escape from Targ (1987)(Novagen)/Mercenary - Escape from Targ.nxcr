@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.mercenary-escape-from-targ",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "mercenary-escape-from-targ",
     "title": "Mercenary - Escape from Targ"
@@ -109,6 +109,18 @@
           "sha256": "d01426a3adf1038b1ecf1940e28be5edc4991f29c33f591c4c7a217816959625"
         }
       ]
+    },
+    "target-8": {
+      "release": "Novagen, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Mercenary - Escape from Targ (1987)(Novagen)[aka Mercenary I][a].z80",
+          "kind": "z80",
+          "size": 41040,
+          "sha256": "d11eb8647331b0fe64d4753212b37469aa5ca3c3f5fc1fddbd0eea8ee1915512"
+        }
+      ]
     }
   },
   "views": {
@@ -139,7 +151,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "b0ab852c3c0b029f17977822b36eaadb07a560aa4dc21f5d18ec838a4c73aef9",
@@ -165,7 +178,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "07a4b0187201e07e33ae474a719c648cf79570b880e07775186ae7f77934d5ca",
@@ -191,7 +205,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "3ffa0c4daab75daae117c1fc5382620f8a1ec1fb97d5bebceeb4994c288e4c90",
@@ -222,7 +237,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "96443c03b8d23dc3304c3f81ca1af11b04ed3065032ecbe1b342b4a792099bfd",
@@ -263,6 +279,18 @@
       ],
       "mask": [],
       "banks_sha256": "1df2a57cc4f78bfdbaccb817f7343ad87ab93bdc4978cff819c26ae765ab9d2c",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "3d4dfae6e85a44b37ea1b2c863b9cf71e3e2a40ddb04afd3a1f6f04682303807",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -318,8 +346,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "4a45d46718442dac2c3d2528157dc0fd48f970843990ecb726dbfcf4aa5396a3",
+    "patch_version": "1.3",
+    "patch_sha256": "b9300ac56bc5b600df7dd14a3153b892c89d9090cffd33c4cd58ef7e1a6ffe44",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -342,13 +370,13 @@
       "publisher": "Novagen, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "mercenary_sprites",
       "nex_md5": "3b9567f43a03c2337dc6c68e5a4d8734",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Full speed, no wait for the original pace (option). Options on the menu, all off by default: Coloured lines: The lines in colour on Layer 2; Full speed: No pace window: the view copy at28 MHz with no wait.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "760b099a1da943d06a12884eda174633f14342bed7b371fca4f2bb08c8cabec6",
     "patch_proof": {

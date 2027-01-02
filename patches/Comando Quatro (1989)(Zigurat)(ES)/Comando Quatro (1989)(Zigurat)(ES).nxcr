@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-quatro-1989-zigurat-es",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "comando-quatro",
     "title": "Comando Quatro"
@@ -116,6 +116,18 @@
           "sha256": "4ef1ddab89a63cf60901125d83ff10343931dece5e233b59d8213801d5778686"
         }
       ]
+    },
+    "target-8": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "02251d07969d3427c33bf5f6ac6bacf950c922b4430a477d1580bd52f24f639e"
+        }
+      ]
     }
   },
   "views": {
@@ -146,7 +158,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "f6f405482c16914e4fedef741db5f6c98b551b64097d7fbcc9dd1dc0f731ee66",
@@ -160,7 +173,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-4"
+        "target-4",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "c76bcfa56d354d3c15f1fd5fb891377173e3f24201116d4332757ba88775d409",
@@ -227,7 +241,8 @@
           "target-4": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
           "target-5": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
           "target-6": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
-          "target-7": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066"
+          "target-7": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-8": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066"
         }
       },
       "spans": []
@@ -267,8 +282,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b68b4a6f52f418e22a8caaef5652581eeef61985ce7edb9e98527f503f76eae1",
-    "patch_version": "1.4",
+    "patch_sha256": "33b77a68bce1d2ec2fed6f1b94698832318234de743d200b576a0c5e521f73ea",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -304,11 +319,11 @@
       "publisher": "Zigurat / GameSoft, 1989",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "comando_quatro v1.0 (NexClash main c086e2b + engine comando_quatro, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: any key at the picture; menu 1 keyboard, 2 Kempston, 3 define keys. Q up, A down, O left, P right, Space fire, 1 to 4 pick a commando, C the game's colour switch, 0 pause, 8 abort. The original look with the clash gone: each figure's ink is drawn on Layer 2 over the original bitmap, in the game's own order, and scenery keeps its own colours where the original painted cells in the figure's ink. The menu and a few messages are in Spanish; no text matters in play. The 48K game with its beeper sound; fits a 1MB Next. Known issues: with the C switch off, figures the game then leaves unpainted stay in the cell's ink, as in the original; pace in JNext against the original, 6 runs of 800 updates over the four zones, state in lockstep: whole runs -0.47 to -0.27%, quiet thirds -0.41 to -0.11%, busy thirds -0.74 to -0.55%, slowest 20 updates up to +1.09%. Missing: Enhanced (no source: potential rated only); no English set; natural play past the first rooms of each zone. In play G+H: cheats.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's POKEs for this release, each tested in the simulator, same keys with and without it, 3 seeds x 12,000 frames: Infinite Energy (no commando loses a life; 8 to 13 lost without) and Infinite Time (the time bar never moves, against all 64 positions without). Both offered.",
       "nex_md5": "ed6ab1c543d058946b507bf5d817cff3"

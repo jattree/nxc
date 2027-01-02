@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.technician-ted",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "technician-ted",
     "title": "Technician Ted"
@@ -73,6 +73,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Hewson Consultants, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Technician Ted (1984)(Hewson Consultants).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "a664d78b6844f4700bd92024690b118e3d995d9d835ab0dbdec309afb172a4f6"
+        }
+      ]
     }
   },
   "views": {
@@ -96,7 +108,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "b6389eb5b55ad8933c206956e8d658ca4514a502daa273fd36be5a3183b94d0d",
@@ -121,7 +134,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "b490074fd660ec1d66f70a671c34983d43df04004788234402945d4042669183",
@@ -176,6 +190,18 @@
       ],
       "mask": [],
       "banks_sha256": "eab1bfe010978a4613035ee0ec62a80fe160914c41c47fbfcaddd8a8c037cb24",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "8a77b75d8f09b0093ba9b992245fbff362dd1e8bbeab65b3544b23dca6ed2dc6",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -7838,8 +7864,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "504b54c4b33fca1b42988002f755c61539e7413a113e63f11e822e476ec0c9f2",
+    "patch_version": "1.2",
+    "patch_sha256": "1c309735c84e4570856b7da16eeeb6d29f6aeec246b6aaf564e40848caae668a",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -7859,13 +7885,14 @@
     "patch_info": {
       "publisher": "Hewson Consultants, 1984",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "technician_ted_sprites",
       "nex_md5": "f1abd282676f3dc0e801f45b5cd68de7",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Figures keep their own colours over the scenery. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "106d434d0fdc71ef077193b2a6a5e325170a32831b724496114a2a500e84acf1",
     "patch_proof": {

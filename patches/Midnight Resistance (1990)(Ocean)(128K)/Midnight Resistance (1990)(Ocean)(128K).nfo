@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Midnight Resistance
   Publisher   Ocean, 1990
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,9 @@
   File        Midnight Resistance (1990)(Ocean)(128K)[a].z80
   MD5         2975ac98f5bce3c791e94aa43fcbe5f3
 
+  File        Midnight Resistance (1990)(Ocean)(128K)[SpeedLock 7].tzx
+  MD5         1a2ec1e9a4e5d25b372d409ccc8243cb
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -61,6 +64,8 @@
               1.5: G and H held together in play open the cheats.
               1.6: accepts 4 more known dumps
               1.7: the G+H menu no longer uses memory the game needs.
+              1.8: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Known issues: pace against the original in JNext, 6 runs of 600
               updates with the same input: overall -0.81 to +0.35%, quiet

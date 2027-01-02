@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.saboteur",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "saboteur",
     "title": "Saboteur!"
@@ -193,6 +193,102 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-15": {
+      "release": "Encore, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Saboteur! (1988)(Encore).tzx",
+          "kind": "tzx",
+          "size": 47776,
+          "sha256": "624ffe14ca355dd0b74d84ca16840e863405481b1c741d8fdb6a1dc97720e094"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Durell, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Saboteur! (1985)(Durell)(Side A).tzx",
+          "kind": "tzx",
+          "size": 49142,
+          "sha256": "87fa5d6dd6aa95352b2f5a8f3d8759624cf9fa9347594fccfefd034e3c9d6f7a"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Durell, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Saboteur! (1985)(Durell)(Side B).tzx",
+          "kind": "tzx",
+          "size": 47973,
+          "sha256": "7f28b9ab2e01cc76501160f1123cf84348d8113686dd3f874d68192cfd69017f"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Durell, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Saboteur! (1985)(Durell)[a2].tap",
+          "kind": "tap",
+          "size": 48640,
+          "sha256": "10cfc635cb27c2b11d2f357acc3e7f1f2edb8fe7e380833f9eff9921ef4b45d3"
+        }
+      ]
+    },
+    "target-19": {
+      "release": "Durell, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Saboteur! (1985)(Durell)[a2].tzx",
+          "kind": "tzx",
+          "size": 48169,
+          "sha256": "631b85a383300ceb48d830a5dbedf93dffe78774800664db146bab8546ae3f75"
+        }
+      ]
+    },
+    "target-20": {
+      "release": "Hit-Pak, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Top 10 Collection - Saboteur (1988)(Hit-Pak)(Tape 1 of 5 Side A)[aka Top Ten Collection].tzx",
+          "kind": "tzx",
+          "size": 47973,
+          "sha256": "50636b46775e27be9658a7e324bf8b21d020eefdfabe78f28a1495047e3c997d"
+        }
+      ]
+    },
+    "target-21": {
+      "release": "Durell, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Saboteur! (1985)(Durell)[b].tzx",
+          "kind": "tzx",
+          "size": 49056,
+          "sha256": "2228ca0074e3a69e0e1d7d021a0048745a9160ff5ae3472dbc2cba4e697bed41"
+        }
+      ]
+    },
+    "target-22": {
+      "release": "Elite Systems, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Thrill Time Gold 2 - Saboteur (1990)(Elite Systems)(Side A)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 47915,
+          "sha256": "8d287eb226deb24cc82e6124d18ec58200421dd93039f8250cfce9c58eeefb2a"
+        }
+      ]
     }
   },
   "views": {
@@ -214,7 +310,15 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-0"
+        "target-0",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
       "banks_sha256": "7192f0a5f50e9705121bc4de08fb9940ab600a7b9a2acc0676ed8eb981d4a184",
@@ -240,7 +344,15 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-0"
+        "target-0",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
       "banks_sha256": "c5703b2fcceb3e9e6ca1957b4cb301c4a8743659fb3cd80456b2e11dd51fc0a5",
@@ -275,7 +387,15 @@
         "target-12",
         "target-13",
         "target-14",
-        "target-0"
+        "target-0",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
       "banks_sha256": "b8c0eea260aa501f822d711c417c639eced3a9ac3e8d9ad38fea6c6187eebabd",
@@ -5065,8 +5185,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "79b840fe56bfa90cd81e78aa0da4a18bc99a8c829fa2b48e63ab521b86d7ad91",
+    "patch_version": "1.2",
+    "patch_sha256": "d00ba3e1b2333a51d1cefec7ecf7ee42cb95eb4d6ed1de62136face684c84b0f",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -5086,15 +5206,16 @@
     "patch_info": {
       "publisher": "Durell, 1985",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "saboteur_sprites",
       "nex_md5": "629cdd75e63e47efca4f12fefd1bc1cb",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Outline round each figure, can be switched off. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: accepts 8 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "8e4f29f07a877c983aeff936b89b7d45e94f552421c7199ce6fb1585656be4b5",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dan Dare II - Mekon's Revenge
   Publisher   Virgin Games, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,9 @@
   File        Dan Dare II - Mekon's Revenge (1988)(Ricochet)[re-release].tzx
   MD5         07b0e9700a9496e791c393713f46f91a
 
+  File        Dan Dare II - Mekon's Revenge (1988)(Virgin Games)[a4].z80
+  MD5         79b93c745641160cefc85fd4e4de3bbe
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -35,6 +38,8 @@
   Pace        original (+0.00% measured)
 
   Changes     1.1: G and H held together in play open the cheats.
+              1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        New features: Figures stay whole when a shot crosses them;
               Figures keep one colour each, with no colour clash; No flicker

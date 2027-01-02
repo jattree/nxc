@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Comando Quatro
   Publisher   Zigurat / GameSoft, 1989
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,9 @@
   File        Comando Quatro (1989)(Zigurat)(ES)[a2].z80
   MD5         92a8f725b5c7e595340c572b3cd0c578
 
+  File        Comando Quatro (1989)(Zigurat)(ES).sna
+  MD5         2a5cd8c5c54259f908aea69b430b7c90
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -64,6 +67,8 @@
               the python tool only)
               1.3: G and H held together in play open the cheats.
               1.4: accepts 4 more known dumps
+              1.5: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Keys: any key at the picture; menu 1 keyboard, 2 Kempston, 3
               define keys. Q up, A down, O left, P right, Space fire, 1 to 4

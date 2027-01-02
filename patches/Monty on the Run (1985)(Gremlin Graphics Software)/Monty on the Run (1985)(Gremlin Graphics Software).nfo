@@ -6,7 +6,7 @@
 
 -- GAME ----------------------------------------------------------------------
   Title       Monty on the Run
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -45,6 +45,18 @@
   File        Monty on the Run (1985)(Gremlin Graphics Software).sna
   MD5         f3cdbeaa4f05b4992beab3b895f93e3e
 
+  File        Monty on the Run (1985)(Gremlin Graphics)(Side A).tzx
+  MD5         b790de20d11e6dc1dd78e887cbea0a43
+
+  File        Monty on the Run (1985)(Gremlin Graphics)(Side B).tzx
+  MD5         e719da13c7cb7a0214179c16fd9ddaf7
+
+  File        Monty on the Run (1985)(Kixx)[re-release].tzx
+  MD5         ad80ba53f9092b35534fda2319e81fcc
+
+  File        Monty On The Run (1985)(Gremlin Graphics)[a4].tzx
+  MD5         45d16356e36f034f8233bbb28dcc3607
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -61,6 +73,8 @@
               steps.
               1.4: G and H held together in play open the cheats.
               1.5: accepts 7 more known dumps
+              1.6: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Use joystick down to select Play The Game, then fire. Monty and
               the four creatures use hardware sprites. Hold G and H together

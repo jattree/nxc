@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Auf Wiedersehen Monty
   Publisher   Gremlin Graphics, 1987
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -46,6 +46,9 @@
               Wiedershen Monty].tap
   MD5         8890534534f7744859e888691c2cc4b5
 
+  File        Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K).tap
+  MD5         97eebb1629987b9d08dceb8f24be9369
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -66,6 +69,8 @@
               1.3: the loading picture shows while the patch applies
               1.4: G and H held together in play open the cheats.
               1.5: accepts 9 more known dumps
+              1.6: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the game's menu 1 to 4 choose the controls, 0 starts.
               Monty and the creatures in each room are hardware sprites over

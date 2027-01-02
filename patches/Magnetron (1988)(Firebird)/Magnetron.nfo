@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Magnetron
   Publisher   Firebird, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,6 +25,12 @@
   File        Magnetron (1988)(MCM)(ES)(en)[BleepLoad][re-release].tzx
   MD5         0988ce360783069d356e2f1e81aaf410
 
+  File        Magnetron (1988)(Firebird Software).sna
+  MD5         a64847b610b3cfbf2729f353c8cf665e
+
+  File        Magnetron (1988)(Firebird)[BleepLoad].tzx
+  MD5         878c830878661def5c164d09017400a3
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -36,6 +42,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.08% measured)
+
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: The player, droids and shots in colours of their
               own; Black outline round the figures (option). Options on the

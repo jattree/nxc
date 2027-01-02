@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wheelie
   Publisher   Microsphere, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -40,6 +40,24 @@
   File        Wheelie (1988)(System 4)(ES)(en)[re-release].tap
   MD5         08e6c887488864461b0195d29bd4465b
 
+  File        Wheelie (1983)(Microsphere).z80
+  MD5         c04bb9fc81ed6ff1ed520140f51ca36f
+
+  File        Wheelie (1983)(Microsphere) [2].z80
+  MD5         16d75bc82075555f55e44f64a2ab1224
+
+  File        Wheelie (1983)(Microsphere).sna
+  MD5         a854eb0be2d7f933badc8b3860b6e376
+
+  File        Wheelie (1983)(Microsphere).tap
+  MD5         0675b7d58b6909710ea7a4c4d34dd16d
+
+  File        Wheelie (1983)(Microsphere)[a2].z80
+  MD5         62a1b10c3328def3d0bbed1b6fda9b81
+
+  File        Wheelie (1983)(Microsphere)[a].sna
+  MD5         26a92fa1447f91add1d160695b3faa2b
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -51,6 +69,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.01% measured)
+
+  Changes     1.2: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        New features: Figures keep their own colours over the scenery;
               Black outline round each figure, can be switched off. Pictures:

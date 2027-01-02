@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-legend-of-avalon",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-legend-of-avalon",
     "title": "The Legend of Avalon"
@@ -97,6 +97,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Hewson Consultants, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avalon (1984)(Hewson Consultants)[Hacked].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "39535907918c52b2afd3e6745550f5723bbb12469a33fb870c4e0099ea9c21a2"
+        }
+      ]
     }
   },
   "views": {
@@ -123,7 +135,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "8ae24ba31dfd488ef1655bc0ddd0e713577a8d93963f1c35d3277196d8d3b437",
@@ -150,7 +163,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "188a07634a2458e7d6d0c7f8b9931f345a2fe88b4f9c8d8ed7edb15d8125be42",
@@ -217,6 +231,18 @@
       ],
       "mask": [],
       "banks_sha256": "8cead5e943b067ec0dd5e646d94e464037426adb4724696275cde9641171d0a7",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "9dda32f526ea124e257381739d88aface366409397ada25761feaf6850277812",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -8595,8 +8621,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "a2304f3580f10e804ac782b995c99c21ec9fd6b78d852b2dadc77138ae6a2a3f",
+    "patch_version": "1.2",
+    "patch_sha256": "8a13796a75547f5783e038d56100baa6ebff6e49a4c7de05b96f5c88338b5a63",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8616,13 +8642,14 @@
     "patch_info": {
       "publisher": "Hewson Consultants, 1984",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "avalon_sprites",
       "nex_md5": "2949e025da7c296b60bd77e48a9b1f6e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: figures move as sprites, without colour squares; paintable figures; figure outlines can be switched off. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "5da6d413345c497d0b03d152acc6114006ef11c969f643066249ee283e7694db",
     "patch_proof": {

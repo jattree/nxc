@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rampage",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "rampage",
     "title": "Rampage"
@@ -145,6 +145,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-11": {
+      "release": "Activision, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rampage (1988)(Activision).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "a7b4b0c91c0e220c9acaa53ee57fad341446d43ca239422775968f9cd3f1d389"
+        }
+      ]
     }
   },
   "views": {
@@ -182,7 +194,8 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "c8c28a56f4c913a4bb24a7fe96baa6147739206d943dde077e91e91687a14f02",
@@ -213,7 +226,8 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "d0bf36a34da9e010a0bcd550661841fdce1c103d6f5cc419d44e25680627589e",
@@ -244,7 +258,8 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "e1464c23cea3f2cc09d3a0184b376a72c8ac67e5da041b32a881a129e0535c50",
@@ -280,7 +295,8 @@
         "target-8",
         "target-9",
         "target-10",
-        "target-0"
+        "target-0",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "d02085bf8e5c0b9df046dbefe41cda220b49b3620c161addfde213a4b7cd7a4a",
@@ -311,6 +327,18 @@
       ],
       "mask": [],
       "banks_sha256": "b9996e2c250d711124f6cd4e85e5d56d48849937119cffecab7e83dd945ab48a",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "20f172eb0aaba5c8463fadadb49ada8b6ab8b292e6ebf16d145ee084ce3b21a9",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -8058,8 +8086,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "eb9f3589ca0ffa91fda0bc9fb8fccf91466be3e9677f7ba16e2cd71a5d325167",
+    "patch_version": "1.2",
+    "patch_sha256": "fc01f658b5b73260e4f1314467a58276fc18c4959cd241e918b7b6daddcc4202",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8080,7 +8108,7 @@
       "publisher": "Activision, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Rampage (1987)(Activision)_sprites",
       "nex_md5": "08fd0e8bca6e9abcd43bd93c8317e8da",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -8088,7 +8116,7 @@
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Played in an emulator with a recorded game, with and without it: the three bars stay full, without it they run down. Off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: G and H held together in play open the cheats."
+      "changes": "1.1: G and H held together in play open the cheats. | 1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "eb252958fefde5964cb5c656a7a247ac7b0df67f7083729fa557cbea2933d051",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ranarama
   Publisher   Hewson Consultants, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,12 @@
 
   File        Rana Rama (1987)(Hewson Consultants).z80
   MD5         b4a4bb922d9eda4a9d73d108d5187260
+
+  File        Rana Rama (1987)(Hewson Consultants).sna
+  MD5         319ce8c4aefedfd025cadf5a34db1580
+
+  File        Rana Rama (1988)(Erbe Software)[re-release].sna
+  MD5         5c3cd309ffca5328cb18267e3e6d51ce
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -32,6 +38,8 @@
   Changes     1.1: G and H held together in play open the cheats. The two
               cheats had each other's name. The one that is Immunity now no
               longer writes two bytes that are pictures once the game runs.
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Hold G and H together in play for the cheats.
 

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.harrier-attack",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "harrier-attack",
     "title": "Harrier Attack!"
@@ -97,6 +97,66 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Durell, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell)(16K).z80",
+          "kind": "z80",
+          "size": 9517,
+          "sha256": "c220b6e89cdce6227bc7f04d2b8a1e4388d28bed44978d0e09ec62c400e719bd"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Durell Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell Software)(16K).z80",
+          "kind": "z80",
+          "size": 9516,
+          "sha256": "a7c63edeebc67293b04bd1e9303425547c25d1aba7b6b7de29133f44cc991c7e"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Durell Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell Software)(16K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "f0e600bd5898d4ce4ee301bf1e91a2cc6adb19970b759416d77fefdee856282b"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Durell, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell)(16K)[a].z80",
+          "kind": "z80",
+          "size": 9425,
+          "sha256": "1bc1d50fc3c546b6ec7828fa94fe7f4326975f77845f0ec1a3729664dd411cdf"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Durell Software, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell Software)(16K)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0557010e674e2d282d8e16f4537f45af1c6a05cd621d9e4d13cd75b7baeef3f9"
+        }
+      ]
     }
   },
   "views": {
@@ -128,7 +188,12 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "d9f586a327d8e3ec706c6499c99241616ee953a71d03bb0b360dd7eab5cfaba7",
@@ -154,7 +219,12 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "66f8355681713c743ebe87a7fa64817da07f0f69a309c5360e2698f60ed3a10e",
@@ -180,7 +250,12 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "77b7b778013b2c6d98a4154d65bde97906e30d910fbae8b38c38a059bfeddbcd",
@@ -211,7 +286,12 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "f40106b08a37cad1b142704acdccd709fd8bb15c89a6e24c7ee44502ec0cfe69",
@@ -219,6 +299,66 @@
         "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "3aa1f58d1b87fa9941e19e5163580a054d69414cdcc1c738816bb9f1a62eba05",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c020a2ed17340d8549126fcdc97a71d765c964dba6b9753a93f41abdae26a387",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "aa82ca2aebb080f7d6fe4ab7f0a1f11998b3bf18bfd7c7ee4b8617f782042010",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "c36741dbf9066ae60f7d348b802af77f6a43207054dc72c577f96bd22d347351",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "35362182476d866602e22e72d55ac1970ad1847d10a6c4ec769eb75fc683222f",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -1256,8 +1396,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "f0cdd5f0d57b4a66e135f4a92bca9d78435bb5ded800f4b141c69677dcce3da8",
+    "patch_version": "1.2",
+    "patch_sha256": "cc23ad6f1edde8cdf0ba8a47cfd92ff376b2c55bc1a13978c23a7636f2f41500",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1279,14 +1419,14 @@
       "publisher": "Durell, 1983",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "harrier_attack_sprites",
       "nex_md5": "ea19bb974ac8091caef0dee2b355e7c0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: Planes pass behind the clouds and show through gaps; The Harrier no longer flickers as the land scrolls; Crash pieces keep their own pictures as they fall; Joystick support: an option, off by default. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Joystick: Cursor: Play with a joystick. Needs core3.01.10+. Hold G and H together in play for the cheats.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "cheats_source": "new, tested in this build in an emulator",
-      "changes": "1.1: cheats added; G and H held together in play open them."
+      "changes": "1.1: cheats added; G and H held together in play open them. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "8ebd8a86104449bdd94cbb774d722aae7ead85f2d6df9a2c0fe695703beb6537",
     "patch_proof": {

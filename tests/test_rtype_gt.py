@@ -243,7 +243,7 @@ class Published(unittest.TestCase):
 
     def test_dean_s_recipe_and_the_credits(self) -> None:
         inf, prf = nxc.text_fields(self.f, b"INF1"), nxc.text_fields(self.f, b"PRF1")
-        self.assertEqual((inf["version"], inf["patch_by"], inf["build_screen"], inf["nex_md5"]), ("1.4", "Bleugh", "nex", MENU_MD5))
+        self.assertEqual((inf["version"], inf["patch_by"], inf["build_screen"], inf["nex_md5"]), ("1.5", "Bleugh", "nex", MENU_MD5))
         self.assertIn("Goodboy & Tiboh", inf["credit"])
         self.assertIn("Goodboy & Tiboh", inf["notes"])
         for n in (1, 2, 3):                                           # the logic toggles' proof lines, by choice
@@ -251,7 +251,7 @@ class Published(unittest.TestCase):
         self.assertEqual(set(nxc.help_texts(self.f)), {"toggle_2", "toggle_3", "toggle_4"})
         self.assertEqual([t[1] for t in nxc.trainers(self.f)], ["Infinite lives", "Immunity", "Absolute invincibility", "Immortality"])
         self.assertEqual(nxc.trainers(self.f)[0][2], [(2, 0x11FE, 0)])  # the mod's CHEAT, byte for byte
-        self.assertEqual(len(nxc.targets(self.f)), 7)
+        self.assertEqual(len(nxc.targets(self.f)), 8)
         self.assertEqual(len(nxc.rejects_of(self.f)), 6)
 
 

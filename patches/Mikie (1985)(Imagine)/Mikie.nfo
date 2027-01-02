@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Mikie
   Publisher   Imagine, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,6 +35,12 @@
   File        Mikie (1985)(Imagine)[a4].tzx
   MD5         53419dd86659d1346515af5cfdfc22d8
 
+  File        Mikie (1985)(Imagine).sna
+  MD5         26fd0c4b1f190ac87ab43443ae2b5a6c
+
+  File        Mikie (1985)(Imagine)[SpeedLock 1].tzx
+  MD5         849846007c3c5c2a5155f59f0562a339
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -50,6 +56,8 @@
   Changes     1.1: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Options on the menu, all off by default: Figure outlines: A
               1-pixel paper-colour outline round each figure. Hold G and H

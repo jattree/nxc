@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Smash TV
   Publisher   Ocean, 1991
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,6 +35,9 @@
   File        Smash TV (1991)(Ocean Software).z80
   MD5         fa3f58b6a3ac6a4e44287536a8adf290
 
+  File        Smash TV (1991)(Ocean)(48K-128K)[SpeedLock 7].tzx
+  MD5         4e7a52cf8863b452dc7d3e5ef06aa530
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -59,6 +62,8 @@
               1.5: G and H held together in play open the cheats.
               1.6: accepts 5 more known dumps
               1.7: the G+H menu no longer uses memory the game needs.
+              1.8: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Known issues: pace against the original in JNext, 4 runs of 600
               updates with the same input and game state equal at every

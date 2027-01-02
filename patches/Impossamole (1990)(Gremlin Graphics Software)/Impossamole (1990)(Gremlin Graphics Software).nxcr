@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.impossamole-1990-gremlin-graphics-software",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "impossamole",
     "title": "Impossamole"
@@ -170,6 +170,18 @@
           "sha256": "6ee9c6aac211ed2862534c0ab6d58e227aeae9edcc6885057184c3c274a1acb1"
         }
       ]
+    },
+    "target-11": {
+      "release": "Gremlin Graphics, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Impossamole (1990)(Gremlin Graphics)(48K-128K)[a].tap",
+          "kind": "tap",
+          "size": 145408,
+          "sha256": "a0d098526eae2be4e44801f3458b7bfb1f4f82ea5e96ff3574dec0ef8b71073b"
+        }
+      ]
     }
   },
   "views": {
@@ -187,7 +199,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "7ca79d81d0f18c008f6a83db1e13787e800a306e3e2924a61cd0eac16edd6e48",
@@ -451,8 +464,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "fff081256ac81230380da1ca430d5be2763aeac780ec7f09f06e4b5dfb9ca14c",
-    "patch_version": "1.4",
+    "patch_sha256": "7e8100bfd65b4df6191721d02e05b257a2f22d8b77e42d061b40074c7b20d9d5",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -493,11 +506,11 @@
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
       "build_screen": "461",
-      "version": "1.4",
+      "version": "1.5",
       "trainers_played": "Each kept on its own damage: touches, shots, or the game-over check.",
       "cheats_source": "Infinite energy: the archive POKE. No damage from shots, Infinite lives: new.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small level loader of the patch's own that copies every level from memory filled from your tape, with no START TAPE. The fixed game is byte for byte 1.0's. | 1.0: Monty, the enemies, their shots and every other figure the game draws are Next hardware sprites, each in the game's own colour for it, with no outlines; they still go behind the bushes, trees and posts the original puts in front of them, and the scenery round them keeps its own colours. Every level comes from memory: no START TAPE and no level search. | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 7 more known dumps",
+      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small level loader of the patch's own that copies every level from memory filled from your tape, with no START TAPE. The fixed game is byte for byte 1.0's. | 1.0: Monty, the enemies, their shots and every other figure the game draws are Next hardware sprites, each in the game's own colour for it, with no outlines; they still go behind the bushes, trees and posts the original puts in front of them, and the scenery round them keeps its own colours. Every level comes from memory: no START TAPE and no level search. | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 7 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "NexClash differential verification: all five levels and a game-over run (54,612 pictures, 44.9 million figure pixels) with 0 errors in sprites, screen or memory; a level end, game over and the title with the last score; pace in JNext +0.51% and -0.87% (two input seeds), no flicker, a 15-minute soak clean; all eight cheat combinations rebuild exactly; OverSpec from this menu. Checked by the owner in OverSpec, 2026-11-30: good. 1.1 not yet on hardware.",
       "nex_md5": "1291df2d4cf54121608d9e7bc792db61",
       "notes": "Hold G and H together in play for the cheats. H no longer pauses: this menu does."

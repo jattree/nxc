@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dragontorc
   Publisher   Hewson Consultants, 1985
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -33,6 +33,9 @@
   File        Dragontorc of Avalon, The (1985)(Hewson Consultants)[a].z80
   MD5         77e2aa1a22ce929c4a993da31065b81d
 
+  File        Dragontorc of Avalon, The (1985)(Hewson Consultants).tzx
+  MD5         f5538eb7515b41b5ae12ba240b6f6e30
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -48,6 +51,8 @@
               1.2: accepts 1 more snapshot that differs in a few bytes of the
               start (python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Hold G and H together in play for the cheats.
 

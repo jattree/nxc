@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.magnetron",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "magnetron",
     "title": "Magnetron"
@@ -61,6 +61,30 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Firebird Software, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Magnetron (1988)(Firebird Software).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "650966cdc4ad860c5c058b602a51616fabf9c1296c7261154b007c0459517501"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Firebird, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Magnetron (1988)(Firebird)[BleepLoad].tzx",
+          "kind": "tzx",
+          "size": 50887,
+          "sha256": "bb4e4244d460e4709199e92685f5a8b4a999e519b11ffe43d7ba972884c6a30a"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +95,8 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "bff00afcca98092cc9afc7a5f5ae53d936a72c6e4249142eb10b36ec3b294cd8",
@@ -86,7 +111,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "0a82458affae6b56ff5145b1729639f1652d0dbc2e580777592291bb5f77714d",
@@ -108,13 +135,27 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "79ba84367413c3893fd73e227578259b54ef3fda124bd4e304d0e9c20bc87163",
       "coverage": {
         "trainers": "not-applicable",
         "options": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d87780165eddcd7d698197bdf536014ff7b57d4095144d82ebab542c72f435b3",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -146,8 +187,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "bdb7796fbb77ece8488aa43c9a59a19c3b14c2254044ccdd2c95178316b5fc82",
+    "patch_version": "1.1",
+    "patch_sha256": "66745a97c1acafc9895f3816d353f02bffd8ec97937fa2fbfa7ae49e3a072a6e",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -169,13 +210,14 @@
     "patch_info": {
       "publisher": "Firebird, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "magnetron_sprites",
       "nex_md5": "81346798fb957bba4c55049d1e5b87f1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "New features: The player, droids and shots in colours of their own; Black outline round the figures (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "243716b66bb3f4c26e1850b5cc7db5adaa26ce90d46affcf305557e1d2ba5dd2",
     "patch_proof": {

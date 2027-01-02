@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.booty-1984-firebird",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "booty",
     "title": "Booty"
@@ -152,6 +152,18 @@
           "sha256": "7ac503d23ff3cd305ac126ea52b0fb7558e6417e05e0f2293654bb77bd0c7381"
         }
       ]
+    },
+    "target-11": {
+      "release": "Firebird, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Booty (1984)(Firebird).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "23b089776e3169ec676a73652d71f6a7f299a20878f86e856faa7e0dad7b4734"
+        }
+      ]
     }
   },
   "views": {
@@ -186,7 +198,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "69813bc48c1bffb7e8d2a572e2c204dec103ef70e1c9a27886541cdef64cf343",
@@ -216,7 +229,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "13d5d66fd7ccf4a0dff4a6af77b586531708e9dbdcac17dd81be4ad7fae99c51",
@@ -302,6 +316,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "5c4e0065219cda24303c6593753443bef0e08eedd2e6f49338d167ce03c4fd62",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -325,7 +352,8 @@
           "target-7": "4df77aefb2eb62f0c35a16f405a28f347f9cd02e443fc8884c3f1e8b83690148",
           "target-8": "4df77aefb2eb62f0c35a16f405a28f347f9cd02e443fc8884c3f1e8b83690148",
           "target-9": "4df77aefb2eb62f0c35a16f405a28f347f9cd02e443fc8884c3f1e8b83690148",
-          "target-10": "4df77aefb2eb62f0c35a16f405a28f347f9cd02e443fc8884c3f1e8b83690148"
+          "target-10": "4df77aefb2eb62f0c35a16f405a28f347f9cd02e443fc8884c3f1e8b83690148",
+          "target-11": "4df77aefb2eb62f0c35a16f405a28f347f9cd02e443fc8884c3f1e8b83690148"
         }
       },
       "spans": []
@@ -384,8 +412,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f4a823eef3e990bb0e0563e7e7a71962346f60c500f37cb0b1090d5d0da91b11",
-    "patch_version": "1.4",
+    "patch_sha256": "98d4ca6083bf65b8b057123c592eacbf9d031d10bf6cbc76b20d6fbd5e1f628e",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -453,12 +481,12 @@
       "colours_by": "Ynicky",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "booty v1.0 (NexClash main c086e2b + engine booty, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
       "notes": "Keys: menu 1 keyboard, 2 Interface 2, 3 cursor, 4 Kempston, 5 define keys, 0 start. Keyboard: 5 left, 8 right, 7 up, 6 down, A through a door, M sound, P pause. The original game: every figure and all the scenery are whole 8x8 cells printed with their own attribute, so it has no colour clash to remove. 48K, beeper music as the original. Fits a 1MB Next, Enhanced included. Known issues: pace in JNext against the original, music off in both to compare like with like, 4 holds x 3 seeds: whole runs default +0.49 to +0.62, Enhanced -1.00 to +0.99 percent; slowest 20-update stretch default +2.35, Enhanced +3.33 percent; with music on, a note at an update boundary moves a stretch several percent either way. Enhanced: the menu's three heading lines are black on black, as in the set (black ink on the set's black). Missing: the hidden game has no colours in Enhanced (Layer 2 goes off with its cheat); natural play past a few holds (others by a test call). Hold G and H together in play for the cheats.",
       "enhanced_1": "The Spec256 conversion's colours on every figure and all the scenery, drawn on a Layer 2 over the original screen: the title's ship, palm and chest, the wooden holds, keys, treasure and pirates. The set's own black behind everything. Its text keeps the game's ink.",
-      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); no game byte changed in the default, no hook; Enhanced colours, a menu option, off by default, from the Spec256 set; the tape's loading screen; eight tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 8 more known dumps",
+      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); no game byte changed in the default, no hook; Enhanced colours, a menu option, off by default, from the Spec256 set; the tape's loading screen; eight tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 8 more known dumps | 1.5: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy in default, Enhanced and with all cheats. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's .pok for this release: eight of its entries, tested; the hidden game's own three need a typed value or its cheat, left out.",
       "nex_md5": "736321e8d4c9f9d348938d5dfa567168"

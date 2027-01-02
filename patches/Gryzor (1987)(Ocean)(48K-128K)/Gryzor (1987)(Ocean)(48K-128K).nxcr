@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.gryzor-1987-ocean-48k-128k",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "gryzor",
     "title": "Gryzor"
@@ -104,6 +104,42 @@
           "sha256": "033890c4a82f0f5b1cb244b5e9e5dd3d8dd9a4f58086c18665fa265398717581"
         }
       ]
+    },
+    "target-7": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "c333d36550fbc02d52f2d273ad1a7878c180ef3dd6109ec603b3cf36fa9c566b"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K)(Side A)[SpeedLock 5].tzx",
+          "kind": "tzx",
+          "size": 124232,
+          "sha256": "a37485e846a5a7b3c70401b9fc198ebd479c857a8e2c25b618043789edbaf643"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K)[a3].tzx",
+          "kind": "tzx",
+          "size": 123584,
+          "sha256": "a50a203adb560233540d6cd55ba90bb75204486c510974e063abf03095159546"
+        }
+      ]
     }
   },
   "views": {
@@ -116,7 +152,10 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "68d74609057983f537acce0dacc2810e0f436635356a9be48c5a5d90c713f8f5",
@@ -135,7 +174,10 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "548ddf82c4ab5bdd1f793e2b7c09d9c969690f47a965b1570457fd9dd3deec95",
@@ -161,7 +203,10 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "11cbf945c46f911395f13322ecb51a7ef896ca8a3d622c0232ecebe4b1a37a9c",
@@ -201,7 +246,10 @@
           "target-3": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
           "target-4": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
           "target-5": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
-          "target-6": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338"
+          "target-6": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-7": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-8": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-9": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338"
         }
       },
       "spans": []
@@ -256,8 +304,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "82a9e837b95c47dcc690665c33d582eb8a8d2434f5b23dc4e58bdddfc1aae1c4",
-    "patch_version": "1.7",
+    "patch_sha256": "e0108034ebbe82c7bdadca000b34d6920705566e379c858fdc74e8e366f2afc9",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -303,7 +351,7 @@
       "publisher": "Ocean, 1987",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "title": "Gryzor",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "gryzor_sprites_outline (NexClash main 102091f)",

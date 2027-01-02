@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dynamite Dan
   Publisher   Mirrorsoft, 1985
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -52,6 +52,9 @@
   File        Dynamite Dan_unaided.z80
   MD5         56eb6f8380fa5b60b9d2e05c7f24a5c4
 
+  File        Dynamite Dan (1985)(Mirrorsoft)[a].sna
+  MD5         910557ec92fc922bbeba853a7abea5be
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -92,6 +95,8 @@
               1.4: the loading picture shows while the patch applies
               1.5: G and H held together in play open the cheats.
               1.6: accepts 12 more known dumps
+              1.7: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Keys: a key on the loading screen, then ENTER on the menu. In
               play A left, S right, SPACE jump, P pause, Q quit. On by

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.finders-keepers-1985-mastertronic-magic-knight-1",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "finders-keepers",
     "title": "Finders Keepers"
@@ -169,6 +169,30 @@
           "sha256": "b79cb1babfa27225fc5ff21817e18e43713c52c9a4f34ad60d895d31270e114b"
         }
       ]
+    },
+    "target-13": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[Magic Knight 1].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4945b427317d15d099e78537472db0db228be0d32867ac4de4fee551481568da"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[a].z80",
+          "kind": "z80",
+          "size": 36906,
+          "sha256": "37c9dd75eb2f1b951291cd1d1dba92500dd485995fafa18625bbfee54eea55b0"
+        }
+      ]
     }
   },
   "views": {
@@ -209,7 +233,9 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-12"
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "d4f9c777e44fb4151ed369a351642fa24a7e2a18cef03fbabc920188a6911a64",
@@ -270,6 +296,32 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "45c966c6788485f5da382f2562ddb498d8d01c74964c8497fadc80802f133d04",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "00375671e44059b89592d8bbdb9ef3d2ce77aa9b04c3f1dd689fd67192bd1e54",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -295,7 +347,9 @@
           "target-9": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
           "target-10": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
           "target-11": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
-          "target-12": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429"
+          "target-12": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-13": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-14": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429"
         }
       },
       "spans": []
@@ -335,8 +389,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b3fbf7467479717998701f3140e35d69ab5fdd6187ef2da0a9fb8b3112d44af0",
-    "patch_version": "1.5",
+    "patch_sha256": "47ce67322601724b0ba9f3cbdef3c2fac86154a1bb103c47377433ee54be5dc6",
+    "patch_version": "1.6",
     "sets": [],
     "trainers": [
       {
@@ -368,14 +422,14 @@
       "publisher": "Mastertronic, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "finders_keepers_sprites",
       "nex_md5": "00b7c5065e5dce93a44332776e88d0e1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: 8 on the menu to play; M right, N left, SPACE to jump, X and the other keys the game lists for its commands. The Magic Knight and the creatures are Next sprites over their own pixels, in their own colours, so they no longer colour the scenery they pass; the rooms, the panel and the few figures the game draws in whole coloured cells (the spinning axe on cyan, the blacked-out dragons) stay as the game draws them. Hold G and H together in play for the cheats.",
       "tested": "NexClash differential verification against four machine-played recordings; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "Checked against this release's code: 34169 is the first byte of the routine that takes strength when a creature touches the Knight; a RET there skips it (in a free run, strength stays at 72). Not played.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.2: the loading picture shows while the patch applies | 1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps"
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.2: the loading picture shows while the patch applies | 1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps | 1.6: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "IDENTICAL on 4 machine-played recordings, 52,127 frames (three exploring runs from the start, and one segment for each of the castle's 22 rooms and the ending, entered by the game's own start-of-life code with the room number poked): at every hook original and patched code from the same state to a common resume point (every register but R, all memory but the attribute cells the original's painter colours), every figure's XOR pixels against its sprite at every main loop pass (16.3 million sprite pixels), the painter skipped for every sprite figure and run as the original for the rest; 6,912 unit cases (every colour and mask kind, frame and edge position) pass; 8 of 8 negative controls detected",

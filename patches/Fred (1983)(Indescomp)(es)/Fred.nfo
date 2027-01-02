@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fred
   Publisher   Indescomp, 1983
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -52,6 +52,9 @@
   File        Fred (1984)(Quicksilva)[re-release] [2].z80
   MD5         c21a408d21493c079cab04cd5c09ff87
 
+  File        Fred (1984)(Quicksilva)[re-release][a3].z80
+  MD5         33a897937d7fefe2a82e3eea4b1131d5
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -73,6 +76,8 @@
               the python tool only)
               1.4: accepts 4 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.5: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Select English (the default) or Spanish: either original tape
               gives both. Turn Colour clash fix off for the game's original

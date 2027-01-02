@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.sai-combat",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "sai-combat",
     "title": "Sai Combat"
@@ -145,6 +145,18 @@
           "sha256": "a11635a41111b4d30c9799d866140b2421a789896efb1c8170c99f2c7c160108"
         }
       ]
+    },
+    "target-11": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft)[a].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "10ef722bd5294b34ea62b44a4b6c92f7fdcb56daa5626d993df05bb72cdfac91"
+        }
+      ]
     }
   },
   "views": {
@@ -180,7 +192,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -277,7 +290,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -374,7 +388,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -476,7 +491,8 @@
         "target-7",
         "target-8",
         "target-9",
-        "target-10"
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -597,6 +613,18 @@
       ],
       "mask": [],
       "banks_sha256": "0628e6599e22b0f8a07ee7c2c8910524c3120be76afd5f81a2ef065a6c67b0e3",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "485eb482fea5e7b95759237043fc8e73b0be2064552eed21fb9db126b6e4470e",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -3862,8 +3890,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "067a593bc65cbf4ef996531ef29e86e4b1082da642378cee7d693b5263115a8b",
+    "patch_version": "1.3",
+    "patch_sha256": "e9d8aaa801c86a016206b9e08825e775aad3a459cc46d7a33bd796b82873a3fe",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3884,14 +3912,14 @@
       "publisher": "Mirrorsoft, 1986",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "Sai Combat (1986)(Mirrorsoft)_sprites",
       "nex_md5": "bb8b2a3494d4a61a0fe4dd9d5a202779",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
       "enhanced_1": "The left man in white, the right man in red; without it both show the ground's colour, as in the original.",
-      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them. | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "d2f7c3a5c57695ca7005981a49edc7119311a63d35e5410f00f6b6f8a35c32f0",
