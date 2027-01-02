@@ -195,6 +195,8 @@ class Machine:
         self.look_page = None
         self.look_log: list[tuple[int, list[list[int]]]] = []
         self.mmu = dict(HOST_MMU)
+        self.unpacking = False
+        self.unpacks = 0
         self.pages: dict[int, bytearray] = {}
         self.allocated: list[int] = []
         self.ever_allocated: list[int] = []
@@ -258,6 +260,9 @@ class Machine:
         # own page mapped there; and the key stream, into the source buffer a chunk is read through in its own pages, after the
         # most it decodes to (0xA800). A site or a stray pointer landing on a table page is still found.
         pc = self.m.pc
+        if self.unpacking and addr >= 0x4000:
+            self.m.memory[addr] = value
+            return
         decoding = self.iopage_guard and self.mmu[5] != self.allocated[3] and (
             self.symbols["src_copy"] <= pc < self.symbols["zx_bounds"]
             or (self.symbols["rc4_xor"] <= pc < self.symbols["rc4_absorb"] and addr >= 0xA800))
@@ -308,7 +313,7 @@ class Machine:
             self.pages[page] = self.fill(page)
         self.m.set_memory_block(start, bytes(self.pages[page]))
         self.mmu[slot] = page
-        if slot in (6, 7):
+        if slot in (6, 7) and not self.unpacking:
             self.problems.append("MMU6 or MMU7 was changed")
 
     def output(self, port: int, value: int) -> None:
@@ -336,7 +341,15 @@ class Machine:
         elif port == 0x253B:
             if 0x50 <= self.selected <= 0x57:
                 slot = self.selected - 0x50
-                if slot < 3:
+                back = self.m.memory[self.m.sp] | self.m.memory[self.m.sp + 1] << 8
+                if slot in (2, 6, 7) and 0x3E00 <= back < 0x3E80 and "unp_start" in self.symbols:
+                    if value not in self.allocated and value != HOST_MMU[slot]:
+                        self.problems.append(f"page {value} mapped but not allocated")
+                    self.unpacks += slot == 2 and value != HOST_MMU[2]
+                    self.unpacking = True                 # the patch's own unpacker's pages (UNP1): all put back after
+                    self.map_slot(slot, value)
+                    self.unpacking = any(self.mmu[k] != HOST_MMU[k] for k in (2, 6, 7))
+                elif slot < 3:
                     self.problems.append(f"MMU{slot} was changed")
                 else:
                     if value not in self.allocated and value != HOST_MMU[slot]:
@@ -760,6 +773,8 @@ class Machine:
             in_menu_page = self.allocated and ((0xA000 <= m.pc < 0xC000 and self.mmu[5] == self.allocated[0])
                                                or (0x6000 <= m.pc < 0x8000 and self.mmu[3] == self.allocated[0])    # the big part (SET3), through big_call
                                                or (0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.allocated[1:]))  # the packed part, through pak_call
+            if not m.halted and self.unpacking and m.pc >= 0x4000:
+                continue
             if m.halted or not (LOAD_AT <= m.pc < LOAD_AT + 0x2000 or in_menu_page):
                 raise Hung(f"stopped at {m.pc:#06x}")
         if last_phase is not None:

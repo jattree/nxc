@@ -93,24 +93,28 @@ BANK_FREE       equ $0003                   ; ZX memory, free E
 NR_SELECT       equ $243b
 NR_ACCESS       equ $253b
 NR_SPEED        equ $07
+NR_MMU2         equ $52
 NR_MMU3         equ $53
 NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.31"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "27.01.02"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
 OPT_TAPE_SET    equ 2                       ; and for one whose targets are all sets of tape files: it reads those too
 OPT_RULES       equ 4                       ; and for one whose OPR1 a reader without it could break: it keeps to OPR1
 OPT_TAPE_MAPS   equ 8                       ; and for one whose tape table has byte maps: it reads them
+OPT_UNPACK      equ 16                      ; and for one whose targets are all packed files: it unpacks them
 MAP_STEPS_MAX   equ 8                       ; a byte map's steps: XOR 1, ADD 2, rotate left 3
 KIND_SET        equ $80                     ; a target's kind with this bit: a set of tape files, the first of that kind
 SET_FILES_MAX   equ 8
 KIND_Z80        equ 1                       ; the containers this loader reads: .z80,
 KIND_TAP        equ 3                       ; .tap
 KIND_TZX        equ 4                       ; and .tzx
+KIND_FILE       equ 5                       ; and any other file, which the patch's UNP1 makes a plain .tap of
+KIND_MADE       equ 6                       ; game_kind only: that .tap, made and open, its name in game_a
 TAPE_PAGES      equ 3                       ; for a tape's table, after all the others
 TAPE_FIXED      equ 2                       ; TAP1's stream index and count of targets
 START_SIZE      equ 55                      ; the start state in a tape table, a .z80 v2 header
@@ -471,6 +475,8 @@ kind_readable:
         cp      KIND_TAP
         ret     z
         cp      KIND_TZX
+        ret     z
+        cp      KIND_FILE
         ret
 
 ; ------------------------------------------------------------------ reading
@@ -1097,11 +1103,12 @@ finish: call    look_end                    ; the patching look's sprites put aw
         ld      hl,(out_name)
         ld      a,h
         or      l
-        jr      z,.keep
-        ld      a,'$'
-        rst     $08
-        db      F_UNLINK
-.keep:  ld      a,(page_count)
+        call    nz,.unlink
+.keep:  ld      a,(game_kind)               ; the plain tape made of a packed file, closed by now
+        cp      KIND_MADE
+        ld      hl,game_a
+        call    z,.unlink
+.pages: ld      a,(page_count)
         or      a
         jr      z,.free_done
         dec     a
@@ -1114,7 +1121,12 @@ finish: call    look_end                    ; the patching look's sprites put aw
         ld      d,0
         ld      hl,BANK_FREE
         call    ide_bank
-        jr      .keep
+        jr      .pages
+.unlink:
+        ld      a,'$'
+        rst     $08
+        db      F_UNLINK
+        ret
 .free_done:
         call    mode_off
         ld      a,(speed)
@@ -2167,7 +2179,7 @@ first_opt1:
         ld      (ram_bank),a
         ld      a,(smallbuf+1)
         ld      (opt_flags),a
-        and     ~(OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS) & $ff
+        and     ~(OPT_TAPE | OPT_TAPE_SET | OPT_UNPACK | OPT_RULES | OPT_TAPE_MAPS) & $ff
         jr      nz,level_fail
         ld      a,(smallbuf)
         ld      (opt_level),a
@@ -4230,39 +4242,27 @@ write_out:
         rst     $08
         db      F_WRITE
         pop     de
-        ld      hl,msg_write
-        jp      c,fail_hl
+        jr      c,create_out.none
         ld      a,b
         cp      d
-        jp      nz,fail_hl
+        jr      nz,create_out.none
         ld      a,c
         cp      e
-        jp      nz,fail_hl
-        ld      hl,out_len
-        ld      a,(hl)
-        add     a,e
-        ld      (hl),a
-        inc     hl
-        ld      a,(hl)
-        adc     a,d
-        ld      (hl),a
-        inc     hl
-        ld      a,(hl)
-        adc     a,0
-        ld      (hl),a
-        inc     hl
-        ld      a,(hl)
-        adc     a,0
-        ld      (hl),a
-        jp      after_os
+        jr      nz,create_out.none
+        ld      hl,(out_len)                ; (an output is below 16MB: its top byte stays 0)
+        add     hl,de
+        ld      (out_len),hl
+        jr      nc,.added
+        ld      hl,out_len+2
+        inc     (hl)
+.added: jp      after_os
 
 ; Close the output, keeping its name for a delete if something later fails.
 close_out:
         ld      a,(oh)
         rst     $08
         db      F_CLOSE
-        ld      hl,msg_write
-        jp      c,fail_hl
+        jr      c,create_out.none
         xor     a
         ld      (oh),a
         ld      a,(ver_original)            ; a .nex is not done until checked
@@ -6509,10 +6509,25 @@ tape1_start:
 ; second part, over this one, goes on from its first entry.
 tape_parse:
         call    tape_base1
+        ld      a,(game_kind)
+        cp      KIND_FILE
+        ld      hl,magic_tap1
+        jr      nz,.table
+        ld      hl,magic_unp1               ; a packed file: its recipe, run by the unpacking part, which
+        call    tape_table                  ; leaves a plain tape open as the game
+        call    unp_load
+        ld      hl,magic_tap2
+.table: call    tape_table
+        jp      tape_read_in
+
+; HL: a tag. Its block that serves the target that unlocked the patch, decoded into the table's
+; pages, with the 8K's own paging back; its length in tap_len.
+tape_table:
+        ld      (t_magic),hl
         call    walk_begin
 .find:  call    walk_next
         jp      z,bad_patch
-        ld      de,magic_tap1
+        ld      de,(t_magic)
         call    tag_is
         jr      nz,.find
         ld      hl,smallbuf
@@ -6550,11 +6565,38 @@ tape_parse:
         call    sub32
         ld      a,(smallbuf)
         ld      c,a
-        ld      de,magic_tap1
+        ld      de,(t_magic)
         ld      hl,blk_pos
         call    decode_table
         ld      (tap_len),hl
-        call    map_std
+        jp      map_std
+
+; The unpacking part into a page of its own, the one the look's was read by, and run there.
+unp_load:
+        call    work_begin.one
+        jp      nc,work_begin.none
+        ld      (unp_page),a
+        call    map_slot5
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,t1_unp_at
+        call    seek_file
+        ld      hl,UNP_AT+$4000
+        ld      bc,unp_size
+        call    load_part
+        call    map_iopage
+        ld      a,(unp_page)
+        ld      ix,UNP_AT
+        call    big_call_a                  ; only if it all went well: then its page is done with too
+        ld      hl,page_count
+        dec     (hl)
+        ld      a,(unp_page)
+        ld      e,a
+        ld      d,0
+        ld      hl,BANK_FREE
+        jp      ide_bank
+
+tape_read_in:
         ld      hl,(tap_len)                ; a header, a CRC and two counts at least
         ld      de,COPIES_AT + 2
         or      a
@@ -6917,6 +6959,11 @@ tape_base1:
 ; The place in .nex order of banks 0 to 7.
 ord_of:         db 2, 3, 1, 4, 5, 0, 6, 7
 magic_tap1:     db "TAP1"
+magic_tap2:     db "TAP2"                   ; the same, for a packed file's plain tape
+magic_unp1:     db "UNP1"
+t_magic         equ open_path               ; the tag being looked for (last_end comes after)
+unp_page        equ zx_last
+t1_unp_at:      dd FILE_UNP_AT
 
 ; A set's files after the first, keyed in order after it (from absorb_game, before the last nonce);
 ; then the first open again. The key is finished here, the last nonce and all, and a set whose
@@ -17643,9 +17690,453 @@ nb_size         equ nb_end - nb_start
         assert  nb_end <= NB_PATH, "the pack's check runs into the path it keeps"
         display "pack check part: ", /d, nb_size, " of ", /d, NB_PATH - NB_AT
         ent
+
+; ================================== a packed file made a plain tape (an experiment): UNP1
+; Read into a page of its own at 0x6000 by a tape's first part (unpack), for a target of KIND_FILE. The
+; recipe, decoded, is in the table's first page: the work pages it asks for are allocated, parts of the
+; player's file and the patch's own code put into them, that code called with them as 0x4000-0xFFFF, and
+; what it leaves written as unp_name, which is then open as the game. tools/unpack_step.py has the
+; layout, and refuses, when a patch is made, any code that does more than compute in its own pages; the
+; keyed check has passed, so what is here is what was made. Its bounds are checked again all the same.
+; The pages are this part's own until the end, so every error goes through u_fail, which frees them.
+UNP_AT          equ WORK
+U_REC           equ $8000                   ; the recipe, in the second page's place
+U_PAGE          equ $A000                   ; a work page, in the third's
+U_PAGES_MAX     equ 24
+U_TRAMP         equ smallbuf                ; what must run while the whole of 0x4000-0xFFFF is the patch's
+
+        disp    UNP_AT
+unp_start:
+        ld      hl,(tap_len)
+        ld      (u_len),hl
+        call    map_u5.keep                 ; (what the third place has, put back at the end)
+        ld      hl,(game_a_file)            ; never the player's own file, if it has the name made here
+        ld      de,unp_name+5
+        call    same_name
+        ld      de,msg_u_name
+        jp      z,u_fail
+        ld      hl,(t_base)
+        ld      e,(hl)
+        ld      a,NR_MMU4
+        call    nr_write
+        ld      hl,(u_len)
+        ld      de,$2001
+        or      a
+        sbc     hl,de
+        jp      nc,u_bad
+        ld      hl,U_REC
+        ld      a,(hl)
+        inc     hl
+        dec     a                           ; the one method there is
+        ld      de,msg_u_new
+        jp      nz,u_fail
+        ld      a,(hl)
+        inc     hl
+        ld      (u_want),a
+        dec     a
+        cp      U_PAGES_MAX
+        jp      nc,u_bad
+        push    hl
+.alloc: ld      hl,BANK_ALLOC               ; the work pages, each all zeros
+        call    ide_bank
+        ld      a,e
+        ld      de,msg_u_ram
+        jp      nc,u_fail_os
+        ld      hl,u_count
+        ld      e,(hl)
+        inc     (hl)
+        ld      d,0
+        ld      hl,u_pages
+        add     hl,de
+        ld      (hl),a
+        call    map_u5.a
+        ld      hl,U_PAGE
+        ld      de,U_PAGE+1
+        ld      bc,$1fff
+        ld      (hl),l
+        ldir
+        ld      a,(u_want)
+        ld      hl,u_count
+        cp      (hl)
+        jr      nz,.alloc
+        pop     hl
+
+        ld      a,(hl)                      ; placements: bytes of the player's file
+        inc     hl
+        or      a
+        jr      z,.placed
+.place: push    af
+        ld      e,(hl)                      ; where in the file
+        inc     hl
+        ld      d,(hl)
+        inc     hl
+        ld      c,(hl)
+        inc     hl
+        ld      b,0
+        push    hl
+        ld      l,b
+        ld      a,(gh)
+        rst     $08
+        db      F_SEEK
+        di
+        pop     hl
+        jp      c,u_game
+        ld      c,(hl)                      ; the length comes before the page and offset here
+        inc     hl
+        ld      b,(hl)
+        inc     hl
+        call    u_span
+        push    hl
+        push    bc
+        ex      de,hl
+        ld      a,(gh)
+        rst     $08
+        db      F_READ
+        di
+        pop     de
+        pop     hl
+        jp      c,u_game
+        ld      a,b
+        cp      d
+        jp      nz,u_game
+        ld      a,c
+        cp      e
+        jp      nz,u_game
+        pop     af
+        dec     a
+        jr      nz,.place
+.placed:
+        ld      a,(hl)                      ; pieces: the patch's own bytes
+        inc     hl
+        or      a
+        jr      z,.pieced
+.piece: push    af
+        call    u_span_n
+        ldir
+        pop     af
+        dec     a
+        jr      nz,.piece
+.pieced:
+        call    map_u5.back                 ; (no work page mapped twice during a run)
+        ld      a,(hl)                      ; runs
+        inc     hl
+        or      a
+        jr      z,.ran
+.run:   push    af
+        push    hl
+        ld      hl,u_tramp                  ; (the small buffer may have been used since)
+        ld      de,U_TRAMP
+        ld      bc,u_tramp_end - u_tramp
+        ldir
+        ld      a,NR_MMU2 - 1               ; what is mapped now, for after
+        ld      hl,ut_old+UT
+.old:   inc     a
+        push    af
+        call    u_nr_read
+        ld      (hl),a
+        inc     hl
+        pop     af
+        cp      NR_MMU2 + 5
+        jr      nz,.old
+        pop     hl
+        ld      de,ut_new+UT
+        ld      b,6
+.new:   ld      a,(hl)
+        inc     hl
+        inc     a
+        jr      z,.none
+        dec     a
+        push    hl
+        call    u_page
+        pop     hl
+        jr      .put
+.none:  dec     a                           ; 255: that 8K left as it is
+.put:   ld      (de),a
+        inc     de
+        djnz    .new
+        ld      bc,8                        ; AF, BC, DE, HL
+        ldir
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        inc     hl
+        ld      a,d
+        cp      $40
+        jp      c,u_bad
+        ld      (ut_call+UT+1),de
+        push    hl
+        call    ut_go+UT
+        pop     hl
+        pop     af
+        dec     a
+        jr      nz,.run
+.ran:
+        push    hl                          ; the plain tape: its name the game's from here, where it
+        ld      hl,unp_name                 ; outlasts this page
+        ld      de,game_a
+        ld      bc,UNP_NAME_SIZE
+        ldir
+        ld      a,'$'
+        ld      b,FA_CREATE
+        ld      hl,game_a
+        rst     $08
+        db      F_OPEN
+        di
+        jp      c,u_write
+        ld      (oh),a
+        ld      hl,game_a                   ; finish closes and deletes it if this stops
+        ld      (out_name),hl
+        ld      hl,0
+        ld      (gsize),hl
+        ld      (gsize+2),hl
+        pop     hl
+        ld      a,(hl)
+        inc     hl
+        or      a
+        jp      z,u_bad
+.out:   push    af
+        call    u_span_n
+        push    de                          ; (HL past it in the recipe; DE the bytes, BC how many)
+        ex      (sp),hl                     ; HL the bytes; the recipe kept
+        push    hl
+        push    bc
+        ld      (u_word),bc
+        ld      hl,u_word
+        ld      bc,2
+        call    u_put
+        pop     bc
+        pop     hl
+        call    u_put
+        pop     hl
+        pop     af
+        dec     a
+        jr      nz,.out
+        ld      de,(u_len)                  ; and nothing after them
+        ld      a,d
+        or      $80
+        ld      d,a
+        ld      a,h
+        cp      d
+        jp      nz,u_bad
+        ld      a,l
+        cp      e
+        jp      nz,u_bad
+        ld      a,(oh)
+        rst     $08
+        db      F_CLOSE
+        di
+        jp      c,u_write
+        xor     a
+        ld      (oh),a
+        ld      h,a
+        ld      l,a
+        ld      (out_name),hl
+        ld      a,KIND_MADE
+        ld      (game_kind),a
+        ld      hl,gh
+        call    close_at
+        ld      a,'$'
+        ld      b,FA_READ
+        ld      hl,game_a
+        rst     $08
+        db      F_OPEN
+        di
+        jp      c,u_write
+        ld      (gh),a
+; The pages freed, and the two places as they were.
+u_end:  call    map_u5.back
+.free:  ld      hl,u_count
+        ld      a,(hl)
+        or      a
+        jr      z,.freed
+        dec     (hl)
+        ld      e,(hl)
+        ld      d,0
+        ld      hl,u_pages
+        add     hl,de
+        ld      e,(hl)
+        ld      hl,BANK_FREE
+        call    ide_bank
+        di
+        jr      .free
+.freed: ld      a,(page_list+1)
+        ld      e,a
+        ld      a,NR_MMU4
+        jp      nr_write
+
+u_game: ld      de,msg_u_game
+        jr      u_fail
+u_write:
+        ld      de,msg_u_write
+        jr      u_fail
+u_bad:  ld      de,msg_u_bad
+; The message at DE, kept where it outlasts this page; the pages freed first.
+u_fail_os:
+u_fail: di
+        ex      de,hl
+        ld      de,smallbuf + 128
+        ld      bc,32
+        ldir
+        call    u_end
+        ld      hl,smallbuf + 128
+        jp      fail_hl
+
+; A the work page of index A, which must be one there is. Keeps BC, DE.
+u_page: ld      hl,u_count
+        cp      (hl)
+        jp      nc,u_bad
+        ld      hl,u_pages
+        add     a,l
+        ld      l,a
+        ld      a,(hl)
+        ret
+
+; From the recipe at HL: a page and offset, and a length in BC already (u_span) or next (u_span_n);
+; DE the address, with the page mapped there. 1 to 8,192 bytes, all within the page. Keeps BC (u_span).
+u_span_n:
+        push    hl
+        inc     hl
+        inc     hl
+        inc     hl
+        ld      c,(hl)
+        inc     hl
+        ld      b,(hl)
+        pop     hl
+        call    u_span
+        inc     hl
+        inc     hl
+        ret
+u_span: ld      a,(hl)
+        inc     hl
+        push    hl
+        push    bc
+        call    u_page
+        call    map_u5.a
+        pop     bc
+        pop     hl
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        inc     hl
+        ld      a,b
+        or      c
+        jp      z,u_bad
+        push    hl
+        ld      hl,$2000
+        or      a
+        sbc     hl,de
+        jp      c,u_bad
+        sbc     hl,bc
+        jp      c,u_bad
+        pop     hl
+        ld      a,d
+        or      high U_PAGE
+        ld      d,a
+        ret
+
+; BC bytes at HL into the plain tape, added to the game's length.
+u_put:  push    bc
+        ld      a,(oh)
+        rst     $08
+        db      F_WRITE
+        di
+        pop     de
+        jp      c,u_write
+        ld      a,b
+        cp      d
+        jp      nz,u_write
+        ld      a,c
+        cp      e
+        jp      nz,u_write
+        ld      hl,(gsize)
+        add     hl,bc
+        ld      (gsize),hl
+        ret     nc
+        ld      hl,(gsize+2)
+        inc     hl
+        ld      (gsize+2),hl
+        ret
+
+; A = the NextREG A. (The command's own nr_read is gone after the menu.)
+u_nr_read:
+        ld      bc,NR_SELECT
+        out     (c),a
+        inc     b
+        in      a,(c)
+        ret
+
+; The third place: page A in it (.a); what it has noted (.keep) and put back (.back).
+map_u5:
+.keep:  ld      a,NR_MMU5
+        call    u_nr_read
+        ld      (u_mmu5),a
+        ret
+.back:  ld      a,(u_mmu5)
+.a:     ld      e,a
+        ld      a,NR_MMU5
+        jp      nr_write
+
+; Copied to the small buffer and run there: the pages in, the registers, the call, the pages back.
+UT              equ U_TRAMP - u_tramp       ; from where a label here is, to where it runs
+u_tramp:
+ut_go:  ld      hl,ut_new+UT
+        call    ut_map+UT
+        ld      hl,(ut_regs+UT)
+        push    hl
+        pop     af
+        ld      bc,(ut_regs+2+UT)
+        ld      de,(ut_regs+4+UT)
+        ld      hl,(ut_regs+6+UT)
+ut_call:
+        call    0
+ut_back:
+        ld      hl,ut_old+UT
+ut_map: ld      a,NR_MMU2
+.s:     ld      e,(hl)
+        inc     hl
+        inc     e
+        jr      z,.skip
+        dec     e
+        push    af
+        call    nr_write
+        pop     af
+.skip:  inc     a
+        cp      NR_MMU2 + 6
+        jr      nz,.s
+        ret
+ut_new: ds      6
+ut_regs:
+        ds      8
+ut_old: ds      6
+u_tramp_end:
+        assert  u_tramp_end - u_tramp <= 128
+
+unp_name:       db "/tmp/NXCUNP.TAP",0
+UNP_NAME_SIZE   equ $ - unp_name
+msg_u_name:     db "Rename the game file: NXCUNP.TA", 'P' | $80
+msg_u_new:      db "Unpacker too new for this loade", 'r' | $80
+msg_u_ram:      db "Needs more free RAM to unpac", 'k' | $80
+msg_u_game:     db "Game file is damage", 'd' | $80
+msg_u_write:    db "Cannot write to /tm", 'p' | $80
+msg_u_bad:      db "Patch damaged: get it agai", 'n' | $80
+        ds      32                          ; (each is copied as 32 bytes)
+u_len:          dw 0
+u_want:         db 0
+u_count:        db 0
+u_word:         dw 0
+u_mmu5:         db 0
+        align   32
+u_pages:        ds U_PAGES_MAX
+        db      "NXQ1"
+unp_end:
+unp_size        equ unp_end - unp_start
+        assert  high u_pages == high (u_pages + U_PAGES_MAX - 1)
+        display "unpack part: ", /d, unp_size
+        ent
 FILE_CIDLE_AT   equ FILE_PAKSTUB_AT + PAKSTUB_LEN + 4
 FILE_LOOK_AT    equ FILE_CIDLE_AT + ci_size
 FILE_NXB_AT     equ FILE_LOOK_AT + look_size
+FILE_UNP_AT     equ FILE_NXB_AT + nb_size
 FILE_PAK_AT     equ FILE_CACHE_AT + cache_size
 FILE_PAKSTUB_AT equ FILE_PAK_AT + pak_size
 

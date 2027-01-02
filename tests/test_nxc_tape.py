@@ -586,7 +586,7 @@ class Structure(unittest.TestCase):
                         e[1] = value
             return edit
         self.refused(self.edited(opt(b"\x01\x00\x14")), "only tape targets")
-        self.refused(self.edited(opt(b"\x01\x11\x14")), "newer loader")
+        self.refused(self.edited(opt(b"\x01\x21\x14")), "newer loader")
         self.refused(self.edited(opt(b"\x01\x05\x14")), "option rules")
         self.assertEqual(nxc.apply(self.edited(opt(b"\x01\x01\x14")), game=self.tap), self.nex)
 
