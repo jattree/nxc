@@ -139,7 +139,7 @@ recording in step with the original, and the frames of any stretch are recorded 
   The video looks for it there too, as it does for a snapshot patch.
 - **The queue ending under its own cuts.** The queue finished while the last cuts were still running, and their
   videos arrived after it said it was done. It now waits for every cut before it ends.
-- **Patches sharing a video.** Other releases of one game (Elite [ELITE128] and [ELITEJCV], played as Elite [a]) share
+- **Patches sharing a video.** Other releases of one game (Elite [ELITE128], played as Elite [a]) share
   its video. In the pack they share its clips: show/same-video.json, and each gets index entries naming the game's
   file. Nothing is copied: 48 bytes of SHOW.IDX for each clip.
 - **A game whose play is not the point** (Inferno, a type-in). Its clip is its loading picture as a card, at the
