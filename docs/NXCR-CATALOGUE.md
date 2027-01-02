@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 299 released patches against 2,219 supported original file sets. It reconstructed 8,474 target and view combinations. The 6,994 asset entries include 2,292 with verified edit footprints. The other 4,702 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 300 released patches against 2,221 supported original file sets. It reconstructed 8,548 target and view combinations. The 7,292 asset entries include 2,292 with verified edit footprints. The other 5,000 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-109 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+110 games have mapped gameplay art, a title, a menu, a palette or audio. The other 190 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -192,6 +192,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Last Ninja 2 (1988)(System 3) | 1 | 2 | 407 | 0 | sprites | — | — |
 | Legend of Avalon, The (1984)(Hewson Consultants) | 7 | 8 | 214 | 0 | palettes, sprites | — | — |
 | Lemmings (1991)(Psygnosis) | 1 | 3 | 2 | 0 | palettes, sprites | — | — |
+| Lemmings (1991)(Psygnosis) | 2 | 16 | 298 | 0 | sprites | — | — |
 | Light Force (1986)(Faster Than Light) | 16 | 10 | 105 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 2 | 4 | 3 | 0 | playfields | Yes | Yes |
 | Lunar Jetman (1983)(Ultimate Play The Game) | 7 | 3 | 2 | 0 | — | Yes | Yes |
@@ -267,7 +268,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Robocop (1988)(Ocean)[128K] | 11 | 3 | 2 | 0 | — | Yes | Yes |
 | RoboCop 2 (1990)(Ocean) | 10 | 4 | 0 | 0 | — | — | — |
 | Rocky Horror Show, The (1985)(CRL Group) | 4 | 5 | 0 | 0 | — | — | — |
-| Rod-Land (1991)(Storm) | 7 | 6 | 317 | 244 | palettes, sprites | — | — |
+| Rod-Land (1991)(Storm) | 7 | 12 | 317 | 244 | palettes, sprites | — | — |
 | Roller Coaster (1986)(Elite Systems) | 11 | 6 | 182 | 0 | sprites | — | — |
 | Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Saboteur II (1987)(Durell) | 9 | 3 | 57 | 0 | sprites | — | — |
