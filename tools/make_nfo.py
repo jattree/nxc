@@ -187,6 +187,15 @@ def nfo(d, base):
     if inf.get('notes'):
         o.append('')
         para('Note', inf['notes'], o)
+    fixes = nxc.fix_entries(inf.get('fixes', ''))
+    if fixes:                                       # faults of the game as it was sold: said apart, as they are no colours and no cheats
+        rule(o, 'FIXED IN THE GAME ITSELF')
+        o.append('  Faults the game was sold with, mended here:')
+        for text in fixes:
+            o.append('')
+            lines = textwrap.wrap(asc(text), W - 4)
+            o.append('  * ' + lines[0])
+            o.extend('    ' + l for l in lines[1:])
     rule(o, 'MENU')
     if trainers:
         for i, t in enumerate(trainers, 1):
